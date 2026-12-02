@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {APPLE_STUDY, appleFrame, appleChartPoint} from '../dist/math-apple.js';
+const early = appleFrame(.3), held = appleFrame(.95), fall = appleFrame(2), end = appleFrame(5.52);
+assert.equal(early.supported, true);
+assert.equal(held.depth, 0);
+assert.equal(fall.supported, false);
+assert.ok(fall.depth > 0 && fall.depth < 1);
+assert.deepEqual(end, appleFrame(3.7));
+assert.equal(end.depth,1);
+assert.equal(APPLE_STUDY.duration,5.52);
+const track = (time, curved) => {
+  const {u,depth} = appleFrame(time);
+  return appleChartPoint(curved, u, depth);
+};
+const area = (a,b,c) => (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]);
+const releaseAt = 3.6 * .30;
+const r = track(releaseAt, true), e = track(3.6,true);
+for (const t of [releaseAt+.01,1.5,2.2,2.9,3.45]) assert.ok(Math.abs(area(r,track(t,true),e))<1e-13);
+assert.ok(Math.abs(area(track(1.1,false),track(2.3,false),track(3.6,false)))>.01);
+assert.ok(Math.abs(area(track(.05,true),track(.5,true),r))>.0001);
+const justBefore = track(releaseAt-1e-5,true);
+assert.ok(Math.abs(area(justBefore,r,e))<1e-10);
+assert.ok(Math.abs(appleFrame(releaseAt+1).depth/4-appleFrame(releaseAt+.5).depth)<1e-12);
+assert.match(APPLE_STUDY.writeup,/accelerometer/);
+console.log('Synchronized apple release, Newtonian parabola, tangent geodesic and final hold verified.');

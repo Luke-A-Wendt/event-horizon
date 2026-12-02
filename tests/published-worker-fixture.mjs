@@ -9,7 +9,7 @@ import {RENDER_WORKER_SOURCE} from '../dist/render-worker-bundle.js';
 // same first-frame handshake used by the UI; the GL stub records genuine
 // uniforms and submitted GLSL while the CPU worker records canvas operations.
 const script=new vm.Script(RENDER_WORKER_SOURCE,{filename:'published-render-worker.js'});
-export function publishedWorker(cpu,width,height){
+export function publishedWorker(cpu,width,height,workerScript=script){
  // Present the commands through the UI's actual bounded replay code before
  // acknowledging the worker, so unsupported gradients and budgets fail here.
  const jobs=[],gradient=(...xy)=>{assert(xy.every(Number.isFinite));return {addColorStop(){}};};
@@ -17,7 +17,7 @@ export function publishedWorker(cpu,width,height){
  const canvas=()=>({width:2,height:2,getContext:()=>surface});
  const player=cpu?new CpuCommandPlayer(canvas(),{createCanvas:canvas,now:()=>0,schedule:fn=>(jobs.push(fn),jobs.length),cancel(){}}):null;
  const hardware=fixture({width,height}),frames=new Map(),messages=[];let recv,serial=0,t=1000,token=0;
- script.runInNewContext({performance:{now:()=>t},AbortController,console,setTimeout,clearTimeout,structuredClone,
+ workerScript.runInNewContext({performance:{now:()=>t},AbortController,console,setTimeout,clearTimeout,structuredClone,
   addEventListener:(e,fn)=>{if(e==='message')recv=fn;},postMessage:m=>messages.push(m),
   requestAnimationFrame:cb=>(frames.set(++token,cb),token),cancelAnimationFrame:id=>frames.delete(id)});
  const send=data=>recv({data}),viewport={width,height,dpr:1};

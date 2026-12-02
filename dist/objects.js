@@ -19,7 +19,7 @@ export const isDriveCraft=object=>helmTypes.has(object?.type);
 export const acceptsHull=(type,model)=>driveVariants.has(model)&&driveVariants.get(model)===type;
 export function hullType(object){return acceptsHull(object?.type,object?.hullModel)?object.hullModel:object?.type;}
 export const isJanusPod=object=>object?.type==='enterprise'&&object.hullModel==='janusPod';
-export const usesWarpHelm=object=>object?.type==='enterprise'&&(!isJanusPod(object)||object.podPropulsion==='warp');
+export const usesWarpHelm=object=>object?.type==='enterprise'&&!isJanusPod(object);
 export const JANUS_THRUST_MAX_G=.3;
 export function importedObjectName(type,name,hullModel){if(acceptsHull(type,hullModel))return name;return type==='shuttle'&&name==='NASA Shuttle'?SHUTTLE_NAME:type==='enterprise'&&formerWarpShipNames.has(name)?WARP_SHIP_NAME:name;}
 // Procedural catalog. Every model uses its reference physical dimensions.
@@ -36,6 +36,7 @@ export const OBJECT_TYPES = [
  {id:'planetoid',label:'Planetoid',description:'A dwarf planet or small world orbiting a star or black hole.'},
  {id:'asteroid',label:'Asteroid',description:'A small rocky or metallic body with an irregular surface and shape.'},
  {id:'star',label:'Star',description:'A luminous sphere of plasma.'},
+ {id:'gate',label:'Einstein–Rosen bridge gate',description:'An open dodecahedral accelerator cage. Choose a second gate as the exit for a Janus crossing.'},
  {id:'waypoint',label:'Stationary waypoint',description:'A fixed coordinate in the scene. Add it to a route to arrive at rest, with no body or gravity at the marker.'},
  {id:'probe',label:'Luminous probe',description:'A bright marker for tracing an orbit.'},
  {id:'habitat',label:'NASA Garden Station',description:'A pressurized microgravity hub with a docking port at each pole. Three enclosed lift spokes connect it to the rotating garden deck, one kilometre from the axis at standard scale.'},
@@ -45,19 +46,20 @@ export const OBJECT_TYPES = [
  {id:'astronaut',label:'Astronaut',description:'A suited explorer with a gold visor and life-support backpack.'},
  {id:'heighliner',label:'Guild Heighliner',description:'A Dune-inspired cylindrical Guild transport with a hollow ship bay and layered metal hull.'},
  {id:'enterprise',label:WARP_SHIP_NAME,description:'A fictional NASA exploration ship with twin warp rings, a forward command cabin, and a central service hull.'},
- {id:'janusPod',label:'NASA Janus',description:'A spherical two-seat survey pod with flush maneuvering ports, 0.3g impulse thrust, a local warp bubble and an onboard Einstein–Rosen bridge.'},
+ {id:'janusPod',label:'NASA Janus',description:'A two-seat gate shuttle with a spherical hull, stowed landing gear and flush 0.3g maneuvering thrusters. It stays near the gate between crossings.'},
  {id:'classicEnterprise',label:'Starship Enterprise',description:'The classic starship with a saucer, an engineering hull, and twin nacelles. Place it alongside the NASA Warp Explorer.'},
  {id:'ring',label:'Planetary rings',description:'An annular population of icy, rocky, or metallic material.'},
  {id:'belt',label:'Asteroid belt',description:'A procedural annulus of small bodies around a star or planet.'}
 ];
 // Stable shader IDs retain the original planet/probe/star encoding.
-export const OBJECT_KIND = {janusPod:18,cylinder:17,waypoint:-1,anomaly:13,habitat:14,classicEnterprise:15,heritageShuttle:16,planet:0,moon:0,planetoid:0,asteroid:0,probe:1,star:2,iss:3,shuttle:4,astronaut:5,enterprise:6,ring:7,belt:8,disk:9,jets:10,dyson:11,heighliner:12,blackhole:2,whitehole:2};
-export const OBJECT_CLASS = {janusPod:2,cylinder:2,waypoint:0,anomaly:0,space:6,blackhole:5,whitehole:5,hole:5,star:4,planet:3,planetoid:2.8,asteroid:2.6,moon:2.5,probe:2,habitat:2,classicEnterprise:2,heritageShuttle:2,iss:2,shuttle:2,enterprise:2,heighliner:2,astronaut:1,disk:0,jets:0,ring:0,belt:0,dyson:0};
+export const OBJECT_KIND = {gate:19,janusPod:18,cylinder:17,waypoint:-1,anomaly:13,habitat:14,classicEnterprise:15,heritageShuttle:16,planet:0,moon:0,planetoid:0,asteroid:0,probe:1,star:2,iss:3,shuttle:4,astronaut:5,enterprise:6,ring:7,belt:8,disk:9,jets:10,dyson:11,heighliner:12,blackhole:2,whitehole:2};
+export const OBJECT_CLASS = {gate:1,janusPod:2,cylinder:2,waypoint:0,anomaly:0,space:6,blackhole:5,whitehole:5,hole:5,star:4,planet:3,planetoid:2.8,asteroid:2.6,moon:2.5,probe:2,habitat:2,classicEnterprise:2,heritageShuttle:2,iss:2,shuttle:2,enterprise:2,heighliner:2,astronaut:1,disk:0,jets:0,ring:0,belt:0,dyson:0};
 
 // SI dimensions are independent of the visualization's black-hole mass.
 // normalizedExtent is the longest dimension of the procedural model.
 export const REFERENCE_RG_METERS = 1.47662504e3 * 4.3e6;
 export const OBJECT_DIMENSIONS = {
+ gate:{lengthMeters:200,normalizedExtent:2,description:'200 m dodecahedral Einstein–Rosen bridge gate'},
  janusPod:{lengthMeters:5.4,normalizedExtent:1.60,description:"5.4 m spherical pressure hull with flush thruster ports"},
  cylinder:{lengthMeters:4320000,normalizedExtent:4320/2300,description:'4,320 km long; 1,440 km inner diameter'},
  waypoint:{lengthMeters:0,normalizedExtent:1,description:'Fixed origin-frame navigation point'},

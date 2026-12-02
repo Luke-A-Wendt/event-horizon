@@ -28,15 +28,15 @@ for(const sign of [-1,1]){
 }
 console.log('PASS: CPU warp craft fits the existing bounds, has clear apertures and two separated rings, and paints the NASA markings on both flanks.');
 
-// Only the three landing feet break the spherical hull. Apertures, labels,
-// glazing, and any exterior trim have the identical spherical silhouette.
+// With the gear stowed, all external surfaces, including glazing and flush
+// thruster ports, share the same spherical silhouette at both detail levels.
 const {janusMesh,janusExhaust,janusInterior}=await import('../dist/janus-mesh.js');
 const {JANUS_RADIUS,JANUS_PORT,JANUS_EYE,JANUS_SEAT_X}=await import('../dist/janus-hull.js');
 const {OBJECT_DIMENSIONS}=await import('../dist/objects.js');
 for(const lod of [false,true]){
  const pod=janusMesh(lod);
- assert(pod.vertices.every(v=>v.every(Number.isFinite)&&Math.hypot(...v)<1));
- for(const f of pod.faces.filter(f=>!f.landingGear&&!f.cabin))
+ assert(pod.vertices.every(v=>v.every(Number.isFinite)&&Math.hypot(...v)<=JANUS_RADIUS+1e-6));
+ for(const f of pod.faces.filter(f=>!f.cabin))
   for(const id of f.ids)assert(Math.abs(Math.hypot(...pod.vertices[id])-JANUS_RADIUS)<1e-6);
  assert.equal(2*JANUS_RADIUS/OBJECT_DIMENSIONS.janusPod.normalizedExtent*OBJECT_DIMENSIONS.janusPod.lengthMeters,5.4);
  assert.equal(pod.faces.filter(f=>f.port).length,16);

@@ -10,7 +10,18 @@ for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
  const f=fixture({width:480,height:320}),canvas=Renderer===CpuRenderer?new CpuCommandCanvas():f.canvas;
  if(Renderer===CpuRenderer)canvas.getBoundingClientRect=f.canvas.getBoundingClientRect;
  const errors=[],r=new Renderer(canvas,{autoStart:false,bindControls:false,onError:e=>{if(e)errors.push(e)}});
- r.loadScene('mixed-merger');assert.equal(r.state.binaryRatio,1);assert.equal(r.state.mergerOutcome,'illustrative-cancellation');
+ r.loadScene('mixed-merger');assert.equal(r.state.binaryRatio,1);assert.equal(r.state.mergerOutcome,'close-approach');
+ let previousDistance=Infinity;
+ for(const fraction of [0,.4,.8,1,1.4]){
+  r.time=r.state.mergerDuration*fraction;r.fillHoles();r.fillObjects();r.updateCameraFrame();
+  const h=r.holeData,separation=Math.hypot(h[0]-h[4],h[2]-h[6]);
+  assert(r.validateFrameGeometry());assert(separation>r.configCache.horizon[0]+r.configCache.horizon[1]);
+  assert(separation<=previousDistance+1e-5);previousDistance=separation;
+  assert(Math.abs(h[3]-r.massScale)<1e-6&&Math.abs(h[7]-r.massScale)<1e-6);
+  assert(!r.cancellationFlat&&!r.mergerComplete);
+ }
+ // A saved fictional cancellation can still be replayed explicitly.
+ r.update({mergerOutcome:'illustrative-cancellation'});
  let prior=Infinity;
  for(const fraction of [0,.5,.8,.9,.95,.99,1]){
   r.time=r.state.mergerDuration*fraction;r.fillHoles();r.fillObjects();r.updateCameraFrame();

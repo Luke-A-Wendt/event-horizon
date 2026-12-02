@@ -71,10 +71,10 @@ for(const uri of planetImages){
  assert(!RENDER_WORKER_SOURCE.includes(uri),'Worker starts with an empty asset container');
 }
 assert.match(RENDER_WORKER_SOURCE,/PLANET_TEXTURE_DATA=\{atlas:"",maps:\{\},meta:\{\}\}/,'Worker texture data is injected locally before initialization');
-assert.match(javascript,/URL\.createObjectURL\(new Blob\(\[RENDER_WORKER_SOURCE\],\{type:'text\/javascript'\}\)\)/,'Worker URL must come from its embedded source Blob');
+assert(javascript.includes('URL.createObjectURL(renderWorkerBlob())')&&javascript.includes("return new Blob([RENDER_WORKER_SOURCE],{type:'text/javascript'})"),'The rendering worker runs its local embedded Blob');
 assert.equal([...javascript.matchAll(/new Worker\s*\(/g)].length,2,'Only the reviewed rendering and scene-file workers are created');
 assert.match(javascript,/new Worker\(url,\{name:'event-horizon-renderer'\}\)/,'Worker must use the local Blob URL');
-assert.match(javascript,/URL\.createObjectURL\(new Blob\(\[SCENE_FILE_WORKER_SOURCE\],\{type:'text\/javascript'\}\)\)/,'File worker must use embedded source');
+assert(javascript.includes('URL.createObjectURL(sceneFileWorkerBlob())')&&javascript.includes("return new Blob([SCENE_FILE_WORKER_SOURCE],{type:'text/javascript'})"),'The file worker runs its local embedded Blob');
 assert.match(javascript,/new Worker\(url,\{name:'event-horizon-scene-file'\}\)/,'Scene-file worker must use the local Blob URL');
 assert.match(javascript,/URL\.revokeObjectURL\(url\)/,'Worker Blob URL is released');
 
@@ -162,6 +162,9 @@ for (const invalid of [
   '<script>const template=\'<a href="https://github.com/Luke-A-Wendt">Dr. Luke A. Wendt</a>\';</script>',
 ]) assert.equal(creditHrefOffsets(invalid).size, 0, 'Credit exception must be limited to the exact paired author anchor');
 const creditOffsets = creditHrefOffsets(html);
+const {MATH_EXPERIMENTS}=await import('../dist/math-experiment-suite.js');
+const citedStudies=[...MATH_EXPERIMENTS.studies,...Object.values(MATH_EXPERIMENTS.notebooks).flat()];
+const geometryReferences=new Set(citedStudies.flatMap(s=>[s.sourceUrl,...(s.sources||[])]).filter(Boolean));
 // Any other HTTP literal requires explicit review rather than silent allowance.
 const remoteLiterals = [...html.matchAll(/https?:\/\/[^\s"'`<>)]*/g)];
 for (const match of remoteLiterals) {
@@ -170,7 +173,7 @@ for (const match of remoteLiterals) {
   // never fetched; the runtime-network checks above remain unchanged.
   const catalogReference=(match[0]==='https://exoplanetarchive.ipac.caltech.edu/overview/proxima%20centauri'&&/const CENTAURI_REFERENCE=['"]$/.test(before))||
     (match[0]==='https://esrs.jsc.nasa.gov/Tools/orbitTutorial.htm'&&/\breference:'$/.test(before));
-  assert(/(?:\bxmlns\s*=\s*["']|\blink\(\s*["'])$/.test(before) || (match[0]==='http://www.w3.org/2000/svg'&&/createElementNS\(\s*['"]$/.test(before)) || creditOffsets.has(match.index)||catalogReference, 'Remote URL appears outside a reference link, approved catalog attribution/author anchor, or XML namespace');
+  assert(/(?:\bxmlns\s*=\s*["']|\blink\(\s*["'])$/.test(before) || (match[0]==='http://www.w3.org/2000/svg'&&/createElementNS\(\s*['"]$/.test(before)) || creditOffsets.has(match.index)||catalogReference||(geometryReferences.has(match[0])&&/(?:sourceUrl:\s*|\.sourceUrl\s*=\s*|sources:\[|const (?:orbitText|kerrText)=|spin:|fission:)'$/.test(before)), 'Remote URL appears outside a reference link, approved catalog attribution/author anchor, or XML namespace');
 }
 
 const credentialPatterns = [
@@ -196,25 +199,44 @@ for(const entry of ['index.html','dist/index.html']){
  vm.runInNewContext(heading,{location:{search:'?scene='+linked.id},URLSearchParams,document:{getElementById:id=>(nodes[id]??={})}});
  assert.equal(nodes.sceneTitle.textContent,linked.title);
  assert.equal(nodes.sceneSubtitle.textContent,linked.subtitle);
- assert(page.indexOf(heading)<page.indexOf('defer src='),'Deep-link heading is set before the application download completes');
+ assert(page.indexOf(heading)<page.indexOf('<script id="scene-entry-start">'),'Deep-link heading is set before the application download completes');
  assert(!page.includes('<base '));assert(!page.includes('type="module"'));
  for(const resource of page.matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"/g)){
   const url=resource[1];if(url.startsWith('#')||url.startsWith('data:'))continue;
   assert(!/^(?:https?:)?\/\//.test(url),'Every executable/display resource is shipped locally');
   await readFile(path.resolve(root,path.dirname(entry),url.split('?')[0]));
  }
- const appRef=page.match(/src="([^"]*entry-app-[a-f0-9]+\.js)"/)[1],dataRef=(entry==='index.html'?'dist/':'')+page.match(/assets\/entry-data-[a-f0-9]+\.js/)[0];
+ const appRef=page.match(/data-app="([^"]*entry-app-[a-f0-9]+\.js)"/)[1],dataRef=(entry==='index.html'?'dist/':'')+page.match(/assets\/entry-data-[a-f0-9]+\.js/)[0];
  assert(!/<script[^>]+src="[^"]*entry-data-/.test(page),'Optional planetary data is not loaded until needed');
  assert(page.includes('__EVENT_HORIZON_LOAD_PLANETS=function()'));
  const app=await readFile(path.resolve(root,path.dirname(entry),appRef),'utf8');
- new vm.Script(app);assert(app.includes(JSON.stringify(RENDER_WORKER_SOURCE)),'App and worker are from one release');
+ new vm.Script(app);assert(!app.includes(JSON.stringify(RENDER_WORKER_SOURCE))&&!app.includes(JSON.stringify(SCENE_FILE_WORKER_SOURCE)),'Hosted worker sources do not duplicate the controller');
  assert(!/\bimport\s*(?:\(|\{|\*|['"])/.test(app));
- const hostedAtlas=JSON.parse(app.match(/const __atlasImages=(\{[^\n]+\});/)[1]);assert.deepEqual(hostedAtlas,atlas,'Hosted cards contain every exact screenshot, without late asset requests');
+ const hostedThumbs=JSON.parse(app.match(/const __thumbnails=(\{[^\n]+\});/)[1]);
+ assert.deepEqual(Object.keys(hostedThumbs).sort(),Object.keys(atlas).sort());
+ for(const [id,name] of Object.entries(hostedThumbs)){
+  const bytes=await readFile(path.join(root,'dist/assets',name));
+  assert(bytes.equals(Buffer.from(atlas[id].split(',')[1],'base64')),id+' thumbnail matches the portable export');
+ }
+ assert(!app.includes('data:image/webp;base64,'),'Gallery images must not be downloaded as startup JavaScript');
+ // Execute the hosted factories and reconstruct the actual Blobs in the VM.
+ // The runtime must initialize without any worker/gallery request, with a
+ // module closure independent of the foreground in each generated worker.
+ const end=app.lastIndexOf('// Module: app.js\n'),scope={Blob,URL,document:{baseURI:'https://example.test/view/'},location:{protocol:'https:'}};
+ vm.runInNewContext(app.slice(0,end)+`globalThis.renderBlob=__modules["render-worker-bundle.js"].renderWorkerBlob;globalThis.fileBlob=__modules["scene-file-worker-bundle.js"].sceneFileWorkerBlob;})();`,scope);
+ const render=scope.renderBlob(),sceneFile=scope.fileBlob();
+ assert.equal(scope.renderBlob(),render);assert.equal(scope.fileBlob(),sceneFile,'Restart reuses the same factory Blob');
+ const hostedRender=await render.text(),hostedFile=await sceneFile.text(),probe={};
+ vm.runInNewContext(hostedRender.replace('__modules["render-worker.js"].installRenderWorker(globalThis);','globalThis.probes=[__modules["warp-glsl.js"].WARP_PATCH_GLSL,__modules["warp-glsl.js"].warpGridSurface(),...[2,8,32,64,128].map(mask=>__modules["craft-glsl.js"].createCraftGLSL({mask}))];'),probe);
+ assert.deepEqual(Array.from(probe.probes),probes,'Hosted worker receives the same GPU shaders as the full offline build');
+ const fileScope={addEventListener:(type,fn)=>{if(type==='message')fileScope.handle=fn;}};
+ vm.runInNewContext(hostedFile,fileScope);assert.equal(typeof fileScope.handle,'function','Hosted file worker installs its message handler');
  if(entry==='index.html')assert(page.includes('__EVENT_HORIZON_ASSET_BASE="dist/"'));
  const data=await readFile(path.resolve(root,path.dirname(entry),dataRef),'utf8'),holder={atlas:'',maps:{},meta:{}},context={__EVENT_HORIZON_PLANET_DATA:holder};
  vm.runInNewContext(data,context);assert.equal(context.__EVENT_HORIZON_PLANET_DATA,holder);assert.equal(holder.atlas,PLANET_TEXTURE_DATA.atlas);
 }
 const manifest=JSON.parse(await readFile(path.join(root,'dist/assets/entry-manifest.json'),'utf8'));
 for(const name of manifest.current){const data=await readFile(path.join(root,'dist/assets',name));assert(name.includes(createHash('sha256').update(data).digest('hex').slice(0,16)));}
-assert(manifest.previous.length<=3,'At most one previous asset set is retained');
-console.log('PASS: compact root/dist entries, local resource closure, immutable content hashes, atomic embedded workers, optional surface data loads only on demand.');
+for(const name of new Set([...manifest.previous,...(manifest.older||[])]))await readFile(path.join(root,'dist/assets',name));
+assert.equal(manifest.previous.filter(name=>name.startsWith('entry-app-')).length,1,'One complete previous asset generation is retained');
+console.log('PASS: compact root/dist entries, local resource closure, immutable content hashes, deduplicated executable worker Blobs, lazy gallery and optional surface data.');

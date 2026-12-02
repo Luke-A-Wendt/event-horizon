@@ -11,7 +11,7 @@ document.createElementNS=()=>layer={style:{},setAttribute(){},remove(){}};
 const ui=installAnnotations({append(){},getBoundingClientRect:()=>({width:390,height:780})},()=>r);
 const renderedLabels=()=>[...layer.innerHTML.matchAll(/data-object-id="([^"]+)"/g)].map(m=>m[1]);
 try{
- const stops={'solar-system':'Sun','enterprise-solar-tour':'Sun','janus-solar-tour':'Earth','shuttle-earth-moon-loop':'Earth','shuttle-earth-mars-loop':'Earth','earth-mars-station-ferry':'Earth Station'};
+ const stops={'solar-system':'Sun','enterprise-solar-tour':'Sun','janus-solar-tour':'Earth gate','shuttle-earth-moon-loop':'Earth','shuttle-earth-mars-loop':'Earth','earth-mars-station-ferry':'Earth Station'};
  for(const [id,name] of Object.entries(stops)){
   r.loadScene(id);r.fillObjects();r.updateCameraFrame();
   assert(r.state.destinationOnlyLabels&&r.state.annotations,id);

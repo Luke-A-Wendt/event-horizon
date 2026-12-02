@@ -12,7 +12,7 @@ export const MAP_FILTERS=Object.freeze([
 export const DEFAULT_MAP_FILTERS=Object.freeze({planets:true,moons:true,planetoids:true,asteroids:true,other:true});
 export function objectCategory(body={}){
  const type=typeof body==='string'?body:body.type;
- if(['space','star','blackhole','whitehole','hole','waypoint'].includes(type)||body.collapsed)return 'anchors';
+ if(['space','star','blackhole','whitehole','hole','waypoint','gate'].includes(type)||body.collapsed)return 'anchors';
  if(type==='moon')return 'moons';
  if(body.bodyClass==='comet')return 'other';
  if(type==='planetoid'||body.bodyClass==='dwarf planet')return 'planetoids';

@@ -31,7 +31,7 @@ for(const [pointerType,width,height] of [['mouse',1280,780],['touch',390,700]]){
  const bodyPos=id=>{const b=payload.objectFrames.find(b=>b.id===id);return [width*.5+b.anchor.x*height,height*.5-b.anchor.y*height];};
  const labelPos=id=>{const tag=layer.innerHTML.split('data-object-id="'+id+'"')[1]?.match(/<rect x="([\d.-]+)" y="([\d.-]+)"/);assert(tag,'missing label '+id+' at '+width);return [+tag[1]+10,+tag[2]+10];};
  const unset=()=>{assert.equal(r.focusId,null);assert(!r.driveId||r.getNavigationState(r.driveId).mode!=='manual');};
- refresh();assert.equal(payload.lineupIds.length,5);unset();
+ refresh();assert.equal(payload.lineupIds.length,4);unset();
  const overviewProgram=r.programKey(r.shaderFeatures());
  r.update({annotations:false});refresh();for(const id of payload.lineupIds)assert.equal(ui.pick(...bodyPos(id))?.id,id,'model is pickable even with labels off');r.update({annotations:true});
  for(const [n,obj] of r.objects.entries()){
@@ -45,13 +45,14 @@ for(const [pointerType,width,height] of [['mouse',1280,780],['touch',390,700]]){
   assert.deepEqual(events.slice(before),['inspect:'+id,'drive:'+id]);
   assert.equal(r.driveId,id);assert.equal(r.getNavigationState(id).mode,'manual');assert.equal(r.focusId,id);
   assert.equal(r.programKey(r.shaderFeatures()),overviewProgram,'A stationary helm reuses the fleet program');
-  const selector=d.getElementById('janusPropulsion');
+  assert.equal(d.getElementById('janusPropulsion'),null);
   if(obj.hullModel==='janusPod'){
-   assert.equal(selector.hidden,false);assert.equal(selector.value,'impulse');
+   assert.equal(r.getFlightState().flightMode,'impulse');
    const power=d.getElementById('pilotPower');assert.equal(power.getAttribute('max'),'0.3');assert.equal(power.getAttribute('step'),'0.01');
-   selector.value='warp';selector.dispatch('change');assert.equal(r.getFlightState().flightMode,'warp');power.value='2';power.dispatch('input');assert.equal(r.getFlightState().warpFactor,2);
-   selector.value='impulse';selector.dispatch('change');power.value='1.8';power.dispatch('input');assert.equal(r.getFlightState().thrustSettingG,.3);power.value='0.07';power.dispatch('input');assert.equal(r.getFlightState().thrustSettingG,.07);
-  }else assert.equal(selector.hidden,true);
+   power.value='1.8';power.dispatch('input');assert.equal(r.getFlightState().thrustSettingG,.3);
+   power.value='0.07';power.dispatch('input');assert.equal(r.getFlightState().thrustSettingG,.07);
+   assert.equal(r.getFlightState().warpFactor,0);
+  }
   r.focusTarget(id,'onboard');assert.equal(r.focusMode,'onboard');
   assert(pilot.start(id,'manual'));assert.equal(r.focusMode,'chase','Explicitly retaking the same helm restores its chase view');
   r.update({paused:true});assert(pilot.start(id,'manual'));assert.equal(r.state.paused,false);
@@ -81,4 +82,4 @@ for(const [pointerType,width,height] of [['mouse',1280,780],['touch',390,700]]){
  const regular=lineupPicking(()=>r,()=>assert.fail(),()=>assert.fail());assert.equal(regular.onObjectTap(r.objects.find(o=>o.type==='shuttle').id),false);assert.equal(regular.onObjectDoubleTap(r.objects.find(o=>o.type==='shuttle').id),false);
  ui.dispose();pilot.dispose();r.dispose();
 }
-console.log('PASS: Desktop/mobile real model and label hits, all five helms, lineup return, drag/cross-ship rejection, native click deduplication, scene revision guards and regular-scene fallback.');
+console.log('PASS: Desktop/mobile real model and label hits, all four helms, lineup return, drag/cross-ship rejection, native click deduplication, scene revision guards and regular-scene fallback.');

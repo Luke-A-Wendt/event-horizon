@@ -2,7 +2,7 @@ import {JANUS_RADIUS,JANUS_WINDOW,JANUS_PORT,JANUS_SEAT_X,JANUS_SEAT_PARTS,JANUS
 const R=JANUS_RADIUS, W=JANUS_WINDOW;
 
 // Canvas companion to the analytic Janus hull. Actual openings, seats, separate
-// depth-sorted glazing, landing struts, and thrusters share the +Z bow chart.
+// depth-sorted glazing and flush thruster ports share the +Z bow chart.
 const cache=new Map(),tau=2*Math.PI;
 const sub=(a,b)=>a.map((v,k)=>v-b[k]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -129,13 +129,6 @@ export function janusMesh(detailed=true){
  const floor=Array.from({length:32},(_,i)=>[fr*Math.cos(i*tau/32),floorY,fr*Math.sin(i*tau/32)]);
  face(floor,'janusFloor',[0,-.5,0]);
  for(let i=start;i<g.faces.length;i++)g.faces[i].cabin=true;
- for(let i=0;i<3;i++){
-  const a=i*tau/3,pt=(r,y)=>[r*Math.sin(a),y,r*Math.cos(a)];
-  const landingStart=g.faces.length;
-  tube(pt(.357,-.690),pt(.387,-.843),.021,.021,'silver',8);tube(pt(.454,-.636),pt(.387,-.831),.010,.010,'seam',6);
-  ellipsoid(pt(.387,-.843),[.068,.018,.056],'panel',12,6);
-  for(let k=landingStart;k<g.faces.length;k++)g.faces[k].landingGear=true;
- }
  const name=(u,v)=>onShell((u-.5)*.331,-.225+v*.105);
  for(let j=0;j<10;j++){const l=j/10,r=(j+1)/10;face([name(l,0),name(r,0),name(r,1),name(l,1)],'tile',[0,0,0],{decal:{map:name,left:l,right:r},janusInk:true});}
  const mesh={vertices:g.vertices,faces:g.faces};cache.set(detailed,mesh);return mesh;

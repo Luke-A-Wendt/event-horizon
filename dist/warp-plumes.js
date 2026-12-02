@@ -75,9 +75,9 @@ vec3 janusJetRay(vec3 ro,vec3 rd,float maximum,vec2 cmd){
  return tint*light;
 }
 `;
-export function hullPlumeGLSL(hasJanus){
+export function hullPlumeGLSL(hasJanus,hasExplorer=true){
  if(!hasJanus)return WARP_JET_GLSL;
  return WARP_JET_GLSL.replace('vec3 warpJetSegment(',JANUS_JET_RAY+'\nvec3 warpJetSegment(')
-  .replace('if(uColors[j].a!=6.0||','if((uColors[j].a!=6.0&&uColors[j].a!=18.0)||')
-  .replace('light+=warpJetRay(ro,rd,extent,command);','light+=uColors[j].a==18.0?janusJetRay(ro,rd,extent,command):warpJetRay(ro,rd,extent,command);');
+  .replace('if(uColors[j].a!=6.0||',hasExplorer?'if((uColors[j].a!=6.0&&uColors[j].a!=18.0)||':'if(uColors[j].a!=18.0||')
+  .replace('light+=warpJetRay(ro,rd,extent,command);',hasExplorer?'light+=uColors[j].a==18.0?janusJetRay(ro,rd,extent,command):warpJetRay(ro,rd,extent,command);':'light+=janusJetRay(ro,rd,extent,command);');
 }

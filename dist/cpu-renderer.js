@@ -1,11 +1,13 @@
+import {gateView} from './gate-optics.js';
+import {gateScreenBounds,gateSkyStages,paintGateThroat} from './gate-canvas-optics.js';
 import {rainbowDiscColor} from './disc-rainbow.js';
-import {bridgeWorldLayout,PROXIMA_GATE_MOON,PROXIMA_GATE_SCENE_ID} from './proxima-gate-layout.js';
+import {bridgeWorldLayout,gateOrbitPhase,PROXIMA_GATE_MOON,PROXIMA_GATE_SCENE_ID} from './proxima-gate-layout.js';
 import {janusInterior} from './janus-mesh.js';
 import {TOROID_ID,toroidLayers} from './toroid-swarm.js';
 import {warpStudyId} from './warp-studies.js';
 import {polygonFiller} from './cpu-commands.js';
 import {earthCanvasStages} from './earth-canvas.js';
-import {janusAperture,janusLocalField,paintJanusAperture} from './janus-aperture.js';
+import {janusAperture} from './janus-aperture.js';
 import {earthNetworkLayers} from './kardashev-earth.js';
 import {K2_GRID,solarNetworkLayers} from './kardashev-solar.js';
 import {brainTier,brainLayers,brainStarRadius,paintBrainStar} from './matrioshka.js';
@@ -161,7 +163,12 @@ export function cpuVisibleBodies(bodies,frame,width,height,focusId=null,limit=32
  const candidates=[];
  for(const body of bodies){
   if(body.type==='anomaly'||cpuPlanetSubpixel(body,frame,width,height))continue;
-  if(['cylinder','dyson'].includes(body.type)){const offset=body.position.map((v,i)=>v-frame.observer[i]),distance=Math.hypot(...offset);if(distance<body.radius*1.05){candidates.push({body,depth:dot(offset,frame.forward),score:1e19});continue;}}
+  if(body.type==='gate'&&body.bodyParams?.[0]>.001){
+   const offset=cameraRelative(body.position,frame);
+   const influence=18*body.bodyParams[0]*body.radius/3.38;
+   if(gateScreenBounds(offset,influence,frame,width,height)){candidates.push({body,depth:dot(offset,frame.forward),score:1e19});continue;}
+  }
+  if(['cylinder','dyson','gate'].includes(body.type)){const offset=body.position.map((v,i)=>v-frame.observer[i]),distance=Math.hypot(...offset);if(distance<body.radius*1.05){candidates.push({body,depth:dot(offset,frame.forward),score:1e19});continue;}}
   if(['ring','belt'].includes(body.type)&&body.opacity===0)continue;
   const q=cpuProject(body.position,frame,width,height);if(!q)continue;
   const massive=body.collapsed||['star','blackhole','whitehole'].includes(body.type),imageRadius=massive?cpuCompactImageRadius(body.radius,(body.massSolar||0)/4300000,lensing,interior):body.radius,radius=imageRadius*q.pixels,extent=body.type==='probe'?Math.max(12,radius):massive?Math.max(.15,radius):radius;
@@ -270,10 +277,16 @@ export class CpuRenderer extends BlackHoleRenderer {
   const count=Math.min(starDirections.length,Math.floor(this.cpuProfile.stars*starDensity*(showStars?1:0))),pixels=h/(.83*Math.max(1,1.35/(w/h)));
   ctx.globalAlpha=clamp(brightness,0,1);
   const pilot=motion.active?this.frameById.get(this.driveId):null,style=warpStarVisuals(motion.beta),stretch=pilot?style.elongation*(motion.blend||0):0,phase=motion.phase||0;
+  let skyFrame=f;
+  if(s.bridge&&s.bridgeWorlds==='earth-proxima-star'){
+   const angle=gateOrbitPhase(other,this.objectById.get(this.bridgeObjectId)?.clock?.coordinateSeconds||0),axis=this.configCache.primaryBasis[1],c=Math.cos(angle),n=Math.sin(angle);
+   const rotate=v=>plus(plus(scale(v,c),scale(cross(axis,v),n)),scale(axis,dot(axis,v)*(1-c)));
+   skyFrame={forward:rotate(f.forward),right:rotate(f.right),up:rotate(f.up)};
+  }
   const cs=Math.cos(janusSky),sn=Math.sin(-janusSky)/Math.sqrt(3),wgt=(1-cs)/3;
   for(let k=0;k<count;k++){
    const raw=starDirections[k],dir=janusSky?raw.slice(0,3).map((v,i)=>cs*v+sn*(raw[(i+2)%3]-raw[(i+1)%3])+wgt*(raw[0]+raw[1]+raw[2])):raw,base=pilot?cpuWarpStarDirection(dir,pilot.frame[2],phase,k%3,motion.blend):dir;
-   const d=s.lensing&&!openSpace&&this.anomalyFrames?.length?anomalySkyDirection(base,f.observer,this.anomalyFrames,this.time):base,depth=dot(d,f.forward);if(depth<=0)continue;const x=w/2+dot(d,f.right)*pixels/depth,y=h/2-dot(d,f.up)*pixels/depth;if(x<0||y<0||x>w||y>h)continue;
+   const d=s.lensing&&!openSpace&&this.anomalyFrames?.length?anomalySkyDirection(base,f.observer,this.anomalyFrames,this.time):base,depth=dot(d,skyFrame.forward);if(depth<=0)continue;const x=w/2+dot(d,skyFrame.right)*pixels/depth,y=h/2-dot(d,skyFrame.up)*pixels/depth;if(x<0||y<0||x>w||y>h)continue;
    const source=raw[5]>(s.spectrum==='gamma'?.997:s.spectrum==='radio'?.987:s.spectrum==='xray'?.978:1),color=s.spectrum==='visible'&&stretch>.85?'#eef7ff':(source?this.cpuSourceColors:this.cpuStarColors)[raw[3]],size=raw[4]*Math.sqrt(Math.max(.1,brightness));
    const opacity=pilot?1+(cpuWarpStarOpacity(phase,k%3,motion.rate)-1)*motion.blend:1;ctx.globalAlpha=clamp(brightness,0,1)*opacity;ctx.fillStyle=color;
    if(stretch>.0001){
@@ -623,6 +636,28 @@ export class CpuRenderer extends BlackHoleRenderer {
   }
   ctx.restore();
  }
+ networkGateLayers(body){
+  const f=this.cameraFrame,w=this.canvas.width,h=this.canvas.height,rel=cameraRelative(body.position,f),z=dot(rel,f.forward);
+  const throat=body.radius/3.38,pixels=h/(.83*Math.max(1,1.35/(w/h))),projected=pixels*body.radius/Math.max(body.radius,z);
+  if(projected<.6)return [];
+  const open=body.bodyParams[0],layers=z<=-body.radius?[]:gateCanvasLayers(f,throat,body.frame,{open,far:false},w,h,projected<110?-1:0,
+   (hex,lit,light)=>cpuColor(hex,this.state.spectrum,lit?'source':'surface',1,1,light),rel).layers;
+  const radius=throat*open;
+  if(open>.001){
+   const bounds=gateScreenBounds(rel,18*radius,f,w,h);
+   if(bounds){
+    const lens={origin:rel.map(x=>-x),radius,bounds,view:gateView(this,body),transmitted:[]};
+    // Distort the sky behind the gantries. The peer sky occludes rear panels
+    // in the throat only, leaving the near-face gantries and traveler in front.
+    layers.push({type:'gate-sky',lens,gateDepth:Math.max(0,z)+body.radius*1.1});
+    // At the crossing the optical horizon fills half the sky, behind the local
+    // pod and the surrounding cage. Move its sort plane back continuously.
+    const near=Math.max(0,1-Math.hypot(...rel)/(2*radius));
+    layers.push({type:'gate-throat',lens,gateDepth:Math.max(0,z)+body.radius*near*near*(3-2*near)});
+   }
+  }
+  return layers;
+ }
  *cylinderStages(body){
   const w=this.canvas.width,h=this.canvas.height,f=this.cameraFrame,fov=.83*Math.max(1,1.35*h/w);
   const origin=f.observer.map((v,i)=>(v-body.position[i])/body.radius),ctx=this.context2d,cell=Math.max(3,Math.ceil(.8*Math.sqrt(w*h/this.cpuProfile.dysonCells)));
@@ -740,12 +775,7 @@ export class CpuRenderer extends BlackHoleRenderer {
    for(let n=0;n<9;n++){const a=seeded(n+210)*TAU+this.time*.03*(body.rotation??1),rho=r*Math.sqrt(seeded(n+67))*.68;ctx.beginPath();ctx.ellipse(Math.cos(a)*rho,Math.sin(a)*rho,r*(.025+.1*seeded(n+707)),r*(body.planetStyle==='ocean'?.008:body.planetStyle==='ice'?.025:.065),a,0,TAU);ctx.fill();}
   }
   if(['planet','moon','planetoid','asteroid'].includes(type)&&body.surfaceId)yield* this.planetDetailStages(body,r);
-  const local=body.hullModel==='janusPod'&&janusLocalField(this,this.cameraFrame,this.canvas.width,this.canvas.height,body);
-  if(local){
-    const rad=local.radius*this.canvas.height,c=local.axis,grad=ctx.createLinearGradient(-rad*c[0],rad*c[1],rad*c[0]+.001,-rad*c[1]+.001);
-    grad.addColorStop(0,'rgba(218,146,96,.23)');grad.addColorStop(.5,'rgba(149,183,200,.17)');grad.addColorStop(1,'rgba(101,197,239,.46)');
-    ctx.strokeStyle=grad;ctx.beginPath();ctx.arc(0,0,rad,0,TAU);ctx.lineWidth=Math.max(1,rad*.014);ctx.stroke();ctx.globalAlpha*=.21;ctx.lineWidth=Math.max(3,rad*.05);ctx.stroke();
-  }else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
+else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
    const field=this.warpEnvelope(body,s),excursion=warpStudyId(this.sceneId)==='warp-excursion';
    if(field.strength>.00001){ctx.strokeStyle='rgba(104,183,241,'+Math.min(.90,.08+.32*field.strength)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,r*field.radius,r*field.radius*(excursion?1:.6),0,0,TAU);ctx.stroke();}
   }
@@ -1025,17 +1055,15 @@ export class CpuRenderer extends BlackHoleRenderer {
   const bodyLimit=this.sceneId==='horizon-hierarchy'?Math.max(this.cpuProfile.bodies,Math.min(38,sceneBodies.length)):this.cpuProfile.bodies;
   const bodies=cpuVisibleBodies(sceneBodies,this.cameraFrame,this.canvas.width,this.canvas.height,this.focusId,bodyLimit,{lensing:this.state.lensing,interior:this.state.interiorView&&geometry});
   for(const body of bodies)if(body.type==='dyson'){yield* this.dysonStages(body,true);yield;}
-  const layers=[...bodies.flatMap(body=>body.catalogId===K2_GRID?solarNetworkLayers(body,this.cameraFrame.observer):body.catalogId==='earth-elevator-network'?earthNetworkLayers(body,this.cameraFrame.observer):body.catalogId===TOROID_ID?toroidLayers(body,this.cameraFrame.observer,this.canvas.height):body.catalogId==='dyson-collectors'?swarmLayers(body,this.cameraFrame.observer):body.catalogId==='swarm-aster'?[]:brainTier(body.catalogId)?brainLayers(body,this.cameraFrame.observer):[body]),...this.nebulaClouds()];
+  const layers=[...bodies.flatMap(body=>body.type==='gate'?this.networkGateLayers(body):body.catalogId===K2_GRID?solarNetworkLayers(body,this.cameraFrame.observer):body.catalogId==='earth-elevator-network'?earthNetworkLayers(body,this.cameraFrame.observer):body.catalogId===TOROID_ID?toroidLayers(body,this.cameraFrame.observer,this.canvas.height):body.catalogId==='dyson-collectors'?swarmLayers(body,this.cameraFrame.observer):body.catalogId==='swarm-aster'?[]:brainTier(body.catalogId)?brainLayers(body,this.cameraFrame.observer):[body]),...this.nebulaClouds()];
   // Keep primary horizons/discs in the same depth ordering as nearby clouds.
   if(display.blackHole&&!geometry)for(let k=0;k<(this.state.binary&&this.holeData[7]>0?2:1);k++)layers.push({type:'hole',holeIndex:k,position:Array.from(this.holeData.slice(k*4,k*4+3))});
   if(gate)layers.push(...gate.layers,{type:'gate-aperture',gateDepth:gate.portalDepth});
-  const aperture=janusAperture(this,this.cameraFrame,this.canvas.width,this.canvas.height);
-  if(aperture?.active)layers.push({type:'janus-aperture',gateDepth:dot(aperture.rel,this.cameraFrame.forward)+aperture.pod.radius});
   const depth=body=>body.gateDepth??dot(cameraRelative(body.position,this.cameraFrame),this.cameraFrame.forward);
   layers.sort((a,b)=>depth(b)-depth(a));
   const fillPolygon=polygonFiller(this.context2d);
   let gateCount=0;
-  for(const body of layers){if(body.type==='janus-aperture'){yield* paintJanusAperture(this,aperture);continue;}if(body.type==='swarm-array'){
+  for(const body of layers){if(body.type==='swarm-array'){
    const ctx=this.context2d;ctx.save();ctx.globalAlpha*=body.opacity;
    for(const part of body.parts){
     const points=part.points.map(p=>{const projected=cpuProject(p,this.cameraFrame,this.canvas.width,this.canvas.height);return projected?[projected.x,projected.y]:null;});
@@ -1043,6 +1071,14 @@ export class CpuRenderer extends BlackHoleRenderer {
     ctx.fillStyle=part.fill;fillPolygon(points);
    }
    ctx.restore();if((++gateCount%24)===0)yield;continue;
+  }if(body.type==='gate-sky'){
+   yield* gateSkyStages(this.context2d,body.lens,this.cameraFrame,this.canvas.width,this.canvas.height,{
+    state:display,profile:this.cpuProfile,stars:starDirections||[],starColors:this.cpuStarColors||[],
+    basis:host=>cpuBodyBasis(host,this.configCache.primaryBasis,this.time),
+    makeColor:(color,kind,brightness)=>cpuColor(color,display.spectrum,kind,1,1,brightness)
+   });continue;
+  }if(body.type==='gate-throat'){
+   yield* paintGateThroat(this.context2d,body.lens.transmitted);continue;
   }if(body.type==='gate-face'){paintGateFace(this.context2d,body,fillPolygon);if((++gateCount%40)===0)yield;continue;}if(body.type==='gate-aperture'){this.bridge(gate.chart);continue;}if(body.type==='nebula-cloud')this.paintNebulaCloud(body);else if(body.type==='hole')yield* this.holeStages(body.holeIndex);else yield* this.bodyStages(body);yield;}for(const body of bodies)if(body.type==='dyson'){yield* this.dysonStages(body,false);yield;}yield* this.metricStages(bodies);yield;
   if(this.focusMode==='onboard'&&hullType(this.getFocusFrame())==='janusPod')yield* this.cockpitStages();
   return true;

@@ -27,6 +27,10 @@ const textOf=n=>n.text??(n.children||[]).map(textOf).join('');
 const widthOf=c=>/\s/.test(c)?.28:/[iljtI1.,′]/.test(c)?.3:/[mwMW∑∫]/.test(c)?.82:/[=+−±×≈≤≥→⇒∝]/.test(c)?.76:/[()\[\]{}|]/.test(c)?.36:/[A-ZΑ-Ω]/.test(c)?.68:.55;
 function token(n){
  const s=textOf(n);if(s==='\u2061')return box(.08,0,0);
+ // An integral has narrow side bearings and long hooks. A forced token
+ // width stretches font fallback glyphs horizontally on some browsers.
+ if(n.tag==='mo'&&s==='∫')return box(.70,1.12,.62,
+  '<path fill="currentColor" d="M.66 -1.01C.62 -1.16 .42 -1.13 .35 -.99C.26 -.81 .28 -.47 .25 -.14L.20 .34C.19 .49 .15 .58 .10 .56C.12 .50 .06 .46 .025 .50C-.015 .55 .04 .62 .11 .62C.26 .62 .32 .46 .35 .25L.43 -.55C.45 -.83 .46 -1.04 .54 -1.06C.55 -.97 .63 -.94 .66 -1.01Z"/>');
  const operator=n.tag==='mo',padding=operator&&/[=+−±×≈≤≥→⇒∝]/.test(s)?.15:operator&&/[,;]/.test(s)?.1:0;
  const big=operator&&/[∫∑]/.test(s),size=big?1.35:1,w=[...s].reduce((a,c)=>a+widthOf(c),0)*size;
  const italic=n.tag==='mi'&&n.attrs?.mathvariant!=='normal'&&[...s].length===1,bold=n.attrs?.mathvariant==='bold';
@@ -63,7 +67,7 @@ function layout(n){
   return box(w,-yt+top.a,yb+bottom.d,place(top,(w-top.w)/2,yt)+path(`M.04 ${axis}H${num(w-.04)}`,.045)+place(bottom,(w-bottom.w)/2,yb));
  }
  if(n.tag==='msqrt'||n.tag==='mroot'){
-  const b=layout(kids[0]),index=n.tag==='mroot'?scale(layout(kids[1]),.52):null,lead=index?Math.max(.65,index.w+.32):.65,x=lead,top=-b.a-.16,bottom=b.d+.03,w=x+b.w+.14;
+  const b=n.tag==='msqrt'?row(kids):layout(kids[0]),index=n.tag==='mroot'?scale(layout(kids[1]),.52):null,lead=index?Math.max(.65,index.w+.32):.65,x=lead,top=-b.a-.16,bottom=b.d+.03,w=x+b.w+.14;
   const radical=`M${num(lead-.62)} ${num(-.06)}l.16 -.1L${num(lead-.28)} ${num(bottom)}L${num(lead-.06)} ${num(top)}H${num(w)}`;
   return box(w+.03,Math.max(b.a+.23,index?index.a-top-.27:0),b.d+.06,path(radical,.06)+place(b,x,0)+(index?place(index,0,top+.27):''));
  }

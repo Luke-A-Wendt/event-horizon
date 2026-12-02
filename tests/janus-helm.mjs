@@ -26,18 +26,30 @@ try{
  r.setFlightPower(0);const coast=[...f().velocity],heading=[...f().basis[2]];
  r.setFlightHeading(65);step(2);assert.notDeepEqual(f().basis[2],heading);assert(f().steeringInput);
  step(70);assert.deepEqual(f().velocity,coast);assert(!r.warpMotionState().active);
- const p=f().position;assert(r.setPodPropulsion(id,'warp'));assert.deepEqual(f().position,p);assert.equal(f().speed,0);assert(r.state.warp);
- r.setFlightPower(3);step(20);assert.equal(f().speed,speedForWarp(3));assert(r.warpMotionState().active&&r.warpMotionState().beta>1);
- const saved=parseScene(serializeScene(r));assert.equal(saved.objects.find(o=>o.id===id).podPropulsion,'warp');restoreRenderer(mirror,saved);assert.equal(mirror.getFlightState().flightMode,'warp');
- const q=f().position,t=s.clock.properSeconds;r.setPodPropulsion(id,'impulse');
- assert.deepEqual(f().position,q);assert.equal(s.clock.properSeconds,t);assert.deepEqual(f().velocity,coast);
- assert(!r.warpObjectId&&!r.state.warp&&!r.warpMotionState().active);assert.equal(f().warpFactor,0);
+ const p=f().position;assert(!r.setPodPropulsion(id,'warp'));assert(!r.setObjectWarp(id,true));assert(!r.setFlightMode('warp'));
+ assert.deepEqual(f().position,p);assert.deepEqual(f().velocity,coast);assert(!r.warpMotionState().active);
+ // Recreate a legacy warp save with a velocity retained from impulse mode.
+ const prior=r.state.warp;r.state.warp=true;r.state.warpFactor=3;r.warpObjectId=id;
+ s.warpEnabled=true;s.podPropulsion='warp';Object.assign(s.flight,{mode:'warp',warpSetting:3,speed:speedForWarp(3),impulseVelocity:coast});
+ const saved=parseScene(serializeScene(r));restoreRenderer(mirror,saved);
+ assert.equal(mirror.getFlightState().flightMode,'impulse');assert.deepEqual(mirror.getFlightState().velocity,coast);assert(!mirror.warpObjectId&&!mirror.state.warp);
+ assert.deepEqual(mirror.getFlightState().position,p);assert.equal(mirror.getObjectClock(id).properSeconds,s.clock.properSeconds);
+ s.podPropulsion='impulse';s.flight.mode='impulse';s.flight.speed=Math.hypot(...coast);s.flight.warpSetting=0;delete s.flight.impulseVelocity;
+ r.state.warp=prior;r.state.warpFactor=0;s.warpEnabled=false;r.warpObjectId=null;
  restoreRenderer(mirror,snapshotRenderer(r,{includeObjects:false,objectIds:[id]}));
  assert.equal(mirror.getFlightState().flightMode,'impulse');assert.deepEqual(mirror.getFlightState().velocity,coast);
  assert.equal(parseScene(serializeScene(r)).objects.find(o=>o.id===id).podPropulsion,'impulse');
  const added=r.addChildObject('space','janusPod');assert.equal(added.type,'enterprise');assert.equal(added.hullModel,'janusPod');assert.equal(added.name,'NASA Janus');
- assert(r.setNavigationMode(added.id,'manual'));assert.equal(f().flightMode,'impulse');assert(!r.setPodPropulsion(id,'warp'),'a parked craft cannot commandeer the field');assert(r.setPodPropulsion(added.id,'warp'));
+ assert(r.setNavigationMode(added.id,'manual'));assert.equal(f().flightMode,'impulse');assert(!r.setPodPropulsion(id,'warp'),'a parked craft cannot commandeer the field');assert(!r.setPodPropulsion(added.id,'warp'));
+ const explorer=r.objects.find(o=>o.type==='enterprise'&&!o.hullModel);
+ assert(r.setObjectWarp(explorer.id,true));
+ assert(r.setNavigationMode(added.id,'manual'));
+ assert.equal(r.warpObjectId,explorer.id);assert(r.state.warp&&explorer.warpEnabled);
+ assert(!r.getObjectClock(added.id).protectedClock);
+ const simultaneous=parseScene(serializeScene(r));
+ assert.equal(simultaneous.warpObjectId,explorer.id);assert(simultaneous.state.warp);
+
 }finally{mirror.dispose();r.dispose();}
 const cpu=new CpuRenderer(fixture().canvas,{autoStart:false,bindControls:false});
-try{cpu.loadScene('shuttle-space');const pod=cpu.objects.find(o=>o.hullModel==='janusPod');assert(cpu.setNavigationMode(pod.id,'manual'));assert(cpu.setFlightPower(2));assert.equal(cpu.getFlightState().thrustSettingG,.3);assert(cpu.setPodPropulsion(pod.id,'warp'));assert(cpu.setFlightPower(2));assert.equal(cpu.getFlightState().speed,speedForWarp(2));}finally{cpu.dispose();}
-console.log('PASS: true-size addable Janus, steerable 0.3g impulse, warp optics, local velocity restoration, save/resume, CPU and worker pose snapshots.');
+try{cpu.loadScene('shuttle-space');const pod=cpu.objects.find(o=>o.hullModel==='janusPod');assert(cpu.setNavigationMode(pod.id,'manual'));assert(cpu.setFlightPower(2));assert.equal(cpu.getFlightState().thrustSettingG,.3);assert(!cpu.setPodPropulsion(pod.id,'warp'));assert.equal(cpu.getFlightState().warpFactor,0);}finally{cpu.dispose();}
+console.log('PASS: true-size addable Janus, steerable 0.3g impulse, thruster-only flight, legacy warp velocity migration, save/resume, CPU and worker pose snapshots.');

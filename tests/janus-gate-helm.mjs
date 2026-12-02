@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {BlackHoleRenderer,metricOctDirection} from '../dist/renderer.js';
+import {parseScene,serializeScene} from '../dist/scene-file.js';
+import {restoreRenderer} from '../dist/render-state.js';
+import {REFERENCE_RG_METERS} from '../dist/objects.js';
+import {fixture} from './render-fixture.mjs';
+const r=new BlackHoleRenderer(fixture().canvas,{autoStart:false,bindControls:false,deferProgram:true});
+try{
+ r.loadScene('earth-andromeda-bridge');r.sceneLoad=null;r.fillObjects();
+ const pod=r.objects.find(o=>o.hullModel==='janusPod'),p=r.janusRoutes[pod.id],gate=p.locationId;
+ const anchor=r.objectById.get(gate);assert.equal(anchor.type,'gate');
+ const offset=()=>{
+  const s=r.frameById.get(pod.id),g=r.frameById.get(gate);
+  return s.janusLocalPosition.map((n,i)=>(n-g.janusLocalPosition[i])*REFERENCE_RG_METERS);
+ };
+ const from=offset(),start=r.frameById.get(gate).position.slice();
+ let now=1000;r.now=()=>now;r.lastTime=now;r.state.paused=false;
+ const advance=n=>{for(let i=0;i<n;i++){now+=50;r.advanceSimulation(now);r.fillObjects();}};
+ assert(r.setNavigationMode(pod.id,'manual'));advance(80);
+ assert(Math.hypot(...offset().map((x,i)=>x-from[i]))<.05,'Taking the helm must preserve the 84 m berth as the gate orbits.');
+ assert(Math.hypot(...r.frameById.get(gate).position.map((v,i)=>(v-start[i])*REFERENCE_RG_METERS))>100);
+ assert.equal(pod.flight.speed,0,'Rest is measured relative to the orbiting gate.');
+ const f=r.frameById.get(pod.id);r.updateCameraFrame();r.packRenderObjects(r.cameraFrame);
+ assert(f.index>=0);
+ const actual=Array.from(r.bodyShapeData.slice(4*f.index,4*f.index+4));
+ assert.deepEqual(actual,[...metricOctDirection(f.frame[0]),...metricOctDirection(f.frame[2])]);
+ pod.flight.thrust=.2;advance(48);
+ assert(pod.flight.speed>0&&offset()[2]>from[2]+.3,'Manual thrusters move the pod relative to the station.');
+ const saved=()=>parseScene(serializeScene(r));
+ advance(280);assert(Math.hypot(...p.berth)>100);
+ assert.deepEqual(saved().janusRoutes[pod.id].berth,p.berth);
+ assert(r.setNavigationMode(pod.id,'auto'));advance(1);assert(!p.auto);
+ assert.equal(r.getJanusBridge(pod.id).currentKind,'space');
+ const coasting=saved();assert.deepEqual(coasting.janusRoutes[pod.id].berth,p.berth);
+ const beforeCoast=p.berth.slice();advance(10);assert(Math.hypot(...p.berth.map((v,i)=>v-beforeCoast[i]))>1);
+ assert(r.startGateTransit(pod.id,gate,p.stops[1]).error);
+ assert(r.setNavigationMode(pod.id,'manual'));p.berth=[0,0,0];
+ r.lastGeometryTime=NaN;r.fillObjects();r.updateCameraFrame();
+ assert(r.validateFrameGeometry());const centered=saved();
+ restoreRenderer(r,centered);r.fillObjects();r.updateCameraFrame();
+ assert(r.validateFrameGeometry());assert.equal(Math.hypot(...r.janusRoutes[pod.id].berth),0);
+ console.log('PASS: gate-relative helm, local thrust, oriented mesh, and manual/Auto saves beyond 100 m or at the throat.');
+}finally{r.dispose();}

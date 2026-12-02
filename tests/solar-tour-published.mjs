@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {fixture} from './render-fixture.mjs';
 import {publishedWorker} from './published-worker-fixture.mjs';
+import {renderSignature} from '../dist/render-state.js';
 
 // Exercise the *packaged* foreground simulation as well as the worker. Stop
 // just before the DOM entrypoint: all dependencies and their exports have
@@ -13,41 +14,55 @@ const entry=JSON.parse(read('assets/entry-manifest.json')).current.find(n=>n.sta
 assert(read('index.html').includes(entry),'The entry under test must be served.');
 const web=read('assets/'+entry),end=web.lastIndexOf('// Module: app.js\n');
 assert(end>0);
-const f=fixture({width:900,height:660}),scope={window:globalThis.window,document:globalThis.document,ResizeObserver:globalThis.ResizeObserver,requestAnimationFrame:()=>1,cancelAnimationFrame(){},performance,structuredClone,AbortController,setTimeout,clearTimeout,console};
-vm.runInNewContext(web.slice(0,end)+'globalThis.release={R:__modules["renderer.js"].BlackHoleRenderer,snapshot:__modules["render-state.js"].snapshotRenderer,presets:__modules["config.js"].SCENE_PRESETS};})();',scope,{filename:entry});
-const {R,snapshot,presets}=scope.release;
+const f=fixture({width:900,height:660}),scope={window:globalThis.window,document:globalThis.document,ResizeObserver:globalThis.ResizeObserver,requestAnimationFrame:()=>1,cancelAnimationFrame(){},performance,structuredClone,AbortController,Blob,setTimeout,clearTimeout,console};
+vm.runInNewContext(web.slice(0,end)+'globalThis.release={R:__modules["renderer.js"].BlackHoleRenderer,snapshot:__modules["render-state.js"].snapshotRenderer,workerBlob:__modules["render-worker-bundle.js"].renderWorkerBlob,presets:__modules["config.js"].SCENE_PRESETS};})();',scope,{filename:entry});
+const {R,snapshot,presets,workerBlob}=scope.release;
+const hostedWorker=new vm.Script(await workerBlob().text(),{filename:'hosted-render-worker.js'});
 assert(!presets.some(p=>p.id==='kardashev-2'),'The public scene catalog must no longer list Type II.');
 assert(presets.some(p=>p.id==='kardashev-1'));assert(presets.some(p=>p.id==='janus-solar-tour'));
 const r=new R(f.canvas,{bindControls:false,autoStart:false,deferProgram:true});
-const gpu=publishedWorker(false,900,660),cpu=publishedWorker(true,390,700);
-function present(label){r.fillHoles();r.fillObjects();r.updateCameraFrame();assert(r.validateFrameGeometry(),r.geometryError);const s=snapshot(r);gpu.present(s,label);cpu.present(s,label);}
+const gpu=publishedWorker(false,900,660,hostedWorker),cpu=publishedWorker(true,390,700,hostedWorker);
+function present(label,actor=null){
+ r.fillHoles();r.fillObjects();r.updateCameraFrame();assert(r.validateFrameGeometry(),r.geometryError);
+ const packet=actor?snapshot(r,{includeObjects:false,objectIds:[actor.id]}):snapshot(r);
+ gpu.present(packet,label);cpu.present(packet,label);
+}
 try{
  r.loadScene('kardashev-1');present('Type I Earth');
- r.loadScene('janus-solar-tour');assert(r.objects.length>=500,'Full Solar System hierarchy was not initialized.');
- const pod=r.objects.find(o=>o.hullModel==='janusPod'),get=()=>r.getJanusBridge(pod.id),byId=id=>r.objectById.get(id).name;
- assert.equal(r.focusId,pod.id);assert.equal(get().currentLabel,'Earth');assert.deepEqual(Array.from(r.getFlightSequence(pod.id).nodes.slice(0,2),n=>byId(n.targetId)),['Earth','Moon']);
- assert(r.state.paused&&r.state.warp&&r.state.warpFactor>0);present('Janus parked above Earth');
- r.sceneLoad=null;r.update({paused:false});r.lastTime=1000;
- let swept=0,prev=r.currentPhase(pod),seen=new Set(),arrival=false;
- for(let i=1;i<=350;i++){
-  r.advanceSimulation(1000+100*i);r.fillObjects();
-  const s=get(),phase=r.currentPhase(pod);
-  if(s.currentLabel==='Earth'){
-   const step=(phase-prev+3*Math.PI)%(2*Math.PI)-Math.PI;
-   swept+=Math.abs(step);
+ for(const id of ['janus-solar-tour','earth-andromeda-bridge','earth-proxima-gates','bridge']){
+  r.loadScene(id);
+  const pod=r.objects.find(o=>o.hullModel==='janusPod');
+  const gates=r.objects.filter(o=>o.type==='gate');
+  const placed=gates.length>0;
+  assert.equal(r.focusId,pod.id);assert(r.state.paused&&!r.state.warp);
+  if(id==='janus-solar-tour')assert(r.objects.length>=500,'Full Solar System catalog must be present.');
+  const nearby=()=>r.getJanusBridge(pod.id);
+  const side=()=>placed?nearby().exchanges:Number(r.getBridgeStage().far);
+  const opening=()=>placed?Math.max(...gates.map(g=>r.gateOpenFor(g.id))):r.getBridgeStage().open;
+  const initialSide=side();
+  if(placed)assert(gates.some(g=>g.id===nearby().currentId),'Janus starts at a real, orbiting gate.');
+  present(id+' at departure gate');
+  let now=1000;r.now=()=>now;r.lastTime=now;r.sceneLoad=null;r.update({paused:false});
+  let opened=false,crossed=false,cleared=false,approachSignature,approachPrograms;
+  for(let tick=1;tick<=600&&!cleared;tick++){
+   now+=100;r.advanceSimulation(now);r.fillObjects();
+   assert(!pod.warpEnabled&&!r.state.warp);
+   const open=opening();
+   if(!opened&&open>.05&&open<.98){
+    present(id+' opening from entry side',pod);opened=true;
+    approachSignature=renderSignature(r);approachPrograms=gpu.hardware.programs.length;
+   }
+   if(!crossed&&side()!==initialSide){
+    assert.equal(open,1,id+' crosses a fully open aperture');
+    assert.equal(renderSignature(r),approachSignature,id+' crossing retains the loaded view');
+    present(id+' emerging at exit gate',pod);crossed=true;
+    assert.equal(gpu.hardware.programs.length,approachPrograms,id+' exit reuses the compiled approach program');
+   }
+   if(crossed&&open===0){
+    present(id+' closed behind Janus',pod);cleared=true;
+   }
   }
-  prev=phase;
-  if(s.stage==='charge'&&!seen.has('charge')){
-   assert(Math.abs(swept-2*Math.PI)<.12,'Charging began before/after one complete Earth parking orbit: '+swept);
-   present('Earth to Moon aperture');seen.add('charge');
-  }
-  if(s.stage==='settle'&&!seen.has('settle')){assert.equal(s.currentLabel,'Moon');present('Moon arrival');seen.add('settle');}
-  if(s.exchanges===1&&s.stage==='orbit'){
-   assert.equal(s.currentLabel,'Moon');assert.equal(pod.parentId,r.objects.find(o=>o.name==='Moon').id);
-   assert(r.state.warp&&r.state.warpFactor>0);assert(r.getObjectClock(pod.id).properSeconds>0);
-   present('Moon parking orbit');arrival=true;break;
-  }
+  assert(opened&&crossed&&cleared,id+' must present the opening, crossing and closing.');
  }
- assert.deepEqual([...seen],['charge','settle']);assert(arrival,'Automatic player never arrived.');
 }finally{gpu.dispose();cpu.dispose();r.dispose();}
-console.log('PASS: shipped Type I and catalog, full Janus system, one Earth warp orbit, bridge, Moon warp orbit and matching finite desktop/mobile frames.');
+console.log('PASS: all four packaged gate flights open, traverse and close on desktop GPU and mobile CPU renderers.');

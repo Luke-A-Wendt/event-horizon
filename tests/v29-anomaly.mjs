@@ -24,7 +24,7 @@ for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
  if(Renderer===CpuRenderer)canvas.getBoundingClientRect=f.canvas.getBoundingClientRect;
  const r=new Renderer(canvas,{autoStart:false,bindControls:false});r.loadScene('gravity-anomaly');r.fillHoles();r.fillObjects();r.updateCameraFrame();
  const anomaly=r.objects.find(o=>o.type==='anomaly'),ship=r.objects.find(o=>o.type==='enterprise');assert(anomaly&&ship&&r.state.warp&&r.state.grid);
- assert.equal(ship.hullModel,'classicEnterprise');
+ assert.equal(ship.hullModel||ship.type,'enterprise');
  const clouds=makePreset('warp-cruise');
  for(const key of Object.keys(clouds).filter(k=>k.startsWith('nebula')))assert.equal(r.state[key],clouds[key],key);
 

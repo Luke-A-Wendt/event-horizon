@@ -113,18 +113,23 @@ export function playlistRouteModel(host,vehicle,sequence){
    radiusMeters:waypoint||horizon?null:bridgeWorld?world.radiusMeters:positive(o?.radiusMeters?o.radiusMeters*(o.scale||1):(f?.physicalRadius||f?.radius)*RG),
    horizonRadiusMeters:horizon,dataNote:o?.dataNote||'',radiusEstimated:!!o?.radiusEstimated,massEstimated:!!o?.massEstimated,orbitRadiusMeters:bridgeWorld&&orbit?orbit*world.radiusMeters/(world.radius*r.configCache.bridgeRadius*RG):orbit};
  });
- if(sequence.propulsion==='bridge'){
-  const legs=[];
-  for(let i=0;nodes.length>1&&i<(loop?nodes.length:nodes.length-1);i++){
-   const j=(i+1)%nodes.length,same=nodes[i].targetId===nodes[j].targetId,radiusChange=same&&nodes[i].radiusMeters!==nodes[j].radiusMeters,point=nodes[i].kind==='waypoint'||nodes[j].kind==='waypoint';
-   legs.push({fromIndex:i,toIndex:j,localLabel:radiusChange?'Local warp':same?'Same location':point?'Waypoint transfer':'Bridge exchange',description:radiusChange?'Gradually change parking radius under local warp.':same?'Remain here for the next visit.':point?'Nearby positions are matched under local warp. For a distant waypoint Janus opens its bridge.':'The bridge opens at the cabin and exchanges the local frames. The pod does not fly the intervening distance.'});
-  }
-  return {stops,legs,loop};
+ const gateHosts=new Map();
+ if(craft.hullModel==='janusPod'&&!r.state.bridge){
+  for(const o of objects.values())if(o.type==='gate'&&!gateHosts.has(o.parentId))gateHosts.set(o.parentId,o);
  }
- const legs=[],chart=!r.state.bridge&&nodes.length>1?snapshot(r,craft,targets):null;
+ function janusLeg(from,to){
+  const origin=nodes[from],dest=nodes[to];
+  const entry=objects.get(dest.entryGateId)||objects.get(origin.exitGateId)||gateHosts.get(origin.targetId);
+  const exit=objects.get(dest.exitGateId)||gateHosts.get(dest.targetId);
+  if(entry&&exit&&entry.id!==exit.id){
+   return {localLabel:'Gate passage',description:'Enter '+(entry.name||'the entry gate')+' on thrusters over ten seconds. Take ten seconds to clear '+(exit.name||'the exit gate')+' and hold alongside.'};
+  }
+  return {localLabel:'Thruster flight',description:'Janus approaches '+stops[to].name+' under thruster power.'};
+ }
+ const legs=[],chart=!r.state.bridge&&craft.hullModel!=='janusPod'&&nodes.length>1?snapshot(r,craft,targets):null;
  let radial=r.configCache.primaryBasis[0];
  for(let i=0;nodes.length>1&&i<(loop&&!sequence.restartOnLoop?nodes.length:nodes.length-1);i++){
-  const j=(i+1)%nodes.length,p=r.state.bridge?bridgePlaylistLeg(r,craft,sequence,i,j):nodes[i].kind==='dock'||nodes[j].kind==='dock'?dockingLeg(r,nodes[i],nodes[j]):ordinaryLeg(r,craft,nodes,chart,i,j,radial);
+  const j=(i+1)%nodes.length,p=craft.hullModel==='janusPod'&&!r.state.bridge?janusLeg(i,j):r.state.bridge?bridgePlaylistLeg(r,craft,sequence,i,j):nodes[i].kind==='dock'||nodes[j].kind==='dock'?dockingLeg(r,nodes[i],nodes[j]):ordinaryLeg(r,craft,nodes,chart,i,j,radial);
   radial=p.arrivalRadial||r.configCache.primaryBasis[0];
   if(p.flyThroughThroat)for(const k of [i,j])if(stops[k].kind==='waypoint')stops[k].flyThrough=true;
   const {arrivalRadial,flyThroughThroat,...leg}=p;

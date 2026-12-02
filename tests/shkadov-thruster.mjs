@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {fixture} from './render-fixture.mjs';
 import {BlackHoleRenderer} from '../dist/renderer.js';
 import {CpuRenderer} from '../dist/cpu-renderer.js';
@@ -22,7 +23,7 @@ for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
  const f=fixture({width:640,height:422}),canvas=Renderer===CpuRenderer?new CpuCommandCanvas():f.canvas;
  if(Renderer===CpuRenderer)canvas.getBoundingClientRect=f.canvas.getBoundingClientRect;
  const r=new Renderer(canvas,{autoStart:false,bindControls:false});
- r.loadScene('shkadov-thruster');r.fillHoles();r.fillObjects();r.updateCameraFrame();
+ restoreRenderer(r,parseScene(readFileSync(new URL('./fixtures/shkadov-legacy.yaml',import.meta.url),'utf8')));r.fillHoles();r.fillObjects();r.updateCameraFrame();
  const [star,mirror]=r.objects,m=()=>r.getFocusFrame(mirror.id);
  assert.equal(mirror.parentId,star.id);assert.equal(r.focusId,mirror.id);
  const before=m().frame.map(v=>[...v]);

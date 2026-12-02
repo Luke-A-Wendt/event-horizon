@@ -1,12 +1,14 @@
 // Diagnostic geometry is sampled on the same clipped, curved ray segments as
 // matter. No screen-space physics overlay, secondary march, or delayed readback.
-export const METRIC_GLSL = `
+export const OCT_DIRECTION_GLSL = `
 vec3 metricOctDirection(vec2 oct){
  if(max(abs(oct.x),abs(oct.y))>1.1)return vec3(0);
  vec3 direction=vec3(oct,1.0-abs(oct.x)-abs(oct.y));
  if(direction.z<0.0)direction.xy=(1.0-abs(direction.yx))*sign(direction.xy+vec2(1e-20));
  return unit(direction);
 }
+`;
+export const METRIC_GLSL = OCT_DIRECTION_GLSL + `
 vec3 metricPackedDirection(float code){
  if(code<.5)return vec3(0);float value=floor(code+.5)-1.0;
  vec2 oct=vec2(mod(value,1024.0),floor(value/1024.0))/1023.0*2.0-1.0;

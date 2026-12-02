@@ -1,0 +1,593 @@
+# Event Horizon scene — exact-version files; no backward compatibility.
+# Children orbit/belong to their enclosing object. SI properties end in Meters/Seconds; radius is in the parent black hole r_g.
+# Routes use object IDs and heading degrees; guidance resumes only when started after loading.
+# Two-space YAML, finite values, no aliases or tags. Scene files never contain image assets.
+format: "event-horizon-scene"
+version: "1.65.0"
+scene: "earth-andromeda-bridge"
+display:
+  quality: "adaptive"
+  paused: true
+  speed: 1
+  exposure: 1.1
+  grid: false
+  lensing: true
+  horizonGuide: false
+  annotations: true
+  destinationOnlyLabels: false
+  metrics: false
+  autoRotate: false
+  spectrum: "visible"
+  viewMode: "orbit"
+  objectScaleMode: "physical"
+  warpGrid: false
+  warpGridOnly: false
+  velocityArrows: false
+  sceneGridDensity: 1
+  warpGridDensity: 1.5
+space:
+  id: "space"
+  type: "space"
+  properties:
+    mass: 4.3
+    spin: 0.65
+    plannedPath: false
+    interiorView: false
+    primaryName: ""
+    secondaryName: ""
+    blackHole: false
+    whiteHole: false
+    bridgeSurfaces: false
+    bridge: false
+    bridgeRadius: 8
+    bridgeTravel: true
+    bridgeTravelerType: "enterprise"
+    bridgeMode: "single"
+    bridgeGridOrientation: "perpendicular"
+    bridgeLifecycle: "steady"
+    bridgeWorlds: "caladan"
+    bridgeOtherNebula: true
+    bridgeOtherColor: "#875ba3"
+    bridgeOtherShape: "filaments"
+    bridgeOtherScale: 1.6
+    bridgeOtherIntensity: 1.6
+    bridgeOtherRotation: 35
+    warp: false
+    warpScenario: "isolated"
+    warpFactor: 4
+    warpRadius: 3.52
+    warpThickness: 6
+    warpField: true
+    stars: true
+    starDensity: 1.12
+    starBrightness: 1
+    starVariety: 1
+    bridgeOtherStars: true
+    bridgeOtherStarDensity: 1
+    bridgeOtherStarBrightness: 1
+    bridgeOtherStarVariety: 1
+    disk: false
+    diskStyle: "thermal"
+    diskPalette: "physical"
+    diskColor: "#ffd69a"
+    diskOuter: 13
+    diskThickness: 1
+    diskDensity: 1
+    nebula: false
+    nebulaShape: "cloud"
+    nebulaColor: "#657ed4"
+    nebulaScale: 1
+    nebulaIntensity: 1
+    nebulaRotation: 0
+    nebulaVolume: false
+    nebulaVolumePreset: "wisps"
+    nebulaVolumeDensity: 0.7
+    nebulaVolumeDepth: 1
+    nebulaVolumeScale: 1
+    nebulaVolumeSpeed: 1
+    nebulaMulticolor: false
+    nebulaSecondaryColor: "#f59eb4"
+    nebulaColorMix: 0.45
+    planet: false
+    planetMass: 1
+    planetRadius: 1
+    planetDistance: 10
+    planetColor: "#438dcc"
+    tidalStar: false
+    starRadius: 1
+    starColor: "#ffba64"
+    disruptionStrength: 1
+    starDistance: 10
+    binary: false
+    secondaryWhiteHole: false
+    binaryMotion: "orbit"
+    mergerOutcome: "coalescence"
+    mergerDuration: 45
+    gravitationalWaves: false
+    waveAmplitude: 0.3
+    waveFrequency: 1
+    binaryRatio: 1
+    binarySeparation: 18
+    secondarySpin: 0.65
+    primaryTilt: 0
+    primaryAzimuth: 0
+    secondaryTilt: 35
+    secondaryAzimuth: 60
+    jets: false
+    jetStructure: "steady"
+    jetColor: "#79bfff"
+    jetSpread: 1
+    jetLength: 1
+    jetIntensity: 1
+    secondaryDisk: false
+    secondaryJets: false
+    secondaryDiskStyle: "thermal"
+    secondaryDiskPalette: "physical"
+    secondaryJetStructure: "steady"
+    secondaryDiskColor: "#ffd69a"
+    secondaryDiskOuter: 13
+    secondaryDiskThickness: 1
+    secondaryDiskDensity: 1
+    secondaryJetColor: "#79bfff"
+    secondaryJetSpread: 1
+    secondaryJetLength: 1
+    secondaryJetIntensity: 1
+  children:
+    - id: "body-1"
+      type: "star"
+      properties:
+        radius: 10000000
+        phase: 0.85
+        height: 0.1
+        scale: 1
+        epoch: 0
+        placement: "local"
+        referenceId: null
+        x: 0
+        y: 0
+        z: 0
+        warpEnabled: false
+        motion: "orbit"
+        motionEpoch: 0
+        logLuminosity: 0
+        color: "#fff1bc"
+        catalogId: "sun"
+        dataNote: "Reference solar dimensions; procedural granulation and corona."
+        axialTilt: 7.25
+        rotationPeriodSeconds: 2192832
+        radiusMeters: 696340000
+        massSolar: 1
+        spots: 0.25
+        corona: 0.3
+        starStyle: "main"
+      name: "Sun"
+      order: 0
+      children:
+        - id: "body-2"
+          type: "planet"
+          properties:
+            radius: 12
+            phase: 1.05
+            height: 0
+            scale: 1
+            epoch: 0
+            placement: "orbit"
+            referenceId: null
+            x: 1756777500
+            y: 0
+            z: 0
+            warpEnabled: false
+            motion: "orbit"
+            motionEpoch: 0
+            logLuminosity: 0
+            orbitMeters: 149600000000
+            heightMeters: 0
+            color: "#3981bc"
+            catalogId: "earth"
+            dataNote: "NASA/JPL reference dimensions and approximate Kepler orbit. Reference map where available; added fine details and unknown regions are illustrative. Not a current ephemeris."
+            shapeAxes: [1.0011202, 0.9977636, 1.0011202]
+            surfaceId: 1
+            axialTilt: 23.439
+            surfaceRotationPhase: 0.7
+            rotationPeriodSeconds: 86164.2
+            orbitInclination: 0
+            orbitNode: 0
+            argumentPeriapsis: 0
+            eccentricity: 0
+            radiusMeters: 6371000
+            massSolar: 0.000003002308307392116
+            planetStyle: "ocean"
+          name: "Earth"
+          order: 1
+          children:
+            - id: "body-3"
+              type: "moon"
+              properties:
+                radius: 12
+                phase: 2.3609068791727297
+                height: 0.1
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 20271000
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                orbitMeters: 384400000
+                color: "#a9a7a1"
+                catalogId: "301"
+                dataNote: "JPL mean orbit; simplified ecliptic orientation, not an ephemeris. Measured reference size; reference map where available, added fine detail and unknown regions illustrative."
+                sourceKey: "jpl-satellite-elements+nasa-facts"
+                orbitReferenceFrame: "ecliptic"
+                shapeAxes: [1, 1, 1]
+                tidallyLocked: true
+                radiusEstimated: false
+                massEstimated: false
+                physicalRadiusKnown: true
+                barycentric: false
+                orbitBarycenter: false
+                surfaceId: 2
+                axialTilt: 0
+                rotationPeriodSeconds: 2360620.8
+                orbitInclination: 5.16
+                orbitNode: 125.08
+                argumentPeriapsis: 318.15
+                orbitalPeriodSeconds: 2360620.8
+                eccentricity: 0.0554
+                radiusMeters: 1737400
+                massSolar: 3.694191550042555e-8
+                radiusProxyMeters: 0
+                planetStyle: "ice"
+              name: "Moon"
+              order: 2
+              children: []
+            - id: "body-9"
+              type: "gate"
+              properties:
+                radius: 12
+                phase: -2.15
+                height: 0
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 1000
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                massSolar: 0
+                radiusMeters: 48
+                orbitMeters: 14971850
+                heightMeters: 0
+                catalogId: "gate-earth"
+                orbitReferenceFrame: "ecliptic"
+                eccentricity: 0
+              name: "Earth gate"
+              order: 8
+              children: []
+    - id: "body-4"
+      type: "star"
+      properties:
+        radius: 12
+        phase: 0
+        height: 0.1
+        scale: 1
+        epoch: 0
+        placement: "local"
+        referenceId: null
+        x: 0
+        y: 0
+        z: 0
+        warpEnabled: false
+        motion: "orbit"
+        motionEpoch: 0
+        logLuminosity: 0
+        color: "#ffd39c"
+        catalogId: "m31-lyra"
+        dataNote: "Fictional orange star in the Andromeda Galaxy. The two system origins are approximately 2.5 million light-years apart."
+        radiusMeters: 550108600
+        massSolar: 0.76
+        spots: 0.18
+        corona: 0.22
+        starStyle: "main"
+      name: "Lyris"
+      order: 3
+      children:
+        - id: "body-5"
+          type: "planet"
+          properties:
+            radius: 12
+            phase: -1.76
+            height: 0
+            scale: 1
+            epoch: 0
+            placement: "orbit"
+            referenceId: null
+            x: 1756777500
+            y: 0
+            z: 0
+            warpEnabled: false
+            motion: "orbit"
+            motionEpoch: 0
+            logLuminosity: 0
+            orbitMeters: 231876699585
+            heightMeters: 0
+            color: "#61baae"
+            catalogId: "aster-vale"
+            dataNote: "A fictional gas giant in M31. Two icy ring bands surround a jade atmosphere threaded with indigo storm belts."
+            orbitReferenceFrame: "ecliptic"
+            shapeAxes: [1, 0.947, 1]
+            surfaceId: 26
+            axialTilt: 27
+            rotationPeriodSeconds: 37600
+            radiusMeters: 46000000
+            massSolar: 0.00038
+            planetStyle: "gas"
+          name: "Aster Vale"
+          order: 4
+          children:
+            - id: "body-6"
+              type: "ring"
+              properties:
+                radius: 12
+                phase: 0
+                height: 1.1
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 365927500
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                color: "#c3c5b7"
+                catalogId: "aster-inner-ring"
+                axialTilt: 27
+                opacity: 0.53
+                radiusMeters: 77740000
+                innerRadiusRatio: 0.8461538461538461
+                thicknessRatio: 0.0015
+                material: "icy"
+              name: "Aster Vale · inner veil"
+              order: 5
+              children: []
+            - id: "body-7"
+              type: "ring"
+              properties:
+                radius: 12
+                phase: 0
+                height: 1.1
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 700000000
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                color: "#f5dfb8"
+                catalogId: "aster-rings"
+                axialTilt: 27
+                opacity: 0.86
+                radiusMeters: 93610000
+                innerRadiusRatio: 0.8746928746928746
+                thicknessRatio: 0.001
+                material: "icy"
+              name: "Aster Vale · ribbon ring"
+              order: 6
+              children: []
+            - id: "body-8"
+              type: "moon"
+              properties:
+                radius: 12
+                phase: -0.52
+                height: 0
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 354343500
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                orbitMeters: 262200000
+                heightMeters: 0
+                color: "#cb986c"
+                surfaceTint: "#d49b61"
+                catalogId: "cinder"
+                dataNote: "An invented amber moon outside Aster Vale’s rings."
+                orbitReferenceFrame: "ecliptic"
+                tidallyLocked: true
+                surfaceId: 24
+                orbitInclination: 27
+                radiusMeters: 1930000
+                massSolar: 4.4e-8
+                planetStyle: "rocky"
+              name: "Cinder"
+              order: 7
+              children: []
+            - id: "body-10"
+              type: "gate"
+              properties:
+                radius: 12
+                phase: -2.15
+                height: 0
+                scale: 1
+                epoch: 0
+                placement: "orbit"
+                referenceId: null
+                x: 2000
+                y: 0
+                z: 0
+                warpEnabled: false
+                motion: "orbit"
+                motionEpoch: 0
+                logLuminosity: 0
+                massSolar: 0
+                radiusMeters: 48
+                orbitMeters: 121693000
+                heightMeters: 0
+                catalogId: "gate-aster-vale"
+                orbitReferenceFrame: "ecliptic"
+                eccentricity: 0
+              name: "Aster Vale gate"
+              order: 9
+              children: []
+    - id: "body-11"
+      type: "enterprise"
+      properties:
+        radius: 12
+        phase: -2.23
+        height: 0
+        scale: 1
+        epoch: 0
+        placement: "local"
+        referenceId: null
+        x: -43917555806.43162
+        y: 0
+        z: -227600106556.4907
+        warpEnabled: false
+        motion: "orbit"
+        motionEpoch: 0
+        logLuminosity: 0
+        clock:
+          properSeconds: 130825.37948291705
+          coordinateSeconds: 130825.38076992541
+          lagSeconds: 0.0012870083541021058
+          highGExposureSeconds: 0
+          extremeGExposureSeconds: 0
+          properCompensation: -9.094947017729282e-13
+          coordinateCompensation: 5.002220859751105e-12
+          lagCompensation: 3.3881317890172014e-20
+          rapidityVector: [0, 0, 0]
+        heightMeters: 0
+        hullModel: "janusPod"
+        podPropulsion: "impulse"
+        catalogId: "nasa-janus"
+        dataNote: "An experimental spherical capsule with two flight seats, a flight console and 0.3g maneuvering thrusters. It travels between systems using the orbital gates."
+        orbitReferenceFrame: "ecliptic"
+        orbitInclination: 21
+        driveBasis: [[0.9257981425249673, 0, 0.37801825259809924], [0, 1, 0], [-0.37801825259809924, 0, 0.9257981425249673]]
+        drivePosition: [-6.92062138393781, 0, -35.850187752358345]
+      name: "NASA Janus"
+      order: 10
+      children: []
+navigation:
+  camera:
+    yaw: -0.94
+    pitch: 0.14
+    distance: 1.5749302174564487e-7
+    lookYaw: 0
+    lookPitch: 0
+    focusDistance: 4.75
+  target:
+    yaw: -0.94
+    pitch: 0.14
+    distance: 1.5749302174564487e-7
+    lookYaw: 0
+    lookPitch: 0
+    focusDistance: 4.75
+  cameraGuide: null
+  focusReferenceFrame: null
+  sceneFocusId: "body-11"
+  freePosition: null
+  freeTarget: null
+  freeBasis: null
+  selectedId: "body-11"
+  focusId: "body-11"
+  focusMode: "track"
+  savedOverview:
+    camera:
+      yaw: -0.94
+      pitch: 0.14
+      distance: 1.5749302174564487e-7
+      lookYaw: 0
+      lookPitch: 0
+      focusDistance: 6
+    target:
+      yaw: -0.94
+      pitch: 0.14
+      distance: 1.5749302174564487e-7
+      lookYaw: 0
+      lookPitch: 0
+      focusDistance: 6
+    viewMode: "orbit"
+    travel: false
+    freePosition: null
+    freeTarget: null
+    freeBasis: null
+  freeReferenceId: null
+  freeReferencePosition: null
+  navigationModes: {}
+  flightSequences: {}
+  bridgeParking: {}
+simulation:
+  janusRoutes:
+    body-11:
+      craftId: "body-11"
+      stops: ["body-2", "body-5"]
+      cursor: 1
+      auto: true
+      loop: true
+      stage: "gateDeparture"
+      elapsed: 10.599999999999978
+      exchanges: 1
+      initiatedByAuto: true
+      sourceId: "body-2"
+      destinationId: "body-5"
+      locationId: "body-2"
+      locationName: null
+      coordinate: null
+      coordinateName: null
+      oldOffset: null
+      lastChart: "m31"
+      addressLy: null
+      targetAddressLy: null
+      targetChart: null
+      home: null
+      laps: [1, 1]
+      radii: [10830700, 112331999.99999999]
+      passage:
+        entryGateId: "body-9"
+        exitGateId: "body-10"
+        start: [-0.0033189953143697437, 0, -0.001971123269864705]
+        basis: [[0.6124875656583769, 0, 0.7904802223420112], [0, 1, 0], [-0.7904802223420112, 0, 0.6124875656583769]]
+        phase: -8.513185307179576
+      arrivalRadius: 112331999.99999999
+      localVelocity: [-879.9943990255313, 0, -1534.491895988916]
+      localSpeed: 1768.9136556576082
+      localThrustG: 0.005171828431709343
+  dockingCoastId: null
+  dockingMission: null
+  gapOrbitTime: 0
+  routeChartY: null
+  routeVisualTime: 0
+  time: 29.49980399197373
+  nextObjectId: 12
+  bridgeObjectId: null
+  bridgeTime: 0
+  bridgeTravelTime: 29.49980399197373
+  warpObjectId: null
+  warpLocalGridPhase: 0
+  warpTravelWorld: 0
+  warpTravelPosition: [0, 0, 0]
+  warpTravelTime: 29.49980399197373
+  travel: false
+  driveId: null
+  orbitOverrides: {}

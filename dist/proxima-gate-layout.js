@@ -5,7 +5,8 @@
 export const PROXIMA_GATE_SCENE_ID='earth-proxima-gates';
 const localDistance=24;
 function worldLayout(orbitMeters,radiusMeters,massSolar){
- return Object.freeze({orbitMeters,radiusMeters,massSolar,distance:localDistance,radius:localDistance*radiusMeters/orbitMeters});
+ const orbitalRate=Math.sqrt(1.32712440018e20*massSolar/orbitMeters**3);
+ return Object.freeze({orbitMeters,radiusMeters,massSolar,orbitalRate,distance:localDistance,radius:localDistance*radiusMeters/orbitMeters});
 }
 const earth=worldLayout(384400e3,6371e3,3.00349e-6);
 const proxima=worldLayout(3.2e9,.1542*696340000,.1221);
@@ -17,4 +18,10 @@ const legacyWorlds=[false,true].map(far=>Object.freeze({
 }));
 export function bridgeWorldLayout(far,sceneId){
  return sceneId===PROXIMA_GATE_SCENE_ID?(far?proxima:earth):legacyWorlds[far?1:0];
+}
+
+// In the station frame the host always lies at +Z. Stars at infinity instead
+// rotate once per Keplerian orbit of the local gate.
+export function gateOrbitPhase(far,seconds){
+ return ((far?proxima:earth).orbitalRate*seconds)%(2*Math.PI);
 }

@@ -1,3 +1,5 @@
+import {JANUS_GATE_PASS_SECONDS} from './janus-gate-lane.js';
+import {usesFixedJanusGate,fixedJanusStops,fixedJanusPose,fixedJanusPlan,fixedJanusSample} from './fixed-janus-gate.js';
 import {warpStudyId} from './warp-studies.js';
 import {warpYawCommand} from './flight-dynamics.js';
 import {PROTECTED_CLOCK_RATE,tickAtClockRate} from './object-clocks.js';
@@ -8,7 +10,7 @@ import {HALF_TURN_SECONDS} from './travel-math.js';
 // Editable flight queues and a bounded optical-chart wormhole itinerary.
 // These are cinematic routes with analytic clocks, not an N-body solver.
 import {parkedOrbitGeometry,parkedCameraFraming} from './orbit-path.js';
-import {REFERENCE_RG_METERS} from './objects.js';
+import {REFERENCE_RG_METERS,isJanusPod,JANUS_THRUST_MAX_G} from './objects.js';
 import {bridgeWorldLayout,PROXIMA_GATE_SCENE_ID} from './proxima-gate-layout.js';
 import {bridgeOrbit,bridgeTangentContacts,isBridgeGate,pairedGatePart,pairedGatePhase,timeGateTransition,GATE_LEG_SECONDS} from './paired-gate-flight.js';
 import {bridgeConformal,bridgeIsotropicRadius,bridgeProperRadius,bridgeRayStep,bridgeTrackLoadG} from './bridge-math.js';
@@ -37,6 +39,13 @@ export function bridgeTravelTargets(r,options={}){
  if(!r.state.bridge||!travelCraft(r,options))return [];
  const b=r.configCache.bridgeRadius,axis=r.configCache.primaryBasis[2],worlds=r.state.bridgeSurfaces,earth=r.state.bridgeWorlds==='earth-proxima';
  const paired=r.sceneId===PROXIMA_GATE_SCENE_ID,nearWorld=bridgeWorldLayout(false,r.sceneId),farWorld=bridgeWorldLayout(true,r.sceneId);
+ const craft=travelCraft(r,options);
+ if(usesFixedJanusGate(r,craft)&&!options.includeHosts){
+  return fixedJanusStops(r).map((id,i)=>{
+   const name=paired?(i?'Proxima gate':'Earth gate'):(i?'Nebula gate':'Starfield gate');
+   return {id,type:'waypoint',waypoint:true,virtual:true,name,label:name,side:i?'far':'near',position:mul(fixedJanusPose(r,id).position,1/REFERENCE_RG_METERS),radius:0};
+  });
+ }
  const near=worlds?nearWorld.distance*b:bridgeIsotropicRadius(6*b,b),far=worlds?b/(4*farWorld.distance):bridgeIsotropicRadius(-6*b,b);
  const gate=(id,name,side)=>({id,name,type:'waypoint',side,position:mul(axis,b*.5),radius:0,waypoint:true});
  return [{id:'bridge-near-world',name:worlds?(earth||paired?'Earth':'Caladan'):r.sceneId==='bridge-nebulae'?'Fire waypoint':'Near-side space',type:worlds?'planet':'waypoint',side:'near',position:mul(axis,near),radius:worlds?nearWorld.radius*b:0,waypoint:!worlds},
@@ -58,12 +67,18 @@ export function configureAutopilot(r,preset){
  const craft=r.objects.find(o=>['shuttle','enterprise'].includes(o.type));if(!craft)return null;
  if(r.state.bridge){
   r.state.bridgeTravel=false;r.state.warp=false;r.warpObjectId=null;craft.warpEnabled=false;
-  const phase=preset.id===PROXIMA_GATE_SCENE_ID&&craft.type==='shuttle'?bridgeTangentContacts(r,craft.id,false).departure:-Math.PI/2;
+  if(usesFixedJanusGate(r,craft)){
+   const stops=fixedJanusStops(r);setBridgePose(r,craft,fixedJanusPose(r,stops[0]));
+   r.bridgeParking[craft.id]={targetId:stops[0],phase:0};
+   setFlightSequence(r,craft.id,stops.map(targetId=>({targetId,kind:'waypoint',warpFactor:0})),{loop:true});
+  }else{
+  const phase=preset.id===PROXIMA_GATE_SCENE_ID&&(craft.type==='shuttle'||isJanusPod(craft))?bridgeTangentContacts(r,craft.id,false).departure:-Math.PI/2;
   const id='bridge-near-world',pose=r.state.bridgeSurfaces?orbitPose(bridgeOrbit(r,false,craft.id),phase):waypointPose(r,id,mul(r.configCache.primaryBasis[2],-1));
   setBridgePose(r,craft,pose);r.bridgeParking[craft.id]={targetId:id,phase};
   const paired=preset.id===PROXIMA_GATE_SCENE_ID;
   const stops=paired?['bridge-near-world','bridge-earth-gate','bridge-far-world','bridge-proxima-gate']:r.state.bridgeSurfaces?['bridge-near-world','bridge-throat','bridge-far-world','bridge-throat']:['bridge-near-world','bridge-far-world'];
   const nodes=stops.map(targetId=>({targetId,...(paired&&isWorld(targetId)?{extraLaps:1}:{}),warpFactor:craft.type==='enterprise'?0:1}));setFlightSequence(r,craft.id,nodes,{loop:true});
+  }
  }else if(warpStudyId(preset.id)==='warp-excursion'){
   const m=r.massScale,b=r.configCache.primaryBasis,near=r.configCache.horizon[0]+r.objectRadius(craft)*effectiveWarpRadius(r.state.warpFactor)*1.2+.18*m;
   const far=Math.max(near+3*m,craft.radius*m),axis=add(mul(b[0],Math.cos(craft.phase)),mul(b[2],Math.sin(craft.phase)));
@@ -111,7 +126,9 @@ function advanceBridgeParking(r,dt){
  for(const [id,park]of Object.entries(r.bridgeParking||{})){
   const craft=r.objects.find(o=>o.id===id);if(!craft||craft.flight&&!craft.flight.orbitHold)continue;
   const previousPhase=park.phase;let pose;
-  if(r.state.bridgeSurfaces&&isWorld(park.targetId)){const waiting=r.flightSequences?.[id]?.active&&r.flightSequences[id].orbitWait;park.phase=waiting?waiting.startPhase-waiting.sweepRadians*arcPlaybackFraction(Math.min(1,(waiting.elapsed+dt)/waiting.wallSeconds)):Math.atan2(Math.sin(park.phase-dt*.12),Math.cos(park.phase-dt*.12));pose=orbitPose(bridgeOrbit(r,park.targetId==='bridge-far-world',id),park.phase);}
+  if(usesFixedJanusGate(r,craft)&&fixedJanusStops(r).includes(park.targetId)){
+   pose=fixedJanusPose(r,park.targetId);if(craft.driveBasis)pose.basis=craft.driveBasis;
+  }else if(r.state.bridgeSurfaces&&isWorld(park.targetId)){const waiting=r.flightSequences?.[id]?.active&&r.flightSequences[id].orbitWait;park.phase=waiting?waiting.startPhase-waiting.sweepRadians*arcPlaybackFraction(Math.min(1,(waiting.elapsed+dt)/waiting.wallSeconds)):Math.atan2(Math.sin(park.phase-dt*.12),Math.cos(park.phase-dt*.12));pose=orbitPose(bridgeOrbit(r,park.targetId==='bridge-far-world',id),park.phase);}
   else{const forward=craft.flight?.basis[2]||craft.driveBasis?.[2]||mul(r.configCache.primaryBasis[2],-1);pose=waypointPose(r,park.targetId,forward,park.heading);}
   const tangent=pose.basis[2];
   if(r.navigationModes?.[id]==='manual'&&craft.flight?.orbitHold){
@@ -127,6 +144,7 @@ function bridgePlan(r,id,options={},departure=null){
  const craft=travelCraft(r,options),target=bridgeTravelTargets(r,options).find(t=>t.id===id);if(!craft||!target)return {error:'Select a spacecraft and a destination.'};
  if(!departure)r.fillObjects();const frame=departure?null:r.getFocusFrame(craft.id);if(!departure&&!frame)return {error:'The spacecraft is unavailable.'};
  const f=!departure&&r.driveId===craft.id?craft.flight:null,start=departure?.pose||{position:f?[...f.position]:mul(frame.position,REFERENCE_RG_METERS),basis:(f?.basis||(r.sceneId===PROXIMA_GATE_SCENE_ID&&craft.driveBasis)||frame.frame).map(v=>[...v])},b=r.configCache.bridgeRadius*REFERENCE_RG_METERS,plane=r.configCache.primaryBasis;
+ if(usesFixedJanusGate(r,craft)&&fixedJanusStops(r).includes(id))return fixedJanusPlan(r,craft,target,start,!!departure);
  if((options.rejoin||r.state.bridgeSurfaces)&&craft.type==='shuttle'&&f&&!f.orbitHold&&Math.hypot(...f.velocity)>1e-8){
   const direction=unit(f.velocity),world=bridgeWorldLayout(Math.hypot(...start.position)<b*.5,r.sceneId),scale=r.state.bridgeSurfaces?world.radiusMeters/(world.radius*b):1;
   const c=makeCapture('shuttle',start.position,f.velocity,direction,0,start.basis[2],plane[1]);
@@ -139,29 +157,29 @@ function bridgePlan(r,id,options={},departure=null){
    startPose:start,endPose:{position:end,basis:orthonormalFrame([start.basis[0],plane[1],c.retro])},parts:[{plan:c.brake}],points,arc:built.arc,length:ds,
    pathPoints:points,distanceMeters:c.length,coordinateSeconds:c.coordinateSeconds,properSeconds:c.properSeconds,dilationSeconds:c.dilationSeconds,estimatedDilationSeconds:c.dilationSeconds};
  }
- const near=Math.hypot(...start.position)>=b*.5,direction=mul(plane[2],isBridgeGate(id)?(near?-1:1):id==='bridge-far-world'?-1:1),endOrbit=r.state.bridgeSurfaces&&isWorld(id)?bridgeOrbit(r,id==='bridge-far-world',craft.id,departure?.endRadius):null,gate=mul(plane[2],b*.5),towardGate=endOrbit?sub(gate,endOrbit.center):null,atGate=Math.hypot(...sub(start.position,gate))<b*1e-6,contacts=craft.type==='shuttle'&&r.state.bridgeSurfaces?bridgeTangentContacts(r,craft.id,atGate&&endOrbit?!endOrbit.far:!near,departure?.orbit?.chartRadius,departure?.endRadius,isBridgeGate(id)||atGate,!departure&&!r.bridgeParking?.[craft.id]?start.position:null):null,endPhase=endOrbit&&contacts?contacts.arrival:endOrbit?Math.atan2(dot(towardGate,plane[2]),dot(towardGate,plane[0]))-Math.acos(Math.min(1,endOrbit.radius/Math.hypot(...towardGate))):0;
+ const near=Math.hypot(...start.position)>=b*.5,direction=mul(plane[2],isBridgeGate(id)?(near?-1:1):id==='bridge-far-world'?-1:1),endOrbit=r.state.bridgeSurfaces&&isWorld(id)?bridgeOrbit(r,id==='bridge-far-world',craft.id,departure?.endRadius):null,gate=mul(plane[2],b*.5),towardGate=endOrbit?sub(gate,endOrbit.center):null,atGate=Math.hypot(...sub(start.position,gate))<b*1e-6,contacts=(craft.type==='shuttle'||isJanusPod(craft))&&r.state.bridgeSurfaces?bridgeTangentContacts(r,craft.id,atGate&&endOrbit?!endOrbit.far:!near,departure?.orbit?.chartRadius,departure?.endRadius,isBridgeGate(id)||atGate,!departure&&!r.bridgeParking?.[craft.id]?start.position:null):null,endPhase=endOrbit&&contacts?contacts.arrival:endOrbit?Math.atan2(dot(towardGate,plane[2]),dot(towardGate,plane[0]))-Math.acos(Math.min(1,endOrbit.radius/Math.hypot(...towardGate))):0;
  const end=endOrbit?orbitPose(endOrbit,endPhase):waypointPose(r,id,direction,options.heading),fromThroat=Math.hypot(...sub(start.position,mul(plane[2],b*.5)))<b*1e-6,crossing=!isBridgeGate(id)&&!fromThroat&&(options.viaThroat||near!==(id==='bridge-near-world'));
  if(Math.hypot(...sub(start.position,end.position))<Math.max(1e-5,(departure?r.objectRadius(craft):frame.radius)*REFERENCE_RG_METERS*.001))return {error:'Already at this waypoint or orbit.'};
  const throat=waypointPose(r,'bridge-throat',direction,options.throatHeading),stops=crossing?[throat,end]:[end],parts=[];let from=start;
  const pairedGate=!!contacts;
  if(contacts&&crossing)throat.position=contacts.gate;
  const world=bridgeWorldLayout(!near,r.sceneId);
- const initialSpeed=Math.max(0,departure?.speed??f?.speed??(pairedGate&&!atGate?bridgeOrbit(r,!near,craft.id).speed:0)),warpRejoin=craft.type==='enterprise'&&!!options.rejoin,initialWarp=warpRejoin?8:Number.isFinite(options.warpFactor)?options.warpFactor:1,impulse=craft.type==='enterprise'&&initialWarp===0,scale=r.state.bridgeSurfaces?world.radiusMeters/(world.radius*b):1;
+ const initialSpeed=Math.max(0,departure?.speed??f?.speed??(pairedGate&&!atGate?bridgeOrbit(r,!near,craft.id).speed:0)),warpRejoin=craft.type==='enterprise'&&!isJanusPod(craft)&&!!options.rejoin,initialWarp=isJanusPod(craft)?0:warpRejoin?8:Number.isFinite(options.warpFactor)?options.warpFactor:1,impulse=craft.type==='enterprise'&&initialWarp===0,scale=r.state.bridgeSurfaces?world.radiusMeters/(world.radius*b):1;
  for(let index=0;index<stops.length;index++){
-  const to=stops[index],last=index===stops.length-1,partWarp=!warpRejoin&&crossing&&index===0&&Number.isFinite(options.throatWarpFactor)?options.throatWarpFactor:initialWarp,partImpulse=craft.type==='enterprise'&&partWarp===0,parking=r.bridgeParking?.[craft.id],startOrbit=departure?(index===0?departure.orbit:null):index===0&&(!f||f.orbitHold)&&r.state.bridgeSurfaces&&isWorld(parking?.targetId)?bridgeOrbit(r,parking.targetId==='bridge-far-world',craft.id):null;
+  const to=stops[index],last=index===stops.length-1,partWarp=isJanusPod(craft)?0:!warpRejoin&&crossing&&index===0&&Number.isFinite(options.throatWarpFactor)?options.throatWarpFactor:initialWarp,partImpulse=craft.type==='enterprise'&&partWarp===0,parking=r.bridgeParking?.[craft.id],startOrbit=departure?(index===0?departure.orbit:null):index===0&&(!f||f.orbitHold)&&r.state.bridgeSurfaces&&isWorld(parking?.targetId)?bridgeOrbit(r,parking.targetId==='bridge-far-world',craft.id):null;
   const velocity=index===0&&f?(craft.type==='enterprise'?warpVelocity(f):f.velocity):null;
   const tangent=velocity&&Math.hypot(...velocity)>1e-6?unit(velocity):from.basis[2];
   if(pairedGate){
    const far=fromThroat&&endOrbit?endOrbit.far:index===0?!near:near,layout=bridgeWorldLayout(far,r.sceneId),localScale=layout.radiusMeters/(layout.radius*b);
-   const part=pairedGatePart(from,to,b,far,localScale,index===0?initialSpeed:1200,last?endOrbit?.speed||0:1200);
+   const part=pairedGatePart(from,to,b,far,localScale,index===0?initialSpeed:1200,last?endOrbit?.speed||0:1200,isJanusPod(craft)?JANUS_THRUST_MAX_G:1);
    if(part.plan.error)return part.plan;
    if(crossing&&r.sceneId===PROXIMA_GATE_SCENE_ID)timeGateTransition(part,b);
    parts.push(part);from=to;continue;
   }
   const handle=Math.hypot(...sub(to.position,from.position))*.30,points=r.state.bridgeSurfaces?{segments:[[from.position,add(from.position,mul(tangent,handle)),sub(to.position,mul(to.basis[2],handle)),to.position]]}:orbitTransferPath({start:from.position,end:to.position,startCenter:startOrbit?.center||null,startTangent:tangent,endCenter:last?endOrbit?.center:null,endTangent:to.basis[2],lift:[0,0,0]}),built=buildTransferCurve(points);
   let properLength=0,previous=transferCurvePoint(points,0);for(let i=1;i<=64;i++){const point=transferCurvePoint(points,i/64),mid=mul(add(previous,point),.5);properLength+=Math.hypot(...sub(point,previous))*bridgeConformal(Math.hypot(...mid),b);previous=point;}
-  let plan=estimateTransfer(properLength*scale,partImpulse?'shuttle':craft.type,partWarp,{rejoin:warpRejoin,initialSpeed:index===0?initialSpeed:0,finalSpeed:last&&endOrbit?endOrbit.speed:0});if(plan.minimumDistanceMeters>properLength*scale)plan=estimateTransfer(plan.minimumDistanceMeters*1.001,partImpulse?'shuttle':craft.type,partWarp,{rejoin:warpRejoin,initialSpeed:index===0?initialSpeed:0,finalSpeed:last&&endOrbit?endOrbit.speed:0});
-  if(partImpulse){plan.properSeconds=plan.coordinateSeconds;plan.dilationSeconds=0;}
+  let plan=estimateTransfer(properLength*scale,partImpulse?'shuttle':craft.type,partWarp,{rejoin:warpRejoin,thrustG:isJanusPod(craft)?JANUS_THRUST_MAX_G:1,initialSpeed:index===0?initialSpeed:0,finalSpeed:last&&endOrbit?endOrbit.speed:0});if(plan.minimumDistanceMeters>properLength*scale)plan=estimateTransfer(plan.minimumDistanceMeters*1.001,partImpulse?'shuttle':craft.type,partWarp,{rejoin:warpRejoin,thrustG:isJanusPod(craft)?JANUS_THRUST_MAX_G:1,initialSpeed:index===0?initialSpeed:0,finalSpeed:last&&endOrbit?endOrbit.speed:0});
+  if(partImpulse&&!isJanusPod(craft)){plan.properSeconds=plan.coordinateSeconds;plan.dilationSeconds=0;}
   parts.push({points,arc:built.arc,length:built.length,plan,impulse:partImpulse,warpFactor:partWarp,initialSpeed:index===0?initialSpeed:0});from=to;
  }
  const cinematicBridge=craft.type==='enterprise'&&!r.state.bridgeSurfaces&&crossing&&impulse&&!Number.isFinite(options.throatHeading),wallSeconds=pairedGate?parts.reduce((n,p)=>n+GATE_LEG_SECONDS+(p.apertureTime?.extra||0),0):cinematicBridge?Math.PI/.12:options.wallSeconds??TRANSFER_WALL_SECONDS;
@@ -172,12 +190,12 @@ function bridgePlan(r,id,options={},departure=null){
  const radialPass=cinematicBridge&&r0>0&&r1>0&&Math.hypot(...sub(start.position,mul(axis,r0)))<1e-9*b&&
   dot(direction,start.basis[2])>1-1e-12&&dot(direction,end.basis[2])>1-1e-12?
   {r0,r1,b,l0:bridgeProperRadius(r0,b),l1:bridgeProperRadius(r1,b)}:null;
- const flyThrough=!pairedGate&&crossing&&craft.type==='shuttle',throughPlan=radialPass?estimateTransfer(Math.abs(radialPass.l1-radialPass.l0)*scale,'shuttle',1,{initialSpeed}):
+ const flyThrough=!pairedGate&&crossing&&craft.type==='shuttle',throughPlan=radialPass?estimateTransfer(Math.abs(radialPass.l1-radialPass.l0)*scale,'shuttle',1,{initialSpeed,thrustG:isJanusPod(craft)?JANUS_THRUST_MAX_G:1}):
   flyThrough?estimateTransfer(parts.reduce((n,p)=>n+p.plan.distanceMeters,0),'shuttle',1,{initialSpeed,finalSpeed:parts.at(-1).plan.finalSpeed}):null;
  const peakFraction=flyThrough?sampleTransfer(throughPlan,throughPlan.upRapidity/(throughPlan.upRapidity+throughPlan.downRapidity)).distanceFraction:.5;
  const points={segments:parts.flatMap(p=>p.points.segments)},built=buildTransferCurve(points),alignHold=pairedGate||warpRejoin||cinematicBridge||flyThrough?0:(crossing||id==='bridge-throat')?(crossing?TRANSFER_WALL_SECONDS/10:TRANSFER_WALL_SECONDS/5):0;
  const totals=parts.reduce((a,p)=>({coordinateSeconds:a.coordinateSeconds+p.plan.coordinateSeconds,properSeconds:a.properSeconds+p.plan.properSeconds,dilationSeconds:a.dilationSeconds+p.plan.dilationSeconds}),{coordinateSeconds:alignHold,properSeconds:alignHold,dilationSeconds:0});
- if(throughPlan)Object.assign(totals,{coordinateSeconds:throughPlan.coordinateSeconds,properSeconds:radialPass?throughPlan.coordinateSeconds:throughPlan.properSeconds,dilationSeconds:radialPass?0:throughPlan.dilationSeconds});
+ if(throughPlan)Object.assign(totals,{coordinateSeconds:throughPlan.coordinateSeconds,properSeconds:radialPass&&!isJanusPod(craft)?throughPlan.coordinateSeconds:throughPlan.properSeconds,dilationSeconds:radialPass&&!isJanusPod(craft)?0:throughPlan.dilationSeconds});
  // The two mouths have very different chart scales. Use each planet's
  // *local chart radius*, never its SI radius or its opposite-mouth image.
  const parked=r.bridgeParking?.[craft.id],fromOrbit=departure?departure.orbit:
@@ -195,6 +213,13 @@ export function bridgePlaylistLeg(r,craft,sequence,fromIndex,toIndex){
  const nodes=sequence?.nodes||[],len=nodes.length,at=i=>sequence.loop&&len?nodes[(i+len)%len]:nodes[i];
  const from=nodes[fromIndex],to=nodes[toIndex];
  if(!r.state.bridge||!craft||!from||!to)return {error:'Bridge leg unavailable.'};
+ if(usesFixedJanusGate(r,craft)){
+  const targets=bridgeTravelTargets(r,{craftId:craft.id}),target=targets.find(t=>t.id===to.targetId);
+  if(!target)return {error:'Select a gate as the destination.'};
+  const plan=fixedJanusPlan(r,craft,target,fixedJanusPose(r,from.targetId),true);
+  if(plan.error)return plan;
+  return {description:'Gate passage',properSeconds:plan.properSeconds,coordinateSeconds:plan.coordinateSeconds,dilationSeconds:plan.dilationSeconds,distanceMeters:plan.distanceMeters,peakSpeed:plan.parts[0].plan.peakSpeed};
+ }
  let origin=from,destination=to,gate=null,section=-1;
  if(isBridgeGate(to.targetId)&&isWorld(at(toIndex+1)?.targetId)&&isWorld(from.targetId)){
   gate=to;destination=at(toIndex+1);section=0;
@@ -208,14 +233,14 @@ export function bridgePlaylistLeg(r,craft,sequence,fromIndex,toIndex){
  if(orbit){
   const gateVector=sub(mul(axis[2],b*.5),orbit.center);
   const angle=Math.atan2(dot(gateVector,axis[2]),dot(gateVector,axis[0]))+Math.acos(Math.min(1,orbit.radius/Math.hypot(...gateVector)));
-  pose=orbitPose(orbit,craft.type==='shuttle'?bridgeTangentContacts(r,craft.id,orbit.far,origin.radiusMeters,destination.radiusMeters,isBridgeGate(destination.targetId)).departure:angle);
+  pose=orbitPose(orbit,(craft.type==='shuttle'||isJanusPod(craft))?bridgeTangentContacts(r,craft.id,orbit.far,origin.radiusMeters,destination.radiusMeters,isBridgeGate(destination.targetId)).departure:angle);
  }else pose=waypointPose(r,origin.targetId,forward);
  const initialPark=r.bridgeParking?.[craft.id]?.targetId===origin.targetId&&r.driveId!==craft.id&&!craft.completedTransfer;
- const plan=bridgePlan(r,destination.targetId,{craftId:craft.id,warpFactor:destination.warpFactor??1,heading:destination.heading,viaThroat:!!gate,throatHeading:gate?.heading,throatWarpFactor:gate?.warpFactor},{pose,orbit,endRadius:destination.radiusMeters,speed:initialPark&&craft.type!=='shuttle'?0:orbit?.speed||0});
+ const plan=bridgePlan(r,destination.targetId,{craftId:craft.id,warpFactor:destination.warpFactor??1,heading:destination.heading,viaThroat:!!gate,throatHeading:gate?.heading,throatWarpFactor:gate?.warpFactor},{pose,orbit,endRadius:destination.radiusMeters,speed:initialPark&&craft.type!=='shuttle'&&!isJanusPod(craft)?0:orbit?.speed||0});
  if(plan.error)return plan;
  const description=gate?'Bridge passage via the throat':plan.crossing?'Bridge crossing':'Bridge approach';
  const total={flyThroughThroat:!!(gate&&(plan.throughPlan||plan.pairedGate)),properSeconds:plan.properSeconds,coordinateSeconds:plan.coordinateSeconds,dilationSeconds:plan.dilationSeconds,distanceMeters:plan.distanceMeters,peakSpeed:plan.throughPlan?.peakSpeed??Math.max(...plan.parts.map(p=>p.plan.peakSpeed)),description};
- if(craft.type==='enterprise'){
+ if(craft.type==='enterprise'&&!isJanusPod(craft)){
   const parts=section<0?plan.parts:plan.parts.slice(section,section+1);
   total.maxWarp=Math.max(0,...parts.map(p=>p.impulse?0:warpForSpeed(plan.throughPlan?.peakSpeed??p.plan.peakSpeed)));
  }
@@ -224,7 +249,8 @@ export function bridgePlaylistLeg(r,craft,sequence,fromIndex,toIndex){
   const frac=plan.radialPass?Math.abs(plan.radialPass.l0/(plan.radialPass.l1-plan.radialPass.l0)):plan.peakFraction;
   const cross=sampleTransferAtDistance(plan.throughPlan,frac);
   for(const key of ['properSeconds','coordinateSeconds','dilationSeconds','distanceMeters']){
-   const part=plan.radialPass&&key==='properSeconds'?cross.coordinateSeconds:plan.radialPass&&key==='dilationSeconds'?0:cross[key];
+   const protectedClock=plan.radialPass&&!isJanusPod(craft);
+   const part=protectedClock&&key==='properSeconds'?cross.coordinateSeconds:protectedClock&&key==='dilationSeconds'?0:cross[key];
    total[key]=section?Math.max(0,total[key]-part):part;
   }
   return total;
@@ -240,9 +266,9 @@ export function beginBridgeRoute(r,id,options={}){
  if(r.driveId!==craft.id&&!r.setFreeDrive(craft.id,true,{guidance:true}))return false;
  Object.assign(r,camera);r.transfer=null;setBridgePose(r,craft,route.startPose);craft.flight.orbitHold=false;delete r.bridgeParking?.[craft.id];r.state.bridgeTravel=false;
  r.navigationModes??={};r.navigationModes[craft.id]='auto';r.fillObjects();r.updateCameraFrame();
- const first=sampleTransferAtDistance(route.parts[0].plan,0),sample={...first,coordinateSeconds:0,properSeconds:0,dilationSeconds:0,bridgeProperG:route.rejoinBrake?bridgeTrackLoadG(route.startPose.position,route.rejoinBrake.direction,[0,0,0],route.rejoinBrake.b,route.rejoinBrake.scale,first.speedMetersPerSecond,route.initialThrust):null};
+ const first=route.janusGatePass?fixedJanusSample(r,{...route,elapsed:0}).sample:sampleTransferAtDistance(route.parts[0].plan,0),sample={...first,coordinateSeconds:0,properSeconds:0,dilationSeconds:0,bridgeProperG:route.rejoinBrake?bridgeTrackLoadG(route.startPose.position,route.rejoinBrake.direction,[0,0,0],route.rejoinBrake.b,route.rejoinBrake.scale,first.speedMetersPerSecond,route.initialThrust):null};
  if(r.focusId===craft.id&&r.focusMode==='track'){const frame=r.getFocusFrame(craft.id);r.focusReferenceFrame={id:craft.id,basis:(r.focusReferenceFrame?.id===craft.id?r.focusReferenceFrame.basis:frame.frame).map(v=>[...v])};}
- r.transfer={...route,departureEye,active:true,bridgeRoute:true,autonomous:true,autopilot:true,elapsed:0,progress:0,phaseName:route.rejoinBrake?(route.rejoinBrake.turnSeconds?'Turning to brake':'Braking to rest'):'Leaving orbit',sample,gravityLag:0,coordinateElapsedSeconds:0,properElapsedSeconds:0,commandedThrustG:craft.type==='shuttle'?route.initialThrust:0,headingDegrees:0,turningSign:0,curveParameter:0,currentPosition:[...route.startPose.position],cameraTarget:mul(route.endPose.position,1/REFERENCE_RG_METERS),initialBasis:route.startPose.basis.map(v=>[...v]),currentDistanceFraction:0};
+ r.transfer={...route,departureEye,active:true,bridgeRoute:true,autonomous:true,autopilot:true,elapsed:0,progress:0,phaseName:route.janusGatePass?'Approaching gate':route.rejoinBrake?(route.rejoinBrake.turnSeconds?'Turning to brake':'Braking to rest'):'Leaving orbit',sample,gravityLag:0,coordinateElapsedSeconds:0,properElapsedSeconds:0,commandedThrustG:craft.type==='shuttle'?route.initialThrust:0,headingDegrees:0,turningSign:0,curveParameter:0,currentPosition:[...route.startPose.position],cameraTarget:mul(route.endPose.position,1/REFERENCE_RG_METERS),initialBasis:route.startPose.basis.map(v=>[...v]),currentDistanceFraction:0};
  const reference=r.focusReferenceFrame?.basis||r.getFocusFrame(craft.id).frame,t=r.transfer;t.cameraBasis=reference.map(v=>[...v]);t.cameraEye=unit(sub(r.cameraFrame.observer,mul(route.startPose.position,1/REFERENCE_RG_METERS)));t.cameraInitialUp=[...r.cameraFrame.up];t.cameraAimOffset=[0,0,0];t.cameraPathUp=[...r.cameraFrame.up];t.cameraGuideBlend=0;t.cameraAngles=[r.target.yaw,r.target.pitch,r.target.lookYaw,r.target.lookPitch,r.target.focusDistance];
  r.lastTransfer=null;r.flightInput={speed:0,curvature:0,torsion:0};r.state.paused=false;return true;
 }
@@ -329,6 +355,7 @@ function advanceBridgeBrake(r,t,craft,f,dt){
 export function advanceBridgeAutopilot(r,dt){
  const t=r.transfer;if(!t?.active||!t.bridgeRoute)return false;const craft=r.objects.find(o=>o.id===t.craftId),f=craft?.flight;if(!craft||!f)return false;r.transferClockObjectId=craft.id;
  t.elapsed=Math.min(t.wallSeconds,t.elapsed+Math.max(0,dt));if(t.elapsed>t.wallSeconds-1e-8)t.elapsed=t.wallSeconds;
+ if(t.janusGatePass)return advanceFixedJanus(r,t,craft,f,dt);
  if(t.rejoinBrake)return advanceBridgeBrake(r,t,craft,f,dt);
  if(t.turnSeconds&&t.elapsed<t.turnSeconds){
   const u=t.elapsed/t.turnSeconds,along=blendDirection(t.initialBasis[2],t.departureDirection,transferEase(u)),up=r.configCache.primaryBasis[1];
@@ -344,7 +371,7 @@ export function advanceBridgeAutopilot(r,dt){
   const ph=bridgePhase(t,u),part=t.parts[ph.second?1:0];
   return ((ph.second?t.parts[0].length:0)+part.length*ph.fraction)/t.contactClock.length;
  }),phase=bridgePhase(t,baseProgress),part=t.parts[phase.second?1:0],raw=phase.sample||sampleTransferAtDistance(t.throughPlan||part.plan,t.radialPass?phase.ease:t.flyThrough?(phase.second?t.peakFraction+(1-t.peakFraction)*phase.fraction:t.peakFraction*phase.fraction):phase.fraction),before=!t.throughPlan&&phase.second?t.parts[0].plan:null;
- if(part.impulse){raw.properSeconds=raw.coordinateSeconds;raw.dilationSeconds=0;}
+ if(part.impulse&&!isJanusPod(craft)){raw.properSeconds=raw.coordinateSeconds;raw.dilationSeconds=0;}
  // This authored curve schedules each chart segment for the camera, separately
  // from the longitudinal clock. Neither a nonzero throttle nor a rotating
  // nose establishes the net proper acceleration of the drawn worldline.
@@ -359,16 +386,38 @@ export function advanceBridgeAutopilot(r,dt){
  const whole={points:t.points,arc:t.arc,curveParameter:t.curveParameter,currentDistanceFraction:t.currentDistanceFraction};
  t.points=part.points;t.arc=part.arc;t.curveParameter=curve.parameter;t.currentDistanceFraction=phase.fraction;
  guideRouteCamera(r,t,craft,curve.position,[right,up,forward]);Object.assign(t,whole);
- const priorOmega=f.angularVelocity||0;f.speed=raw.speedMetersPerSecond;f.velocity=mul(forward,f.speed);f.thrust=phase.thrust;f.orbitHold=false;f.brakeSpeed=false;f.angularVelocity=dt>0?Math.atan2(dot(cross(previousForward,along),up),clamp(dot(previousForward,along),-1,1))/dt:0;f.headingAngle=Math.atan2(dot(along,r.configCache.primaryBasis[0]),dot(along,r.configCache.primaryBasis[2]));f.headingTarget=f.headingAngle;
- if(craft.type==='enterprise'){f.warpSetting=warpForSpeed(f.speed);r.state.warpFactor=f.warpSetting;r.state.warp=!part.impulse&&f.warpSetting>0;r.warpObjectId=r.state.warp?craft.id:null;craft.warpEnabled=r.state.warp;}
+ const priorOmega=f.angularVelocity||0;f.speed=raw.speedMetersPerSecond;f.velocity=mul(forward,f.speed);f.thrust=isJanusPod(craft)?JANUS_THRUST_MAX_G*(t.radialPass?Math.abs(raw.accelerationSign):phase.thrust):phase.thrust;f.orbitHold=false;f.brakeSpeed=false;f.angularVelocity=dt>0?Math.atan2(dot(cross(previousForward,along),up),clamp(dot(previousForward,along),-1,1))/dt:0;f.headingAngle=Math.atan2(dot(along,r.configCache.primaryBasis[0]),dot(along,r.configCache.primaryBasis[2]));f.headingTarget=f.headingAngle;
+ if(craft.type==='enterprise'){f.warpSetting=isJanusPod(craft)?0:warpForSpeed(f.speed);r.state.warpFactor=f.warpSetting;r.state.warp=!isJanusPod(craft)&&!part.impulse&&f.warpSetting>0;r.warpObjectId=r.state.warp?craft.id:null;craft.warpEnabled=r.state.warp;}
  const turnFraction=phase.local;
  f.visualJet=craft.type==='enterprise'?warpYawCommand(dt>0?(f.angularVelocity-priorOmega)/dt:0):(phase.stage===2||phase.stage===4)&&turnFraction>0&&turnFraction<1?(turnFraction<.5?1:-1):clamp((f.angularVelocity-priorOmega)/Math.max(.001,dt),-1,1);
  t.progress=progress;t.phaseIndex=phase.index;t.phaseName=phase.phase;t.commandedThrustG=f.thrust;t.headingDegrees=-f.headingAngle*180/Math.PI;t.turningSign=Math.sign(f.angularVelocity);t.sample=sample;t.coordinateElapsedSeconds=sample.coordinateSeconds;t.properElapsedSeconds=sample.properSeconds;
- if(craft.clock&&craft.type==='enterprise')tickAtClockRate(craft.clock,sample.coordinateSeconds-old.coordinateSeconds,PROTECTED_CLOCK_RATE);
- else if(craft.clock&&craft.type==='shuttle'){accumulateCrewExposure(craft.clock,sample.properSeconds-old.properSeconds,old.bridgeProperG,sample.bridgeProperG);for(const [key,comp,delta]of [['coordinateSeconds','coordinateCompensation',sample.coordinateSeconds-old.coordinateSeconds],['properSeconds','properCompensation',sample.properSeconds-old.properSeconds],['lagSeconds','lagCompensation',sample.dilationSeconds-old.dilationSeconds]])addClock(craft.clock,key,comp,Math.max(0,delta));craft.clock.rapidityVector=mul(forward,sample.rapidity);}
+ if(craft.clock&&craft.type==='enterprise'&&!isJanusPod(craft))tickAtClockRate(craft.clock,sample.coordinateSeconds-old.coordinateSeconds,PROTECTED_CLOCK_RATE);
+ else if(craft.clock&&(craft.type==='shuttle'||isJanusPod(craft))){accumulateCrewExposure(craft.clock,sample.properSeconds-old.properSeconds,old.bridgeProperG,sample.bridgeProperG);for(const [key,comp,delta]of [['coordinateSeconds','coordinateCompensation',sample.coordinateSeconds-old.coordinateSeconds],['properSeconds','properCompensation',sample.properSeconds-old.properSeconds],['lagSeconds','lagCompensation',sample.dilationSeconds-old.dilationSeconds]])addClock(craft.clock,key,comp,Math.max(0,delta));craft.clock.rapidityVector=mul(forward,sample.rapidity);}
  t.pathPoints=routePathSamples(t,r);
  if(progress>=1){
   setBridgePose(r,craft,t.endPose);r.lastTransfer={...routeState(r),active:false,autopilot:false,phase:'Arrived',stage:'Arrived',commandedThrustG:0,turningSign:0};r.transfer=null;craft.completedTransfer=true;f.thrust=0;f.speed=r.state.bridgeSurfaces&&isWorld(t.targetId)?bridgeOrbit(r,t.targetId==='bridge-far-world',craft.id).speed:0;f.velocity=mul(t.endPose.basis[2],f.speed);f.angularVelocity=f.speed?.12:0;f.warpSetting=0;f.orbitHold=true;r.bridgeParking??={};r.bridgeParking[craft.id]={targetId:t.targetId,phase:t.endPhase,...(Number.isFinite(t.heading)?{heading:t.heading}:{})};if(craft.type==='enterprise'){r.state.warp=false;r.warpObjectId=null;craft.warpEnabled=false;}
+ }
+ return true;
+}
+
+// The local radial arc is geodesic in angle. Its only proper acceleration
+// is the longitudinal thrust supplied by the short-range Janus maneuver.
+function advanceFixedJanus(r,t,craft,f,dt){
+ const {position,basis,velocity,time,sample}=fixedJanusSample(r,t),previous=t.sample,up=r.configCache.primaryBasis[1],oldBow=f.basis[2],omega=f.angularVelocity||0;
+ setBridgePose(r,craft,{position,basis});
+ const bow=basis[2];f.angularVelocity=dt>0?Math.atan2(dot(cross(oldBow,bow),up),clamp(dot(oldBow,bow),-1,1))/dt:0;
+ f.headingAngle=f.headingTarget=Math.atan2(dot(bow,r.configCache.primaryBasis[0]),dot(bow,r.configCache.primaryBasis[2]));
+ Object.assign(f,{speed:sample.speedMetersPerSecond,velocity,thrust:sample.bridgeProperG,orbitHold:false,brakeSpeed:false,warpSetting:0,visualJet:warpYawCommand(dt>0?(f.angularVelocity-omega)/dt:0)});
+ if(craft.clock){
+  accumulateCrewExposure(craft.clock,sample.properSeconds-previous.properSeconds,previous.bridgeProperG||0,sample.bridgeProperG);
+  for(const [key,comp,delta] of [['coordinateSeconds','coordinateCompensation',sample.coordinateSeconds-previous.coordinateSeconds],['properSeconds','properCompensation',sample.properSeconds-previous.properSeconds],['lagSeconds','lagCompensation',sample.dilationSeconds-previous.dilationSeconds]])addClock(craft.clock,key,comp,Math.max(0,delta));
+  craft.clock.rapidityVector=mul(unit(velocity),sample.rapidity);
+ }
+ t.currentPosition=position;t.progress=t.elapsed/t.wallSeconds;t.currentDistanceFraction=sample.distanceFraction;t.curveParameter=Math.hypot(...sub(position,t.startPose.position))/t.length;
+ t.phaseName=time<JANUS_GATE_PASS_SECONDS?'Approaching gate':'Clearing exit gate';t.phaseIndex=time<JANUS_GATE_PASS_SECONDS?0:1;t.sample=sample;t.coordinateElapsedSeconds=sample.coordinateSeconds;t.properElapsedSeconds=sample.properSeconds;t.commandedThrustG=f.thrust;t.headingDegrees=-f.headingAngle*180/Math.PI;t.turningSign=Math.sign(f.angularVelocity);
+ if(t.elapsed>=t.wallSeconds){
+  setBridgePose(r,craft,t.endPose);r.lastTransfer={...routeState(r),active:false,autopilot:false,phase:'At gate',stage:'At gate',commandedThrustG:0,turningSign:0};r.transfer=null;craft.completedTransfer=true;
+  Object.assign(f,{speed:0,velocity:[0,0,0],thrust:0,angularVelocity:0,visualJet:0,orbitHold:true});r.bridgeParking[craft.id]={targetId:t.targetId,phase:0};
  }
  return true;
 }

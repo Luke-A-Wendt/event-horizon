@@ -14,12 +14,12 @@ for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
  try{
   for(const id of ['warp-cruise','bridge-nebulae']){
    r.loadScene(id);r.sceneLoad=null;r.state.paused=false;
-   const c=r.objects.find(o=>o.type==='enterprise');assert.equal(c.name,'USS Enterprise');
-   r.fillObjects();r.updateCameraFrame();assert.equal(r.shaderFeatures().craftMask,64);
-   const frame=r.getFocusFrame(c.id);assert.equal(r.colorData[frame.index*4+3],OBJECT_KIND.classicEnterprise);
-   const ship=parseScene(serializeScene(r)).objects.find(o=>o.id===c.id);assert.equal(hullType(ship),'classicEnterprise');assert.equal(ship.name,c.name);
+   const c=r.objects.find(o=>o.type==='enterprise');assert.equal(c.name,'NASA Warp Explorer');
+   r.fillObjects();r.updateCameraFrame();
+   const frame=r.getFocusFrame(c.id);assert.equal(r.colorData[frame.index*4+3],OBJECT_KIND.enterprise);
+   const ship=parseScene(serializeScene(r)).objects.find(o=>o.id===c.id);assert.equal(hullType(ship),'enterprise');assert.equal(ship.name,c.name);
    if(id==='warp-cruise'){assert.equal(r.warpObjectId,c.id);assert.equal(r.state.warpFactor,4);assert(r.state.nebulaVolume&&r.state.warp);r.lastTime=1000;r.advanceSimulation(1100);assert(r.warpTravelWorld>0);continue;}
-   r.update({bridgeTravelerType:r.state.bridgeTravelerType});assert.equal(hullType(c),'classicEnterprise','Reapplying UI settings preserves the authored hull');
+   r.update({bridgeTravelerType:r.state.bridgeTravelerType});assert.equal(hullType(c),'enterprise','Reapplying UI settings preserves the authored hull');
    const q=r.flightSequences[c.id];assert(q.loop);assert.equal(r.bridgeObjectId,c.id);
    const checks=()=>{r.fillObjects();r.updateCameraFrame();assert.equal(r.getBridgeStage().open,1);assert.equal(r.getBridgeStage().hardware,false);assert.equal(r.shaderFeatures().bridgeHardware,false);const optics=createOpticalContext(r);if(!r.cpu)assert(optics.bridge);assert.equal(optics.bridgeScale,1);};
    checks();assert.equal(r.getBridgeStage().far,false);
@@ -33,4 +33,4 @@ for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
   }
  }finally{r.dispose();}
 }
-console.log('PASS: classic Enterprise GPU/CPU hull and save file, warp 4 magenta cruise, Fire–Ice–Fire playlist with a permanently open optical throat.');
+console.log('PASS: Warp Explorer GPU/CPU hull and save file, warp 4 magenta cruise, Fire–Ice–Fire playlist with a permanently open optical throat.');

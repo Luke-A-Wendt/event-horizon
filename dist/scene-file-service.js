@@ -1,5 +1,5 @@
 import { MAX_SCENE_FILE_BYTES, parseScene, prepareSceneFile, serializeSceneData } from './scene-file.js';
-import { SCENE_FILE_WORKER_SOURCE } from './scene-file-worker-bundle.js';
+import { sceneFileWorkerBlob } from './scene-file-worker-bundle.js';
 const SMALL_FILE_BYTES=64*1024,SMALL_SCENE_OBJECTS=32,DEADLINE_MS=20000;
 const abortError=()=>Object.assign(new Error('Scene file operation cancelled.'),{name:'AbortError'});
 export function createSceneFileService(){
@@ -17,7 +17,7 @@ export function createSceneFileService(){
   };
   if(typeof Worker!=='function'||typeof Blob!=='function'||typeof URL?.createObjectURL!=='function'){fallback();return;}
   try{
-   url=URL.createObjectURL(new Blob([SCENE_FILE_WORKER_SOURCE],{type:'text/javascript'}));worker=new Worker(url,{name:'event-horizon-scene-file'});URL.revokeObjectURL(url);url=null;
+   url=URL.createObjectURL(sceneFileWorkerBlob());worker=new Worker(url,{name:'event-horizon-scene-file'});URL.revokeObjectURL(url);url=null;
    worker.addEventListener('message',event=>{const reply=event.data;if(reply?.id!==task.id)return;if(reply.ok)task.finish(null,reply.value);else task.finish(Object.assign(new Error(reply.error?.message||'Cannot load: Invalid scene file.'),{name:reply.error?.name||'SceneFileError'}));});
    worker.addEventListener('error',()=>task.finish(new Error('The scene-file worker stopped. Your current scene is unchanged; please retry.')));
    timeout=setTimeout(()=>task.finish(new Error('Scene file processing timed out. Your current scene is unchanged.')),DEADLINE_MS);

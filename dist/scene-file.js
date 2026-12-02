@@ -1,5 +1,7 @@
 import {savedDockingMission,readDockingMission} from './docking-file.js';
 import {validExtraLaps} from './orbit-laps.js';
+import {JANUS_GATE_PASS_SECONDS,JANUS_GATE_RANGE,JANUS_GATE_STANDOFF} from './janus-gate-lane.js';
+import {TURN_SECONDS} from './flight-attitude.js';
 import {SCENE_ORIGIN} from './scene-origin.js';
 import { naturalParentReason } from './object-taxonomy.js';
 // Versioned, local scene files. Only the deliberately small YAML data subset
@@ -40,7 +42,7 @@ const VIRTUAL={primary:['blackhole','space'],secondary:['blackhole','primary'],d
 const NAVIGATION=['camera','target','cameraGuide','focusReferenceFrame','sceneFocusId','freePosition','freeTarget','freeBasis','selectedId','focusId','focusMode','savedOverview','freeReferenceId','freeReferencePosition','navigationModes','flightSequences','bridgeParking'];
 const SIMULATION=['janusRoutes','dockingCoastId','dockingMission','gapOrbitTime','routeChartY','routeVisualTime','time','nextObjectId','bridgeObjectId','bridgeTime','bridgeTravelTime','warpObjectId','warpLocalGridPhase','warpTravelWorld','warpTravelPosition','warpTravelTime','travel','driveId','orbitOverrides'];
 const CAMERA=['yaw','pitch','distance','lookYaw','lookPitch','focusDistance'];
-const STATE_ENUM={mergerOutcome:['coalescence','illustrative-cancellation'],spectrum:['visible','infrared','xray','radio','gamma','geometry'],viewMode:['orbit','look','free'],objectScaleMode:['physical'],warpScenario:['isolated','orbit','excursion'],bridgeTravelerType:['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'],binaryMotion:['orbit','merger'],bridgeMode:['single','crossed'],bridgeGridOrientation:['perpendicular','parallel'],bridgeLifecycle:['steady','open-transit-close'],bridgeWorlds:['caladan','earth-proxima','earth-proxima-star'],diskPalette:['physical','artistic','rainbow'],secondaryDiskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],secondaryJetStructure:['steady','knots','helix'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],secondaryDiskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],nebulaVolumePreset:['wisps','clouds','storm'],nebulaShape:['cloud','shell','filaments','spiral'],bridgeOtherShape:['cloud','shell','filaments','spiral']};
+const STATE_ENUM={mergerOutcome:['coalescence','illustrative-cancellation','close-approach'],spectrum:['visible','infrared','xray','radio','gamma','geometry'],viewMode:['orbit','look','free'],objectScaleMode:['physical'],warpScenario:['isolated','orbit','excursion'],bridgeTravelerType:['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'],binaryMotion:['orbit','merger'],bridgeMode:['single','crossed'],bridgeGridOrientation:['perpendicular','parallel'],bridgeLifecycle:['steady','open-transit-close'],bridgeWorlds:['caladan','earth-proxima','earth-proxima-star'],diskPalette:['physical','artistic','rainbow'],secondaryDiskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],secondaryJetStructure:['steady','knots','helix'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],secondaryDiskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],nebulaVolumePreset:['wisps','clouds','storm'],nebulaShape:['cloud','shell','filaments','spiral'],bridgeOtherShape:['cloud','shell','filaments','spiral']};
 const STATE_RANGE={sceneGridDensity:GRID_DENSITY_RANGE,warpGridDensity:GRID_DENSITY_RANGE,waveAmplitude:[0,5],waveFrequency:[.01,10],mergerDuration:[1,10000],mass:[.000001,100000],spin:[0,.998],secondarySpin:[0,.998],speed:[0,10],exposure:[.1,5],starDensity:[0,3],starBrightness:[0,5],starVariety:[0,2],bridgeOtherStarDensity:[0,3],bridgeOtherStarBrightness:[0,5],bridgeOtherStarVariety:[0,2],diskOuter:[6.1,60],diskThickness:[.15,6],diskDensity:[0,4],secondaryDiskOuter:[6.1,60],secondaryDiskThickness:[.15,6],secondaryDiskDensity:[0,4],nebulaVolumeDensity:[0,2],nebulaVolumeDepth:[.25,3],nebulaVolumeScale:[.25,4],nebulaVolumeSpeed:[0,3],nebulaColorMix:[0,1],nebulaScale:[.2,4],nebulaIntensity:[0,4],nebulaRotation:[-360,360],planetMass:[.01,10000],planetRadius:[.1,15],planetDistance:[4,1e7],starRadius:[.1,5],disruptionStrength:[.1,3],starDistance:[5,1e7],binaryRatio:[.1,4],binarySeparation:[12,1e7],primaryTilt:[0,180],primaryAzimuth:[-360,360],secondaryTilt:[0,180],secondaryAzimuth:[-360,360],jetSpread:[.15,5],jetLength:[.2,3],jetIntensity:[0,4],secondaryJetSpread:[.15,5],secondaryJetLength:[.2,3],secondaryJetIntensity:[0,4],warpFactor:[0,10],warpRadius:[1.3,8],warpThickness:[1,20],bridgeRadius:[.61,30],bridgeOtherScale:[.2,4],bridgeOtherIntensity:[0,4],bridgeOtherRotation:[-360,360]};
 const OBJECT_RANGE={anomalyStrength:[0,3],anomalyScale:[.3,3],anomalyMotion:[0,2],dysonCutaway:[0,.8],tidalDeformation:[0,1],diskThickness:[.15,6],diskDensity:[0,4],jetSpread:[.15,5],jetIntensity:[0,4],angularVelocity:[-1000000,1000000],collapsePeriod:[1,10000],collapseRadiusMin:[.01,1e15],collapseRadiusMax:[.01,1e15],radius:[0,1e7],phase:[-1e20,1e20],height:[-30,30],scale:[.001,1000],epoch:[0,1e20],x:[-MAX_WORLD_METERS,MAX_WORLD_METERS],y:[-MAX_WORLD_METERS,MAX_WORLD_METERS],z:[-MAX_WORLD_METERS,MAX_WORLD_METERS],motionEpoch:[0,1e20],logLuminosity:[0,8],surfaceId:[0,100],axialTilt:[-360,360],surfaceRotationPhase:[-1e6,1e6],rotationPeriodSeconds:[-1e12,1e12],orbitInclination:[-180,180],orbitNode:[-360,360],argumentPeriapsis:[-360,360],orbitalPeriodSeconds:[-1e20,1e20],opacity:[0,1],eccentricity:[0,.99],heightMeters:[-1e17,1e17],routeParkingHeightMeters:[0,1e17],radiusMeters:[.01,1e15],massSolar:[0,1e12],radiusProxyMeters:[0,1e15],orbitMeters:[0,1e17],spots:[0,1],corona:[0,2],rotation:[0,10],innerRadiusRatio:[.01,.9999],thicknessRatio:[.00001,.2]};
 const OBJECT_BOOL=['completedTransfer','collapseEnabled','warpEnabled','tidallyLocked','radiusEstimated','massEstimated','physicalRadiusKnown','barycentric','orbitBarycenter'];
@@ -150,23 +152,78 @@ export function serializeSceneData(snapshot,nodes){
  const text='# Event Horizon scene — exact-version files; no backward compatibility.\n# Children orbit/belong to their enclosing object. SI properties end in Meters/Seconds; radius is in the parent black hole r_g.\n# Routes use object IDs and heading degrees; guidance resumes only when started after loading.\n# Two-space YAML, finite values, no aliases or tags. Scene files never contain image assets.\n'+yamlLines(document).join('\n')+'\n';
  parseScene(text);return text;
 }
+function validateGatePair(pair,objects){
+ check(objects.get(pair.entryGateId)?.type==='gate'&&objects.get(pair.exitGateId)?.type==='gate'&&pair.entryGateId!==pair.exitGateId,'A passage needs two different gates present in the scene.');
+}
+function berthVector(value,path){
+ vector(value,path);
+ check(Math.hypot(...value)<=JANUS_GATE_RANGE+.01,path+' must be within 100 m of the gate.');
+}
+// Older built-ins named their planetary parking orbits as the route stops.
+// Recognize the complete former preset so a hand-edited planetary tour retains
+// its stops. An explicitly selected gate pair also identifies its own exit.
+function migrateGateRoute(route,pod,preset,objects,sim){
+ const gates=preset.janusRoute&&preset.janusRoute.craftKey===pod.catalogId
+  ?preset.janusRoute.destinations.map(key=>objects.find(o=>o.type==='gate'&&o.catalogId===key)):null;
+ const originalTour=gates?.length&&gates.length===route.stops.length&&route.gatePairs==null&&
+  gates.every((g,i)=>g&&g.parentId===route.stops[i]);
+ const hostGate=id=>originalTour&&gates.find(g=>g.parentId===id);
+ if(originalTour){
+  route.stops=gates.map(g=>g.id);
+  route.gatePairs=gates.map((g,i)=>({entryGateId:gates[(i+gates.length-1)%gates.length].id,exitGateId:g.id}));
+  route.laps=gates.map(()=>0);route.radii=gates.map(()=>null);
+ }else if(route.gatePairs){
+  for(const [i,pair] of route.gatePairs.entries()){
+   if(!pair)continue;
+   const exit=objects.find(o=>o.id===pair.exitGateId);
+   if(route.stops[i]===exit.parentId){
+    route.stops[i]=exit.id;
+    if(route.radii)route.radii[i]=null;
+    if(route.laps)route.laps[i]=0;
+   }
+  }
+ }
+ const crossing=route.stage==='gateApproach'||route.stage==='gateDeparture';
+ if(route.passage?.localLane||!crossing&&(route.berth||sim.driveId===pod.id&&pod.flight&&!pod.flight.orbitHold))return;
+ const location=objects.find(o=>o.id===route.locationId);
+ const gateId=crossing?(route.stage==='gateApproach'?route.passage.entryGateId:route.passage.exitGateId)
+  :route.stage==='orbit'?(location?.type==='gate'?location.id:hostGate(route.locationId)?.id):null;
+ if(!gateId)return;
+ // The previous release used a long planetary leg or a nine-radius hold.
+ // After a legacy crossing, recover on the correct side with the same crew
+ // clock. The new renderer resolves this berth against the moving gate.
+ Object.assign(route,{stage:'orbit',locationId:gateId,berth:[0,0,-JANUS_GATE_STANDOFF],elapsed:0,sourceId:null,destinationId:null,initiatedByAuto:false});
+ if(crossing)route.auto=false;
+ for(const k of ['localLeg','passage','localVelocity','localThrustG','localYawJet','localSpeed','arrivalRadius'])delete route[k];
+ Object.assign(pod,{parentId:'space',referenceId:null,placement:'local',driveBasis:[[1,0,0],[0,1,0],[0,0,1]]});
+ for(const k of ['orbitMeters','drivePosition','driveReturn','driveRestore','waypointHoldId','waypointHoldBasis','flight'])delete pod[k];
+ if(sim.driveId===pod.id)sim.driveId=null;
+}
 export function parseScene(text){
  const doc=readYaml(text);fields(doc,['format','version','scene','display','space','navigation','simulation'],'scene file');check(doc.format===FORMAT,'This is not an Event Horizon scene file.');
  if(doc.version!==SCENE_FILE_VERSION)fail(`Scene version ${String(doc.version??'missing').slice(0,60)} does not match app version ${SCENE_FILE_VERSION}.`);
  // A saved shortcut still contains its full bridge, traveler and object tree.
  if(doc.scene==='bridge-earth-proxima')doc.scene='bridge';
- // Keep existing local files usable without exposing the retired solar atlas as a scene.
- const preset=SCENE_PRESETS.find(p=>p.id===doc.scene)||(doc.scene==='kardashev-2'?{patch:{}}:null);check(!!preset,'Unknown scene preset.');fields(doc.display,['quality',...DISPLAY],'display');enumeration(doc.display.quality,['adaptive','low','medium','high','ultra'],'display.quality');
+ // Keep existing local files usable when their original preset has been retired.
+ const preset=SCENE_PRESETS.find(p=>p.id===doc.scene)||(['kardashev-2','shkadov-thruster'].includes(doc.scene)?{patch:{}}:null);check(!!preset,'Unknown scene preset.');fields(doc.display,['quality',...DISPLAY],'display');enumeration(doc.display.quality,['adaptive','low','medium','high','ultra'],'display.quality');
  const state={},objects=[],nodes=new Map(),orders=new Set();for(const key of DISPLAY){if(OPTIONAL_DISPLAY.has(key)&&!own(doc.display,key)){state[key]=key==='warpGridOnly'||key==='destinationOnlyLabels'?false:(preset.patch[key]??DEFAULTS[key]);continue;}check(own(doc.display,key),`display.${key} is required.`);stateValue(key,doc.display[key],`display.${key}`);state[key]=doc.display[key];}
  const compactMass=node=>node?.id==='primary'?state.mass*1e6:node?.id==='secondary'?state.mass*1e6*state.binaryRatio:Number(node?.properties?.massSolar)||10;
  const smallCompact=(child,parent)=>compactSatellite(child?.type,compactMass(child),parent?.type,compactMass(parent));
  function visit(node,parent=null,depth=0){check(depth<=MAX_DEPTH&&nodes.size<MAX_OBJECTS+10,'The object tree is too large or too deep.');fields(node,['id','type','name','order','properties','children'],'object');id(node.id,'object.id');check(!nodes.has(node.id),`Duplicate object id ${node.id}.`);check(Array.isArray(node.children),`${node.id}.children must be a list.`);nodes.set(node.id,{...node,parentId:parent?.id||null});
   if(!parent){check(node.id==='space'&&node.type==='space','Space must be the root object.');fields(node.properties,Object.keys(DEFAULTS).filter(k=>!DISPLAY.includes(k)),'space.properties');for(const [key,value]of Object.entries(node.properties)){stateValue(key,value,`space.${key}`);state[key]=value;}}
   else if(own(VIRTUAL,node.id)){const [type,requiredParent]=VIRTUAL[node.id];check((node.type===type||['primary','secondary'].includes(node.id)&&node.type==='whitehole')&&(!requiredParent||parent.id===requiredParent),`Invalid component ${node.id}.`);fields(node.properties,COMPONENTS[node.id],`${node.id}.properties`);for(const key of COMPONENTS[node.id]){check(own(node.properties,key)&&!own(state,key),`Missing or duplicate setting ${key}.`);stateValue(key,node.properties[key],`${node.id}.${key}`);state[key]=node.properties[key];}}
-  else{check(own(OBJECT_KIND,node.type),`Unsupported object type ${node.type}.`);if(node.properties?.hullModel)check(acceptsHull(node.type,node.properties.hullModel),'Hull does not match the spacecraft drive.');objectProperties(node.properties,`${node.id}.properties`,doc.simulation?.dockingMission?.craftId===node.id);if(node.type==='shuttle'&&node.properties.flight){const old=node.properties.flight;check((old.thrust||0)<=10,'Invalid legacy Shuttle command.');if(own(old,'thrust'))old.thrust=Math.min(SHUTTLE_THRUST_MAX_G,old.thrust);if(own(old,'brakeInitialSpeed'))old.brakeInitialSpeed=Math.min(SHUTTLE_THRUST_MAX_G,old.brakeInitialSpeed);check(node.properties.flight.mode!=='warp','A Shuttle cannot use warp drive.');const flight=node.properties.flight;check(flight.speed<FLIGHT_LIGHT_SPEED&&(!flight.velocity||Math.hypot(...flight.velocity)<FLIGHT_LIGHT_SPEED),'Shuttle flight velocity must remain below the speed of light.');}if(node.properties.podPropulsion)check(node.properties.hullModel==='janusPod','Only Janus can select propulsion.');if(node.properties.hullModel==='janusPod'&&node.properties.flight&&(node.properties.flight.mode==='impulse'||!node.properties.flight.mode&&node.properties.podPropulsion!=='warp')){const f=node.properties.flight;check(f.speed<FLIGHT_LIGHT_SPEED&&(!f.velocity||Math.hypot(...f.velocity)<FLIGHT_LIGHT_SPEED)&&(f.thrust||0)<=3,'Invalid Janus impulse state.');
-   // Retain velocity and accumulated clocks when importing older 3g helms.
-   if(own(f,'thrust'))f.thrust=Math.min(JANUS_THRUST_MAX_G,f.thrust);
-   if(own(f,'brakeInitialSpeed'))f.brakeInitialSpeed=Math.min(JANUS_THRUST_MAX_G,f.brakeInitialSpeed);
+  else{check(own(OBJECT_KIND,node.type),`Unsupported object type ${node.type}.`);if(node.properties?.hullModel)check(acceptsHull(node.type,node.properties.hullModel),'Hull does not match the spacecraft drive.');objectProperties(node.properties,`${node.id}.properties`,doc.simulation?.dockingMission?.craftId===node.id);if(node.type==='shuttle'&&node.properties.flight){const old=node.properties.flight;check((old.thrust||0)<=10,'Invalid legacy Shuttle command.');if(own(old,'thrust'))old.thrust=Math.min(SHUTTLE_THRUST_MAX_G,old.thrust);if(own(old,'brakeInitialSpeed'))old.brakeInitialSpeed=Math.min(SHUTTLE_THRUST_MAX_G,old.brakeInitialSpeed);check(node.properties.flight.mode!=='warp','A Shuttle cannot use warp drive.');const flight=node.properties.flight;check(flight.speed<FLIGHT_LIGHT_SPEED&&(!flight.velocity||Math.hypot(...flight.velocity)<FLIGHT_LIGHT_SPEED),'Shuttle flight velocity must remain below the speed of light.');}if(node.properties.podPropulsion)check(node.properties.hullModel==='janusPod','Only Janus can select propulsion.');if(node.properties.hullModel==='janusPod'){
+   const pod=node.properties,f=pod.flight;
+   const oldWarp=f&&(f.mode==='warp'||!f.mode&&pod.podPropulsion==='warp');
+   pod.podPropulsion='impulse';pod.warpEnabled=false;
+   if(f){
+    // A warp factor described the field, not the pod's inertial velocity.
+    if(oldWarp){f.velocity=[...(f.impulseVelocity||[0,0,0])];f.speed=Math.hypot(...f.velocity);f.thrust=0;f.brakeSpeed=false;f.escapeBlend=0;f.starBeta=0;}
+    check(f.speed<FLIGHT_LIGHT_SPEED&&(!f.velocity||Math.hypot(...f.velocity)<FLIGHT_LIGHT_SPEED)&&(f.thrust||0)<=3,'Invalid Janus impulse state.');
+    f.mode='impulse';f.warpSetting=0;delete f.impulseVelocity;delete f.coastDirection;
+    if(own(f,'thrust'))f.thrust=Math.min(JANUS_THRUST_MAX_G,f.thrust);
+    if(own(f,'brakeInitialSpeed'))f.brakeInitialSpeed=Math.min(JANUS_THRUST_MAX_G,f.brakeInitialSpeed);
+   }
   }if(node.type==='enterprise'&&node.properties.hullModel!=='janusPod'&&node.properties.flight)check(node.properties.flight.mode!=='impulse','Manual warp flight uses warp only.');if(node.name!==undefined)string(node.name,`${node.id}.name`,64);if(node.order!==undefined){number(node.order,`${node.id}.order`,0,MAX_OBJECTS-1);check(Number.isInteger(node.order)&&!orders.has(node.order),'Object order must be a unique integer.');orders.add(node.order);}check(objects.length<MAX_OBJECTS,'This scene has more than 1,024 bodies.');objects.push({...node.properties,type:node.type,id:node.id,parentId:parent.id,...(node.name!==undefined?{name:importedObjectName(node.type,node.name,node.properties.hullModel)}:{}),_fileOrder:node.order??MAX_OBJECTS+objects.length});}
   if(parent){if(node.type==='waypoint'){check(parent.type==='space'&&node.properties.placement==='local'&&!node.properties.referenceId&&node.properties.massSolar===0&&!node.properties.drivePosition&&!node.properties.driveReturn&&!node.properties.flight&&!node.properties.warpEnabled&&(!node.properties.motion||node.properties.motion==='orbit'),'A stationary waypoint must be a fixed, massless coordinate in Space.');check(!node.children.length,'A stationary waypoint cannot have children.');}check(!naturalParentReason(node.type,parent.type),naturalParentReason(node.type,parent.type));check(!['disk','jets','ring','belt','dyson','anomaly'].includes(parent.type),'Discs, jets, rings, belts and Dyson shells cannot have children.');if(node.type==='anomaly'){check(parent.type==='space','A gravity anomaly must belong directly to Space.');check(node.properties.placement==='local','A gravity anomaly has local placement, not an orbit.');}if(node.type==='dyson'){check(['star','blackhole','whitehole'].includes(parent.type),'A Dyson sphere needs a central star or compact body.');check(!parent._dyson,'A central body can have one Dyson sphere.');parent._dyson=true;}else if(['disk','jets'].includes(node.type)){check(['blackhole','whitehole','star'].includes(parent.type),'Discs and jets must belong to stars or black holes.');const componentKey='_component_'+node.type;check(!parent[componentKey],'An object can own only one disc and one pair of jets.');parent[componentKey]=true;}else if(['ring','belt'].includes(node.type))check(['star','planet','planetoid','asteroid'].includes(parent.type),'Rings and belts must belong to stars or planets.');else check(OBJECT_CLASS[node.type]<=OBJECT_CLASS[parent.type],`${node.type} cannot orbit ${parent.type}.`);if(OBJECT_CLASS[node.type]===OBJECT_CLASS[parent.type]&&!smallCompact(node,parent)){check(!parent._sameClass,'Comparable compact masses and equal-class objects are limited to a pair.');parent._sameClass=true;const grand=nodes.get(parent.parentId);check(!grand||OBJECT_CLASS[grand.type]!==OBJECT_CLASS[parent.type]||smallCompact(parent,grand),'Comparable compact masses and equal-class chains are limited to a pair.');}}
   const ownNode=nodes.get(node.id);for(const child of node.children)visit(child,ownNode,depth+1);
@@ -176,6 +233,9 @@ export function parseScene(text){
  for(const [key,white]of [['primary',state.whiteHole],['secondary',state.secondaryWhiteHole]])if(nodes.has(key))check(nodes.get(key).type===(white?'whitehole':'blackhole'),`The type of ${key} does not match its white-hole setting.`);
  for(const [key,on]of Object.entries(enabled))check(nodes.has(key)===!!on,`${key} does not match the enabled scene components.`);
  for(const key of ['planet','tidalStar'])if(nodes.has(key))check(nodes.get(key).parentId===(state.blackHole?'primary':'space'),`Invalid parent for ${key}.`);
+ if(doc.simulation?.warpObjectId&&objects.some(o=>o.id===doc.simulation.warpObjectId&&o.hullModel==='janusPod')){
+  doc.simulation.warpObjectId=null;state.warp=false;state.warpFactor=0;
+ }
  check(!state.bridge||!state.blackHole&&!state.binary&&!state.whiteHole&&(!state.warp||doc.simulation?.driveId===doc.simulation?.bridgeObjectId&&objects.some(o=>o.id===doc.simulation.driveId&&o.type==='enterprise'&&o.flight?.mode==='warp')),'A bridge warp field requires a manually driven warp ship.');check(!state.binary||state.blackHole,'A binary needs a primary black hole.');check(!state.whiteHole||state.blackHole,'A white hole needs a primary body.');check(state.grid===state.warpGrid,'The grid settings must agree.');check(!state.warpGridOnly||!state.grid,'Choose all grids or the warp grid only.');check(state.spectrum!=='geometry'||state.grid,'Geometry view requires the grid.');
  objects.sort((a,b)=>a._fileOrder-b._fileOrder);for(const object of objects){delete object._fileOrder;if(object.referenceId!==null&&object.referenceId!==undefined){check(objects.some(o=>o.id===object.referenceId),`Unknown reference ${object.referenceId}.`);check(object.referenceId===object.parentId,'A local reference must match the enclosing parent.');}if(object.placement==='orbit'&&!['ring','belt'].includes(object.type))check(object.parentId!=='space','An orbit needs an enclosing physical parent.');}
  fields(doc.navigation,NAVIGATION,'navigation');fields(doc.simulation,SIMULATION,'simulation');
@@ -198,29 +258,67 @@ export function parseScene(text){
  check(plain(sim.janusRoutes)&&Object.keys(sim.janusRoutes).length<=64,'Invalid Janus itineraries.');
  for(const [craftId,p] of Object.entries(sim.janusRoutes)){
   check(objectById.get(craftId)?.hullModel==='janusPod'&&p.craftId===craftId,'An exchange must belong to a Janus pod.');
-  fields(p,['craftId','stops','laps','radii','arrivalRadius','localLeg','localSpeed','localVelocity','localYawJet','cursor','auto','loop','stage','elapsed','exchanges','sourceId','destinationId','locationId','locationName','coordinate','coordinateName','oldOffset','lastChart','addressLy','targetAddressLy','targetChart','home','sourceSky','initiatedByAuto'],'exchange');
-  check(Array.isArray(p.stops)&&p.stops.length<=64&&p.stops.every(id=>['star','planet','moon','planetoid','asteroid','waypoint'].includes(objectById.get(id)?.type)),'Invalid exchange destinations.');
+  fields(p,['craftId','stops','gatePairs','passage','berth','laps','radii','arrivalRadius','localLeg','localSpeed','localVelocity','localYawJet','localThrustG','cursor','auto','loop','stage','elapsed','exchanges','sourceId','destinationId','locationId','locationName','coordinate','coordinateName','oldOffset','lastChart','addressLy','targetAddressLy','targetChart','home','sourceSky','initiatedByAuto'],'exchange');
+  check(Array.isArray(p.stops)&&p.stops.length<=64&&p.stops.every(id=>['star','planet','moon','planetoid','asteroid','waypoint','gate'].includes(objectById.get(id)?.type)),'Invalid exchange destinations.');
+  const gateStage=['gateAlign','gateApproach','gateDeparture'].includes(p.stage);
+  if(p.berth!=null){
+   // The manual helm and a released helm integrate their displacement in the
+   // moving station frame. Only a planned passage or an authored parking
+   // position has the 100 m limit.
+   const coast=p.stage==='orbit'&&p.localVelocity!=null&&!!objectById.get(craftId)?.flight;
+   if(coast)vector(p.berth,'gate-relative position');else berthVector(p.berth,'gate berth');
+   check(gateStage||p.stage==='orbit'&&objectById.get(p.locationId)?.type==='gate'&&(coast||Math.hypot(...p.berth)>0),'A stationary berth must belong to a gate.');
+  }
+  if(!gateStage)check(p.passage==null,'A gate passage needs an active gate stage.');
+  if(p.gatePairs!=null){
+   check(Array.isArray(p.gatePairs)&&p.gatePairs.length===p.stops.length,'Gate pairs must match the itinerary.');
+   for(const pair of p.gatePairs)if(pair!==null){
+    fields(pair,['entryGateId','exitGateId'],'gate pair');
+    validateGatePair(pair,objectById);
+   }
+  }
+  if(gateStage){
+   check(plain(p.passage),'Active passage needs an entry and exit gate.');
+   fields(p.passage,['entryGateId','exitGateId','start','basis','phase','localLane'],'gate passage');
+   validateGatePair(p.passage,objectById);
+   if(own(p.passage,'localLane'))check(p.passage.localLane===true,'Invalid local gate lane.');
+   if(p.stage==='gateAlign')check(p.passage.localLane,'Gate alignment needs a local gate lane.');
+   if(p.passage.localLane){
+    berthVector(p.passage.start,'gate approach start');
+    check(!!p.berth&&Math.hypot(...p.passage.start)>0,'A local passage needs a berth and a nonzero approach.');
+   }
+   else vector(p.passage.start,'legacy gate approach start');
+   basis(p.passage.basis,'gate approach orientation');
+   number(p.passage.phase,'gate arrival phase',-1e20,1e20);
+  }
   if(p.radii!=null)check(Array.isArray(p.radii)&&p.radii.length===p.stops.length&&p.radii.every(x=>x===null||Number.isFinite(x)&&x>0&&x<=1e17),'Invalid Janus parking radius.');
   if(p.arrivalRadius!=null)number(p.arrivalRadius,'arrival radius',0,1e17);
   if(p.localLeg!=null){
-   fields(p.localLeg,['start','basis','initialVelocity','radius','oldRadius','seconds'],'local warp maneuver');
+   fields(p.localLeg,['start','basis','initialVelocity','radius','oldRadius','seconds'],'local thruster maneuver');
    vector(p.localLeg.start,'local departure');vector(p.localLeg.initialVelocity,'local velocity');basis(p.localLeg.basis,'local basis');number(p.localLeg.seconds,'local maneuver duration',1,60);number(p.localLeg.radius,'local radius',0,1e17);number(p.localLeg.oldRadius,'local departure radius',0,1e17);
   }
-  if(p.localSpeed!=null)number(p.localSpeed,'local field speed',0,1e20);
-  if(p.localVelocity!=null)vector(p.localVelocity,'local warp velocity');
+  if(p.localSpeed!=null)number(p.localSpeed,'local speed',0,1e20);
+  if(p.localVelocity!=null)vector(p.localVelocity,'local velocity');
+  if(p.localThrustG!=null)number(p.localThrustG,'local thrust in g',0,0.3);
   if(p.localYawJet!=null)number(p.localYawJet,'local trim',-1,1);
   if(p.laps!=null)check(Array.isArray(p.laps)&&p.laps.length===p.stops.length&&p.laps.every(n=>Number.isInteger(n)&&n>=0&&n<=99),'Invalid Janus orbit count.');
-  for(const id of [p.sourceId,p.destinationId,p.locationId])if(id!==null)check(['star','planet','moon','planetoid','asteroid','waypoint'].includes(objectById.get(id)?.type),'Missing exchange destination.');
+  for(const id of [p.sourceId,p.destinationId,p.locationId])if(id!==null)check(['star','planet','moon','planetoid','asteroid','waypoint','gate'].includes(objectById.get(id)?.type),'Missing exchange destination.');
   check(typeof p.auto==='boolean'&&typeof p.loop==='boolean'&&Number.isSafeInteger(p.cursor)&&p.cursor>=0&&p.cursor<Math.max(1,p.stops.length)&&Number.isSafeInteger(p.exchanges)&&p.exchanges>=0,'Invalid exchange itinerary.');
-  enumeration(p.stage,['orbit','local','charge','settle'],'exchange stage');number(p.elapsed,'exchange time',0,p.stage==='orbit'?1e9:p.stage==='local'?p.localLeg?.seconds:p.stage==='charge'?3.2:2.2);
+  enumeration(p.stage,['orbit','local','charge','settle','gateAlign','gateApproach','gateDeparture'],'exchange stage');
+  const gateLimit=p.stage==='gateAlign'?TURN_SECONDS:p.passage?.localLane?JANUS_GATE_PASS_SECONDS:p.stage==='gateApproach'?16:15;
+  number(p.elapsed,'exchange time',0,gateStage?gateLimit:p.stage==='orbit'?1e9:p.stage==='local'?p.localLeg?.seconds:p.stage==='charge'?3.2:2.2);
   if(p.stage==='local')check(p.localLeg&&p.destinationId,'A local maneuver needs its departure state and destination.');
   if(p.stage!=='orbit')check(p.destinationId||p.coordinate,'An exchange needs a destination.');
+  if(p.stage==='charge'||p.stage==='settle'){
+   Object.assign(p,{stage:'orbit',auto:false,elapsed:0,initiatedByAuto:false,sourceId:null,destinationId:null,coordinate:null,targetChart:null,oldOffset:null});
+  }
   if(p.initiatedByAuto!=null)check(typeof p.initiatedByAuto==='boolean','Invalid exchange authority.');
   if(p.sourceSky!=null)string(p.sourceSky,'departure sky',120);
   for(const k of ['locationName','coordinateName'])if(p[k]!=null)string(p[k],k,60);
   for(const k of ['coordinate','oldOffset','addressLy','targetAddressLy'])if(p[k]!=null){vector(p[k],k);if(k==='addressLy'||k==='targetAddressLy')p[k].forEach(x=>number(x,k,-5e10,5e10));else if(k==='coordinate'&&(!p.home||!p[k].every((x,i)=>x===p.home.position?.[i])))p[k].forEach(x=>number(x,k,-1e12,1e12));}
   for(const k of ['lastChart','targetChart'])if(p[k]!=null)enumeration(p[k],['sol','m31','deep'],k);
   if(p.home!=null){fields(p.home,['position','chart','addressLy'],'departure bookmark');vector(p.home.position,'departure position');enumeration(p.home.chart,['sol','m31','deep'],'departure chart');if(p.home.addressLy!=null)vector(p.home.addressLy,'departure address');}
+  migrateGateRoute(p,objectById.get(craftId),preset,objects,sim);
  }
  sim.dockingMission=readDockingMission(sim.dockingMission,objectById,sim.driveId,{check,fields,number,vector,basis,enumeration,string});
  // Older ferries owned a second queue inside the docking pilot. Migrate

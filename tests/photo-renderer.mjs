@@ -4,17 +4,18 @@ import { PHOTO_PRESETS,PHOTO_TILE_SIZE,photoBatchSize,photoDimensions,photoSampl
 
 assert.deepEqual(PHOTO_PRESETS.map(p=>p.id),['quick','high','maximum']);
 assert.deepEqual(PHOTO_PRESETS.map(p=>p.samples),[1,8,32]);
-assert.deepEqual(PHOTO_PRESETS.map(p=>p.budgetMs),[0,60000,360000]);
+assert.deepEqual(PHOTO_PRESETS.map(p=>p.budgetMs),[0,Infinity,Infinity]);
 assert.deepEqual(photoDimensions(1600,900,1920),{width:1920,height:1080});
 assert.deepEqual(photoDimensions(900,1600,3840),{width:2160,height:3840});
 assert.deepEqual(photoDimensions(16,9,5120),{width:5120,height:2880});
 assert.deepEqual(photoDimensions(9,16,5120),{width:2880,height:5120});
 assert(photoDimensions(1,1,5120).width**2<=5120*2880,'Square outputs must respect the same memory budget');
 assert.throws(()=>photoDimensions(0,1));
-for(const samples of [4,8,16]){
+for(const samples of [4,8,16,32]){
  const offsets=Array.from({length:samples},(_,i)=>photoSampleOffset(i,samples));
  assert.equal(new Set(offsets.map(v=>v.join(','))).size,samples,'Every additional sample must trace a new subpixel ray');
  assert(offsets.every(v=>v.every(x=>x>-.5&&x<.5)));
+ for(const axis of [0,1])assert.equal(new Set(offsets.map(v=>Math.floor((v[axis]+.5)*samples))).size,samples,'Horizontal and vertical edges both receive every subpixel stratum');
  assert(Math.abs(offsets.reduce((s,v)=>s+v[0],0))<1e-10&&Math.abs(offsets.reduce((s,v)=>s+v[1],0))<1e-10,'Sample footprints are centered');
 }
 for(const [width,height] of [[1920,1080],[3840,2160],[173,107],[1080,1920]]){
@@ -74,13 +75,13 @@ function fixture({webgl2=true,compileFail=false,readFail=false,fencePending=fals
 
 async function withClock(fn){const saved=globalThis.performance;let clock=0;Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>clock}});try{return await fn(ms=>clock+=ms);}finally{Object.defineProperty(globalThis,'performance',{configurable:true,value:saved});}}
 for(const webgl2 of [true,false])await withClock(async advance=>{
- const f=fixture({webgl2,onDraw:()=>advance(12)}),progress=[],result=await createPhotoRender(f.renderer,{budgetMs:999999,onProgress:p=>progress.push(p)});
- assert.equal(result.width,3840);assert.equal(result.height,2);assert(result.samples>4,'Remaining time improves beyond the old fixed four-sample ceiling');assert.equal(result.blob.type,'image/png');
+ const f=fixture({webgl2,onDraw:()=>advance(250)}),progress=[],result=await createPhotoRender(f.renderer,{onProgress:p=>progress.push(p)});
+ assert.equal(result.width,3840);assert.equal(result.height,2);assert.equal(result.samples,8,'All pixels receive the full studio sampling target');assert.equal(result.blob.type,'image/png');
  assert(f.calls.readPixels<=f.calls.draws&&f.calls.readPixels>=f.calls.draws-4);assert(webgl2?f.calls.readbacks<=f.calls.readPixels&&f.calls.readbacks>=f.calls.readPixels-4:f.calls.readbacks===0);
  assert.deepEqual(f.calls.resolution,[3840,2],'Every tile sees the full export dimensions');
- assert(result.elapsedMs>=59900&&result.elapsedMs<=60000,'Useful rendering spends the work budget without an idle timer');
- assert.equal(result.complete,true);assert(result.completedPasses>2);assert.equal(result.fallback,false);
- assert.equal(result.workBudgetMs,60000,'Callers cannot increase the Higher resolution budget');
+ assert.equal(result.elapsedMs,120000,'A slow GPU completes the requested image past the former time cap');
+ assert.equal(result.complete,true);assert.equal(result.completedPasses,1);assert.equal(result.fallback,false);
+ assert.equal(result.workBudgetMs,Infinity);assert.equal(result.budgetLimited,false);
  assert(progress.every((p,i)=>!i||p.progress>=progress[i-1].progress),'Progress never reverses between complete passes');
  assert.equal(progress.at(-1).progress,1);assert.equal(progress.at(-1).phase,'Picture ready');
  assert.equal(f.calls.finish,0);assert.equal(f.calls.begin,1);assert.equal(f.calls.end,1);assert.equal(f.calls.deletePrograms,1);assert.equal(f.calls.deleteTextures,1);assert.equal(f.calls.deleteFramebuffers,1);
@@ -89,7 +90,7 @@ for(const webgl2 of [true,false])await withClock(async advance=>{
 await withClock(async advance=>{
  const f=fixture({onDraw:()=>advance(40)}),result=await createPhotoRender(f.renderer,{presetId:'maximum'});
  assert.equal(result.width,5120);assert.equal(result.height,2);assert(result.samples>16,'Maximum continues with new rays beyond16samples');assert(result.samplesMax>=result.samples);
- assert(result.elapsedMs>=359900&&result.elapsedMs<=360000);assert(f.calls.draws>1000);
+ assert.equal(result.samples,32);assert.equal(f.calls.draws,80*32);assert.equal(result.elapsedMs,f.calls.draws*40);
 });
 {
  const offsets=Array.from({length:4097},(_,i)=>photoProgressiveSampleOffset(i));
@@ -103,7 +104,7 @@ await withClock(async advance=>{
 await withClock(async advance=>{
  const f=fixture({onDraw:()=>advance(12)}),baseline={blob:new Blob(['retina baseline']),width:3840,height:2};
  const result=await createPhotoRender(f.renderer,{presetId:'high',baseline});
- assert(result.elapsedMs>=9900);assert(!result.fallback,'A large live screenshot must not suppress procedural photo refinement');assert.equal(result.width,3840);assert(result.samples>4);
+ assert.equal(result.elapsedMs,60*8*12);assert(!result.fallback,'A large live screenshot must not suppress procedural photo refinement');assert.equal(result.width,3840);assert(result.samples>4);
 });
 {
  const controller=new AbortController(),f=fixture({onDraw:()=>controller.abort()});
@@ -114,6 +115,13 @@ await withClock(async advance=>{
  const controller=new AbortController(),f=fixture({fencePending:true,onDraw:calls=>{if(calls.draws===1)setTimeout(()=>controller.abort(),0);}});
  await assert.rejects(createPhotoRender(f.renderer,{signal:controller.signal}),{name:'AbortError'});
  assert.equal(f.calls.draws,1,'Never queue past the small in-flight batch');assert(f.renderer.gpuFence?.sync,'The pending fence returns to live rendering before it can submit more work');assert.equal(f.calls.deleteSyncs,0);assert.equal(f.calls.end,1);
+}
+{
+ const f=fixture(),begin=f.renderer.beginPhotoCapture.bind(f.renderer);
+ f.renderer.beginPhotoCapture=()=>({...begin(),features:{planetary:true}});
+ f.renderer.planetTextures={ensure:()=>Promise.reject(new Error('Surface map offline')),bind(){}};
+ const result=await createPhotoRender(f.renderer);
+ assert.equal(result.fallback,false);assert.equal(result.samples,8);assert.match(result.warning,/surface map/);
 }
 for(const failure of ['compileFail','readFail']){
  const f=fixture({[failure]:true});await assert.rejects(createPhotoRender(f.renderer));assert.equal(f.calls.end,1);assert.equal(f.calls.deletePrograms,1);
@@ -158,4 +166,4 @@ for(const failure of ['compileFail','readFail']){
 }
 assert.deepEqual(PHOTO_PRESETS.map(photoBatchSize),[1,4,2]);
 assert.deepEqual(PHOTO_PRESETS.map(p=>p.steps),[0,1536,3072]);
-console.log('PASS: bounded tiled high-resolution pictures, genuine extensible centered samples and full active time budgets, linear-light accumulation, correct row orientation and complete tile coverage, nonblocking WebGL2 readback, WebGL1 compatibility, cancellation/error cleanup, and unchanged live quality/time.');
+console.log('PASS: bounded tiled high-resolution pictures, centered stratified samples, quality targets and optional explicit time budgets, linear-light accumulation, correct row orientation and complete tile coverage, nonblocking WebGL2 readback, WebGL1 compatibility, cancellation/error cleanup, and unchanged live quality/time.');

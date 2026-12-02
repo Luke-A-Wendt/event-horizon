@@ -102,7 +102,8 @@ export function captureAnnotationFrame(renderer){
  const gateApproach=gateStage&&gateStage.far!==(craftTrip.targetId==='bridge-far-world');
  const nextGate=gateApproach?(gateStage.far?'bridge-proxima-gate':'bridge-earth-gate'):null;
  const dockTarget=renderer.dockingMission?.craftId===travelCraftId?renderer.dockingMission.stationId:null;
- const janusTarget=bridgePod?.active?bridgePod.destinationId:bridgePod?.auto?(s.destinationOnlyLabels?bridgePod.currentId:bridgePod.destinationId):null;
+ const localGate=bridgePod&&(bridgePod.stage==='gateApproach'||bridgePod.stage==='gateAlign')?bridgePod.entryGateId:bridgePod?.stage==='gateDeparture'?bridgePod.exitGateId:null;
+ const janusTarget=bridgePod?.active?(localGate||bridgePod.destinationId):bridgePod?.auto?(s.destinationOnlyLabels?bridgePod.currentId:bridgePod.destinationId):null;
  const destinationId=bridgePod?janusTarget:s.annotations&&travelCraftId?(nextGate||dockTarget||craftTrip?.targetId||queue?.orbitWait?.targetId||queue?.nodes?.[queue.index]?.targetId)||null:null;
  let virtual=s.annotations?(renderer.getNavigationWaypoints?.(travelCraft?.id)||[]):[];
  if(s.annotations&&s.bridge&&s.bridgeSurfaces&&renderer.sceneId===PROXIMA_GATE_SCENE_ID)virtual=proximaRouteLabels(renderer,optics,virtual);
@@ -110,7 +111,7 @@ export function captureAnnotationFrame(renderer){
  virtual.push(...guildWorlds);
  if(s.annotations&&originLabelVisible(renderer))virtual.push(SCENE_ORIGIN);
  const source=[...(renderer.objectFrames||[]),...virtual.filter(o=>Array.isArray(o.position)&&!(renderer.objectFrames||[]).some(b=>b.id===o.id)).map(o=>({...o,virtual:true,labelEligible:true,index:-1,radius:o.radius||0}))],weak=hasWeakOpticalField(optics),straight=weak||!optics.lensing||optics.cpu||optics.interior,defer=!s.annotations&&!s.velocityArrows&&!straight;
- if(weak){const packed=new Map(optics.bodies.map(b=>[b.id,b]));optics.occluders=source.filter(b=>b.type!=='waypoint'&&!b.virtual&&!b.surfaceCulled&&!['ring','belt','disk','jets','anomaly'].includes(b.type)).map(b=>({...packed.get(b.id),id:b.id,index:b.index,center:b.position.map((v,i)=>v-optics.origin[i]),radius:b.radius}));}
+ if(weak){const packed=new Map(optics.bodies.map(b=>[b.id,b]));optics.occluders=source.filter(b=>b.type!=='waypoint'&&b.type!=='gate'&&!b.virtual&&!b.surfaceCulled&&!['ring','belt','disk','jets','anomaly'].includes(b.type)).map(b=>({...packed.get(b.id),id:b.id,index:b.index,center:b.position.map((v,i)=>v-optics.origin[i]),radius:b.radius}));}
  const candidates=[],openSurfaces=[];
  for(const body of source){
   // A ring or mirror's bounding disc contains empty sky. Keep the real shape

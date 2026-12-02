@@ -1,0 +1,261 @@
+# Event Horizon scene — exact-version files; no backward compatibility.
+# Children orbit/belong to their enclosing object. SI properties end in Meters/Seconds; radius is in the parent black hole r_g.
+# Routes use object IDs and heading degrees; guidance resumes only when started after loading.
+# Two-space YAML, finite values, no aliases or tags. Scene files never contain image assets.
+format: "event-horizon-scene"
+version: "1.65.0"
+scene: "shkadov-thruster"
+display:
+  quality: "adaptive"
+  paused: true
+  speed: 1
+  exposure: 1.13
+  grid: false
+  lensing: true
+  horizonGuide: false
+  annotations: false
+  destinationOnlyLabels: false
+  metrics: false
+  autoRotate: false
+  spectrum: "visible"
+  viewMode: "orbit"
+  objectScaleMode: "physical"
+  warpGrid: false
+  warpGridOnly: false
+  velocityArrows: false
+  sceneGridDensity: 1
+  warpGridDensity: 1.5
+space:
+  id: "space"
+  type: "space"
+  properties:
+    mass: 4.3
+    spin: 0.65
+    plannedPath: false
+    interiorView: false
+    primaryName: ""
+    secondaryName: ""
+    blackHole: false
+    whiteHole: false
+    bridgeSurfaces: false
+    bridge: false
+    bridgeRadius: 8
+    bridgeTravel: true
+    bridgeTravelerType: "enterprise"
+    bridgeMode: "single"
+    bridgeGridOrientation: "perpendicular"
+    bridgeLifecycle: "steady"
+    bridgeWorlds: "caladan"
+    bridgeOtherNebula: true
+    bridgeOtherColor: "#875ba3"
+    bridgeOtherShape: "filaments"
+    bridgeOtherScale: 1.6
+    bridgeOtherIntensity: 1.6
+    bridgeOtherRotation: 35
+    warp: false
+    warpScenario: "isolated"
+    warpFactor: 4
+    warpRadius: 3.52
+    warpThickness: 6
+    warpField: true
+    stars: true
+    starDensity: 0.82
+    starBrightness: 1
+    starVariety: 1
+    bridgeOtherStars: true
+    bridgeOtherStarDensity: 1
+    bridgeOtherStarBrightness: 1
+    bridgeOtherStarVariety: 1
+    disk: false
+    diskStyle: "thermal"
+    diskPalette: "physical"
+    diskColor: "#ffd69a"
+    diskOuter: 13
+    diskThickness: 1
+    diskDensity: 1
+    nebula: false
+    nebulaShape: "cloud"
+    nebulaColor: "#657ed4"
+    nebulaScale: 1
+    nebulaIntensity: 1
+    nebulaRotation: 0
+    nebulaVolume: false
+    nebulaVolumePreset: "wisps"
+    nebulaVolumeDensity: 0.7
+    nebulaVolumeDepth: 1
+    nebulaVolumeScale: 1
+    nebulaVolumeSpeed: 1
+    nebulaMulticolor: false
+    nebulaSecondaryColor: "#f59eb4"
+    nebulaColorMix: 0.45
+    planet: false
+    planetMass: 1
+    planetRadius: 1
+    planetDistance: 10
+    planetColor: "#438dcc"
+    tidalStar: false
+    starRadius: 1
+    starColor: "#ffba64"
+    disruptionStrength: 1
+    starDistance: 10
+    binary: false
+    secondaryWhiteHole: false
+    binaryMotion: "orbit"
+    mergerOutcome: "coalescence"
+    mergerDuration: 45
+    gravitationalWaves: false
+    waveAmplitude: 0.3
+    waveFrequency: 1
+    binaryRatio: 1
+    binarySeparation: 18
+    secondarySpin: 0.65
+    primaryTilt: 0
+    primaryAzimuth: 0
+    secondaryTilt: 35
+    secondaryAzimuth: 60
+    jets: false
+    jetStructure: "steady"
+    jetColor: "#79bfff"
+    jetSpread: 1
+    jetLength: 1
+    jetIntensity: 1
+    secondaryDisk: false
+    secondaryJets: false
+    secondaryDiskStyle: "thermal"
+    secondaryDiskPalette: "physical"
+    secondaryJetStructure: "steady"
+    secondaryDiskColor: "#ffd69a"
+    secondaryDiskOuter: 13
+    secondaryDiskThickness: 1
+    secondaryDiskDensity: 1
+    secondaryJetColor: "#79bfff"
+    secondaryJetSpread: 1
+    secondaryJetLength: 1
+    secondaryJetIntensity: 1
+  children:
+    - id: "body-1"
+      type: "star"
+      properties:
+        radius: 12
+        phase: 0
+        height: 0.1
+        scale: 1
+        epoch: 0
+        placement: "local"
+        referenceId: null
+        x: 0
+        y: 0
+        z: 0
+        warpEnabled: false
+        motion: "orbit"
+        motionEpoch: 0
+        logLuminosity: 0
+        color: "#ffcf91"
+        angularVelocity: 0.0000029
+        radiusMeters: 696340000
+        massSolar: 1
+        spots: 0.25
+        corona: 0.26
+        starStyle: "main"
+      name: "Helios"
+      order: 0
+      children:
+        - id: "body-2"
+          type: "dyson"
+          properties:
+            radius: 0
+            phase: 0
+            height: 0
+            scale: 1
+            epoch: 0
+            placement: "orbit"
+            referenceId: null
+            x: 375735526750
+            y: 0
+            z: 0
+            warpEnabled: false
+            motion: "orbit"
+            motionEpoch: 0
+            logLuminosity: 0
+            color: "#d4be98"
+            catalogId: "shkadov-mirror"
+            dataNote: "The mirror hovers on one side of Helios. Its mass per unit area sets the balance of gravity and light pressure. Station-keeping maintains the alignment."
+            bodyClass: "Stellar engine"
+            dysonCutaway: 0
+            opacity: 1
+            radiusMeters: 4456576000
+            massSolar: 0
+            rotation: 0
+            orbitMeters: 1
+          name: "Shkadov mirror"
+          order: 1
+          children: []
+navigation:
+  camera:
+    yaw: 0.1
+    pitch: 0.24
+    distance: 1.5749302174564487e-7
+    lookYaw: 0.15
+    lookPitch: 0
+    focusDistance: 2.85
+  target:
+    yaw: 0.1
+    pitch: 0.24
+    distance: 1.5749302174564487e-7
+    lookYaw: 0.15
+    lookPitch: 0
+    focusDistance: 2.85
+  cameraGuide: null
+  focusReferenceFrame: null
+  sceneFocusId: "body-2"
+  freePosition: null
+  freeTarget: null
+  freeBasis: null
+  selectedId: "body-2"
+  focusId: "body-2"
+  focusMode: "track"
+  savedOverview:
+    camera:
+      yaw: 0.1
+      pitch: 0.24
+      distance: 1.5749302174564487e-7
+      lookYaw: 0
+      lookPitch: 0
+      focusDistance: 6
+    target:
+      yaw: 0.1
+      pitch: 0.24
+      distance: 1.5749302174564487e-7
+      lookYaw: 0
+      lookPitch: 0
+      focusDistance: 6
+    viewMode: "orbit"
+    travel: false
+    freePosition: null
+    freeTarget: null
+    freeBasis: null
+  freeReferenceId: null
+  freeReferencePosition: null
+  navigationModes: {}
+  flightSequences: {}
+  bridgeParking: {}
+simulation:
+  janusRoutes: {}
+  dockingCoastId: null
+  dockingMission: null
+  gapOrbitTime: 0
+  routeChartY: null
+  routeVisualTime: 0
+  time: 0
+  nextObjectId: 3
+  bridgeObjectId: null
+  bridgeTime: 0
+  bridgeTravelTime: 0
+  warpObjectId: null
+  warpLocalGridPhase: 0
+  warpTravelWorld: 0
+  warpTravelPosition: [0, 0, 0]
+  warpTravelTime: 0
+  travel: false
+  driveId: null
+  orbitOverrides: {}

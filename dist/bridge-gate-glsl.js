@@ -6,7 +6,7 @@ const v=i=>'vec3('+GATE_VERTICES[i].map(x=>x.toFixed(8)).join(',')+')';
 const gateRepresentatives=[[0,1],[0,5],[5,10],[10,15],[19,15]];
 const banks=gateRepresentatives.map(([i,j])=>'gateNearest(q,'+v(i)+','+v(j)+',best,A,B);').join('\n ');
 const covers=[[0,1],[7,12],[14,19]].map(([a,b])=>'gateCover(h,p,'+v(a)+','+v(b)+');').join('\n ');
-export const BRIDGE_GATE_GLSL=`
+export const GATE_HARDWARE_GLSL=`
 const float railScale=${GATE_RAIL_SCALE.toFixed(4)},nodeScale=${GATE_NODE_SCALE.toFixed(4)};
 void gateNearest(vec3 p,vec3 a,vec3 b,inout float best,inout vec3 A,inout vec3 B){
  vec3 ab=b-a,v=p-a;vec3 d=v-ab*clamp(dot(v,ab)/dot(ab,ab),0.0,1.0);
@@ -136,7 +136,7 @@ vec3 gatePaint(vec3 n,vec3 rd,vec4 h,float open,bool other){
  vec3 rgb=base*(.48+.69*light)+.29*spec+hue*em;
  return uSpectrum==5?vec3(.24,.49,.66)*(.55+.65*abs(dot(n,rd))):surfaceSpectrum(rgb,light,.26,.22);
 }
-vec4 gateLocalSegment(vec3 a,vec3 b,bool other,out float fraction){
+vec4 gateLocalSegment(vec3 a,vec3 b,bool other,float open,out float fraction){
  fraction=1.0;vec3 delta=b-a;float span=length(delta);if(span<1e-8)return vec4(0);
  float bound=3.38;vec3 dir=delta/span;
  float away=dot(a,dir),disc=bound*bound-dot(cross(a,dir),cross(a,dir));if(disc<=0.0)return vec4(0);
@@ -145,7 +145,7 @@ vec4 gateLocalSegment(vec3 a,vec3 b,bool other,out float fraction){
  vec3 start=a+dir*lo,finish=a+dir*hi;
  // The inscribed flight cylinder remains empty even with the pole shoes deployed.
  if(max(dot(start.xy,start.xy),dot(finish.xy,finish.xy))<1.49)return vec4(0);
- float s=lo,open=clamp(uBridgeStage.x,0.0,1.0);
+ float s=lo;
  for(int j=0;j<64;j++){
   vec3 p=a+dir*s;vec4 hit=gateField(p,open);
   if(hit.x<.0016){
@@ -157,6 +157,8 @@ vec4 gateLocalSegment(vec3 a,vec3 b,bool other,out float fraction){
  }
  return vec4(0);
 }
+`;
+export const BRIDGE_GATE_GLSL=`
 vec4 bridgeHardwareSegment(vec3 a,vec3 b,out float fraction){
  fraction=1.0;if(uBridgeStage.z<1.5)return vec4(0);
  float metric=bridgeMetricScale(),nearScale=uBridgeStage.y>.5?metric*metric:1.0;
@@ -170,7 +172,7 @@ vec4 bridgeHardwareSegment(vec3 a,vec3 b,out float fraction){
   if(closest>outerBound||outer<inner)continue;
   vec3 A=localPoint(a,uPrimaryAxis),B=localPoint(b,uPrimaryAxis);
   if(other){A*=invScale/max(dot(a,a),1e-20);B*=invScale/max(dot(b,b),1e-20);}else{A/=nearScale;B/=nearScale;}
-  float f;vec4 surf=gateLocalSegment(A,B,other,f);
+  float f;vec4 surf=gateLocalSegment(A,B,other,clamp(uBridgeStage.x,0.,1.),f);
   if(surf.a>.5){
    if(other){vec3 hit=mix(A,B,f),chart=hit*(invScale/max(dot(hit,hit),1e-20));
     f=clamp(dot(chart-localPoint(a,uPrimaryAxis),localPoint(delta,uPrimaryAxis))/dd,0.0,1.0);}

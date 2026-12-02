@@ -77,3 +77,38 @@ function* earthCanvasStages(ctx,{r,basis,view,light,time,color,coarse}){
  ctx.restore();
 }
 export {earthCanvasStages};
+
+// Sample the same vector coastline through a lensed ray. A small
+// equirectangular mask is built only when an Earth-facing gate is open.
+let surfaceClasses;
+export function earthSurfaceClass(normal){
+ const w=120,h=60;
+ if(!surfaceClasses){
+  surfaceClasses=new Uint8Array(w*h);
+  EARTH_OUTLINES.forEach((layer,index)=>{
+   for(const [,rings] of layer){
+    const cuts=Array.from({length:h},()=>[]);
+    for(const ring of rings){
+     let a=ring[ring.length-1];
+     for(const b of ring){
+      const x=a%512/4,y=Math.floor(a/512)/4,nx=b%512/4,ny=Math.floor(b/512)/4;
+      for(let j=Math.max(0,Math.ceil(Math.min(y,ny)-.5));j<h&&j+.5<Math.max(y,ny);j++){
+       cuts[j].push(x+(nx-x)*(j+.5-y)/(ny-y));
+      }
+      a=b;
+     }
+    }
+    cuts.forEach((xs,y)=>{
+     xs.sort((a,b)=>a-b);
+     for(let n=0;n+1<xs.length;n+=2){
+      const start=Math.max(0,Math.ceil(xs[n]-.5)),end=Math.min(w,Math.ceil(xs[n+1]-.5));
+      if(end>start)surfaceClasses.fill(index+1,y*w+start,y*w+end);
+     }
+    });
+   }
+  });
+ }
+ const x=Math.floor((.5-Math.atan2(normal[2],normal[0])/tau)*w);
+ const y=Math.min(h-1,Math.floor((.5-Math.asin(Math.min(1,Math.max(-1,normal[1])))/Math.PI)*h));
+ return surfaceClasses[y*w+((x+w)%w)];
+}

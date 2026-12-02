@@ -1,7 +1,7 @@
 // Decode only nearby scene cards, with two requests in flight. In particular,
 // do not depend on native lazy loading noticing a formerly hidden dialog.
-// The release builder substitutes its embedded image map here. Keep only
-// short scene IDs in the gallery markup, including during startup.
+// The builder resolves each ID to a hashed WebP in the hosted gallery or an
+// embedded picture in the portable HTML. Closed galleries request nothing.
 const thumbnailUrl=id=>`assets/atlas-${id}.webp`;
 export function installSceneThumbnails(grid,dialog,clock=globalThis){
  const entries=[...grid.querySelectorAll('img[data-thumbnail]')].map(img=>({img,art:img.parentNode,status:img.parentNode.querySelector('[data-thumbnail-status]'),state:'idle',attempts:0,visit:0,serial:0,cleanup:null}));

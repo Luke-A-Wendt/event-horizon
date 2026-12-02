@@ -11,7 +11,7 @@ import {arcPlaybackFraction} from './travel-math.js';
 import {turnDuration,attitudeAngle,blendAttitude} from './flight-attitude.js';
 import {bridgeWorldLayout} from './proxima-gate-layout.js';
 import {isBridgeGate,bridgeTangentContacts} from './paired-gate-flight.js';
-import {REFERENCE_RG_METERS} from './objects.js';
+import {REFERENCE_RG_METERS,JANUS_THRUST_MAX_G} from './objects.js';
 const RG=REFERENCE_RG_METERS;
 const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
 const craftFor=(r,id)=>{const ids=id?[id]:[r.selectedId,r.focusId,r.driveId];return ids.map(key=>r.objects.find(o=>o.id===key&&['shuttle','enterprise'].includes(o.type))).find(Boolean);};
@@ -26,7 +26,14 @@ const blank=craftId=>({craftId,nodes:[],loop:false,active:false,index:0,waitSeco
 // editor or its last queued destination was removed.
 function stopRadius(r,craft,id,target,legacy=false){
  if(target.waypoint)return undefined;
- if(r.state.bridge)return (r.getNavigationWaypoints(craft.id).find(n=>n.id===id)?.radius||0)*RG*(id==='bridge-far-world'?4*bridgeWorldLayout(true,r.sceneId).distance**2:1)*1.04+2*r.objectRadius(craft)*RG;
+ if(r.state.bridge){
+  const far=id==='bridge-far-world',world=bridgeWorldLayout(far,r.sceneId);
+  const surface=(r.getNavigationWaypoints(craft.id).find(n=>n.id===id)?.radius||0)*RG*(far?4*world.distance**2:1);
+  const clearance=surface*1.04+2*r.objectRadius(craft)*RG;
+  if(craft.hullModel!=='janusPod')return clearance;
+  const metersPerChartMeter=world.radiusMeters/(world.radius*r.configCache.bridgeRadius*RG);
+  return Math.max(clearance,oneGravityRadius('shuttle',world.massSolar)/Math.sqrt(JANUS_THRUST_MAX_G)/metersPerChartMeter);
+ }
  if(craft.parentId===id&&craft.placement==='orbit')return craft.orbitMeters||craft.radius*r.massScale*RG;
  if(legacy){const leg=orbitalTangentLeg(r,id,{craftId:craft.id});if(leg.arrivalRadius>0)return leg.arrivalRadius;}
  const f=r.getFocusFrame(id);return Math.max(1,Math.max(f?.horizonRadius||0,f?.physicalRadius||f?.radius||0)*1.1*RG,(f?.physicalRadius||f?.radius||0)*RG+r.objectRadius(craft)*RG);
@@ -283,7 +290,7 @@ export function beginSequenceOrbitWait(r,q){
   const x=project(axis[0]),z=project(axis[2]);
   const goal=q.nodes[next],far=at==='bridge-far-world',other=q.nodes[next+1]||(q.loop?q.nodes[0]:null);
   const dest=isBridgeGate(goal.targetId)?other:goal;
-  const tangent=craft.type==='shuttle'&&(!dest||dest.targetId!==at);
+  const tangent=(craft.type==='shuttle'||craft.hullModel==='janusPod')&&(!dest||dest.targetId!==at);
   const angle=tangent?bridgeTangentContacts(r,craft.id,far,undefined,dest?.radiusMeters,dest?.kind!=='orbit').departure:Math.atan2(z,x)+Math.acos(Math.min(1,local.radius/Math.hypot(x,z)));
   sweep=((orbit.phase-angle)%TAU+TAU)%TAU;
  }else{
@@ -315,7 +322,7 @@ export function beginSequenceOrbitWait(r,q){
  const bridge=r.state.bridge?r.getBridgeParkingOrbit(craft.id):null,meters=bridge?(bridge.physicalRadiusMeters||bridge.radius*RG):(craft.orbitMeters||craft.radius*r.massScale*RG),metric=edgeKerrMetric(r,craft,craft.parentId),speed=metric?kerrCircularState(metric,meters).speed:bridge?bridge.circularSpeedMetersPerSecond:Math.sqrt(1.32712440018e20*r.parentMassSolar(craft)/meters);
  const node=q.nodes[next],following=q.nodes[next+1]||(q.loop?q.nodes[0]:null),via=r.state.bridge&&isBridgeGate(node.targetId)&&following?.kind==='orbit',dest=via?following:node;
  const preview=r.previewTravel(dest.targetId,{craftId:craft.id,tangentLeg:leg,warpFactor:dest.warpFactor??sceneCruiseWarp(r.sceneId)??1,transferProperSeconds:dest.transferProperSeconds,viaThroat:!!via,throatHeading:via?node.heading:undefined,throatWarpFactor:via?node.warpFactor:undefined});
- const rate=craft.type==='enterprise'?PROTECTED_CLOCK_RATE:r.clockRateForObject(craft);
+ const rate=craft.type==='enterprise'&&craft.hullModel!=='janusPod'?PROTECTED_CLOCK_RATE:r.clockRateForObject(craft);
  q.holding=false;q.orbitWait={radiusChange:!!leg?.radiusTransfer,speedMetersPerSecond:speed,clockRate:rate?{crewLoadG:rate.crewLoadG,rateFactor:rate.rateFactor,gravityFactor:rate.gravityFactor,gravityExcess:rate.gravityExcess,kinematicExcess:rate.kinematicExcess}:null,blockedReason:leg?.escapeShortfall>1?preview?.error||'Departure blocked: insufficient thrust for this straight transfer.':null,destinationId:dest.targetId,transferSeconds:preview?.properSeconds||0,transferCoordinateSeconds:preview?.coordinateSeconds,transferDilationSeconds:preview?.estimatedDilationSeconds,transferDistanceMeters:preview?.distanceMeters,durationSeconds:speed>0?sweep/(rate?.coordinateAngularSpeed||speed/meters)/(rate?.rateFactor||1):null,targetId:orbit.targetId,lastPhase:orbit.phase,unwrappedPhase:orbit.phase,startPhase:orbit.phase,direction:orbit.direction,elapsed:0,progress:0,...timing,orbitalAccelerationG:orbitalPathGravityUnits(r,craft),leg};q.waitSeconds=timing.wallSeconds;return true;
 }
 const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
@@ -344,7 +351,7 @@ function advancePointTurn(r,q,dt){
  const elapsed=Math.min(t.wallSeconds,t.elapsed+dt);
  // The ship is resting at this waypoint: its turn has a 1:1 playback interval.
  // Consume only this slice, even if the rest of the frame starts the next leg.
- if(craft.clock){tickAtClockRate(craft.clock,elapsed-t.elapsed,craft.type==='enterprise'?PROTECTED_CLOCK_RATE:r.clockRateForObject(craft));r.transferClockObjectId=craft.id;}
+ if(craft.clock){tickAtClockRate(craft.clock,elapsed-t.elapsed,craft.type==='enterprise'&&craft.hullModel!=='janusPod'?PROTECTED_CLOCK_RATE:r.clockRateForObject(craft));r.transferClockObjectId=craft.id;}
  t.elapsed=elapsed;const u=t.elapsed/t.wallSeconds,a=t.angle*arcPlaybackFraction(u);
  const planar=t.start.map((v,i)=>v*Math.cos(a)+t.side[i]*Math.sin(a)),basis=t.from&&t.to?blendAttitude(t.from,t.to,arcPlaybackFraction(u)):[cross(t.up,planar),t.up,planar],forward=basis[2];
  if(r.state.bridge){
@@ -363,7 +370,7 @@ function advanceOrbitWait(r,q,dt){
  const seconds=wait.wallSeconds;wait.elapsed=Math.min(seconds,wait.elapsed+Math.max(0,dt));wait.progress=seconds?wait.elapsed/seconds:1;
  const fraction=arcPlaybackFraction(wait.progress),delta=Math.max(0,fraction-(wait.arcFraction||0));wait.arcFraction=fraction;
  // Older saved warp circuits have no per-arc clock rate.
- const rate=craft.type==='enterprise'?PROTECTED_CLOCK_RATE:wait.clockRate;
+ const rate=craft.type==='enterprise'&&craft.hullModel!=='janusPod'?PROTECTED_CLOCK_RATE:wait.clockRate;
  if(rate&&craft.clock){tickAtClockRate(craft.clock,delta*wait.durationSeconds,rate);r.transferClockObjectId=craft.id;}
  wait.lastPhase=wait.unwrappedPhase=wait.startPhase+wait.direction*wait.sweepRadians*fraction;
  if(!r.state.bridge){craft.phase=wait.lastPhase;craft.epoch=r.time;r.lastGeometryTime=null;}

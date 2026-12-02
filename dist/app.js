@@ -1,3 +1,6 @@
+import { observedGuide, renderHypotheses } from './math-partitions.js';
+import { studyHome, hypotheticalChapters } from './math-curriculum.js';
+import {warpStudyId} from './warp-studies.js';
 import {brainTier,brainTemperature,brainStructureNote} from './matrioshka.js';
 import {TOROID_ID} from './toroid-swarm.js';
 import {K2_GRID} from './kardashev-solar.js';
@@ -35,6 +38,7 @@ let sceneRequestSerial=0,pendingScene=null,latestSceneRevision=0,annotationsUI=n
 
 let activeTab='scene',activeComponent='disk',selectedObjectId=null,rosterSignature='';
 const objectSilhouettes={
+ gate:'<path d="M60 8L85 18 95 43 81 64 55 73 32 57 25 31 43 13Z M60 8L65 24 85 18 M95 43L78 47 81 64 M55 73L52 52 32 57 M25 31L44 32 43 13 M44 32L65 24 78 47 52 52Z"/>',
  janusPod:'<circle cx="60" cy="38" r="26"/><path class="object-panel" d="M43 31q0-4 5-4h24q5 0 5 4v7q0 3-4 3H47q-4 0-4-3Z"/><path d="M47 60l-2 6h-4m32-6 2 6h4"/><g class="object-panel"><circle cx="45" cy="20" r="1"/><circle cx="75" cy="20" r="1"/><circle cx="45" cy="56" r="1"/><circle cx="75" cy="56" r="1"/></g>',
  heighliner:'<path d="M25 24h65v32H25M42 24v32m7-32v32M26 31h56M26 49h56"/><ellipse cx="90" cy="40" rx="12" ry="16"/><ellipse cx="90" cy="40" rx="7" ry="11"/><path d="M25 24c-12 0-12 32 0 32"/>',
  anomaly:'<path d="M18 25c18-24 25 35 43 6s23-18 41-9M15 40c24-30 33 31 48 0s27-6 42-5M18 57c19-23 27 17 42-3s24-10 42 7"/>',
@@ -86,7 +90,7 @@ $('componentControls').innerHTML=[
  panel('planet','Planet','An editable orbiting world','●',range('planetMass','Mass',.1,318,.1,' M⊕',1)+range('planetRadius','Radius',.3,8,.1,' R⊕',1)+range('planetDistance','Orbital distance',8,60,.5,' r_g',1)+color('planetColor','Surface color')+'<div class="property-grid"><div><span>MEAN DENSITY</span><strong id="planetDensity">—</strong></div><div><span>SURFACE GRAVITY</span><strong id="planetGravity">—</strong></div></div><p class="control-note">The radius sets its actual dimensions. Mass and radius set these physical diagnostics; its gravity is negligible beside a million-solar-mass hole.</p>'),
  panel('tidalStar','Disrupting star','A star feeding the darkness','☀',range('starRadius','Stellar size',.25,3,.05,'×',2)+range('starDistance','Encounter radius',7,25,.5,' r_g',1)+range('disruptionStrength','Disruption strength',.1,2,.05,'×',2)+color('starColor','Star & debris color')+'<p class="control-note">A star at its physical reference size, with a repeating prescribed tidal stream. The strength slider changes how rapidly it unravels.</p>'),
  panel('binary','Second black hole','A coupled orbital system',icon('blackhole'),toggle('secondaryWhiteHole','White-hole companion · reverse flow')+select('binaryMotion','MOTION',[['orbit','Orbit'],['merger','Illustrative merger']])+range('mergerDuration','Merger duration',10,120,1,' s',0)+range('binaryRatio','Secondary / primary mass',.1,2,.05,'',2)+range('binarySeparation','Separation',12,60,.5,' r_g',1)+range('secondarySpin','Secondary spin a*',0,.998,.001,'',3)+'<span class="sub-label">SECONDARY SPIN ORIENTATION</span>'+range('secondaryTilt','Tilt from orbital axis',0,180,1,'°',0)+range('secondaryAzimuth','Axis direction',0,360,1,'°',0)+'<p class="control-note">Circular barycentric orbits use the mass ratio and separation. Each disc and jet follows its own spin axis. Close discs are tidally limited; this is an approximate binary spacetime.</p>'),
- panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
+ panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="janusPod">NASA Janus</option><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
  panel('jets','Polar jets','Outflows along each spin axis','↟',select('jetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('jetColor','Jet color')+range('jetSpread','Opening spread',.25,3,.05,'×',2)+range('jetLength','Length',.3,3,.1,'×',1)+range('jetIntensity','Brightness',.1,3,.1,'×',1)+'<p class="control-note">The two outflows follow the local spin axis. Jets are an illustrative plasma model, not matter escaping the horizon.</p>'),
  panel('secondaryDisk','Companion accretion disc','Material around the second black hole',icon('blackhole'),select('secondaryDiskStyle','APPEARANCE',[['aurora','Auroral curtains'],['thermal','Thermal plasma'],['hydrogen','Hydrogen-rich glow'],['helium','Helium-rich glow'],['dust','Cool dust'],['nebula','Nebulous gas'],['radiant','Radiant plasma'],['ribbons','Flowing ribbons']])+select('secondaryDiskPalette','COLOR MODEL',[['physical','Physical emission palette'],['artistic','Artistic · use chosen color'],['rainbow','Rainbow · artistic']])+color('secondaryDiskColor','Disc color')+range('secondaryDiskOuter','Outer radius',7,40,.5,' r_g',1)+range('secondaryDiskThickness','Thickness',.2,4,.1,'×',1)+range('secondaryDiskDensity','Optical density',.1,2,.05,'×',2)),
  panel('secondaryJets','Companion polar jets','Aligned with the companion spin',icon('arrow'),select('secondaryJetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('secondaryJetColor','Jet color')+range('secondaryJetSpread','Opening spread',.25,3,.05,'×',2)+range('secondaryJetLength','Length',.3,3,.1,'×',1)+range('secondaryJetIntensity','Brightness',.1,3,.1,'×',1))
@@ -99,14 +103,14 @@ const displayOptions=document.querySelector('.geometry-panel');document.addEvent
 const componentCatalog=[['secondaryDisk','Companion disc',icon('blackhole')],['secondaryJets','Companion jets',icon('arrow')],['stars','Starfield','✦'],['disk','Accretion disc',icon('blackhole')],['nebula','Nebula','☁'],['planet','Planet','●'],['tidalStar','Disrupting star','☀'],['binary','Binary companion',icon('blackhole')],['jets','Polar jets','↟'],['bridge','Einstein–Rosen bridge',icon('warp')]];
 $('componentDeck').innerHTML=componentCatalog.map(([key,label,glyph])=>`<div class="component-tile"><button data-edit-component="${key}" aria-pressed="${key===activeComponent}"><span>${glyph}</span><strong>${label}<small>Edit settings</small></strong></button><button data-switch-param="${key}" class="component-tile-toggle" aria-label="Toggle ${label.toLowerCase()}" aria-pressed="${!!state[key]}"><i></i></button></div>`).join('');
 $('warpControls').innerHTML=`${toggle('warp','Enable warp field')}${range('warpFactor','Warp factor',0,10,.01,'',2)}<div class="range-ends"><span>0 · off</span><span id="warpLimitNote">10 · infinite limit</span></div>${''}${range('warpThickness','Wall sharpness',1,12,.2,'',1)}${toggle('warpField','Show field boundary')}${toggle('warpGrid','Spacetime grid · all fields')}<p class="control-note">Shows all spacetime grids. For just the field around the active ship, choose Warp grid only in Display.</p>`;
-function setFeature(tab,scroll=false){
+function setFeature(tab,scroll=false,refreshObjects=true){
  activeTab=tab;
  const contexts={hole:'The central mass, horizon, and orientation shared by its disc and jets.',scene:'The surrounding sky and components. Select a name to edit; use its switch to show it.',objects:'Individual bodies with their own dimensions, paths, and cameras.',warp:'The active ship’s warp field and route. Edit the ship itself in Objects.'};$('controlContext').textContent=contexts[tab]||contexts.scene;
  document.querySelectorAll('[data-tab]').forEach(button=>{const current=button.dataset.tab===tab;button.setAttribute('aria-selected',String(current));button.tabIndex=current?0:-1;});
  document.querySelectorAll('.feature-pane').forEach(pane=>pane.hidden=pane.id!==`pane-${tab}`);
  document.querySelectorAll('[data-feature]').forEach(button=>button.classList.toggle('active',button.dataset.feature===tab));
  $('controlsBody').scrollTop=0;
- if(tab==='objects')renderObjectManager();
+ if(tab==='objects'&&refreshObjects)renderObjectManager();
  if(scroll&&!viewportUI&&window.matchMedia('(max-width: 980px)').matches)document.querySelector('.controls').scrollIntoView({behavior:reducedMotion()?'instant':'smooth',block:'start'});
 }
 function selectComponent(key){activeComponent=key;$('componentSettingsTitle').textContent=`EDITING · ${(key==='space'?'Space · environment':componentCatalog.find(c=>c[0]===key)?.[1]||key).toUpperCase()}`;document.querySelectorAll('#componentControls [data-component]').forEach(el=>{const show=key==='space'?['stars','nebula',...(state.bridge?['bridge']:[])].includes(el.dataset.component):el.dataset.component===key;el.hidden=!show;el.open=show;});document.querySelectorAll('[data-edit-component]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.editComponent===key)));}
@@ -116,27 +120,36 @@ document.querySelectorAll('[data-edit-component]').forEach(button=>button.addEve
 document.querySelectorAll('[data-switch-param]').forEach(button=>button.addEventListener('click',()=>updateParameter(button.dataset.switchParam,!state[button.dataset.switchParam])));
 selectComponent(activeComponent);setFeature(activeTab);
 
-const sceneCategory=p=>p.category||(p.patch?.warp?'Warp drive':'Black holes');
-const sceneCategories=['All',...new Set(SCENE_PRESETS.map(sceneCategory))];
-const categoryIcon=category=>({'Black holes':'blackhole','Warp drive':'warp','Warp experiments':'warp','Wormholes':'wormhole','Solar systems':'solar','Megastructures':'dyson','Spacecraft':'shuttle','Geometry':'grid'}[category]||'scenes');
-const filters=sceneCategories.map((category,i)=>`<button data-scene-filter="${category}" aria-pressed="${i===0}">${icon(categoryIcon(category))}${category}</button>`).join('');
-$('sceneFilters').innerHTML=filters;
-$('scenesCount').textContent=`${SCENE_PRESETS.length} experiments. Choose a starting point, then make it your own.`;
-const cards=SCENE_PRESETS.map(p=>`<button class="atlas-card ${p.id==='disk'?'selected':''}" data-scene="${p.id}" data-scene-category="${sceneCategory(p)}" aria-pressed="${p.id==='disk'}"><div class="atlas-art mini-universe ${p.className}"><span class="thumbnail-state" data-thumbnail-status>Preview…</span><img data-thumbnail="${p.id}" alt="" decoding="async" width="640" height="422" hidden></div><div class="atlas-card-info"><span>${p.number} / ${sceneCategory(p).toUpperCase()}</span><h3>${p.title}</h3><p>${p.description}</p><div class="scene-tags">${(p.tags||[p.subtitle]).map(tag=>`<span>${tag}</span>`).join('')}</div></div></button>`).join('');
-$('atlasGrid').innerHTML=cards;
-const galleryCards=new Map([...$('atlasGrid').querySelectorAll('[data-scene]')].map(card=>[card.dataset.scene,card]));
-const galleryOrder=sceneGalleryOrder(SCENE_PRESETS);
-function selectSceneCategory(category){
- document.querySelectorAll('[data-scene-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneFilter===category)));
- const order=category==='All'?galleryOrder:SCENE_PRESETS.map(p=>p.id);
- // Move existing cards rather than rebuilding images or click handlers. DOM
- // order follows the visible order for keyboard and screen-reader navigation.
- for(const id of order){const card=galleryCards.get(id);card.hidden=category!=='All'&&card.dataset.sceneCategory!==category;$('atlasGrid').append(card);}
- sceneThumbnails?.refresh();
+let selectSceneCategory;
+function ensureSceneGallery(){
+ if(selectSceneCategory)return;
+ const grid=$('atlasGrid'),dialog=$('atlasDialog');
+ const sceneCategory=p=>p.category||(p.patch?.warp?'Warp drive':'Black holes');
+ const categories=['All',...new Set(SCENE_PRESETS.map(sceneCategory))];
+ const categoryIcon=category=>({'Black holes':'blackhole','Warp drive':'warp','Warp experiments':'warp','Wormholes':'wormhole','Solar systems':'solar','Megastructures':'dyson','Spacecraft':'shuttle','Geometry':'grid'}[category]||'scenes');
+ $('sceneFilters').innerHTML=categories.map((category,i)=>`<button data-scene-filter="${category}" aria-pressed="${i===0}">${icon(categoryIcon(category))}${category}</button>`).join('');
+ $('scenesCount').textContent=`${SCENE_PRESETS.length} experiments. Choose a starting point, then make it your own.`;
+ const presets=new Map(SCENE_PRESETS.map(p=>[p.id,p])),galleryOrder=sceneGalleryOrder(SCENE_PRESETS);
+ grid.innerHTML=galleryOrder.map(id=>{
+  const p=presets.get(id),selected=!custom&&id===activePreset;
+  return `<button class="atlas-card ${selected?'selected':''}" data-scene="${p.id}" data-scene-category="${sceneCategory(p)}" aria-pressed="${selected}"><div class="atlas-art mini-universe ${p.className}"><span class="thumbnail-state" data-thumbnail-status>Preview…</span><img data-thumbnail="${p.id}" alt="" decoding="async" width="640" height="422" hidden></div><div class="atlas-card-info"><span>${p.number} / ${sceneCategory(p).toUpperCase()}</span><h3>${p.title}</h3><p>${p.description}</p><div class="scene-tags">${(p.tags||[p.subtitle]).map(tag=>`<span>${tag}</span>`).join('')}</div></div></button>`;
+ }).join('');
+ const galleryCards=new Map([...grid.querySelectorAll('[data-scene]')].map(card=>[card.dataset.scene,card]));
+ let currentCategory='All';
+ selectSceneCategory=category=>{
+  if(currentCategory===category)return;
+  currentCategory=category;
+  $('sceneFilters').querySelectorAll('[data-scene-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneFilter===category)));
+  // Reorder existing cards so keyboard navigation follows the visible order.
+  for(const id of category==='All'?galleryOrder:presets.keys()){
+   const card=galleryCards.get(id);card.hidden=category!=='All'&&card.dataset.sceneCategory!==category;grid.append(card);
+  }
+  sceneThumbnails.refresh();
+ };
+ grid.addEventListener('click',event=>{const card=event.target.closest('[data-scene]');if(card)void selectCatalogScene(card.dataset.scene);});
+ $('sceneFilters').addEventListener('click',event=>{const button=event.target.closest('[data-scene-filter]');if(button)selectSceneCategory(button.dataset.sceneFilter);});
+ sceneThumbnails=installSceneThumbnails(grid,dialog);
 }
-selectSceneCategory('All');
-sceneThumbnails=installSceneThumbnails($('atlasGrid'),$('atlasDialog'));
-$('sceneFilters').addEventListener('click',event=>{const selected=event.target.closest('[data-scene-filter]');if(selected)selectSceneCategory(selected.dataset.sceneFilter);});
 
 function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3600);}
 function rangeFill(el){el.style.setProperty('--progress',`${(Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100}%`);}
@@ -180,7 +193,7 @@ function syncControls(){
   const gateOption=worlds.querySelector('option[value="earth-proxima-star"]');
   if(gateOption)gateOption.hidden=!gatePair;
  }
- const limit=sceneCruiseWarp(activePreset);if($('warpFactor'))$('warpFactor').setAttribute('max',String(limit??10));if($('warpLimitNote'))$('warpLimitNote').textContent=limit?limit+' · route limit':'10 · infinite limit';document.querySelectorAll('[data-param]').forEach(el=>{const value=state[el.dataset.param];if(el.type==='checkbox')el.checked=!!value;else el.value=el.id==='mass'?massSliderValue(value):value;formatOutput(el);});$('speed').value=state.speed;syncPlaybackNote();updateMetrics();syncViewMode(state.viewMode);setPaused(state.paused);}
+ const limit=sceneCruiseWarp(activePreset);if($('warpFactor'))$('warpFactor').setAttribute('max',String(limit??10));if($('warpLimitNote'))$('warpLimitNote').textContent=limit?limit+' · route limit':'10 · infinite limit';document.querySelectorAll('[data-param]').forEach(el=>{const value=state[el.dataset.param];if(el.type==='checkbox')el.checked=!!value;else el.value=el.id==='mass'?massSliderValue(value):value;formatOutput(el);});$('speed').value=state.speed;syncPlaybackNote();updateMetrics();syncViewMode(state.viewMode);syncPauseControls();}
 function updateParameter(key,value){
  const gridPatch=gridDisplayPatch(state,key,value),patch=gridPatch??(key==='destinationOnlyLabels'&&value?{destinationOnlyLabels:true,annotations:true}:{[key]:value});
  const gridChanged=gridPatch&&Object.entries(gridPatch).some(([name,next])=>state[name]!==next);
@@ -228,10 +241,10 @@ function formatLuminosity(log){const value=10**Number(log||0);return value<1000?
 function selectedObject(){return objects().find(o=>String(o.id)===String(selectedObjectId));}
 function selectObject(id){const item=objects().find(o=>String(o.id)===String(id));if(!item)return;selectedObjectId=item.id;renderer.selectObject(item.id);renderObjectManager();}
 function objectContext(){return renderer?.getObjectContext?.()||renderer?.getState?.().objectContext||{kind:state.bridge?'bridge':state.blackHole?'orbit':'local',referenceLabel:'scene origin',allowedTypes:OBJECT_TYPES.map(o=>o.id)};}
-function refreshObjectContext(){
- const context=objectContext(),tree=renderer?.getObjectTree?.()||[],picker=$('addParent'),previousParent=picker.value||'space';
+function refreshObjectContext(tree=renderer?.getObjectTree?.()||[]){
+ const context=objectContext(),picker=$('addParent'),previousParent=picker.value||'space';
  const parents=tree.filter(n=>n.canAdd),parentSignature=JSON.stringify(parents.map(n=>[n.id,n.label]));if(picker.dataset.options!==parentSignature){picker.dataset.options=parentSignature;picker.innerHTML=parents.map(n=>`<option value="${n.id}">${escapeHtml(n.label)}</option>`).join('');picker.value=parents.some(n=>n.id===previousParent)?previousParent:'space';}
- const parentId=picker.value||'space',allowed=state.bridge?(context.allowedTypes||[]):renderer?.allowedChildTypes?.(parentId)||context.allowedTypes||OBJECT_TYPES.map(o=>o.id),signature=allowed.join(','),typePicker=$('objectType'),previous=typePicker.value;
+ const parentId=picker.value||'space',allowed=state.bridge?(context.allowedTypes||[]):renderer?.allowedChildTypes?.(parentId,tree)||context.allowedTypes||OBJECT_TYPES.map(o=>o.id),signature=allowed.join(','),typePicker=$('objectType'),previous=typePicker.value;
  if(typePicker.dataset.allowed!==signature){typePicker.dataset.allowed=signature;typePicker.innerHTML=allowed.map(id=>`<option value="${id}">${escapeHtml(OBJECT_TYPES.find(o=>o.id===id)?.label||({blackhole:'Black hole',disk:'Accretion disc',jets:'Polar jets',ring:'Planetary rings',belt:'Asteroid belt'}[id]||id))}</option>`).join('');if(allowed.includes(previous))typePicker.value=previous;updateObjectPreview();}
  const parent=tree.find(n=>n.id===parentId),blackHoleParent=['primary','secondary'].includes(parentId);
  $('addOrbitPlacement').hidden=!blackHoleParent;$('addParent').disabled=!!state.bridge;
@@ -239,7 +252,7 @@ function refreshObjectContext(){
  $('addObject').textContent=state.bridge?'Use as traveler':'+ Add to scene';return context;
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('addParent').addEventListener('change',refreshObjectContext);
+$('addParent').addEventListener('change',()=>refreshObjectContext());
 
 function syncRendererState(){const current=renderer?.getState?.();if(current){for(const key of Object.keys(DEFAULTS))if(key in current)state[key]=current[key];lastStats=current;}updateMetrics();return current;}
 function exploreWarp(){
@@ -258,7 +271,7 @@ function cutawayModels(selected,items){
  return (star?children:[selected]).filter(o=>o.type==='cylinder'||o.type==='dyson'&&!['ringworld','shkadov-mirror'].includes(o.catalogId));
 }
 function renderObjectManager(snapshot=renderer?.getState?.()||{}){
- const items=snapshot.objects||objects(),context=refreshObjectContext();
+ const items=snapshot.objects||objects(),tree=snapshot.objectTree||renderer?.getObjectTree?.()||[],context=refreshObjectContext(tree);
  if(snapshot.warp!==undefined&&state.warp!==snapshot.warp){state.warp=snapshot.warp;updateMetrics();}
  if(snapshot.selectedId!==undefined&&snapshot.selectedId!==null)selectedObjectId=snapshot.selectedId;
  if(!items.some(o=>String(o.id)===String(selectedObjectId)))selectedObjectId=items[0]?.id??null;
@@ -286,7 +299,7 @@ function renderObjectManager(snapshot=renderer?.getState?.()||{}){
   $('selectedObjectName').textContent=selected.label||selected.type;const dataNote=tier?
    `Shell ${tier.index+1} of 4 · ${tier.role}. ${brainStructureNote(tier)} Effective temperature: ${brainTemperature(selected.renderRadiusMeters||selected.radiusMeters)} K for one solar luminosity radiated over a complete shell.`:selected.dataNote;
   $('objectDataNote').textContent=dataNote||'';$('objectDataNote').hidden=!dataNote;
-  const tree=renderer?.getObjectTree?.()||[],eligibilityKey=selected.id+'|'+selected.type+'|'+tree.map(n=>n.id+':'+n.parentId+':'+n.type).join(',');if(parentEligibilityCache.key!==eligibilityKey)parentEligibilityCache={key:eligibilityKey,options:tree.filter(n=>n.id!==selected.id&&(renderer?.canParentObject?.(selected.type,n.id,selected.id)?.ok??n.canAdd))};const eligible=parentEligibilityCache.options;
+  const eligibilityKey=selected.id+'|'+selected.type+'|'+tree.map(n=>n.id+':'+n.parentId+':'+n.type).join(',');if(parentEligibilityCache.key!==eligibilityKey)parentEligibilityCache={key:eligibilityKey,options:tree.filter(n=>n.id!==selected.id&&(renderer?.canParentObject?.(selected.type,n.id,selected.id,{},tree)?.ok??n.canAdd))};const eligible=parentEligibilityCache.options;
   const parentSig=JSON.stringify(eligible.map(n=>[n.id,n.label]));if($('editParent').dataset.options!==parentSig){$('editParent').dataset.options=parentSig;$('editParent').innerHTML=eligible.map(n=>`<option value="${n.id}">${escapeHtml(n.label)}</option>`).join('');}
   const scalarFields={editName:selected.name||selected.label||selected.type,editParent:selected.parentId||'space',editOrbitMeters:selected.orbitMeters||1e8,editBodyColor:selected.surfaceId>0?(selected.surfaceTint||'#ffffff'):selected.color||(selected.type==='star'?'#ff9e40':'#0f4791'),editRadiusMeters:selected.radiusMeters||selected.lengthMeters/2,editMassSolar:selected.massSolar??(selected.type==='star'?1:selected.type==='planet'?3.00349e-6:selected.type==='moon'?3.694e-8:selected.type==='planetoid'?4.7e-10:selected.type==='asteroid'?1e-15:5e-26),editSpots:selected.spots??.35,editCorona:selected.corona??.35,editRotation:selected.rotation??1,editSurfaceProfile:selected.surfaceId||0,editMaterial:selected.material||'rocky',editInnerRadius:selected.innerRadiusRatio??.55,editThickness:selected.thicknessRatio??.015,editRingTilt:selected.axialTilt??renderer?.objects?.find(o=>o.id===selected.parentId)?.axialTilt??0};for(const [id,value] of Object.entries(scalarFields))if(document.activeElement!==$(id))$(id).value=value;
   const styles=selected.type==='star'?[['main','Main-sequence star'],['redgiant','Red giant'],['dwarf','White dwarf'],['neutron','Neutron star']]:[['rocky','Rocky world'],['gas','Gas giant'],['ice','Ice world'],['ocean','Ocean world']];
@@ -294,10 +307,10 @@ function renderObjectManager(snapshot=renderer?.getState?.()||{}){
   if(document.activeElement!==$('editNestedPhase')){$('editNestedPhase').value=((selected.phase*180/Math.PI)%360+360)%360;$('editNestedPhaseValue').textContent=Math.round(Number($('editNestedPhase').value))+'°';rangeFill($('editNestedPhase'));}
   $('editBodyColorLabel').textContent=selected.surfaceId>0?'Tint · white is neutral':'Color';
   $('surfaceProfileField').hidden=!isPlanetarySurface(selected.type);$('editBodyStyle').disabled=!!selected.surfaceId;
-  const collectorSwarm=(selected.catalogId===TOROID_ID||selected.catalogId===K2_GRID||selected.catalogId==='earth-elevator-network'||selected.catalogId==='dyson-collectors'||selected.catalogId==='swarm-aster'||selected.catalogId?.startsWith('brain-')),waypoint=selected.type==='waypoint',compact=['blackhole','whitehole'].includes(selected.type),physicalOrbit=Number.isFinite(selected.orbitMeters)&&selected.orbitMeters>0&&selected.parentId!=='space';
-  $('bodyAppearance').hidden=!(isPlanetarySurface(selected.type)||['star','ring','belt','blackhole','whitehole'].includes(selected.type));setObjectFieldHidden('editBodyStyle',!(selected.type==='star'||isPlanetarySurface(selected.type)));setObjectFieldHidden('editRadiusMeters',compact||selected.catalogId==='swarm-aster');setObjectFieldHidden('editRotation',compact||collectorSwarm);setObjectFieldHidden('editMassSolar',collectorSwarm);$('editBodyColor').closest('label').hidden=compact||collectorSwarm;$('stellarAppearance').hidden=selected.type!=='star';$('ringAppearance').hidden=collectorSwarm||!['ring','belt'].includes(selected.type);$('physicalOrbitProperties').hidden=collectorSwarm||selected.type==='dyson'||(!physicalOrbit&&['space','primary','secondary'].includes(selected.parentId||'space'))||!!selected.bridgeTraveler;
+  const collectorSwarm=(selected.catalogId===TOROID_ID||selected.catalogId===K2_GRID||selected.catalogId==='earth-elevator-network'||selected.catalogId==='dyson-collectors'||selected.catalogId==='swarm-aster'||selected.catalogId?.startsWith('brain-')),waypoint=selected.type==='waypoint',gate=selected.type==='gate',compact=['blackhole','whitehole'].includes(selected.type),physicalOrbit=Number.isFinite(selected.orbitMeters)&&selected.orbitMeters>0&&selected.parentId!=='space';
+  $('bodyAppearance').hidden=!(isPlanetarySurface(selected.type)||['star','ring','belt','blackhole','whitehole','gate'].includes(selected.type));setObjectFieldHidden('editBodyStyle',!(selected.type==='star'||isPlanetarySurface(selected.type)));setObjectFieldHidden('editRadiusMeters',compact||selected.catalogId==='swarm-aster');setObjectFieldHidden('editRotation',compact||collectorSwarm||gate);setObjectFieldHidden('editMassSolar',collectorSwarm||gate);$('editBodyColor').closest('label').hidden=compact||collectorSwarm||gate;$('stellarAppearance').hidden=selected.type!=='star';$('ringAppearance').hidden=collectorSwarm||!['ring','belt'].includes(selected.type);$('physicalOrbitProperties').hidden=collectorSwarm||selected.type==='dyson'||(!physicalOrbit&&['space','primary','secondary'].includes(selected.parentId||'space'))||!!selected.bridgeTraveler;
   $('editScale').hidden=compact||waypoint;const scaleHeader=document.querySelector('label[for="editScale"]')?.closest('.range-header');if(scaleHeader)scaleHeader.hidden=compact||waypoint;
-  $('trackObject').hidden=waypoint;$('onboardObject').hidden=waypoint||collectorSwarm||selected.catalogId==='shkadov-mirror';
+  $('trackObject').hidden=waypoint;$('onboardObject').hidden=waypoint||gate||collectorSwarm||selected.catalogId==='shkadov-mirror';
   $('freeDriveObject').hidden=!['enterprise','shuttle'].includes(selected.type);$('freeDriveNote').hidden=$('freeDriveObject').hidden;$('freeDriveObject').textContent=renderer?.sceneId==='shuttle-space'?'Take the helm':'Flight controls';$('freeDriveObject').disabled=false;$('freeDriveObject').title=$('freeDriveObject').textContent;$('freeDriveNote').textContent='Auto follows your playlist. Drive gives you the helm.';
 
   const length=Number(selected.lengthMeters);$('objectDimensions').textContent=waypoint?'Stationary navigation point':compact?`Event-horizon radius: ${formatMeters(selected.renderRadiusMeters||length/2)} · set by mass`:`Physical length / span: ${formatMeters(length)}`;
@@ -314,9 +327,9 @@ function renderObjectManager(snapshot=renderer?.getState?.()||{}){
   if(document.activeElement!==$('editHeading')){$('editHeading').value=selected.headingDegrees??((selected.phase||0)*180/Math.PI+360)%360;$('editHeadingValue').textContent=Math.round(Number($('editHeading').value))+'°';rangeFill($('editHeading'));}
   $('probeProperties').hidden=selected.type!=='probe';
   if(document.activeElement!==$('editLuminosity')){$('editLuminosity').value=selected.logLuminosity??0;$('editLuminosityValue').textContent=formatLuminosity(selected.logLuminosity??0);rangeFill($('editLuminosity'));}
-  $('enterpriseProperties').hidden=selected.type!=='enterprise';$('objectWarpEnabled').checked=!!selected.warpEnabled;$('objectWarpEnabled').disabled=!!bridgeShip;$('editObjectWarp').disabled=!!bridgeShip;
+  $('enterpriseProperties').hidden=selected.type!=='enterprise'||selected.hullModel==='janusPod';$('objectWarpEnabled').checked=!!selected.warpEnabled;$('objectWarpEnabled').disabled=!!bridgeShip;$('editObjectWarp').disabled=!!bridgeShip;
   $('objectWarpNote').textContent=bridgeShip?'Warp is disabled while following the bridge demonstration.':'The field belongs to this ship and moves with it. Only one ship can have an active warp field at a time.';
-  const traveler=items.find(o=>o.bridgeTraveler||String(o.id)===String(snapshot.bridgeObjectId));if(traveler&&document.activeElement!==$('bridgeTravelerType'))$('bridgeTravelerType').value=traveler.hullModel==='classicEnterprise'?'classicEnterprise':traveler.type;
+  const traveler=items.find(o=>o.bridgeTraveler||String(o.id)===String(snapshot.bridgeObjectId));if(traveler&&document.activeElement!==$('bridgeTravelerType'))$('bridgeTravelerType').value=traveler.hullModel||traveler.type;
   const isWarpShip=state.warp&&String(snapshot.warpObjectId)===String(selected.id),guided=isWarpShip&&state.warpScenario==='excursion',isolated=isWarpShip&&state.warpScenario==='isolated';
   const motion=selected.motion||'orbit';for(const option of $('editMotion').options||[])if(option.value==='infall'||option.value==='horizon')option.disabled=selected.radialMotionAvailable===false;
   if(document.activeElement!==$('editMotion'))$('editMotion').value=motion;$('editMotion').disabled=isWarpShip||bridgeShip||!!selected.rainFall;$('editMotionNote').textContent=selected.motionDescription||(motion==='infall'?'An inward trajectory ending at an exterior cutoff.':motion==='horizon'?'A constant-radius lookout outside the horizon. Maintaining it requires support.':'A prescribed circular orbit.');$('editRadiusLabel').textContent=selected.rainFall?'Release radius':motion==='infall'?'Starting distance from black hole':'Distance from black hole';
@@ -357,12 +370,49 @@ for(const [id,mode] of [['trackObject','track'],['onboardObject','onboard']])$(i
 function returnToOverview(){if(!renderer)return;renderer.releaseFocus(true);lastStats=renderer.getState();syncViewMode(lastStats.viewMode||'orbit');renderObjectManager();renderObserver(lastStats);toast('Returned to your previous orbiting view.');}
 for(const id of ['releaseFocus','releaseFocusToolbar','releaseFocusEditor'])$(id).addEventListener('click',returnToOverview);
 function syncViewMode(mode){state.viewMode=mode;$('orbitMode').setAttribute('aria-pressed',String(mode==='orbit'));$('lookMode').setAttribute('aria-pressed',String(mode==='look'));$('touchHint').innerHTML=mode==='free'?'Drag to look <b>·</b> Pinch to move forward / back':mode==='look'?'Drag to look in 360° <b>·</b> Pinch to zoom':'Drag to orbit <b>·</b> Pinch to zoom';$('desktopHint').innerHTML=mode==='free'?'Drag to look <b>·</b> Scroll or W / S to travel':mode==='look'?'Drag to look in 360° <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Middle-drag to look <b>·</b> Scroll to zoom';}
+const sceneLoadStages={
+ starting:'Starting graphics',preparing:'Preparing scene objects',compiling:'Compiling scene graphics',
+ drawing:'Drawing the first frame',presenting:'Displaying the first frame',ready:'Displaying the first frame'
+};
+function showSlowScenePreview(show){
+ const button=$('slowScenePreview');
+ if(button.hidden===!show)return;
+ const hadFocus=document.activeElement===button;
+ button.hidden=!show;
+ if(hadFocus&&!show&&!document.querySelector('dialog[open]')){
+  const next=!$('renderError').hidden?'retryRenderer':!$('cpuFallbackPrompt').hidden?'continueCPU':'viewportScenes';
+  $(next)?.focus({preventScroll:true});
+ }
+}
+function updateSceneLoadCopy(diagnostic={},onGpu=false){
+ const elapsed=Math.floor((diagnostic.loadElapsedMs||0)/1000),retry=!!diagnostic.recoveryAttempt;
+ const stage=sceneLoadStages[diagnostic.phase]||sceneLoadStages.preparing;
+ showSlowScenePreview(onGpu&&elapsed>=8&&!diagnostic.suspended&&!document.hidden&&!document.querySelector('dialog[open]'));
+ const timing=elapsed>0||retry?elapsed+' s elapsed':'';
+ let hint='';
+ if(retry)hint='Graphics restarted. Trying this scene again.';
+ if((elapsed>=3||retry)&&Number.isFinite(diagnostic.remainingMs)&&diagnostic.nextAction){
+  const seconds=Math.max(1,Math.ceil(diagnostic.remainingMs/1000));
+  const next=diagnostic.nextAction==='retry'?'automatic retry':'recovery options';
+  setLoadText('sceneLoadTiming',timing+' · '+next+' in '+seconds+' s');
+  if(!hint)hint=diagnostic.nextAction==='retry'?'Graphics will retry automatically if this step stalls.':'If this step stalls, you can choose how to continue.';
+ }else setLoadText('sceneLoadTiming',timing);
+ setLoadText('sceneLoadStage',stage);
+ setLoadText('sceneLoadHint',hint);
+}
+function setLoadText(id,value){
+ const node=$(id);if(node.textContent!==value)node.textContent=value;
+}
 function handleStats(stats){
- const diagnostic=stats.diagnostics;if(diagnostic&&$('renderDiagnostics')){const isLoading=stats.sceneLoadState==='loading';$('renderDiagnostics').textContent=[diagnostic.backend,diagnostic.phase,`Last frame ${Number.isFinite(diagnostic.frameAgeMs)?(diagnostic.frameAgeMs/1000).toFixed(1)+'s ago':'pending'}`,isLoading?`${(diagnostic.loadElapsedMs/1000).toFixed(1)} / ${Math.round(diagnostic.deadlineMs/1000)}s load deadline`:'',diagnostic.detail,diagnostic.error].filter(Boolean).join(' · ');}
  // Old frames cannot clear the status for a newer scene choice.
  if(Number.isFinite(stats.sceneLoadRevision)&&stats.sceneLoadRevision<latestSceneRevision)return;
  if(Number.isFinite(stats.sceneLoadRevision))latestSceneRevision=stats.sceneLoadRevision;
  if(pendingScene&&(pendingScene.phase==='paint'||(Number.isFinite(pendingScene.revision)&&Number.isFinite(stats.sceneLoadRevision)&&stats.sceneLoadRevision<pendingScene.revision)))return;
+ if(typeof stats.awaitingBackendChoice==='boolean')showGraphicsChoice(stats.awaitingBackendChoice&&stats.sceneLoadState!=='failed');
+ const diagnostic=stats.diagnostics;
+ if(diagnostic&&$('scene').classList.contains('scene-awaiting-frame')&&!stats.awaitingBackendChoice&&!stats.renderFailed)updateSceneLoadCopy(diagnostic,!usingCpuPreview&&!stats.cpu);
+ else showSlowScenePreview(false);
+ if(diagnostic&&$('renderDiagnostics')&&!$('displayPanel')?.hidden){const isLoading=stats.sceneLoadState==='loading';setLoadText('renderDiagnostics',[diagnostic.backend,diagnostic.phase,`Last frame ${Number.isFinite(diagnostic.frameAgeMs)?(diagnostic.frameAgeMs/1000).toFixed(1)+'s ago':'pending'}`,isLoading?`${(diagnostic.loadElapsedMs/1000).toFixed(1)}s elapsed`:'',diagnostic.detail,diagnostic.error].filter(Boolean).join(' · '));}
  lastStats=stats;lastStatsAt=performance.now();
  if(stats.sceneLoadState==='failed'){pendingScene=null;const error=stats.sceneLoadError||'This scene could not finish loading. Retry, or choose another scene.';if(lastRendererError!==error)handleError(error);}
  else if(pendingScene&&(stats.sceneLoadState==='ready'||(!stats.sceneLoadState&&stats.renderReady)))pendingScene=null;
@@ -377,17 +427,26 @@ function handleStats(stats){
  if(stats.viewMode&&stats.viewMode!==state.viewMode)syncViewMode(stats.viewMode);
  if(activeTab==='objects'&&!document.querySelector('.controls').hidden)renderObjectManager(stats);else{renderObserver(stats);viewportUI?.refresh(stats);}
 }
+function showGraphicsChoice(show){
+ const prompt=$('cpuFallbackPrompt'),loading=$('sceneLoading');
+ if(prompt.hidden===show)prompt.hidden=!show;
+ if(loading.hidden!==show)loading.hidden=show;
+}
 function handleError(error){
- lastRendererError=error?(typeof error==='string'?error:'Enable hardware acceleration and reload in a browser with WebGL support.'):'';
+ lastRendererError=error?(typeof error==='string'?error:error?.message||'Graphics stopped. Retry this scene or choose another.'):'';
  $('renderError').hidden=!lastRendererError;$('scene').classList.toggle('render-failed',!!lastRendererError);
+ syncPlayLock();
  if(!lastRendererError)return;
+ showGraphicsChoice(false);showSlowScenePreview(false);$('previewCPU').hidden=usingCpuPreview;
  $('errorText').textContent=lastRendererError;console.error('Renderer:',error);
 }
+let usingCpuPreview=false;
 async function initRenderer(cpu=false,initialScene=null){
- ++mutationSerial;
- const requestedScene=initialScene||pendingScene?.id,generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
+ ++mutationSerial;usingCpuPreview=cpu;
+ const pendingFile=pendingScene?.phase==='paint'&&pendingScene.snapshot;
+ const requestedScene=initialScene||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
  try{
-  const previous=renderer,preserved=previous?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);$('cpuFallbackPrompt').hidden=true;
+  const previous=renderer,preserved=previous?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
   // Each backend needs its own canvas; a transferred OffscreenCanvas cannot be reused.
   if(previous){const fresh=$('universe').cloneNode(false);$('universe').replaceWith(fresh);}
   renderer=createRenderHost($('universe'),{onStats:stats=>{if(generation===rendererGeneration)handleStats(stats);},onFrame:frame=>{if(generation===rendererGeneration){displayStudyReplay($('sceneReplay'),frame?.replayShade);annotationsUI?.update(frame);}},onError:error=>{if(generation===rendererGeneration)handleError(error);},onCanvasChanged:()=>viewportUI?.rendererChanged()},{cpu,presentationPaused:!!requestedScene||!!document.querySelector('dialog[open]')});
@@ -402,14 +461,19 @@ async function initRenderer(cpu=false,initialScene=null){
   renderer.setPresentationPaused(!!requestedScene||!!document.querySelector('dialog[open]'));
   $('cpuQualityNotice')&&($('cpuQualityNotice').hidden=!cpu);viewportUI?.rendererChanged();handleStats(renderer.getState());
   window.observatory={get renderer(){return renderer;},get state(){return {...state};}};
-  if(requestedScene)void applyPreset(requestedScene);
+  if(pendingFile)void loadSceneSnapshot(pendingFile.snapshot,pendingFile.fileName).catch(error=>{if(generation===rendererGeneration)handleError(error);});
+  else if(requestedScene)void applyPreset(requestedScene);
   const startup=await renderer.startup;if(generation!==rendererGeneration)return;
   if(startup.workerFailed){handleError(startup.reason||'The renderer could not start. Please retry.');return;}
-  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;$('cpuFallbackPrompt').hidden=false;$('cpuQualityNotice').hidden=true;return;}
+  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;showGraphicsChoice(true);$('cpuQualityNotice').hidden=true;syncPlayLock();return;}
   handleStats(renderer.getState());
  }catch(e){if(generation===rendererGeneration)handleError(e.message);}
 }
-$('retryRenderer').addEventListener('click',()=>initRenderer(!!renderer?.cpu));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));
+$('retryRenderer').addEventListener('click',()=>initRenderer(usingCpuPreview));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));for(const id of ['previewCPU','slowScenePreview'])$(id).addEventListener('click',()=>initRenderer(true));
+
+$('restoreGPUGraphics').addEventListener('click',()=>{
+ viewportUI?.close();$('displayToggle')?.focus({preventScroll:true});void initRenderer(false);
+});
 
 async function applyPreset(id){
  $('engineeringView').hidden=true;
@@ -417,7 +481,7 @@ async function applyPreset(id){
  ++mutationSerial;
  const p=SCENE_PRESETS.find(p=>p.id===id)||SCENE_PRESETS[0],token=++sceneRequestSerial;
  pendingScene={id:p.id,token,phase:'paint',revision:null};activePreset=p.id;
- $('scene').classList.add('scene-awaiting-frame');
+ $('scene').classList.add('scene-awaiting-frame');updateSceneLoadCopy({phase:'preparing'});
  $('currentScene').textContent=p.title;$('sceneNumber').textContent=`${p.number} / ${p.title.toUpperCase()}`;$('sceneTitle').textContent=p.title;$('sceneSubtitle').textContent=p.subtitle;
  handleError(null);
  if($('atlasDialog').open)$('atlasDialog').close();viewportUI?.close();
@@ -429,10 +493,12 @@ async function applyPreset(id){
  if(token!==sceneRequestSerial)return;
  try{
   pendingScene.phase='loading';custom=false;state=makePreset(p.id);state.paused=true;
-  if(renderer){const current=renderer.loadScene(p.id);for(const key of Object.keys(DEFAULTS))if(key in current)state[key]=current[key];state.paused=true;renderer.update({paused:state.paused});lastStats=renderer.getState();}
-  selectedObjectId=null;rosterSignature='';syncControls();renderObjectManager();
-  document.querySelectorAll('[data-scene]').forEach(el=>{const selected=el.dataset.scene===p.id;el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));});setFeature(state.warp?'warp':p.objects?.length?'objects':'scene');viewportUI?.sceneChanged();
-  if(renderer)handleStats(renderer.getState());
+  if(renderer){const current=renderer.loadScene(p.id);for(const key of Object.keys(DEFAULTS))if(key in current)state[key]=current[key];state.paused=true;if(current.paused!==true)renderer.update({paused:true});lastStats=renderer.getState();}
+  selectedObjectId=null;rosterSignature='';syncControls();
+  // The object inspector opens on demand. Its parent pickers can span the entire catalog.
+  if(!viewportUI)renderObjectManager();
+  document.querySelectorAll('[data-scene]').forEach(el=>{const selected=el.dataset.scene===p.id;el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));});setFeature(state.warp?'warp':p.objects?.length?'objects':'scene',false,false);viewportUI?.sceneChanged();
+  if(renderer)handleStats(lastStats);
   return true;
  }catch(error){if(token===sceneRequestSerial){pendingScene=null;handleError(error.message||'This scene could not load. Retry, or choose another scene.');}}
  finally{if(token===sceneRequestSerial)pauseCoveredView(!!document.querySelector('dialog[open]'));}
@@ -442,8 +508,8 @@ async function loadSceneSnapshot(snapshot,fileName){
  if(renderer.getState().photoActive)throw new Error('Finish or cancel Picture studio before loading a scene.');
  ++mutationSerial;const token=++sceneRequestSerial,generation=rendererGeneration;
  const title=String(fileName||'Saved scene').replace(/\.ya?ml$/i,'');
- pendingScene={id:snapshot.sceneId,title,token,phase:'paint',revision:null};
- $('scene').classList.add('scene-awaiting-frame');
+ pendingScene={id:snapshot.sceneId,title,token,phase:'paint',revision:null,snapshot:{snapshot,fileName}};
+ $('scene').classList.add('scene-awaiting-frame');updateSceneLoadCopy({phase:'preparing'});
  $('currentScene').textContent=title;$('sceneNumber').textContent='SAVED SCENE';$('sceneTitle').textContent=title;$('sceneSubtitle').textContent='Your saved objects, environment, and viewpoint. Press Play to continue.';
  handleError(null);
  pendingScene.revision=renderer.requestSceneLoad?.({blank:true,notify:false,hold:true});latestSceneRevision=pendingScene.revision??latestSceneRevision;
@@ -455,7 +521,7 @@ async function loadSceneSnapshot(snapshot,fileName){
   renderer.loadSnapshot(snapshot);activePreset=snapshot.sceneId||'empty-space';custom=true;
   syncRendererState();selectedObjectId=snapshot.selectedId??null;rosterSignature='';
   if(!renderer.cpu)$('quality').value=renderer.quality;
-  syncControls();renderObjectManager();
+  syncControls();if(!viewportUI)renderObjectManager();
   document.querySelectorAll('[data-scene]').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});
   viewportUI?.sceneChanged();handleStats(renderer.getState());showObservatory();replaceSceneAddress(null);return true;
  }catch(error){pendingScene=null;handleError(error.message||'This scene could not load.');throw error;}
@@ -466,11 +532,19 @@ async function selectCatalogScene(id){
 }
 document.querySelectorAll('[data-scene]').forEach(el=>el.addEventListener('click',()=>{void selectCatalogScene(el.dataset.scene);}));
 
-function playIsLocked(){return !renderer||!!pendingScene||$('scene').classList.contains('scene-awaiting-frame')||['loading','failed'].includes(lastStats?.sceneLoadState);}
+function playIsLocked(){return !renderer||!!pendingScene||!!lastRendererError||!$('cpuFallbackPrompt').hidden||$('scene').classList.contains('scene-awaiting-frame')||['loading','failed'].includes(lastStats?.sceneLoadState);}
 function syncPlayLock(){$('playPause').disabled=playIsLocked();}
 new MutationObserver(syncPlayLock).observe($('scene'),{attributes:true,attributeFilter:['class']});
 syncPlayLock();
-function setPaused(value){if(!value&&playIsLocked())return;state.paused=value;renderer?.update({paused:value});$('playPause').innerHTML=icon(value?'play':'pause');$('playPause').setAttribute('aria-label',value?'Resume simulation':'Pause simulation');$('playPause').title=value?'Resume simulation':'Pause simulation';$('motionState').textContent=value?'TIME IS PAUSED':'TIME IS FLOWING';pilotUI?.update();viewportUI?.refresh(renderer?.getState());}
+function syncPauseControls(){
+ const label=state.paused?'Resume simulation':'Pause simulation';
+ $('playPause').innerHTML=icon(state.paused?'play':'pause');$('playPause').setAttribute('aria-label',label);$('playPause').title=label;
+ $('motionState').textContent=state.paused?'TIME IS PAUSED':'TIME IS FLOWING';
+}
+function setPaused(value){
+ if(!value&&playIsLocked())return;
+ state.paused=value;renderer?.update({paused:value});syncPauseControls();pilotUI?.update();viewportUI?.refresh(renderer?.getState());
+}
 $('playPause').addEventListener('click',()=>setPaused(!state.paused));$('speed').addEventListener('change',e=>{state.speed=Number(e.target.value);renderer?.update({speed:state.speed});syncPlaybackNote();});for(const id of ['gridShortcut','allGridToggle'])$(id).addEventListener('click',()=>updateParameter('grid',!(state.grid||state.warpGridOnly)));
 $('zoomIn').addEventListener('click',()=>renderer?.zoom(.8));$('zoomOut').addEventListener('click',()=>renderer?.zoom(1.25));$('resetCamera').addEventListener('click',()=>{renderer?.resetCamera();lastStats=renderer?.getState();syncViewMode(lastStats?.viewMode||'orbit');renderObjectManager();toast('Restored this scene’s starting view.');});
 [['orbitMode','orbit'],['lookMode','look']].forEach(([id,mode])=>$(id).addEventListener('click',()=>{renderer?.setViewMode(mode);syncViewMode(mode);}));[['lookCenter','center'],['lookOutward','outward']].forEach(([id,direction])=>$(id).addEventListener('click',()=>{renderer?.setViewMode('look');renderer?.look(direction);syncViewMode('look');}));
@@ -479,6 +553,7 @@ $('distanceForm').addEventListener('submit',e=>{e.preventDefault();const value=N
 const qualityNotes={low:'Fixed Low quality. Select Adaptive to let the mode change with frame rate.',medium:'Fixed Medium quality. Select Adaptive to let the mode change with frame rate.',high:'Fixed High quality. Select Adaptive to let the mode change with frame rate.',ultra:'Fixed maximum live detail, even at low FPS. Adaptive can also reach Ultra when frame rate permits.',adaptive:'Adaptive aims for 30 FPS. Demanding views can use 15 FPS to preserve detail and periodically try 30 FPS again.'};
 const qualityName=value=>({low:'Low',medium:'Medium',high:'High',ultra:'Ultra'}[value]||'Low');
 function updateQualityStatus(stats={}){
+ $('restoreGPUGraphics').hidden=!stats.cpu;
  if($('bridgePhaseNote'))$('bridgePhaseNote').textContent=stats.bridge?stats.bridgePhase||'':'';
  const fps=Number.isFinite(stats.fps)?`${Math.round(stats.fps)} FPS`:'— FPS';$('fpsCorner').textContent=fps;$('fps').textContent=fps;
  const backend=stats.cpu||stats.gpuUnavailable?'GPU OFF':'GPU ON';$('backendStatus').textContent=backend;$('backendStatus').classList.toggle('is-cpu',!!stats.cpu);$('quality').disabled=false;
@@ -532,26 +607,92 @@ function refreshSceneGuide(){
  $('currentSceneGuide').hidden=!preset?.explore;
  if(!preset?.explore)return;
  $('sceneGuideTitle').textContent=`Scene guide: ${preset.title}`;
- $('sceneGuideTip').textContent=preset.explore;
+ $('sceneGuideTip').textContent=(preset.model?preset.model+' · ':'')+preset.explore;
  $('sceneGuideFleetNote').hidden=preset.id!=='shuttle-space';
 }
-function openDialog(id,button){openers.set(id,button);if(id==='helpDialog')refreshSceneGuide();if(!$(id).open)$(id).showModal();if(id==='atlasDialog')sceneThumbnails?.refresh();pauseCoveredView(true);}
+function openDialog(id,button){openers.set(id,button);if(id==='helpDialog')refreshSceneGuide();if(id==='atlasDialog')ensureSceneGallery();if(!$(id).open)$(id).showModal();if(id==='atlasDialog')sceneThumbnails?.refresh();pauseCoveredView(true);}
 function setupDialog(id,closeId){$(closeId).addEventListener('click',()=>$(id).close());$(id).addEventListener('close',()=>{pauseCoveredView(!!document.querySelector('dialog[open]'));openers.get(id)?.focus({preventScroll:true});});$(id).addEventListener('click',e=>{const r=$(id).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(id).close();});}
 setupDialog('travelIntroDialog','closeTravelIntro');$('travelIntroDone').addEventListener('click',()=>$('travelIntroDialog').close());$('travelIntroMap').addEventListener('click',()=>{$('travelIntroDialog').close();const sun=renderer?.objects?.find(o=>o.type==='star'&&o.parentId==='space');viewportUI?.openMap(sun?.id);});
 document.querySelectorAll('[data-open-atlas]').forEach(button=>button.addEventListener('click',()=>openDialog('atlasDialog',button)));setupDialog('atlasDialog','closeAtlas');
-let mathGuideReady=false,warpGuideReady=false,bridgeGuideReady=false,relativityGuideReady=false;
-// A subject always has an explicit route back, including links opened from an object's properties.
+const mathBooks={
+ hypotheses:{dialog:'hypothesesDialog',content:'hypothesesContent',close:'closeHypotheses',nav:'hypotheses',render:renderHypotheses},
+ relativity:{dialog:'relativityDialog',content:'relativityContent',close:'closeRelativity',nav:'relativity',render:renderRelativityGuide},
+ blackholes:{dialog:'mathDialog',content:'mathContent',close:'closeMath',nav:'math',render:renderMathGuide},
+ bridge:{dialog:'bridgeDialog',content:'bridgeMathContent',close:'closeBridge',nav:'bridge',render:renderWormholeGuide},
+ warp:{dialog:'warpDialog',content:'warpMathContent',close:'closeWarp',nav:'warp',render:renderWarpGuide}
+};
+let mathVisit=0;
+function setMathAddress(id){
+ if(!window.location?.href||!window.history?.replaceState)return;
+ const url=new URL(window.location.href);
+ if(!['http:','https:'].includes(url.protocol))return;
+ if(id)url.searchParams.set('math',id);else url.searchParams.delete('math');
+ if(url.href===window.location.href)return;
+ try{window.history.replaceState(window.history.state,'',url.href);}catch{}
+}
+function readChapter(id){
+ const target=$(id);
+ if(target){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
+}
+function openMathBook(subject,button,section,id){
+ if(hypotheticalChapters.includes(section)||section==='hyp-predictions')subject='hypotheses';
+ const guide=mathBooks[subject],dialog=$(guide.dialog),container=$(guide.content);
+ const ticket=++mathVisit;
+ const previous=document.querySelector('dialog[open]');
+ if(previous&&previous!==dialog)previous.close();
+ openDialog(guide.dialog,button);
+ if(!guide.rendered){if(subject==='relativity'||subject==='blackholes')observedGuide(container,guide.render);else guide.render(container);guide.rendered=true;}
+ if(section)readChapter(section);
+ setMathAddress(id||section||subject);
+ if(guide.suite){guide.suite.attach(container,subject,id,true);return;}
+ let status=container.querySelector('.math-load-status');
+ if(!status){status=document.createElement('div');status.className='math-load-status';status.setAttribute('role','status');container.prepend(status);}
+ function attach(){
+  status.textContent='Loading figures…';
+  Promise.resolve().then(()=>globalThis.__EH_LOAD_MATH_EXPERIMENTS()).then(suite=>{
+   if(ticket!==mathVisit||!dialog.open)return;
+   suite.attach(container,subject,id,true);guide.suite=suite;status.remove();
+  }).catch(()=>{
+   if(ticket!==mathVisit||!dialog.open)return;
+   status.textContent='Figures could not load. ';
+   const retry=document.createElement('button');retry.textContent='Retry';retry.addEventListener('click',attach);status.append(retry);
+  });
+ }
+ attach();
+}
+for(const [subject,guide] of Object.entries(mathBooks)){
+ const dialog=$(guide.dialog);
+ document.querySelectorAll('[data-open-'+guide.nav+']').forEach(button=>button.addEventListener('click',()=>openMathBook(subject,button,button.dataset.section)));
+ setupDialog(guide.dialog,guide.close);
+ dialog.addEventListener('toggle',event=>{
+  const lesson=event.target;
+  if(dialog.open&&lesson.open&&lesson.classList?.contains('experiment-section'))setMathAddress(lesson.id.slice('experiment-'.length));
+ },true);
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest?.('[data-open-study]');
+ if(!button)return;
+ const id=button.dataset.openStudy,home=studyHome(id);
+ if(home)openMathBook(home[0],button,null,id);
+});
 document.querySelectorAll('[data-math-back]').forEach(button=>button.addEventListener('click',()=>{
- const dialog=button.closest('dialog'),hub=$('mathHubDialog'),card=hub.querySelector('[data-open-'+button.dataset.mathBack+']');
+ const dialog=button.closest('dialog'),hub=$('mathHubDialog');
+ const previous=openers.get(dialog.id);
+ const card=hub.contains(previous)?previous:hub.querySelector('.math-hub-card[data-open-'+button.dataset.mathBack+']');
  openers.set(dialog.id,card||$('mathNav'));
- // Open the hub before closing the notebook so the scene stays presentation-paused.
  openDialog('mathHubDialog',$('mathNav'));dialog.close();hub.scrollTop=0;(card||$('closeMathHub')).focus();
+ setMathAddress('curriculum');
 }));
-document.querySelectorAll('[data-open-relativity]').forEach(button=>button.addEventListener('click',()=>{openDialog('relativityDialog',button);if(!relativityGuideReady){renderRelativityGuide($('relativityContent'));relativityGuideReady=true;}}));setupDialog('relativityDialog','closeRelativity');
-$('relativityContent').addEventListener('click',event=>{const sectionButton=event.target.closest?.('[data-relativity-section]');if(sectionButton){const target=$(sectionButton.dataset.relativitySection);if(target){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:reducedMotion()?'instant':'smooth'}));}return;}const jump=event.target.closest?.('[data-relativity-target]');if(!jump)return;const selectors={blackholes:'[data-open-math]',warp:'[data-open-warp]',wormholes:'[data-open-bridge]'},selector=selectors[jump.dataset.relativityTarget],button=selector&&$('mathHubDialog').querySelector(selector);if(button){$('relativityDialog').close();button.click();}});
-document.querySelectorAll('[data-open-bridge]').forEach(button=>button.addEventListener('click',()=>{openDialog('bridgeDialog',button);if(!bridgeGuideReady){renderWormholeGuide($('bridgeMathContent'));bridgeGuideReady=true;}}));setupDialog('bridgeDialog','closeBridge');
-document.querySelectorAll('[data-open-math]').forEach(button=>button.addEventListener('click',()=>{openDialog('mathDialog',button);if(!mathGuideReady){renderMathGuide($('mathContent'));mathGuideReady=true;}const section=button.dataset.section;if(!section)return;const target=$(section);if(target){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}}));setupDialog('mathDialog','closeMath');
-document.querySelectorAll('[data-open-warp]').forEach(button=>button.addEventListener('click',()=>{openDialog('warpDialog',button);if(!warpGuideReady){renderWarpGuide($('warpMathContent'));warpGuideReady=true;}}));setupDialog('warpDialog','closeWarp');
+document.addEventListener('click',event=>{
+ const section=event.target.closest?.('[data-relativity-section]');
+ if(section){readChapter(section.dataset.relativitySection);return;}
+ const jump=event.target.closest?.('[data-relativity-target]');
+ if(jump){const subject=jump.dataset.relativityTarget;openMathBook(subject==='wormholes'?'bridge':subject,jump);}
+});
+function mathIsOpen(){return $('mathHubDialog').open||Object.values(mathBooks).some(book=>$(book.dialog).open);}
+for(const id of ['mathHubDialog',...Object.values(mathBooks).map(book=>book.dialog)]){
+ $(id).addEventListener('close',()=>{if(!mathIsOpen())setMathAddress(null);});
+}
 document.querySelectorAll('[data-open-help]').forEach(button=>button.addEventListener('click',()=>openDialog('helpDialog',button)));setupDialog('helpDialog','closeHelp');$('helpScenes').addEventListener('click',()=>{$('helpDialog').close();openDialog('atlasDialog',$('currentScene').closest('button'));});
 $('fullscreen').addEventListener('click',()=>{const expanded=$('scene').classList.toggle('pseudo-fullscreen');$('fullscreen').setAttribute('aria-label',expanded?'Exit expanded view':'Expand observatory');renderer?.resize();});
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Exit expanded view':'Expand observatory');renderer?.resize();});
@@ -577,7 +718,7 @@ function showLineup(){
  selectedObjectId=null;syncRendererState();renderObjectManager();viewportUI?.close();pilotUI?.update();
 }
 viewportUI=installViewportUI({takeLineupHelm,showLineup,renderer:()=>renderer,state:()=>state,objects,selectObject,showPlaylist:(id,targetId)=>pilotUI?.openPlaylist(id,targetId),closeTravelPreview:()=>pilotUI?.closeTravel(),setFeature,stageMutation,syncRendererState,markCustom,selectComponent,updateParameter,setPaused,syncViewMode,toast,activePreset:()=>activePreset,refresh:()=>{lastStats=renderer?.getState();if(lastStats){syncViewMode(lastStats.viewMode);renderObjectManager(lastStats);}},openDialog,openScenes:button=>openDialog('atlasDialog',button),openHelp:button=>openDialog('helpDialog',button),onDialogClose:id=>{pauseCoveredView(!!document.querySelector('dialog[open]'));openers.get(id)?.focus();}});
-if(typeof installPilotControls==='function')pilotUI=installPilotControls({toast,mount:$('pilotControls'),activePreset:()=>activePreset,openFlightPlan:(id,target,warp,heading)=>viewportUI?.openFlightPlan(id,target,warp,heading),closePanels:()=>viewportUI?.close(),renderer:()=>renderer,state:()=>state,objects,setPaused,updateParameter,refresh:()=>{syncRendererState();renderObjectManager();viewportUI?.close();}});
+if(typeof installPilotControls==='function')pilotUI=installPilotControls({toast,playIsLocked,mount:$('pilotControls'),activePreset:()=>activePreset,openFlightPlan:(id,target,warp,heading)=>viewportUI?.openFlightPlan(id,target,warp,heading),closePanels:()=>viewportUI?.close(),renderer:()=>renderer,state:()=>state,objects,setPaused,updateParameter,refresh:()=>{syncRendererState();renderObjectManager();viewportUI?.close();}});
 if(typeof installStellarControls==='function')stellarUI=installStellarControls({container:$('objectEditor'),renderer:()=>renderer,changed:()=>{syncRendererState();markCustom();renderObjectManager();}});
 if(typeof installAnomalyControls==='function')anomalyUI=installAnomalyControls({container:$('objectEditor'),renderer:()=>renderer,changed:()=>{syncRendererState();markCustom();renderObjectManager();}});
 $('objectEditor').prepend($('objectOpacity'));
@@ -588,7 +729,7 @@ function showVisitEntrance(){
  $('quality').value='adaptive';
  if($('scene').classList.contains('pseudo-fullscreen')){$('scene').classList.remove('pseudo-fullscreen');$('fullscreen').setAttribute('aria-label','Expand observatory');renderer?.resize();}
  viewportUI?.resetDiscovery();
- selectSceneCategory('All');
+ selectSceneCategory?.('All');
  if(window.history){window.history.scrollRestoration='manual';if(window.location?.hash)window.history.replaceState(null,'',window.location.pathname+window.location.search);}
  window.scrollTo?.({top:0,left:0,behavior:'instant'});
  openDialog('atlasDialog',$('viewportScenes'));$('atlasDialog').scrollTop=0;const content=$('atlasDialog').querySelector('.dialog-content');if(content)content.scrollTop=0;
@@ -602,16 +743,29 @@ function restartVisit(){
 }
 document.querySelector('.brand').addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();void restartVisit();});
 window.addEventListener('pageshow',event=>{
- if(!event.persisted)return;
- const id=new URLSearchParams(window.location.search).get('scene');
+ if(!event.persisted||mathIsOpen())return;
+ const id=warpStudyId(new URLSearchParams(window.location.search).get('scene'));
  if(!SCENE_PRESETS.some(scene=>scene.id===id)){void restartVisit();return;}
  if(activePreset!==id)void applyPreset(id);
 });
-const linkedScene=window.location?.search&&new URLSearchParams(window.location.search).get('scene');
-if(linkedScene&&SCENE_PRESETS.some(p=>p.id===linkedScene)){
+const query=window.location?.search&&new URLSearchParams(window.location.search);
+const linkedScene=query&&warpStudyId(query.get('scene'));
+const nativeScene=linkedScene&&SCENE_PRESETS.some(p=>p.id===linkedScene);
+const requestedMath=query&&(query.get('math')||(!nativeScene&&linkedScene));
+const linkedHome=requestedMath&&studyHome(requestedMath);
+const chapterBook=requestedMath&&(requestedMath.startsWith('rel-')?'relativity':requestedMath.startsWith('math-section-wh-')?'bridge':requestedMath.startsWith('warp-guide-')?'warp':/^(?:math-section-|math-spin$|model-notes$)/.test(requestedMath)?'blackholes':null);
+const linkedBook=linkedHome?.[0]||chapterBook||(Object.hasOwn(mathBooks,requestedMath)&&requestedMath);
+if(linkedBook||requestedMath==='experiments'||requestedMath==='curriculum'){
+ if(!nativeScene&&linkedScene)replaceSceneAddress(null);
+ if(linkedBook)openMathBook(linkedBook,$('mathNav'),chapterBook?requestedMath:null,linkedHome?requestedMath:null);
+ else {openDialog('mathHubDialog',$('mathNav'));setMathAddress('curriculum');}
+ void initRenderer(false,nativeScene?linkedScene:null);
+}else if(nativeScene){
  void initRenderer(false,linkedScene);
 }else{
  showVisitEntrance();void initRenderer();renderObjectManager();
 }
+window.__EH_APP_STARTED=true;
+$('entryRetry').hidden=true;
 const statsWatchdog=setInterval(()=>{if(lastStatsAt&&performance.now()-lastStatsAt>2200&&!document.hidden&&!document.querySelector('dialog[open]'))$('fpsCorner').textContent='0 FPS';},750);
 window.addEventListener('pagehide',event=>{if(!event.persisted){clearInterval(statsWatchdog);sceneThumbnails?.dispose();sceneFilesUI?.dispose();pilotUI?.dispose();stellarUI?.dispose();annotationsUI?.dispose();viewportUI?.dispose();renderer?.dispose();}});

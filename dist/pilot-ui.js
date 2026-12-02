@@ -1,6 +1,5 @@
-import {isJanusPod,usesWarpHelm,JANUS_THRUST_MAX_G} from './objects.js';
+import {isJanusPod,JANUS_THRUST_MAX_G} from './objects.js';
 import {sceneCruiseWarp} from './config.js';
-import {installJanusControls} from './janus-controls.js';
 import {installDockingPanel} from './docking-ui.js';
 import {observedBodyMeasurements} from './body-measurements.js';
 import {metricNumber,metricSpeed,metricDistance} from './metric-units.js';
@@ -53,7 +52,7 @@ export function installPilotControls(api){
  mount.hidden=true;mount.className='pilot-console';
  mount.innerHTML=`
  <button id="pilotLeft" class="pilot-turn pilot-left" aria-label="Turn left 5 degrees; hold to repeat" title="Left 5° · A · hold to repeat">‹</button>
- <div class="pilot-main"><div class="pilot-mode-options" role="group" aria-label="Vehicle control mode"><button type="button" id="pilotModeAuto" aria-pressed="true" title="Follow the flight playlist">Auto</button><button type="button" id="pilotModeDrive" aria-pressed="false" title="Take the helm">Drive</button></div><div id="pilotManualControls" class="pilot-manual-controls" hidden><button id="pilotBrakeSpeed" title="Stop forward motion and turning">Stop motion</button><div class="pilot-sliders"><div class="pilot-info-row"><span id="pilotVelocityLabel">Warp</span><select id="janusPropulsion" aria-label="Propulsion mode" title="Choose Janus propulsion" hidden><option value="impulse">Thrusters</option><option value="warp">Warp</option></select><div class="pilot-heading-readout"><span>Heading</span> <output id="pilotHeadingValue" aria-label="Target heading relative to start of driving">0°</output></div></div><label class="pilot-power"><span class="pilot-range"><input id="pilotPower" type="range" min="0" max="9.9999" step=".01" value="4" aria-label="Warp level"></span><output id="pilotV">4</output></label></div></div><div id="pilotAutoControls" class="pilot-auto-controls"></div><p id="pilotStatus" class="pilot-status" role="status" hidden></p></div>
+ <div class="pilot-main"><div class="pilot-mode-options" role="group" aria-label="Vehicle control mode"><button type="button" id="pilotModeAuto" aria-pressed="true" title="Follow the flight playlist">Auto</button><button type="button" id="pilotModeDrive" aria-pressed="false" title="Take the helm">Drive</button></div><div id="pilotManualControls" class="pilot-manual-controls" hidden><button id="pilotBrakeSpeed" title="Stop forward motion and turning">Stop motion</button><div class="pilot-sliders"><div class="pilot-info-row"><span id="pilotVelocityLabel">Warp</span><div class="pilot-heading-readout"><span>Heading</span> <output id="pilotHeadingValue" aria-label="Target heading relative to start of driving">0°</output></div></div><label class="pilot-power"><span class="pilot-range"><input id="pilotPower" type="range" min="0" max="9.9999" step=".01" value="4" aria-label="Warp level"></span><output id="pilotV">4</output></label></div></div><div id="pilotAutoControls" class="pilot-auto-controls"></div><p id="pilotStatus" class="pilot-status" role="status" hidden></p></div>
  <button id="pilotRight" class="pilot-turn pilot-right" aria-label="Turn right 5 degrees; hold to repeat" title="Right 5° · D · hold to repeat">›</button>`;
  const launcher=mount.querySelector('#pilotAutoControls');
  launcher.innerHTML='<button type="button" id="pilotPlaylist" aria-haspopup="dialog">Playlist <span id="pilotPlaylistCount">0</span></button><div class="pilot-destination"><small class="flight-sr">Destination</small><output id="pilotDestination" aria-label="Current destination">—</output></div>';
@@ -65,9 +64,8 @@ export function installPilotControls(api){
  function openPlaylist(id,targetId=null){
   const r=api.renderer(),craft=r?.objects?.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type));
   if(!craft)return false;
-  const bridge=targetId&&r.getJanusBridge?.(id);if(bridge){janusPanel.update(r,craft,bridge,r.focusId===id);return janusPanel.open(targetId);}
   if(navigation(id).mode==='manual')return false;
-  editorCraftId=id;editor.refresh(craft,r.getFlightSequence(id));if(!dialog.open)dialog.showModal();return true;
+  editorCraftId=id;editor.refresh(craft,r.getFlightSequence(id));if(targetId)editor.chooseEntry(targetId);if(!dialog.open)dialog.showModal();return true;
  }
  launcher.querySelector('button').addEventListener('click',()=>openPlaylist(selectedCraft()?.id));
  dialog.addEventListener('close',()=>{editorCraftId=null;});
@@ -81,7 +79,7 @@ export function installPilotControls(api){
  travelCard.querySelector('#pilotTripQuestion').after(travelCard.querySelector('.pilot-trip-actions'));
  const stack=document.createElement('div');stack.className='motion-stack';stack.hidden=true;scene?.append(stack);
  const motion=document.createElement('section');motion.className='motion-hud';motion.setAttribute('aria-label','Vehicle motion');
- motion.innerHTML='<div class="motion-speed-group"><span class="eyebrow">DISTANT-FRAME SPEED</span><output id="pilotLegSpeed" aria-label="Speed"></output><div class="motion-log"><span id="pilotRatioLabel">log₁₀(v/c) = </span><output id="pilotSpeedLog"></output></div></div><div class="motion-power"><span class="eyebrow" id="motionPowerLabel">ACCELERATION</span><div class="proper-reading"><output id="pilotFlightAcceleration"></output><span id="pilotAccelMode" hidden></span></div><span id="pilotCrewAlert" class="crew-alert" hidden></span></div>';
+ motion.innerHTML='<div class="motion-speed-group"><span class="eyebrow" id="pilotLegSpeedLabel">DISTANT-FRAME SPEED</span><output id="pilotLegSpeed" aria-label="Speed"></output><div class="motion-log"><span id="pilotRatioLabel">log₁₀(v/c) = </span><output id="pilotSpeedLog"></output></div></div><div class="motion-power"><span class="eyebrow" id="motionPowerLabel">ACCELERATION</span><div class="proper-reading"><output id="pilotFlightAcceleration"></output><span id="pilotAccelMode" hidden></span></div><span id="pilotCrewAlert" class="crew-alert" hidden></span></div>';
  const escapeNote=document.createElement('aside');escapeNote.id='shuttleEscapeNote';escapeNote.className='shuttle-escape-note';escapeNote.hidden=true;escapeNote.title='Hypothetical return, not current acceleration: a work-based lower bound for a direct transfer back to the outer orbit. Other paths can require less thrust. This is not an escape threshold.';motion.querySelector('.motion-power').append(escapeNote);
  const horizonNote=document.createElement('aside');horizonNote.id='pilotHorizonWarning';horizonNote.className='shuttle-escape-note';horizonNote.hidden=true;motion.querySelector('.motion-power').append(horizonNote);
  const tourEstimate=document.createElement('aside');tourEstimate.className='tour-estimate';tourEstimate.id='tourEstimate';tourEstimate.hidden=true;tourEstimate.setAttribute('aria-label','Transfer time estimates');
@@ -152,8 +150,6 @@ export function installPilotControls(api){
  instrumentsToggle.addEventListener('click',()=>{instrumentBody.hidden=!instrumentBody.hidden;syncInstrumentDisclosure();});
  const dockingPanel=installDockingPanel(instrumentBody,{...api,update});
  stack.before(instrumentBody.querySelector('.docking-instruments'));
- const janusPanel=installJanusControls(instrumentBody,{...api,update});
- stack.before(instrumentBody.querySelector('.janus-instruments'));
  const $=id=>mount.querySelector('#'+id)||telemetry.querySelector('#'+id)||travelCard.querySelector('#'+id)||tripGroup.querySelector('#'+id)||motion.querySelector('#'+id)||hint.querySelector('#'+id),keyboardHeld=new Set(),listeners=[];let currentId=null,disposed=false,lastInput='',lastType=null,holdTimer=null,holdButton=null;const thrustStepTimes=new Map();
  const listen=(node,event,fn,options)=>{node.addEventListener(event,fn,options);listeners.push(()=>node.removeEventListener(event,fn,options));};
  const blocked=()=>disposed||!currentId||!!api.renderer()?.getDockingState?.(currentId)||!!api.renderer()?.getJanusBridge?.(currentId)?.active||navigation(currentId).mode!=='manual'||!!api.renderer()?.getTravelState?.()?.active||!!api.renderer()?.autopilot?.enabled||document.hidden||!!api.state().paused||!!document.querySelector('dialog[open]');
@@ -195,7 +191,6 @@ export function installPilotControls(api){
   listen(button,'click',event=>{if(event.detail==null||event.detail===0)nudgeHeading(direction);});
   listen(button,'contextmenu',event=>event.preventDefault());
  }
- listen($('janusPropulsion'),'change',()=>{if(!currentId||blocked())return;clear();api.renderer()?.setPodPropulsion?.(currentId,$('janusPropulsion').value);update();});
  listen($('pilotPower'),'input',()=>{if(blocked())return;api.renderer()?.setFlightPower?.(Number($('pilotPower').value));update();});
  let clockSubjectKey=null,observerClockFirst=false;
  function updateTelemetry(r,flight,subject){
@@ -249,7 +244,22 @@ export function installPilotControls(api){
   $('pilotDilation').title=(clock.name?clock.name+' · ':'')+'Time difference t − τ since creation: integral of (dt/dτ − 1) over onboard proper time. Guided routes advance the clock by the simulated journey. A stationary clock in flat space accumulates zero. Coasting after a burn retains speed-related dilation. Pausing stops the comparison; changing views or leaving Drive preserves it.';
   return clock;
  }
- function updateFlightReadout(trip,auto,nav,id,sequence,lapInfo){
+ function updateFlightReadout(trip,auto,nav,id,sequence,lapInfo,gate){
+  if(gate?.active&&gate.entryGateId&&gate.exitGateId){
+   const exiting=gate.stage==='gateDeparture',target=api.renderer()?.objects?.find(o=>o.id===(exiting?gate.exitGateId:gate.entryGateId));
+   $('pilotFlightStage').textContent=(exiting?'Leaving ':gate.stage==='gateAlign'?'Aligning with ':'Approaching ')+(target?.name||'gate');
+   $('pilotFlightStage').title=gate.destinationLabel||'Gate passage';
+   $('pilotFlightMetrics').hidden=true;
+   bar.hidden=!Number.isFinite(gate.progress);
+   if(!bar.hidden){bar.value=Math.max(0,Math.min(1,gate.progress));bar.setAttribute('aria-label','Gate passage progress');}
+   updateTourEstimate(false,null,null);return;
+  }
+  if(gate?.currentKind==='gate'&&!gate.active&&nav.mode!=='manual'){
+   $('pilotFlightStage').textContent='Holding at '+gate.currentLabel;
+   $('pilotFlightStage').title=gate.auto&&gate.destinationLabel?'Next stop · '+gate.destinationLabel:'Station keeping';
+   $('pilotFlightMetrics').hidden=true;bar.hidden=true;
+   updateTourEstimate(false,null,null);return;
+  }
   const arc=sequence?.orbitWait,dwell=!!sequence?.active&&!!arc;
   const timedWarp=nav.mode!=='manual'&&!!sequence?.nodes?.[sequence.index]?.transferProperSeconds;
   const active=!!trip?.active&&trip.craftId===id,radiusPhase=dwell?!!arc.radiusChange:active&&!!trip.radiusChange;
@@ -279,7 +289,10 @@ export function installPilotControls(api){
  }
  function updateMotion(enterprise,speed,power,clock,effectiveWarp=false,vehicle=null){
   const localSpeed=speed;
-  if(!enterprise)speed=clock?.distantSpeedMetersPerSecond??speed;
+  const gateSpeed=clock?.gateRelativeSpeedMetersPerSecond??(vehicle?.hullModel==='janusPod'&&clock?.ultrastaticBridge&&api.renderer()?.hasBridgeHardware?.()?clock.speedMetersPerSecond:null);
+  const atGate=Number.isFinite(gateSpeed);
+  if(!enterprise)speed=atGate?gateSpeed:clock?.distantSpeedMetersPerSecond??speed;
+  $('pilotLegSpeedLabel').textContent=atGate?'GATE-RELATIVE SPEED':'DISTANT-FRAME SPEED';
   $('pilotLegSpeed').textContent='v = '+formatFlightSpeed(speed);
   const beta=speed/FLIGHT_LIGHT_SPEED,log=$('pilotSpeedLog');
   const index=enterprise?NaN:(beta>1?Math.log10(beta):logSpeedRatio(beta,speed===localSpeed?clock?.speedLorentzFactor:undefined));
@@ -303,6 +316,7 @@ export function installPilotControls(api){
   log.title=enterprise?'Effective speed as a multiple of light speed':'Base-10 logarithm of distant-frame coordinate speed divided by light speed. −1 means 0.1c; the value approaches zero near light speed.';
   if(vehicle)log.title='Distant-frame speed divided by light speed. Near light speed the shuttle shows a sublight interval when the exponent would round to zero.';
   $('pilotLegSpeed').title=effectiveWarp?'Effective warp speed in the route chart.':'Coordinate distance traveled per second of distant reference time, using the scene’s chart.';
+  if(atGate){$('pilotLegSpeed').title='Speed relative to the gate on this side of the bridge.';log.title='Gate-relative speed divided by the speed of light.';}
   if(Number.isFinite(speed)&&speed>=1000)$('pilotLegSpeed').title+=' '+metricNumber(speed,4)+' m/s.';
   const a=$('pilotFlightAcceleration');
   a.title=enterprise?'Warp factor':'An accelerometer measures non-gravitational push on board. A freely falling path can change speed and direction and still read zero.';
@@ -351,7 +365,6 @@ export function installPilotControls(api){
   const subject=observingCrew?focus:body;
   const displayFlight=observingCrew&&focus.id===craft?.id;
   const bridge=isJanusPod(craft)?r.getJanusBridge?.(id):null;
-  janusPanel.update(r,craft,bridge,displayFlight);
   const dockState=displayFlight&&craft.type==='shuttle'?r.getDockingState?.(id):null;
   dockingPanel.update(r,displayFlight||focus?.type==='habitat'?focus:null,dockState);
   const crewClock=updateTelemetry(r,flight,focus);
@@ -362,14 +375,14 @@ export function installPilotControls(api){
   if(travelSelection!==(craft?.id||null)||travelScene!==r?.sceneId){travelScene=r?.sceneId;travelSelection=craft?.id||null;tripWarp=sceneCruiseWarp(travelScene)??1;closeTravel();if(!craft)hint.hidden=true;}
   if(currentId!==id){clear(true);currentId=id;}if(blocked())clear();
 
-  const manual=!!id&&nav.mode==='manual',visible=!!craft,readout=displayFlight&&!manual&&!dockState&&!bridge,changed=mount.hidden===visible||flightReadout.hidden===readout||scene?.classList.contains('has-playlist-launcher')!==(visible&&!manual);
+  const manual=!!id&&nav.mode==='manual',visible=!!craft,readout=displayFlight&&!manual&&!dockState,changed=mount.hidden===visible||flightReadout.hidden===readout||scene?.classList.contains('has-playlist-launcher')!==(visible&&!manual);
   mount.hidden=!visible;flightReadout.hidden=!readout;tripGroup.hidden=!readout;mount.classList.toggle('pilot-manual',manual);scene?.classList.toggle('has-flight-controls',visible);scene?.classList.toggle('has-flight-readout',readout);scene?.classList.toggle('has-autopilot',guided);if((api.activePreset?.()||r?.sceneId)!=='solar-system')hint.hidden=true;
   const driveButton=$('pilotModeDrive');
   driveButton.disabled=!!dockState||!!bridge?.active;driveButton.title=bridge?.active?'The helm is available after the bridge closes.':dockState?'Use Docking to leave guidance or undock before taking the helm.':'Take the helm';
   let lapInfo=null;
-  $('pilotManualControls').hidden=!manual;$('pilotAutoControls').hidden=manual;$('pilotLeft').hidden=!manual;$('pilotRight').hidden=!manual;$('pilotModeDrive').setAttribute('aria-pressed',String(manual));$('pilotModeAuto').setAttribute('aria-pressed',String(!manual));scene?.classList.toggle('has-playlist-launcher',visible&&!manual);const sequence=id?r?.getFlightSequence?.(id):null;if(visible&&!manual&&bridge&&sequence)$('pilotPlaylistCount').textContent=String(sequence.nodes.length);if(visible&&!manual&&!bridge&&sequence){$('pilotPlaylistCount').textContent=String(sequence.nodes.length);const target=inTransit?trip.targetId:sequence.orbitWait?.destinationId||sequence.nodes[sequence.index]?.targetId;
+  $('pilotManualControls').hidden=!manual;$('pilotAutoControls').hidden=manual;$('pilotLeft').hidden=!manual;$('pilotRight').hidden=!manual;$('pilotModeDrive').setAttribute('aria-pressed',String(manual));$('pilotModeAuto').setAttribute('aria-pressed',String(!manual));scene?.classList.toggle('has-playlist-launcher',visible&&!manual);const sequence=id?r?.getFlightSequence?.(id):null;if(visible&&!manual&&sequence){$('pilotPlaylistCount').textContent=String(sequence.nodes.length);const target=inTransit?trip.targetId:sequence.orbitWait?.destinationId||sequence.nodes[sequence.index]?.targetId;
    const stop=auto?.craftId===id?auto.destinations?.[sequence.index]:null;
-   const name=(inTransit&&trip.targetName)||(target&&(stop?.id===target?stop.name:r.getTravelTargets?.({craftId:id})?.find(t=>t.id===target)?.name))||'—';
+   const name=((bridge?.active||bridge?.auto&&bridge.currentKind==='gate')&&bridge.destinationLabel)||(inTransit&&trip.targetName)||(target&&(stop?.id===target?stop.name:r.getTravelTargets?.({craftId:id})?.find(t=>t.id===target)?.name))||'—';
    const current=sequence.nodes[sequence.index],radius=current?.radiusMeters;
    const radii=sequence.nodes.filter(n=>n.targetId===target&&n.radiusMeters).map(n=>n.radiusMeters);
    const nameAt=meters=>r.sceneId==='nasa-shuttle'?edgeOrbitName(r,craft,target,meters,radii):(meters===Math.min(...radii)?'Inner':meters===Math.max(...radii)?'Outer':'Intermediate')+' · '+name;
@@ -415,20 +428,19 @@ export function installPilotControls(api){
   mount.classList.toggle('pilot-autopilot',guided);$('pilotStatus').hidden=true;$('pilotStatus').textContent=guided?`Autopilot engaged · ${paused?'Paused':trip?.stage||trip?.phase||auto?.phase||'Parking orbit'}${trip?.targetName?' · '+trip.targetName:''}`:paused?'Paused · press Play to continue flying.':'';
   const object=r.objects?.find(o=>o.id===id)||api.objects?.().find(o=>o.id===id)||{},type=object.type||flight?.type;
   const v=flight?.speedMetersPerSecond??0,k=flight?.curvaturePerMeter??0;
-  const janus=isJanusPod(object),enterprise=janus?usesWarpHelm(object):type==='enterprise';
-  $('janusPropulsion').hidden=!(manual&&janus);$('pilotVelocityLabel').hidden=!$('janusPropulsion').hidden;if(janus)$('janusPropulsion').value=enterprise?'warp':'impulse';
-  const powerKey=(janus?'janus-'+(enterprise?'warp':'impulse'):type)+':'+(sceneCruiseWarp(r?.sceneId)??'');if(lastType!==powerKey){lastType=powerKey;$('pilotPower').setAttribute('min','0');$('pilotPower').setAttribute('max',String(enterprise?(sceneCruiseWarp(r?.sceneId)??9.9999):janus?JANUS_THRUST_MAX_G:1));$('pilotPower').setAttribute('step',String(enterprise||janus ? .01 : .1));$('pilotPower').setAttribute('aria-label',enterprise?'Warp level':'Commanded forward thrust in g');}
+  const janus=isJanusPod(object),enterprise=type==='enterprise'&&!janus;
+  const powerKey=(janus?'janusPod':type)+':'+(sceneCruiseWarp(r?.sceneId)??'');if(lastType!==powerKey){lastType=powerKey;$('pilotPower').setAttribute('min','0');$('pilotPower').setAttribute('max',String(enterprise?(sceneCruiseWarp(r?.sceneId)??9.9999):janus?JANUS_THRUST_MAX_G:1));$('pilotPower').setAttribute('step',String(enterprise||janus ? .01 : .1));$('pilotPower').setAttribute('aria-label',enterprise?'Warp level':'Commanded forward thrust in g');}
   const commandedThrust=inTransit?(trip.commandedThrustG??flight?.thrustSetting??0):guided?0:flight?.thrustSetting||0;
   const orbitalSpeed=sequence?.orbitalSpeed??r.getBridgeParkingOrbit?.(id)?.circularSpeedMetersPerSecond??r.getOrbitEditInfo?.(id)?.speedMetersPerSecond;
   const motionReading=enterprise?enterpriseMotionReading(r,object,flight,orbitalSpeed):null,warp=motionReading?.warp??0;
   const speed=motionReading?.speed??Math.abs(crewClock?.speedMetersPerSecond??(flight?.id===id&&!flight.holdingOrbit?v:orbitalSpeed??v));
   if(displayFlight)updateMotion(enterprise,speed,warp,crewClock,!!motionReading?.effectiveWarp,craft);
-  if(readout)updateFlightReadout(inTransit?trip:null,auto?.craftId===id?auto:null,nav,id,sequence,lapInfo);
+  if(readout)updateFlightReadout(inTransit?trip:null,auto?.craftId===id?auto:null,nav,id,sequence,lapInfo,bridge);
   if(document.activeElement!==$('pilotPower')||inTransit)$('pilotPower').value=enterprise?warp:commandedThrust;
   const heading=normalizeHeading(inTransit?(trip.headingDegrees??flight?.headingTargetDegrees??0):guided?(r.getFocusFrame?.(id)?.headingAngle||0)*180/Math.PI:flight?.headingTargetDegrees??0);$('pilotHeadingValue').textContent=heading+'°';$('pilotHeadingValue').title='Target heading relative to Drive entry. Arrows or A / D turn 5°; hold to repeat. The ship follows smoothly by the shortest turn.';
   $('pilotVelocityLabel').textContent=enterprise?'Warp':'Thrust';$('pilotV').textContent=enterprise?formatFlightNumber(warp):janus?commandedThrust.toFixed(2)+'g':formatGravity(commandedThrust);$('pilotK').textContent=formatFlightNumber(flight?.turnRateRadiansPerSecond??0)+' rad/s';$('pilotSpeed').textContent=paused?'Paused':enterprise?formatFlightNumber(v/299792458)+' × c':formatFlightNumber(v)+' m/s';
   mount.classList.toggle('pilot-shuttle',!enterprise);
-  $('pilotLeft').classList.toggle('guidance-firing',inTransit&&trip.turningSign<0);$('pilotRight').classList.toggle('guidance-firing',inTransit&&trip.turningSign>0);$('pilotLeft').disabled=$('pilotRight').disabled=paused||guided||!!bridge?.active;$('pilotPower').disabled=$('pilotBrakeSpeed').disabled=guided||!!bridge?.active;$('janusPropulsion').disabled=!!bridge?.active;
+  $('pilotLeft').classList.toggle('guidance-firing',inTransit&&trip.turningSign<0);$('pilotRight').classList.toggle('guidance-firing',inTransit&&trip.turningSign>0);$('pilotLeft').disabled=$('pilotRight').disabled=paused||guided||!!bridge?.active;$('pilotPower').disabled=$('pilotBrakeSpeed').disabled=guided||!!bridge?.active;
   $('pilotBrakeSpeed').textContent=enterprise?'Stop motion':'Stop';$('pilotBrakeSpeed').setAttribute('data-short-label','■');$('pilotBrakeSpeed').setAttribute('aria-label',enterprise?'Stop motion':'Stop');$('pilotBrakeSpeed').title=enterprise?'Stop forward motion and turning':'Ramp engines down to zero; keep coasting';
   $('pilotPower').title=enterprise?(sceneCruiseWarp(r?.sceneId)?'Choose a warp factor up to the mission limit of '+sceneCruiseWarp(r.sceneId)+'.':'Select a warp factor. Warp 8–10 is the emergency range on this fictional scale.'):'Engine thrust setting per unit mass, up to '+(janus?JANUS_THRUST_MAX_G:1)+'g. The crew accelerometer reports the actual modeled push. To brake, turn and burn against your velocity.';
   $('pilotK').title='Angular velocity: '+formatFlightNumber(flight?.turnRateRadiansPerSecond??v*k)+' rad/s';
@@ -439,9 +451,9 @@ export function installPilotControls(api){
   const r=api.renderer(),data=travelPreview;if(!data){closeTravel();return;}const estimated=Number.isFinite(data.properSeconds)&&!data.error,craft=r?.objects?.find(o=>o.id===data.craftId)||selectedCraft(),shuttle=craft?.type==='shuttle';
   if(!craft||navigation(craft.id).mode!=='auto'){closeTravel();return;}
   travelCard.hidden=false;scene?.classList.add('flight-preview-open');scene?.classList.add('has-travel-card');
-  $('pilotTripTarget').textContent=data.targetName||'Destination';$('pilotTripMode').textContent=shuttle?'AUTO FLIGHT · 1g':'AUTO FLIGHT · WARP';
+  $('pilotTripTarget').textContent=data.targetName||'Destination';$('pilotTripMode').textContent=isJanusPod(craft)?'AUTO FLIGHT · THRUSTERS':shuttle?'AUTO FLIGHT · 1g':'AUTO FLIGHT · WARP';
   $('pilotTripQuestion').hidden=false;$('pilotTripQuestion').textContent=data.dockable?'Dock at the station’s lower hub port?':data.waypoint?'Stop at this waypoint?':'Move '+(craft.name|| (shuttle?'NASA Meridian':'NASA Warp Explorer'))+' into orbit here?';
-  $('pilotTripHeadingRow').hidden=!data.waypoint;if(document.activeElement!==$('pilotTripHeading'))$('pilotTripHeading').value=tripHeading??'';$('pilotTripWarpRow').hidden=shuttle;$('pilotTripWarp').setAttribute('max',String(sceneCruiseWarp(r?.sceneId)??9.9999));$('pilotTripWarp').value=String(tripWarp);$('pilotTripWarpValue').textContent=formatFlightNumber(tripWarp);
+  $('pilotTripHeadingRow').hidden=!data.waypoint;if(document.activeElement!==$('pilotTripHeading'))$('pilotTripHeading').value=tripHeading??'';$('pilotTripWarpRow').hidden=shuttle||isJanusPod(craft);$('pilotTripWarp').setAttribute('max',String(sceneCruiseWarp(r?.sceneId)??9.9999));$('pilotTripWarp').value=String(tripWarp);$('pilotTripWarpValue').textContent=formatFlightNumber(tripWarp);
   $('pilotTripTime').parentNode.hidden=!estimated;$('pilotTripTimeLabel').textContent='Onboard time from here';$('pilotTripTime').textContent=formatClockDuration(data.properSeconds||0);
   $('pilotTripProperRow').hidden=!estimated||!shuttle;$('pilotTripProper').textContent=formatClockDuration(data.coordinateSeconds||0);
   $('pilotTripDilationRow').hidden=!estimated||!shuttle;$('pilotTripDilation').textContent=formatClockDuration(data.estimatedDilationSeconds??data.dilationSeconds??0);
@@ -450,15 +462,15 @@ export function installPilotControls(api){
  }
  function travelOption(id){const r=api.renderer(),craft=selectedCraft();if(!craft||!api.state().annotations||navigation(craft.id).mode!=='auto')return null;const options={craftId:craft.id,warpFactor:tripWarp},target=(r.getTravelTargets?.(options)||[]).find(t=>t.id===id);if(target?.waypoint&&travelPreview?.targetId===id&&tripHeading!==null)options.heading=tripHeading;return target?{r,craft,options,target}:null;}
  function previewTravel(id){
-  const craftForBridge=selectedCraft();if(isJanusPod(craftForBridge)&&api.state().annotations){if(!api.renderer()?.getJanusBridge?.(craftForBridge.id)?.targets.some(t=>t.id===id))return false;return openPlaylist(craftForBridge.id,id);}
+  const craftForBridge=selectedCraft();if(isJanusPod(craftForBridge)&&api.state().annotations&&api.renderer()?.objects?.some(o=>o.type==='gate'&&o.id===id))return openPlaylist(craftForBridge.id,id);
   const opening=travelPreview?.targetId!==id;if(opening)tripHeading=null;const available=travelOption(id);if(!available)return false;const {r,craft,options,target}=available,result=target.dockable?null:r.previewTravel?.(id,options);travelSelection=craft.id;travelPreview={targetId:id,targetName:target.name||target.label||id,...result,craftId:craft.id,craftType:craft.type,waypoint:!!target.waypoint,dockable:!!target.dockable};r.setTravelPreview?.(result&&!result.error?travelPreview:null);clear();api.closePanels?.();updateTravel();if(opening)$('pilotTripQueue').focus?.({preventScroll:true});return true;
  }
  function goToLabel(id){
   const r=api.renderer(),craft=selectedCraft();if(!craft||!api.state().annotations)return false;
-  if(isJanusPod(craft)){const s=r.getJanusBridge?.(craft.id);if(!s||!s.targets.some(t=>t.id===id))return false;const ok=r.startTravel?.(id,{craftId:craft.id});if(ok&&!ok.error){api.setPaused?.(false);api.refresh?.();update();return true;}return false;}
+  if(isJanusPod(craft)&&r.objects.some(o=>o.type==='gate'&&o.id===id))return openPlaylist(craft.id,id);
   const target=r.getTravelTargets?.({craftId:craft.id})?.find(t=>t.id===id);if(!target)return false;
   const previous=r.getFlightSequence?.(craft.id)?.nodes?.find(n=>n.targetId===id);
-  const node={targetId:id,...(target.dockable?{kind:'dock',port:previous?.port||'south'}:{}),...(craft.type==='enterprise'?(previous?.transferProperSeconds?{transferProperSeconds:previous.transferProperSeconds}:{warpFactor:previous?.warpFactor??tripWarp}):{})};
+  const node={targetId:id,...(target.dockable?{kind:'dock',port:previous?.port||'south'}:{}),...(craft.type==='enterprise'&&!isJanusPod(craft)?(previous?.transferProperSeconds?{transferProperSeconds:previous.transferProperSeconds}:{warpFactor:previous?.warpFactor??tripWarp}):{})};
   closeTravel();const result=r.setFlightSequence(craft.id,[node],{flyNow:true,loop:false});
   if(!result||result.error){api.toast?.(result?.error||'Unable to reach this destination.');return true;}
   api.setPaused(false);api.refresh();update();return true;
@@ -487,5 +499,5 @@ export function installPilotControls(api){
   api.refresh();update();return true;
  }
 
- return{start,update,releaseInput:()=>clear(true),openPlaylist,previewTravel,goToLabel,showHint,closeTravel,dispose(){if(renderPill&&renderHome)renderHome.append(renderPill);if(distancePanel){distancePanel.hidden=false;scene?.append(distancePanel);}instruments.remove();dialog.remove();dockingPanel.dispose();janusPanel.dispose();closeTravel();labelButton?.classList.remove('control-discovery');travelCard.remove();flightReadout.remove();hint.remove();escapeNote.remove();tourEstimate.remove();stack.remove();clear(true);disposed=true;observer?.disconnect();listeners.forEach(fn=>fn());mount.hidden=true;telemetry.remove();scene?.classList.remove('has-flight-controls');scene?.classList.remove('has-playlist');scene?.classList.remove('has-flight-readout');scene?.classList.remove('has-autopilot');scene?.classList.remove('has-object-clock');scene?.classList.remove('has-station-instruments');}};
+ return{start,update,releaseInput:()=>clear(true),openPlaylist,previewTravel,goToLabel,showHint,closeTravel,dispose(){if(renderPill&&renderHome)renderHome.append(renderPill);if(distancePanel){distancePanel.hidden=false;scene?.append(distancePanel);}instruments.remove();dialog.remove();dockingPanel.dispose();closeTravel();labelButton?.classList.remove('control-discovery');travelCard.remove();flightReadout.remove();hint.remove();escapeNote.remove();tourEstimate.remove();stack.remove();clear(true);disposed=true;observer?.disconnect();listeners.forEach(fn=>fn());mount.hidden=true;telemetry.remove();scene?.classList.remove('has-flight-controls');scene?.classList.remove('has-playlist');scene?.classList.remove('has-flight-readout');scene?.classList.remove('has-autopilot');scene?.classList.remove('has-object-clock');scene?.classList.remove('has-station-instruments');}};
 }

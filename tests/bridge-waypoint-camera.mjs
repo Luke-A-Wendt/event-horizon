@@ -41,7 +41,10 @@ for(const scene of ['bridge','bridge-nebulae'])for(const adjusted of [false,true
    const delta=angle(lastNose,nose);
    assert(delta<.14,scene+' jumps '+delta+' radians between consecutive frames');
    if(delta>.00001){
-    assert(Math.abs(radius-lastRadius)<b*1e-9||delta<.0001,scene+' stationary reversal translated '+(radius-lastRadius)/b+' throat radii at '+clock+' ms; yaw '+delta+' rad');
+    if(scene==='bridge'){
+     // The pod turns on the way out, ready for its next straight-in pass.
+     assert((radius-b*.5)*(radius-lastRadius)>=-1e-14*b*b,scene+' turned while approaching the mouth');
+    }else assert(Math.abs(radius-lastRadius)<b*1e-9||delta<.0001,scene+' stationary reversal translated '+(radius-lastRadius)/b+' throat radii at '+clock+' ms; yaw '+delta+' rad');
     const side=radius>b*.5?'near':'far';
     turn[side].push(delta);
     // The ship and the camera should pause together halfway through a turn.
@@ -63,10 +66,10 @@ for(const scene of ['bridge','bridge-nebulae'])for(const adjusted of [false,true
   assert.equal(crossings,3,'two complete turns and a subsequent crossing');assert(paused);
   for(const samples of Object.values(turn)){
    const total=samples.reduce((s,x)=>s+x,0),peak=Math.max(...samples);
-   assert(Math.abs(total-Math.PI)<.005,'one stationary half turn per endpoint');
+   assert(Math.abs(total-Math.PI)<.005,'one half turn per endpoint');
    assert(samples.length>30&&samples[0]<peak*.2&&samples.at(-1)<peak*.2,'starts and finishes yaw gently');
   }
   if(!adjusted&&scene==='bridge')assert(passSamples.every(n=>n>40),'both approach directions covered');
  }finally{r.dispose();}
 }
-console.log('PASS: side/rear views, unobstructed elevated rear approaches, ship-relative orbit/look/zoom, stationary eased turns, pause, and both crossing directions.');
+console.log('PASS: side/rear views, unobstructed elevated rear approaches, ship-relative orbit/look/zoom, smooth reversals, pause, and both crossing directions.');

@@ -6,8 +6,8 @@ import {createOpticalContext,directProjection} from '../dist/optical-projection.
 import {thumbnailLocators} from '../scripts/thumbnail-locators.mjs';
 import {serializeScene,parseScene} from '../dist/scene-file.js';
 
-const models=DRIVABLE_HULLS.map(h=>h.model);
-assert.equal(new Set(models).size,5);
+const models=DRIVABLE_HULLS.filter(h=>h.model!=='classicEnterprise').map(h=>h.model);
+assert.equal(new Set(models).size,4);
 for(const [width,height] of [[1600,800],[640,422],[320,650],[812,375]]){
  const r=new BlackHoleRenderer(fixture({width,height}).canvas,{autoStart:false,bindControls:false});
  try{
@@ -18,16 +18,15 @@ for(const [width,height] of [[1600,800],[640,422],[320,650],[812,375]]){
   assert.deepEqual(restored.map(hullType),models);
   assert.deepEqual(restored.map(obj=>obj.scale),r.objects.map(obj=>obj.scale));
   const bySize=r.objectFrames.slice().sort((a,b)=>b.position[2]-a.position[2]);
-  assert.deepEqual(bySize.map(hullType),['janusPod','heritageShuttle','enterprise','shuttle','classicEnterprise']);
-  const [janus,shuttle,explorer,meridian,enterprise]=bySize;
+  assert.deepEqual(bySize.map(hullType),['janusPod','heritageShuttle','enterprise','shuttle' ]);
+  const [janus,shuttle,explorer,meridian]=bySize;
   const length=body=>OBJECT_DIMENSIONS[hullType(body)].normalizedExtent*body.radius*RG;
   assert.equal(meridian.radius,objectRadiusMeters('shuttle')/RG,'same unscaled Meridian as the station ferry');
   assert(Math.abs(length(janus)-shuttle.radius*RG*.264)<1e-6,'Janus spans the heritage cockpit');
-  assert(Math.abs(enterprise.radius*.045-meridian.radius*.112)<1e-15,'the upper Enterprise bridge matches the Meridian command dome');
-  assert(length(shuttle)<length(explorer)&&length(explorer)<length(meridian)&&length(meridian)<length(enterprise));
+  assert(length(shuttle)<length(explorer)&&length(explorer)<length(meridian));
   const o=createOpticalContext(r),f=r.cameraFrame,project=p=>{const a=directProjection(p,f,width/height,o.fov);return {x:width/2+a.x*height,y:height/2-a.y*height,z:a.z};};
   const overlay=thumbnailLocators(r,width,height);
-  for(const ship of r.objects)assert(overlay.includes('data-object-id="'+ship.id+'"'),'all five callable labels fit '+width+'px');
+  for(const ship of r.objects)assert(overlay.includes('data-object-id="'+ship.id+'"'),'all four callable labels fit '+width+'px');
   let previousEnd=-1,previousDepth=0;
   const apparentWidths=[];
   for(const body of bySize){
@@ -44,12 +43,12 @@ for(const [width,height] of [[1600,800],[640,422],[320,650],[812,375]]){
    const ends=[-.85,.85].map(k=>project(body.position.map((v,i)=>v+k*body.radius*body.frame[2][i])));
    const left=Math.min(...ends.map(p=>p.x)),right=Math.max(...ends.map(p=>p.x));
    assert(q.z>previousDepth&&left>6&&right<width-6,model+' ordered in depth and uncropped at '+width+'px');
-   assert(left>previousEnd+3,'all five silhouettes separated');
+   assert(left>previousEnd+3,'all four silhouettes separated');
    assert(right-left>(apparentWidths.at(-1)||0),'increasing angular size through the whole fleet');
    previousEnd=right;previousDepth=q.z;apparentWidths.push(right-left);
    assert(ends.every(p=>p.y>height*.34&&p.y<height*.66),'hulls clear upper and lower HUD');
   }
-  assert(apparentWidths[0]<apparentWidths.at(-1)*.035,'Janus is a speck next to Enterprise, including in portrait');
+  assert(apparentWidths[0]<apparentWidths.at(-1)*.14,'Janus is a speck next to Meridian, including in portrait');
   for(const body of r.objects){
    const p=r.getFocusFrame(body.id).position.slice(),t=body.clock.properSeconds;
    assert(r.focusTarget(body.id,'track'));assert.equal(r.getFocusFrame().id,body.id);
@@ -61,4 +60,4 @@ for(const [width,height] of [[1600,800],[640,422],[320,650],[812,375]]){
   }
  }finally{r.dispose();}
 }
-console.log('PASS: five hulls parked front to back at the calibrated sizes in desktop, gallery and phone views; saved variants, inspection, independent helms, parking clocks and overview restoration.');
+console.log('PASS: four hulls parked front to back at the calibrated sizes in desktop, gallery and phone views; saved variants, inspection, independent helms, parking clocks and overview restoration.');

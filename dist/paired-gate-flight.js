@@ -4,7 +4,7 @@
 // separate cumulative distance tables, sampled on the same continuous path.
 import {buildTransferCurve,transferCurvePoint,transferCurveDerivative,transferCurveFraction,sampleTransferCurve,estimateTransfer,sampleTransferAtDistance,transferPlayback,transferEase} from './travel-math.js';
 import {limitedCrew,oneGravityRadius} from './orbit-clearance.js';
-import {REFERENCE_RG_METERS} from './objects.js';
+import {REFERENCE_RG_METERS,JANUS_THRUST_MAX_G} from './objects.js';
 import {bridgeWorldLayout} from './proxima-gate-layout.js';
 import {bridgeConformal,bridgeResearchGateStage} from './bridge-math.js';
 
@@ -14,9 +14,10 @@ const norm=p=>Math.hypot(...p);
 export const isBridgeGate=id=>['bridge-throat','bridge-earth-gate','bridge-proxima-gate'].includes(id);
 export function bridgeOrbit(r,far=false,craftId,radiusMeters){
  const b=r.configCache.bridgeRadius*REFERENCE_RG_METERS,plane=r.configCache.primaryBasis,craft=r.objects.find(o=>o.id===(craftId||r.bridgeObjectId));
+ const crewType=craft?.hullModel==='janusPod'?'shuttle':craft?.type;
  const world=bridgeWorldLayout(far,r.sceneId);
- const distance=world.distance*b,R=radiusMeters||r.flightSequences?.[craft?.id]?.nodes.find(n=>n.targetId===(far?'bridge-far-world':'bridge-near-world'))?.radiusMeters||Math.max(oneGravityRadius(craft?.type,world.massSolar)*world.radius*b/world.radiusMeters,world.radius*b*1.04+2*(craft?r.objectRadius(craft)*REFERENCE_RG_METERS:0)),factor=far?b*b/(4*(distance*distance-R*R)):1;
- const physicalRadiusMeters=R*world.radiusMeters/(world.radius*b),speed=limitedCrew(craft?.type)?Math.sqrt(1.32712440018e20*world.massSolar/physicalRadiusMeters):R*factor*.12;return {chartRadius:R,center:mul(plane[2],distance*factor),radius:R*factor,speed,localRadiusMeters:physicalRadiusMeters,physicalRadiusMeters:limitedCrew(craft?.type)?physicalRadiusMeters:undefined,plane,far};
+ const distance=world.distance*b,R=radiusMeters||r.flightSequences?.[craft?.id]?.nodes.find(n=>n.targetId===(far?'bridge-far-world':'bridge-near-world'))?.radiusMeters||Math.max(oneGravityRadius(crewType,world.massSolar)/Math.sqrt(craft?.hullModel==='janusPod'?JANUS_THRUST_MAX_G:1)*world.radius*b/world.radiusMeters,world.radius*b*1.04+2*(craft?r.objectRadius(craft)*REFERENCE_RG_METERS:0)),factor=far?b*b/(4*(distance*distance-R*R)):1;
+ const physicalRadiusMeters=R*world.radiusMeters/(world.radius*b),speed=limitedCrew(crewType)?Math.sqrt(1.32712440018e20*world.massSolar/physicalRadiusMeters):R*factor*.12;return {chartRadius:R,center:mul(plane[2],distance*factor),radius:R*factor,speed,localRadiusMeters:physicalRadiusMeters,physicalRadiusMeters:limitedCrew(crewType)?physicalRadiusMeters:undefined,plane,far};
 }
 // A throat point is a fixed point of inversion. The derivative across the
 // throat reflects the radial component of a local tangent. Choose its normal
@@ -45,7 +46,7 @@ export function bridgeTangentContacts(r,id,departFar,startRadius,endRadius,axisG
  }
  return {gate:add(mul(axes[0],point[0]*b),mul(axes[2],point[1]*b)),departure:localContact(start,point,true).phase,arrival:localContact(end,point,false).phase};
 }
-export function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,finalSpeed){
+export function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,finalSpeed,thrustG=1){
  const transform=p=>far?mul(p,b*b/(4*dot(p,p))):p;
  const derivative=(p,v)=>far?mul(sub(v,mul(p,2*dot(p,v)/dot(p,p))),b*b/(4*dot(p,p))):v;
  const a=transform(from.position),z=transform(to.position),line=sub(z,a);
@@ -66,7 +67,7 @@ export function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,fi
  const points={segments},curve=buildTransferCurve(points),lengthMeters=cumulative.at(-1);
  // Leave a short terminal coast to swing from the braking attitude into
  // the forward transit / parking attitude with the engine off.
- const coastLength=finalSpeed>0?.025*lengthMeters:0,burn=estimateTransfer(lengthMeters-coastLength,'shuttle',1,{flipCoast:true,initialSpeed,finalSpeed});
+ const coastLength=finalSpeed>0?.025*lengthMeters:0,burn=estimateTransfer(lengthMeters-coastLength,'shuttle',1,{flipCoast:true,initialSpeed,finalSpeed,thrustG});
  if(burn.error)return {plan:burn};
  const coastSeconds=finalSpeed>0?coastLength/finalSpeed:4,beta=finalSpeed/299792458,tailRate=Math.sqrt(1-beta*beta);
  const coastLag=coastSeconds*beta*beta/(1+tailRate),plan={...burn,distanceMeters:lengthMeters,

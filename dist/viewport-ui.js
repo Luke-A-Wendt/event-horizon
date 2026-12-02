@@ -1,5 +1,5 @@
 import {K2_GRID} from './kardashev-solar.js';
-import {OBJECT_TYPES} from './objects.js';
+import {isJanusPod,OBJECT_TYPES} from './objects.js';
 import {DEFAULTS,GRID_DENSITY_RANGE,sceneCruiseWarp} from './config.js';
 import {appendPlaylistStop} from './playlist-ui.js';
 import {MAP_FILTERS,DEFAULT_MAP_FILTERS,objectCategory} from './object-taxonomy.js';
@@ -45,6 +45,7 @@ export function installViewportUI(api){
  <section id="elementsPanel" class="viewport-popover elements-popover" aria-labelledby="elementsPanelTitle" hidden>
   <div class="viewport-panel-heading"><div><small>COMPOSE YOUR UNIVERSE</small><h3 id="elementsPanelTitle">Objects in Space</h3></div><button class="icon-button" data-close-view-panel aria-label="Close elements">${icon('close')}</button></div>
   <p class="viewport-panel-intro">Expand a branch to see its children. The gear opens properties and viewpoints. Space controls the sky.</p>
+  <button id="viewportChartGates" class="viewport-add" hidden>Einstein–Rosen gate pair <span>Fixed chart mouths · bridge settings</span></button>
   <button id="viewportAdd" class="viewport-add">＋ Add an object <span>Choose a parent, then a child</span></button>
   <p id="objectSearchStatus" class="tree-search-status"></p>
   <div id="viewportElements" class="viewport-elements"></div>
@@ -68,7 +69,7 @@ export function installViewportUI(api){
  </div>`;
  scene.append(shell);scene.classList.add('has-viewport-ui');
  const inspectorHeader=document.createElement('div');inspectorHeader.className='viewport-inspector-heading';inspectorHeader.innerHTML=`<button id="inspectorBack" title="Back to scene elements" aria-label="Back to scene elements">‹</button><div><small>SELECTED ELEMENT</small><h3 id="inspectorTitle">Black hole</h3></div><button class="icon-button" id="closeInspector" aria-label="Close properties">${icon('close')}</button>`;
- const inspectorActions=document.createElement('div');inspectorActions.className='inspector-camera-actions';inspectorActions.innerHTML=`<button id="inspectorDrive" class="outline-button drive-action" hidden>Drive</button><button id="inspectorLineup" class="outline-button" hidden>View all vehicles</button><details class="inspector-view-menu" id="inspectorViewMenu"><summary>${icon('video')}Viewpoint${icon('down')}</summary><div class="inspector-view-options"><button id="inspectorTrack" class="outline-button">Track</button><button id="inspectorRide" class="outline-button">Ride · 360°</button><button id="inspectorChase" class="outline-button" hidden>Chase · 360°</button><button id="inspectorFree" class="outline-button">Free roam here</button><button id="inspectorMap" class="outline-button">Orbit map</button></div></details>`;
+ const inspectorActions=document.createElement('div');inspectorActions.className='inspector-camera-actions';inspectorActions.innerHTML=`<button id="inspectorDrive" class="outline-button drive-action" hidden>Drive</button><button id="inspectorLineup" class="outline-button" hidden>View all vehicles</button><button id="inspectorGatePod" class="outline-button" hidden>Add Janus here</button><button id="inspectorGateRoute" class="outline-button" hidden>Plan gate passage</button><details class="inspector-view-menu" id="inspectorViewMenu"><summary>${icon('video')}Viewpoint${icon('down')}</summary><div class="inspector-view-options"><button id="inspectorTrack" class="outline-button">Track</button><button id="inspectorRide" class="outline-button">Ride · 360°</button><button id="inspectorChase" class="outline-button" hidden>Chase · 360°</button><button id="inspectorFree" class="outline-button">Free roam here</button><button id="inspectorMap" class="outline-button">Orbit map</button></div></details>`;
  const branchActions=document.createElement('div');branchActions.className='inspector-branch-actions';branchActions.innerHTML='<button id="inspectorAddChild" class="outline-button">＋ Add child</button><button id="inspectorDeleteBranch" class="text-button">Delete object</button>';const inspectorFeatures=document.createElement('div');inspectorFeatures.className='object-feature-links';controls.prepend(inspectorFeatures);controls.prepend(branchActions);controls.prepend(inspectorActions);controls.prepend(inspectorHeader);controls.classList.add('viewport-inspector');controls.hidden=true;controls.setAttribute('aria-label','Selected element properties');scene.append(controls);
  // Camera, render and spectral controls stay available in native fullscreen.
  $('cameraControlSlot').append(document.querySelector('.camera-toolbar'));
@@ -84,14 +85,14 @@ export function installViewportUI(api){
  const transport=document.querySelector('.transport');$('displayControlSlot').append(transport);transport.append($('resetAll'));
  // No always-visible return banner. The return action lives in Camera.
  $('focusBanner').hidden=true;scene.classList.add('no-focus-banner');
- for(const id of ['mathHubDialog','mathDialog','atlasDialog','warpDialog','bridgeDialog','helpDialog'])scene.append($(id));
+ for(const id of ['mathHubDialog','hypothesesDialog','relativityDialog','mathDialog','atlasDialog','warpDialog','bridgeDialog','helpDialog'])scene.append($(id));
  scene.append($('toast'));
 
  const picture=document.createElement('dialog');picture.id='pictureDialog';picture.setAttribute('aria-labelledby','pictureTitle');picture.innerHTML=`
  <div class="dialog-header"><div><span class="eyebrow">PAUSE. COMPOSE. RENDER.</span><h2 id="pictureTitle">Picture studio</h2></div><button id="closePicture" class="icon-button" aria-label="Close picture studio">${icon('close')}</button></div>
  <div class="dialog-content picture-content"><p class="picture-intro">Freeze this view and render a high-resolution PNG.</p>
  <div class="picture-options"><label for="picturePreset">OUTPUT QUALITY<select id="picturePreset">${PHOTO_PRESETS.map(p=>`<option value="${escape(p.id)}">${escape(p.label)}</option>`).join('')}</select></label><button id="startPicture" class="outline-button">Render still</button><button id="cancelPicture" class="outline-button" hidden>Cancel</button></div>
- <p class="picture-note">Studio and Exhibition trace finer detail and sample the light across each pixel. Resolution adapts to your GPU; the preview shows the actual size. Quick saves the current frame.</p>
+ <p class="picture-note">Studio renders up to 4K with 8 samples per pixel. Exhibition renders up to 5K with 32. Both can take several minutes or longer. Quick saves the current frame.</p>
  <div id="pictureProgressArea" class="picture-progress-area" hidden><label for="pictureProgress" id="picturePhase">Preparing the image…</label><progress id="pictureProgress" max="1" value="0"></progress><div><span id="picturePercent">0%</span><span id="pictureTime">Estimating time…</span></div></div>
  <p id="pictureStatus" role="status" aria-live="polite"></p><figure id="pictureResult" hidden><img id="picturePreview" alt="Rendered still of the selected scene"><figcaption><span id="pictureDimensions"></span><a id="downloadPicture" class="outline-button" download="event-horizon-still.png">Download PNG ↗</a></figcaption></figure>
  </div>`;scene.append(picture);
@@ -146,29 +147,39 @@ export function installViewportUI(api){
  const transferCraft=()=>{const r=renderer(),ships=pilotCrafts(),auto=ships.filter(o=>navigation(o.id).mode==='auto');if(r?.objects?.some(o=>o.id===r.focusId&&['astronaut','iss'].includes(o.type)))return null;return [r?.driveId,r?.selectedId,r?.focusId].map(id=>ships.find(o=>o.id===id)).find(Boolean)||auto.find(o=>r.flightSequences?.[o.id]?.active)||auto[0]||null;};
  const optionalHeading=value=>String(value).trim()===''||!Number.isFinite(Number(value))?null:Math.max(-180,Math.min(180,Number(value)));
  const navigation=id=>renderer()?.getNavigationState?.(id)||{mode:renderer()?.driveId===id?'manual':'auto'};
- const bridgeFor=id=>id?renderer()?.getJanusBridge?.(id):null;
+ function gatePilot(gateId){
+  const pods=pilotCrafts().filter(o=>isJanusPod(o)&&navigation(o.id).mode!=='manual');
+  const preferred=mapDialog.open?mapCraftId:renderer()?.focusId;
+  return pods.find(o=>gateId&&renderer().janusRoutes?.[o.id]?.locationId===gateId)||pods.find(o=>o.id===preferred)||pods[0];
+ }
+ function planGate(id,pod=gatePilot(id)){
+  if(!pod){api.toast('Select Janus in Auto to plan a gate passage.');return false;}
+  api.closeTravelPreview?.();setPanel(null);if(mapDialog.open)mapDialog.close();
+  return api.showPlaylist?.(pod.id,id);
+ }
  const planTargets=craftId=>renderer()?.getTravelTargets?.({craftId,warpFactor:1})||[];
  function openFlightPlan(craftId=transferCraft()?.id,targetId=null,warpFactor,heading=null){
   const r=renderer(),craft=r?.objects?.find(o=>o.id===craftId&&['enterprise','shuttle'].includes(o.type));if(!craft||navigation(craftId).mode==='manual')return false;
+  if(targetId&&r.objects.some(o=>o.id===targetId&&o.type==='gate'))return planGate(targetId,isJanusPod(craft)?craft:gatePilot(targetId));
   if(targetId){const result=appendPlaylistStop(r,craftId,targetId,warpFactor,heading);if(result.error){api.toast(result.error);return false;}}
   api.closeTravelPreview?.();setPanel(null);if(mapDialog.open)mapDialog.close();if(api.showPlaylist)return api.showPlaylist(craftId);if(r.selectedId!==craftId)api.selectObject(craftId);api.refresh();$('pilotPlaylist')?.click();return true;
  }
- function updateMapDestinations(){const ships=pilotCrafts().filter(o=>navigation(o.id).mode==='auto'),picker=$('mapCraftPicker'),key=ships.map(o=>o.id+':'+o.name).join('|');$('mapCraftChoice').hidden=ships.length<2;if(picker.dataset.signature!==key){picker.innerHTML=ships.map(o=>`<option value="${escape(o.id)}">${escape(o.name||OBJECT_TYPES.find(t=>t.id===o.type)?.label||o.type)}</option>`).join('');picker.dataset.signature=key;}picker.value=mapCraftId||'';const craft=renderer()?.objects?.find(o=>o.id===mapCraftId),show=!!craft&&navigation(craft.id).mode==='auto';$('mapDestinations').hidden=!show;if(!show)return;$('mapFlightPlan').textContent='Playlist';const list=planTargets(craft.id),signature=list.map(t=>t.id+':'+(t.name||t.label)).join('|');if($('mapDestination').dataset.signature!==signature){$('mapDestination').dataset.signature=signature;$('mapDestination').innerHTML='<option value="">Select destination…</option>'+list.map(t=>`<option value="${escape(t.id)}">${escape(t.name||t.label||t.id)}${t.dockable?' · dock':t.waypoint?' · waypoint':''}</option>`).join('');}$('mapDestination').value=mapTravelDestination||mapSelection||'';}
+ function updateMapDestinations(){const ships=pilotCrafts().filter(o=>navigation(o.id).mode==='auto'),picker=$('mapCraftPicker'),key=ships.map(o=>o.id+':'+o.name).join('|');$('mapCraftChoice').hidden=ships.length<2;if(picker.dataset.signature!==key){picker.innerHTML=ships.map(o=>`<option value="${escape(o.id)}">${escape(o.name||OBJECT_TYPES.find(t=>t.id===o.type)?.label||o.type)}</option>`).join('');picker.dataset.signature=key;}picker.value=mapCraftId||'';const craft=renderer()?.objects?.find(o=>o.id===mapCraftId),show=!!craft&&navigation(craft.id).mode==='auto';$('mapDestinations').hidden=!show;if(!show)return;$('mapFlightPlan').textContent='Playlist';const list=planTargets(craft.id),signature=list.map(t=>t.id+':'+(t.name||t.label)).join('|');if($('mapDestination').dataset.signature!==signature){$('mapDestination').dataset.signature=signature;$('mapDestination').innerHTML='<option value="">Select destination…</option>'+list.map(t=>`<option value="${escape(t.id)}">${escape(t.name||t.label||t.id)}${t.gate?' · gate':t.dockable?' · dock':t.waypoint?' · waypoint':''}</option>`).join('');}$('mapDestination').value=mapTravelDestination||mapSelection||'';}
  function updateMapTravel(id=mapTravelDestination||mapSelection||mapModelCurrent?.centerId){
   const r=renderer(),craft=r?.objects?.find(o=>o.id===mapCraftId),pilot=craft?.id,active=!!r?.getTravelState?.()?.active;
   updateMapDestinations();mapTool(lastCompact===compactMap()?tool:compactMap()?'map':'object');if(!mapDialog.open||!pilot||navigation(pilot).mode!=='auto'){$('mapTravel').hidden=true;mapTravelPreview=null;mapTravelKey='';return;}
   if(mapHeadingTarget!==id){mapHeadingTarget=id;mapHeading=null;$('mapTravelHeading').value='';}
   const target=planTargets(pilot).find(t=>t.id===id),waypoint=target?.waypoint,options={craftId:pilot,warpFactor:mapWarp,...(waypoint&&mapHeading!==null?{heading:mapHeading}:{})},key=[pilot,id,active,!!target,mapWarp,mapHeading,r.geometryRevision].join('|');
-  const bridge=bridgeFor(pilot);
-  if(key!==mapTravelKey){mapTravelKey=key;mapTravelPreview=target&&!bridge&&!target.dockable?r.previewTravel?.(id,options):null;if(mapTravelPreview&&!mapTravelPreview.error)mapTravelPreview={...mapTravelPreview,craftId:pilot,craftType:craft.type};r.setTravelPreview?.(mapTravelPreview);}
+  const gate=target?.type==='gate'||target?.gate;
+  if(key!==mapTravelKey){mapTravelKey=key;mapTravelPreview=target&&!gate&&!target.dockable?r.previewTravel?.(id,options):null;if(mapTravelPreview&&!mapTravelPreview.error)mapTravelPreview={...mapTravelPreview,craftId:pilot,craftType:craft.type};r.setTravelPreview?.(mapTravelPreview);}
   const data=mapTravelPreview,estimated=Number.isFinite(data?.properSeconds)&&!data.error;
   $('mapTravel').hidden=!target||mapTravelDismissed===id;
-  $('mapTravelMode').textContent=bridge?'CENTERED BRIDGE':target?.dockable?'HUB DOCKING':craft.type==='shuttle'?'AUTO FLIGHT · 1g':'AUTO FLIGHT · WARP';
+  $('mapTravelMode').textContent=gate?'GATE PASSAGE':isJanusPod(craft)?'AUTO FLIGHT · THRUSTERS':target?.dockable?'HUB DOCKING':craft.type==='shuttle'?'AUTO FLIGHT · 1g':'AUTO FLIGHT · WARP';
   const promptTarget=target?.name||target?.label||'Choose a destination';if($('mapTravelTarget').textContent!==promptTarget)$('mapTravelTarget').textContent=promptTarget;
-  $('mapTravelHeadingRow').hidden=!!bridge||!waypoint;$('mapTravelTimes').hidden=!estimated;$('mapTravelProperRow').hidden=false;$('mapTravelDilationRow').hidden=craft.type!=='shuttle';$('mapTravelDilation').textContent=estimated?formatClockDuration(data.estimatedDilationSeconds??data.dilationSeconds??0):'';$('mapTravelWarpRow').hidden=!!bridge||!target||craft.type!=='enterprise';$('mapTravelWarpValue').textContent=Number(mapWarp.toPrecision(2)).toLocaleString();
+  $('mapTravelHeadingRow').hidden=!!gate||!waypoint;$('mapTravelTimes').hidden=!estimated;$('mapTravelProperRow').hidden=false;$('mapTravelDilationRow').hidden=craft.type!=='shuttle';$('mapTravelDilation').textContent=estimated?formatClockDuration(data.estimatedDilationSeconds??data.dilationSeconds??0):'';$('mapTravelWarpRow').hidden=!!gate||!target||craft.type!=='enterprise'||isJanusPod(craft);$('mapTravelWarpValue').textContent=Number(mapWarp.toPrecision(2)).toLocaleString();
   $('mapTravelTime').textContent=estimated?formatClockDuration(data.coordinateSeconds):'';$('mapTravelProper').textContent=estimated?formatClockDuration(data.properSeconds):'';
-  $('mapTravelNote').textContent=bridge?'Add this visit to the route. Janus uses local warp in orbit and a bridge between destinations.' :target?.dockable?'Match the station’s orbit and dock at the lower hub. Change the port in Playlist.':!target?'Choose a body or waypoint on the map.':estimated?'From current position · adds to end of playlist.':'Calculated from the preceding stop when queued.';
-  $('mapTravelQueue').disabled=false;$('mapTravelQueue').textContent=target?.dockable?'Add docking stop':'Add to playlist';$('mapTravelQueue').hidden=!target;$('mapTravelCancel').hidden=!target;
+  $('mapTravelNote').textContent=gate?'Choose an exit gate for this entry.' :target?.dockable?'Match the station’s orbit and dock at the lower hub. Change the port in Playlist.':!target?'Choose a body or waypoint on the map.':estimated?'From current position · adds to end of playlist.':'Calculated from the preceding stop when queued.';
+  $('mapTravelQueue').disabled=false;$('mapTravelQueue').textContent=gate?'Plan gate passage':target?.dockable?'Add docking stop':'Add to playlist';$('mapTravelQueue').hidden=!target;$('mapTravelCancel').hidden=!target;
  }
  const mapDistance=value=>value>=14959787070?`${(value/149597870700).toLocaleString(undefined,{maximumSignificantDigits:5})} AU`:value>=1000?`${(value/1000).toLocaleString(undefined,{maximumSignificantDigits:5})} km`:`${value.toLocaleString(undefined,{maximumSignificantDigits:5})} m`;
  function refreshMapCenters(){const nodes=tree(),shown=nodes.filter(n=>n.id===mapCenter||!mapSearch||n.label.toLowerCase().includes(mapSearch)),signature=shown.map(n=>n.id+':'+n.label).join('|');if(signature!==mapCenterSignature){mapCenterSignature=signature;$('orbitMapCenter').innerHTML=shown.map(n=>`<option value="${escape(n.id)}">${escape(n.label)}</option>`).join('')||'<option value="space">Space</option>';}$('orbitMapCenter').value=mapCenter;}
@@ -183,7 +194,12 @@ export function installViewportUI(api){
   $('mapAddChild').hidden=!realNode||!node.canAdd;$('mapRemoveBranch').hidden=!realNode||node.id==='space';
   $('mapRemoveBranch').textContent=node?.children?.length?'Remove branch…':'Remove object…';
   $('mapInspectSelection').hidden=!compactMap();$('mapInspectSelection').textContent='Inspect '+b.name;
-  const bridge=bridgeFor(mapCraftId);$('mapQuickQueue').disabled=!!bridge&&(bridge.active||bridge.currentId===b.id);$('mapQuickQueue').textContent=bridge?'Set bridge destination':eligible&&node?.type==='habitat'?'Add docking stop':'Add to playlist';$('mapQuickQueue').hidden=!eligible;$('mapQuickQueue').title=bridge?'Open bridge controls for this endpoint':eligible?'Append '+b.name+' to '+(r.objects.find(o=>o.id===mapCraftId)?.name||'the vehicle')+'’s playlist':'';
+  const gate=node?.type==='gate';
+  $('mapQuickQueue').hidden=!eligible&&!gate;
+  $('mapQuickQueue').disabled=gate&&!gatePilot();
+  $('mapQuickQueue').textContent=gate?'Plan gate passage':node?.type==='habitat'?'Add docking stop':'Add to playlist';
+  $('mapQuickQueue').title=gate?'Choose an exit gate for Janus':eligible?'Append '+b.name+' to the playlist':'';
+
   if(branchEdit&&branchEdit.id!==b.id)closeBranchEditor();
   $('mapSelected').innerHTML=`<span>SELECTED ${b.type==='space'?'ROOT':'OBJECT'}</span><h3>${escape(b.name)}</h3><dl>${b.type==='waypoint'?'<div><dt>Arrival</dt><dd>At rest</dd></div>':b.type!=='space'?`<div><dt>${b.catalogId===K2_GRID?'Network extent':b.horizonMeters?'Event horizon radius':'Body radius'}</dt><dd>${mapDistance(b.horizonMeters||b.radiusMeters)}</dd></div>${b.massSolar>0?`<div><dt>Mass</dt><dd>${b.massSolar>=.01?Number(b.massSolar.toPrecision(4)).toLocaleString()+' M☉':(b.massSolar*1.98847e30).toExponential(2)+' kg'}</dd></div>`:''}`:''}<div><dt>From map center</dt><dd>${b.distanceMeters>0?mapDistance(b.distanceMeters):'At center'}</dd></div>${mapModelCurrent.host.massSolar>0&&b.catalogId!==K2_GRID?`<div><dt>GM / (r c²)</dt><dd>${potential.toExponential(2)}</dd></div><div><dt>Tidal scale · 1/m²</dt><dd>${tidal.toExponential(2)}</dd></div>`:''}</dl>${b.dataNote?`<details class="map-source-note"><summary>Source &amp; model notes</summary><p>${escape(b.dataNote)}</p></details>`:''}`;
   showFeatures($('mapFeatures'),mapModelCurrent.nodes,b.id);
@@ -266,7 +282,13 @@ export function installViewportUI(api){
   updateInspectorActions();
   setPanel('inspector',true);refreshElements();
  }
- function updateInspectorActions(){$('inspectorLineup').hidden=renderer()?.sceneId!=='shuttle-space';const target=selectedTarget();inspectorActions.hidden=!target?.canTrack;$('inspectorTrack').disabled=!target?.enabled;$('inspectorRide').hidden=!target?.canBoard;$('inspectorRide').disabled=!target?.enabled;$('inspectorChase').hidden=!isPilotable(target?.id);$('inspectorChase').disabled=!target?.enabled;$('inspectorDrive').hidden=!isPilotable(target?.id);setDriveAvailability($('inspectorDrive'),target?.id,!!target?.enabled);$('inspectorMap').hidden=['disk','jets','ring','belt','dyson','bridge'].includes(tree().find(n=>n.id===selection)?.type);}
+ function updateInspectorActions(){
+  const gateButton=$('inspectorGateRoute');
+  gateButton.hidden=!renderer()?.objects?.some(o=>o.id===selection&&o.type==='gate');
+  const addPod=$('inspectorGatePod');
+  addPod.hidden=gateButton.hidden||Object.values(renderer()?.janusRoutes||{}).some(p=>p.stage==='orbit'&&p.berth&&p.locationId===selection);
+  if(!gateButton.hidden){gateButton.disabled=!gatePilot(selection);gateButton.title=gateButton.disabled?'Add Janus to this scene and select Auto':'Choose the exit gate';}
+ $('inspectorLineup').hidden=renderer()?.sceneId!=='shuttle-space';const target=selectedTarget();inspectorActions.hidden=!target?.canTrack;$('inspectorTrack').disabled=!target?.enabled;$('inspectorRide').hidden=!target?.canBoard;$('inspectorRide').disabled=!target?.enabled;$('inspectorChase').hidden=!isPilotable(target?.id);$('inspectorChase').disabled=!target?.enabled;$('inspectorDrive').hidden=!isPilotable(target?.id);setDriveAvailability($('inspectorDrive'),target?.id,!!target?.enabled);$('inspectorMap').hidden=['disk','jets','ring','belt','dyson','bridge'].includes(tree().find(n=>n.id===selection)?.type);}
  function focus(id,mode){setPanel(null);return api.stageMutation?api.stageMutation('Preparing viewpoint…',()=>focusNow(id,mode)):focusNow(id,mode);}
  function focusNow(id,mode){
   if(id==='space'){renderer()?.resetCamera();renderer()?.releaseFocus(false);api.refresh();setPanel(null);return;}
@@ -277,7 +299,8 @@ export function installViewportUI(api){
  function refreshElements(force=false){
   if(!force&&panel!=='elements')return;
   const nodes=tree();for(const n of nodes)if(!knownBranches.has(n.id)){knownBranches.add(n.id);if(nodes.length>40&&n.children?.length&&n.parentId!=='space'&&n.id!=='space')collapsed.add(n.id);}const signature=JSON.stringify([nodes.map(n=>[n.id,n.parentId,n.label,n.enabled,n.children]),selection,[...collapsed],objectSearch]);if(!force&&signature===lastSignature)return;lastSignature=signature;
-  const context=renderer()?.getObjectContext?.();$('viewportAdd').innerHTML=context?.kind==='bridge'?'↔ Change traveler <span>NASA Warp Explorer · NASA Meridian · Astronaut</span>':'＋ Add an object <span>Choose a parent, then a child</span>';
+  const chartGates=$('viewportChartGates');chartGates.hidden=!renderer()?.hasBridgeHardware?.();
+  const context=renderer()?.getObjectContext?.();$('viewportAdd').innerHTML=context?.kind==='bridge'?'↔ Change traveler <span>Choose the ship or observer crossing the bridge</span>':'＋ Add an object <span>Choose a parent, then a child</span>';
   const glyph=n=>({space:'spark',blackhole:'blackhole',star:'spark',planet:'solar',moon:'orbit',planetoid:'solar',asteroid:'orbit',enterprise:'warp',shuttle:'meridian',heritageShuttle:'shuttle',disk:'blackhole',jets:'arrow',ring:'orbit',belt:'orbit',dyson:'solar'}[n.type]||'select');
   const map=new Map(nodes.map(n=>[n.id,n]));
   const ancestors=n=>{const result=[];let p=map.get(n.parentId);while(p&&result.length<30){result.push(p);p=map.get(p.parentId);}return result;};
@@ -325,18 +348,30 @@ export function installViewportUI(api){
  shell.querySelectorAll('[data-close-view-panel]').forEach(button=>button.addEventListener('click',()=>setPanel(null)));
  $('viewportElements').addEventListener('click',e=>{const expansion=e.target.closest('[data-tree-expand]');if(expansion){const id=expansion.dataset.treeExpand;collapsed.has(id)?collapsed.delete(id):collapsed.add(id);refreshElements(true);return;}const choice=e.target.closest('[data-element]'),toggle=e.target.closest('[data-element-toggle]');if(toggle){const key=toggle.dataset.elementToggle;api.updateParameter(key,!api.state()[key]);refresh();}else if(choice)select(choice.dataset.element);});
 
+ $('viewportChartGates').addEventListener('click',()=>select('bridge'));
  $('viewportAdd').addEventListener('click',()=>{const node=tree().find(n=>n.id===selection);$('addParent').value=node?.canAdd?selection:'space';select('add');});
  $('inspectorAddChild').addEventListener('click',()=>{$('addParent').value=selection;select('add');});
  $('inspectorDeleteBranch').addEventListener('click',()=>{const id=selection,label=labelFor(id);return api.stageMutation?.('Removing branch…',()=>{renderer()?.removeTreeObject?.(id);api.syncRendererState();api.markCustom();selection='space';api.refresh();setPanel('elements');api.toast(`${label} and its children removed.`);});});
  $('inspectorFree').addEventListener('click',()=>{renderer()?.freeRoamRelative?.(selectedTarget()?.id);api.syncViewMode('free');api.refresh();setPanel(null);});$('inspectorBack').addEventListener('click',()=>setPanel('elements'));$('closeInspector').addEventListener('click',()=>{setPanel(null);$('elementsToggle').focus({preventScroll:true});});
  for(const id of ['inspectorLineup','viewportLineup'])$(id).addEventListener('click',()=>{api.showLineup?.();selection='space';setPanel(null);});
+ $('inspectorGateRoute').addEventListener('click',()=>planGate(selection));
+ $('inspectorGatePod').addEventListener('click',()=>{
+  const gateId=selection;
+  const place=()=>{
+   const r=renderer(),pod=r.addJanusAtGate(gateId);
+   if(!pod){api.toast(r.lastTreeError||'Unable to add Janus at this gate.');return;}
+   api.syncRendererState?.();api.markCustom?.();api.refresh();select(pod.id);
+   api.toast('Janus is holding beside '+labelFor(gateId)+'.');
+  };
+  if(api.stageMutation)api.stageMutation('Placing Janus…',place);else place();
+ });
  $('inspectorDrive').addEventListener('click',()=>drive(selectedTarget()?.id));$('inspectorChase').addEventListener('click',()=>focus(selectedTarget()?.id,'chase'));
  $('inspectorTrack').addEventListener('click',()=>focus(selectedTarget()?.id,'track'));$('inspectorRide').addEventListener('click',()=>focus(selectedTarget()?.id,'onboard'));
  $('inspectorMap').addEventListener('click',()=>openMap(selection));$('orbitMapOpen').addEventListener('click',()=>openMap($('viewportTarget').value));$('mapToggle').addEventListener('click',()=>openMap('space'));$('closeOrbitMap').addEventListener('click',()=>mapDialog.close());mapDialog.addEventListener('close',()=>{mapOrbitPending=null;renderer()?.setTravelPreview?.(null);api.onDialogClose('orbitMapDialog');});
  $('mapFilters').addEventListener('click',event=>{const button=event.target.closest('[data-map-filter]');if(!button)return;const category=button.dataset.mapFilter;if(!(category in mapFilters))return;mapFilters[category]=!mapFilters[category];button.setAttribute('aria-pressed',String(mapFilters[category]));mapSelection=null;mapOrbitRange=null;mapTravelDismissed=null;mapTravelKey='';updateMap();});
  $('mapTravelCancel').addEventListener('click',()=>{mapTravelDismissed=mapTravelDestination||mapSelection||mapModelCurrent?.centerId;$('mapTravel').hidden=true;renderer()?.setTravelPreview?.(null);});
  $('mapDestination').addEventListener('change',()=>{mapTravelDestination=$('mapDestination').value||null;mapTravelDismissed=null;mapTravelKey='';updateMapTravel();});
- function queueFromMap(id){const r=renderer(),result=appendPlaylistStop(r,mapCraftId,id,mapWarp,mapHeadingTarget===id?mapHeading:null);const title=planTargets(mapCraftId).find(t=>t.id===id)?.name||labelFor(id);const message=result?.error||title+' added to playlist.';api.refresh();$('mapActionStatus').textContent=message;api.toast(message);}
+ function queueFromMap(id){const r=renderer();if(r.objects.some(o=>o.id===id&&o.type==='gate'))return planGate(id);const result=appendPlaylistStop(r,mapCraftId,id,mapWarp,mapHeadingTarget===id?mapHeading:null);const title=planTargets(mapCraftId).find(t=>t.id===id)?.name||labelFor(id);const message=result?.error||title+' added to playlist.';api.refresh();$('mapActionStatus').textContent=message;api.toast(message);}
  $('mapFlightPlan').addEventListener('click',()=>openFlightPlan(mapCraftId));$('mapTravelQueue').addEventListener('click',()=>queueFromMap(mapTravelDestination||mapSelection||mapCenter));$('mapQuickQueue').addEventListener('click',()=>queueFromMap(mapSelection||mapCenter));
  $('mapCraftPicker').addEventListener('change',()=>{mapCraftId=$('mapCraftPicker').value;mapTravelDismissed=null;mapTravelKey='';updateMap();});
  $('mapTravelHeading').addEventListener('input',()=>{mapHeading=optionalHeading($('mapTravelHeading').value);mapTravelKey='';updateMapTravel();});
@@ -369,7 +404,7 @@ export function installViewportUI(api){
  $('startPicture').addEventListener('click',async()=>{
   if(photoAbort)return;photoAbort=new AbortController();$('startPicture').disabled=true;$('picturePreset').disabled=true;$('cancelPicture').hidden=false;$('pictureProgressArea').hidden=false;$('pictureResult').hidden=true;$('pictureStatus').textContent='';$('pictureProgress').removeAttribute('value');$('picturePercent').textContent='Working…';$('picturePhase').textContent='Capturing current frame…';$('pictureTime').textContent='0s elapsed';
   try{const render=renderer().renderPicture?.bind(renderer())||((options)=>createPhotoRender(renderer(),options));const result=await render({presetId:$('picturePreset').value,signal:photoAbort.signal,onProgress:p=>{if(p.indeterminate)$('pictureProgress').removeAttribute('value');else $('pictureProgress').value=p.progress;$('picturePercent').textContent=p.indeterminate?'Working…':`${Math.floor(p.progress*100)}%`;$('picturePhase').textContent=p.phase||'Rendering…';$('pictureTime').textContent=`${duration(p.elapsedMs)} elapsed · ${Number.isFinite(p.remainingMs)?duration(p.remainingMs)+' remaining':'estimating time…'}`;}});
-   if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(result.blob);$('picturePreview').src=photoUrl;$('downloadPicture').href=photoUrl;$('downloadPicture').download=`event-horizon-${api.activePreset()}-${result.width}x${result.height}.png`;$('pictureDimensions').textContent=`${result.width} × ${result.height} · ${result.samples}${result.samplesMax>result.samples?'–'+result.samplesMax:''} samples / pixel${result.steps?' · '+result.steps+' ray steps':''} · ${duration(result.elapsedMs)}`;$('pictureResult').hidden=false;$('pictureProgress').value=1;$('picturePercent').textContent='100%';$('picturePhase').textContent='Image ready';$('pictureStatus').textContent=result.fallback?'Saved the live frame. This device could not complete a finer image within the work budget.':result.budgetLimited?'Saved the best complete refinement within the work budget.':'Your picture is ready to inspect and download.';if(result.refinementError)$('pictureStatus').textContent+=' Refinement stopped: '+String(result.refinementError).replace(/\s+/g,' ').slice(0,240);if(result.warning)$('pictureStatus').textContent+=' '+result.warning;
+   if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(result.blob);$('picturePreview').src=photoUrl;$('downloadPicture').href=photoUrl;$('downloadPicture').download=`event-horizon-${api.activePreset()}-${result.width}x${result.height}.png`;$('pictureDimensions').textContent=`${result.width} × ${result.height} · ${result.samples}${result.samplesMax>result.samples?'–'+result.samplesMax:''} samples / pixel${result.steps?' · '+result.steps+' ray steps':''} · ${duration(result.elapsedMs)}`;$('pictureResult').hidden=false;$('pictureProgress').value=1;$('picturePercent').textContent='100%';$('picturePhase').textContent='Image ready';$('pictureStatus').textContent=result.fallback?'Saved the current frame. The higher-detail render could not finish.':result.budgetLimited?'Saved the best complete refinement within the work budget.':'Your picture is ready to inspect and download.';if(result.refinementError)$('pictureStatus').textContent+=' Refinement stopped: '+String(result.refinementError).replace(/\s+/g,' ').slice(0,240);if(result.warning)$('pictureStatus').textContent+=' '+result.warning;
   }catch(error){$('pictureProgressArea').hidden=true;$('pictureStatus').textContent=error?.name==='AbortError'?'Render cancelled. Your scene is unchanged.':error?.message||'The still could not be rendered.';}
   finally{photoAbort=null;$('startPicture').disabled=false;$('picturePreset').disabled=false;$('cancelPicture').hidden=true;api.refresh();}
  });

@@ -1,14 +1,12 @@
+import { enhanceGas } from './still-gas.js';
+import { enhanceWorlds } from './still-worlds.js';
+import { enhanceStructures } from './still-structures.js';
+import { addStillReflections } from './still-lens.js';
 import { applyPhotoLens } from './photo-lens.js';
 import { VERTEX, createFragment } from './shaders.js';
 
-// Picture mode resolves procedural structure unavailable to live variants,
-// with progressively finer ray integration and genuinely distinct subpixel rays.
-// It does not wait out a timer or change the interactive quality preset.
-export const PHOTO_PRESETS = Object.freeze([
- Object.freeze({id:'quick',label:'Quick · current frame',width:0,samples:1,steps:0,detail:0,budgetMs:0}),
- Object.freeze({id:'high',label:'Studio · up to 4K · 1 minute',width:3840,samples:8,steps:1536,detail:2,budgetMs:60000}),
- Object.freeze({id:'maximum',label:'Exhibition · up to 5K · 6 minutes',width:5120,samples:32,steps:3072,detail:3,budgetMs:360000})
-]);
+import { PHOTO_PRESETS } from './photo-presets.js';
+export {PHOTO_PRESETS};
 const MAX_PIXELS=5120*2880;
 export const PHOTO_TILE_SIZE=64;
 const TILE_SIZE=PHOTO_TILE_SIZE;
@@ -42,10 +40,30 @@ export function photoDimensions(viewWidth,viewHeight,longEdge=1920){
 }
 
 export function photoSampleOffset(index,samples){
- if(![1,4,8,16].includes(samples)||index<0||index>=samples||!Number.isInteger(index))throw new Error('Invalid photo sample.');
- if(samples===1)return [0,0];
- const columns=samples===4?2:4,rows=samples/columns;
- return [(index%columns+.5)/columns-.5,(Math.floor(index/columns)+.5)/rows-.5];
+ if(![1,4,8,16,32].includes(samples)||index<0||index>=samples||!Number.isInteger(index))throw new Error('Invalid photo sample.');
+ // A centered Hammersley set gives each column and row exactly one ray,
+ // with one ray per equal-area dyadic rectangle. Its centroid is exact
+ // even on the small eight-sample preset.
+ let reversed=0;
+ for(let bit=1;bit<samples;bit*=2)reversed=reversed*2+((index&bit)?1:0);
+ return [(index+.5)/samples-.5,(reversed+.5)/samples-.5];
+}
+
+// Break up repeated sampling patterns across adjacent pixels. Pixel identity
+// uses the global export coordinates, including along tile boundaries. The
+// signed permutations keep every sample inside its own pixel.
+export function photoPixelSampling(source){
+ const coordinate='gl_FragCoord.xy-uRayViewport.xy+uPhotoOffset+uPhotoJitter';
+ const declaration='uniform vec2 uResolution,uPhotoOffset,uPhotoJitter;';
+ return source.replaceAll(coordinate,'gl_FragCoord.xy-uRayViewport.xy+uPhotoOffset+photoPixelJitter()')
+  .replace(declaration,declaration+`
+vec2 photoPixelJitter(){
+ vec2 cell=mod(floor(gl_FragCoord.xy+uPhotoOffset),251.);
+ float hash=mod((cell.x+17.)*(cell.y+37.)+cell.x*13.+cell.y*47.,251.);
+ vec2 jitter=mod(hash,2.)<1.?uPhotoJitter:uPhotoJitter.yx;
+ return jitter*vec2(mod(hash,4.)<2.?1.:-1.,mod(hash,8.)<4.?1.:-1.);
+}
+`);
 }
 
 // An extensible Halton sequence: the first ray is centered and subsequent
@@ -69,9 +87,9 @@ export function mergePhotoTile(mean,imageWidth,tile,sum,samples,previousSamples,
   const local=(y*tile.width+x)*3,global=((tile.y+y)*imageWidth+tile.x+x)*3,target=((tile.height-1-y)*tile.width+x)*4;
   for(let channel=0;channel<3;channel++){
    const value=(mean[global+channel]/65535*previousSamples+sum[local+channel])/count;
-   mean[global+channel]=Math.round(Math.max(0,Math.min(1,value))*65535);destination[target+channel]=encode(value);
+   mean[global+channel]=Math.round(Math.max(0,Math.min(1,value))*65535);if(destination)destination[target+channel]=encode(value);
   }
-  destination[target+3]=255;
+  if(destination)destination[target+3]=255;
  }
  return destination;
 }
@@ -154,7 +172,9 @@ async function waitForLiveFrame(renderer,signal,deadline=Infinity){
 }
 
 async function makeProgram(gl,features,webgl2,renderer,signal,resources,deadline=Infinity,onWait=()=>{}){
- let vertex=VERTEX,fragment=createFragment({...features,ultra:true,photo:true});
+ const photoFeatures={...features,ultra:true,photo:true};
+ let vertex=VERTEX,fragment=photoPixelSampling(createFragment(photoFeatures));
+ fragment=enhanceStructures(enhanceWorlds(enhanceGas(fragment,photoFeatures),photoFeatures),photoFeatures);
  if(webgl2){vertex='#version 300 es\n'+vertex.replace('attribute','in');fragment='#version 300 es\n'+fragment.replace('precision highp float;','precision highp float;\nout vec4 outColor;').replaceAll('gl_FragColor','outColor');}
  const program=gl.createProgram();if(!program)throw new Error('Not enough GPU memory to start picture mode.');resources.program=program;
  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
@@ -191,29 +211,31 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
   return {blob,width:state.width,height:state.height,samples:1,steps:0,detail:0,presetId:requestedId,elapsedMs:now()-started,complete:true,fallback:false,budgetLimited:false};
  }
  if(typeof renderer?.beginPhotoCapture!=='function'||renderer.cpuMode)throw new Error('Picture mode needs the GPU renderer.');
- const started=now(),workBudgetMs=Math.min(preset.budgetMs,Number.isFinite(budgetMs)?Math.max(0,budgetMs):preset.budgetMs),deadline=started+workBudgetMs;
+ const started=now(),workBudgetMs=Number.isFinite(budgetMs)?Math.max(0,budgetMs):preset.budgetMs,deadline=started+workBudgetMs;
+ const qualityTarget=!Number.isFinite(workBudgetMs);
  // The host supplies a frozen, complete screenshot before this work begins.
  // It survives a slow shader compiler, timeout, or failed refinement pass.
  let best=baseline?.blob?.size&&baseline.width>0&&baseline.height>0?{...baseline,samples:baseline.samples||1,steps:baseline.steps||0,detail:baseline.detail||0,fallback:true}:null;
  let budgetLimited=false,completedPasses=0,output=null,completed=0,total=0,lastProgress=-Infinity,progressFloor=0,renderStarted=0,stageIndex=0;
  let accumulation=null,tileCounts=null,activeStage=null,activeTiles=null,activeWidth=0,activeHeight=0,completeImage=false,encodingMs=0;
- let renderDeadline=deadline;
+ let renderDeadline=deadline,surfaceWarning;
  // Keep a complete fallback, then size the final pass for genuine multi-ray
  // coverage. A single large, aliased frame is not the final quality target.
- const stages=[{width:1920,samples:1,steps:preset.id==='maximum'?1536:preset.steps,detail:preset.detail,share:.20},
+ const stages=qualityTarget?[preset]:[{width:1920,samples:1,steps:preset.id==='maximum'?1536:preset.steps,detail:preset.detail,share:.20},
   {...preset,samples:preset.id==='maximum'?4:2,share:.76}];
  const report=(phase,force=false)=>{
   const elapsedMs=now()-started;if(!force&&elapsedMs-lastProgress<100)return;lastProgress=elapsedMs;
-  const progress=phase==='Picture ready'?1:Math.max(progressFloor,Math.min(.99,workBudgetMs>0?elapsedMs/workBudgetMs:0));progressFloor=progress;
-  const remainingBudgetMs=Math.max(0,deadline-now());
-  const remainingMs=remainingBudgetMs;
+  const fraction=qualityTarget?(total?completed/total:0):(workBudgetMs>0?elapsedMs/workBudgetMs:0);
+  const progress=phase==='Picture ready'?1:Math.max(progressFloor,Math.min(.99,fraction));progressFloor=progress;
+  const remainingBudgetMs=qualityTarget?null:Math.max(0,deadline-now());
+  const remainingMs=qualityTarget?(completed>0&&total>completed?(now()-renderStarted)*(total-completed)/completed:null):remainingBudgetMs;
   onProgress({phase,progress,indeterminate:phase!=='Picture ready'&&(!total||/Preparing|Measuring/.test(phase)),completed,total,elapsedMs,remainingMs,remainingBudgetMs,workBudgetMs,completedPasses});
  };
  // Rebuild each complete checkpoint from the unchanged radiance means.
  // A previous checkpoint's halo must never become the next pass's light.
  const encodeFinishedFrame=async()=>{
   report('Resolving camera glare and halos',true);
-  await applyPhotoLens(accumulation,activeWidth,activeHeight,output.getContext('2d',{alpha:false}),()=>{usable(renderer,signal);checkBudget(deadline);});
+  await applyPhotoLens(accumulation,activeWidth,activeHeight,output.getContext('2d',{alpha:false}),()=>{usable(renderer,signal);checkBudget(deadline);},addStillReflections);
   return encodeCanvas(output);
  };
  usable(renderer,signal);
@@ -221,7 +243,14 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
  const resources={program:null,shaders:[],buffer:null,texture:null,framebuffer:null,pbo:null,sync:null,pendingGpuWork:false};
  try{
   report('Preparing GPU renderer',true);checkBudget(deadline);
-  if(snapshot.features.planetary)await waitForTextures(renderer.planetTextures,snapshot.focusSurfaceId||0,renderer,signal,true,deadline);
+  if(snapshot.features.planetary){
+   try{await waitForTextures(renderer.planetTextures,snapshot.focusSurfaceId||0,renderer,signal,true,deadline);}
+   catch(error){
+    usable(renderer,signal);checkBudget(deadline);
+    if(error?.name==='AbortError'||error?.name==='PhotoBudgetError')throw error;
+    surfaceWarning='The full-resolution surface map was unavailable. This picture uses the available planetary detail.';
+   }
+  }
   if(renderer.gpuFence)await waitForLiveFrame(renderer,signal,deadline);
   const program=await makeProgram(gl,{...snapshot.features,photoSteps:preset.steps},renderer.webgl2,renderer,signal,resources,deadline,()=>report('Preparing GPU renderer'));
   gl.useProgram(program);
@@ -244,16 +273,20 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
   const pixels=new Uint8Array(tileBytes),sum=new Float32Array(TILE_SIZE*TILE_SIZE*3);
   if(snapshot.features.planetary)renderer.planetTextures?.bind({uPlanetAtlas:location('uPlanetAtlas'),uPlanetFocus:location('uPlanetFocus'),uPlanetAtlasReady:location('uPlanetAtlasReady'),uPlanetFocusId:location('uPlanetFocusId')});
   const setStage=(stage,width,height)=>{gl.uniform2f(location('uResolution'),width,height);gl.uniform1i(location('uSteps'),stage.steps);gl.uniform1f(location('uPhotoDetail'),stage.detail);};
-  const renderTile=async(tile,stage,context,height,tileIndex=-1)=>{
+  const renderTile=async(tile,stage,tileIndex=-1)=>{
    usable(renderer,signal);checkBudget(renderDeadline);
    const previousSamples=tileIndex>=0?tileCounts[tileIndex]:0;
    const count=tile.width*tile.height;sum.fill(0,0,count*3);gl.viewport(0,0,tile.width,tile.height);gl.uniform2f(location('uPhotoOffset'),tile.x,tile.y);
    const batchSize=asyncRead?photoBatchSize(stage):1;
-   for(let firstSample=0;firstSample<stage.samples;firstSample+=batchSize){
-    usable(renderer,signal);checkBudget(renderDeadline);const batch=Math.min(batchSize,stage.samples-firstSample);
+   for(let firstSample=0;firstSample<stage.samples;){
+    usable(renderer,signal);checkBudget(renderDeadline);
+    const batch=qualityTarget&&completed===0?1:Math.min(batchSize,stage.samples-firstSample);
     if(asyncRead)gl.bindBuffer(gl.PIXEL_PACK_BUFFER,resources.pbo);
     for(let slot=0;slot<batch;slot++){
-     usable(renderer,signal);checkBudget(renderDeadline);gl.uniform2f(location('uPhotoJitter'),...photoProgressiveSampleOffset(previousSamples+firstSample+slot));gl.drawArrays(gl.TRIANGLES,0,3);resources.pendingGpuWork=true;
+     usable(renderer,signal);checkBudget(renderDeadline);
+     const sample=previousSamples+firstSample+slot;
+     const jitter=qualityTarget?photoSampleOffset(sample,preset.samples):photoProgressiveSampleOffset(sample);
+     gl.uniform2f(location('uPhotoJitter'),...jitter);gl.drawArrays(gl.TRIANGLES,0,3);resources.pendingGpuWork=true;
      if(asyncRead)gl.readPixels(0,0,tile.width,tile.height,gl.RGBA,gl.UNSIGNED_BYTE,slot*tileBytes);
      else{
       await yieldTask();usable(renderer,signal);checkBudget(renderDeadline);gl.readPixels(0,0,tile.width,tile.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels.subarray(0,count*4));
@@ -267,16 +300,23 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
      for(let slot=0;slot<batch;slot++){gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,slot*tileBytes,pixels,0,count*4);accumulatePhotoSample(sum,pixels,count);completed++;}
      gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);
     }
-    report('Resolving procedural detail');await yieldTask();
+    firstSample+=batch;report('Resolving procedural detail');await yieldTask();
    }
-   if(context){const image=context.createImageData(tile.width,tile.height);if(tileIndex>=0){mergePhotoTile(accumulation,activeWidth,tile,sum,stage.samples,previousSamples,image.data);tileCounts[tileIndex]=previousSamples+stage.samples;}else resolvePhotoTile(sum,tile.width,tile.height,stage.samples,image.data);context.putImageData(image,tile.x,height-tile.y-tile.height);}
+   if(tileIndex>=0){
+    mergePhotoTile(accumulation,activeWidth,tile,sum,stage.samples,previousSamples);
+    tileCounts[tileIndex]=previousSamples+stage.samples;
+   }
   };
-  // A representative central tile gives this GPU/scene its own resolution plan.
-  const probeDimensions=photoDimensions(snapshot.width,snapshot.height,preset.width),probeStage={...preset,samples:1};
-  setStage(probeStage,probeDimensions.width,probeDimensions.height);report('Measuring scene detail',true);
-  const measuredAt=now();
-  await renderTile({x:Math.floor((probeDimensions.width-Math.min(TILE_SIZE,probeDimensions.width))/2),y:Math.floor((probeDimensions.height-Math.min(TILE_SIZE,probeDimensions.height))/2),width:Math.min(TILE_SIZE,probeDimensions.width),height:Math.min(TILE_SIZE,probeDimensions.height)},probeStage,null,probeDimensions.height);
-  let tileSampleMs=Math.max(.05,now()-measuredAt);completed=0;
+  // The exact-target path needs no timing probe or partial low-detail pass.
+  // Explicitly time-limited callers still get an adaptive complete image.
+  let tileSampleMs=0;
+  if(!qualityTarget){
+   const {width,height}=photoDimensions(snapshot.width,snapshot.height,preset.width),probe={...preset,samples:1};
+   setStage(probe,width,height);report('Measuring scene detail',true);
+   const w=Math.min(TILE_SIZE,width),h=Math.min(TILE_SIZE,height),measuredAt=now();
+   await renderTile({x:Math.floor((width-w)/2),y:Math.floor((height-h)/2),width:w,height:h},probe);
+   tileSampleMs=Math.max(.05,now()-measuredAt);completed=0;
+  }
   for(stageIndex=0;stageIndex<stages.length;stageIndex++){
    usable(renderer,signal);checkBudget(deadline);
    const stage=stages[stageIndex],reserve=Math.min(500,Math.max(50,workBudgetMs*.015));
@@ -284,9 +324,9 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
    // A Retina live frame can exceed the photo target while containing less
    // procedural detail. Do not let that baseline suppress all refinement.
    // Once a PHOTO pass is complete, later passes retain its resolution.
-   if(minimum>stage.width)continue;
+   if(!qualityTarget&&minimum>stage.width)continue;
    const scaledCost=tileSampleMs*stage.steps/preset.steps;
-   const plan=photoAdaptivePlan(snapshot.width,snapshot.height,stage,scaledCost,remaining*stage.share,minimum);
+   const plan=qualityTarget?photoDimensions(snapshot.width,snapshot.height,stage.width):photoAdaptivePlan(snapshot.width,snapshot.height,stage,scaledCost,remaining*stage.share,minimum);
    if(!plan)continue;
    const {width,height}=plan,tiles=photoTilePlan(width,height);
    if(output){output.width=1;output.height=1;}accumulation=null;tileCounts=null;completeImage=false;
@@ -294,19 +334,18 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
    output=typeof OffscreenCanvas==='function'?new OffscreenCanvas(width,height):document.createElement('canvas');output.width=width;output.height=height;
    const context=output.getContext('2d',{alpha:false});if(!context)throw new Error('Not enough memory for the picture. Try Quick.');
    setStage(stage,width,height);completed=0;total=tiles.length*stage.samples;renderStarted=now();report('Rendering a complete image',true);
-   for(let i=0;i<tiles.length;i++)await renderTile(tiles[i],stage,context,height,i);
+   for(let i=0;i<tiles.length;i++)await renderTile(tiles[i],stage,i);
    completeImage=true;
    usable(renderer,signal);checkBudget(deadline);report('Encoding complete image',true);
    const encodingAt=now(),blob=await withinBudget(encodeFinishedFrame(),deadline,signal);encodingMs=Math.max(encodingMs,now()-encodingAt);usable(renderer,signal);
    if(!blob?.size)throw new Error('The picture was empty. Try Quick.');
    tileSampleMs=Math.max(tileSampleMs,(now()-renderStarted)/total*preset.steps/stage.steps);
-   best={blob,width,height,samples:stage.samples,steps:stage.steps,detail:stage.detail,fallback:false};completedPasses++;
+   best={blob,width,height,samples:stage.samples,samplesMax:stage.samples,steps:stage.steps,detail:stage.detail,fallback:false};completedPasses++;
      }
   // Spend the remaining budget on new samples at the best completed resolution.
   // No timer padding: every iteration traces additional subpixel rays, resolves
   // the procedural photo shader and updates the linear-light running mean.
-  if(completeImage&&output&&activeStage){
-   const context=output.getContext('2d',{alpha:false});
+  if(!qualityTarget&&completeImage&&output&&activeStage){
    const reserve=Math.max(40,Math.min(1500,encodingMs*1.7+30));
    renderDeadline=deadline-reserve;
    let pass=0,dirty=false,lastCheckpoint=now();
@@ -314,7 +353,7 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
     while(now()<renderDeadline){
      usable(renderer,signal);const sampleMs=Math.max(.05,tileSampleMs*activeStage.steps/preset.steps),samples=Math.max(1,Math.min(16,Math.floor((renderDeadline-now())/(sampleMs*activeTiles.length*4))));const stage={...activeStage,samples};
      setStage(stage,activeWidth,activeHeight);completed=0;total=activeTiles.length*samples;renderStarted=now();
-     for(let i=0;i<activeTiles.length;i++){await renderTile(activeTiles[i],stage,context,activeHeight,i);dirty=true;}
+     for(let i=0;i<activeTiles.length;i++){await renderTile(activeTiles[i],stage,i);dirty=true;}
      tileSampleMs=Math.max(.05,(now()-renderStarted)/(activeTiles.length*samples)*preset.steps/activeStage.steps);completedPasses++;pass++;report('Refining light and procedural detail',true);
      // Keep a complete encoded fallback while spending most time on rendering.
      // Exponential checkpoints prevent fast tiny images spending the whole
@@ -357,7 +396,7 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
  const target=photoDimensions(snapshot.width,snapshot.height,preset.width);
  budgetLimited=budgetLimited||best.fallback||best.width<target.width||best.height<target.height||best.samples<preset.samples||best.steps<preset.steps;
  report('Picture ready',true);
- return {...best,presetId:requestedId,elapsedMs:now()-started,workBudgetMs,budgetLimited,complete:true,completedPasses};
+ return {...best,...(surfaceWarning&&!best.fallback?{warning:surfaceWarning}:{}),presetId:requestedId,elapsedMs:now()-started,workBudgetMs,budgetLimited,complete:true,completedPasses};
 }
 
 export function createPhotoRender(renderer,options={}){return renderPicture(renderer,options);}

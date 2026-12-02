@@ -1,41 +1,55 @@
 import assert from 'node:assert/strict';
 import {BlackHoleRenderer} from '../dist/renderer.js';
-import {REFERENCE_RG_METERS} from '../dist/objects.js';
 import {fixture} from './render-fixture.mjs';
+import {REFERENCE_RG_METERS} from '../dist/objects.js';
 
-const renderer=new BlackHoleRenderer(fixture({width:960,height:632}).canvas,{autoStart:false,bindControls:false});
+const r=new BlackHoleRenderer(fixture().canvas,{autoStart:false,bindControls:false,deferProgram:true});
 const id='earth-andromeda-bridge';
 try{
- renderer.loadScene(id);
- const byModel=()=>renderer.objects.find(o=>o.hullModel==='janusPod');
- const pod=byModel();
- assert.equal(renderer.focusId,pod.id);
- assert.equal(renderer.state.bridge,false,'The ship carries the aperture, so there is no fixed wormhole in space.');
- renderer.sceneLoad=null;renderer.state.paused=false;renderer.lastTime=1000;
- let previous=renderer.getObjectClock(pod.id),visits=[],clockSteps=[],stages=new Set(),completed=0;
- for(let tick=1;tick<=400&&!(completed>=2&&stages.has('return-closed'));tick++){
-  const priorTime=renderer.time;renderer.advanceSimulation(1000+tick*100);renderer.fillObjects();
-  const route=renderer.getJanusBridge(pod.id),clock=renderer.getObjectClock(pod.id);
-  stages.add(route.stage);
-  if(route.exchanges>=2&&route.stage==='orbit')stages.add('return-closed');
-  if(visits.at(-1)!==route.currentLabel)visits.push(route.currentLabel);
-  assert.equal(renderer.focusId,pod.id);
-  assert(clock.properSeconds>=previous.properSeconds);
-  const delta=clock.properSeconds-previous.properSeconds,chart=(renderer.time-priorTime)*18*REFERENCE_RG_METERS/299792458;
-  assert(Math.abs(delta-chart)<Math.max(.001,chart*1e-5),'Cabin time must follow local orbit pace, even across a chart exchange.');clockSteps.push(delta);
-  assert(clock.distantSpeedMetersPerSecond<1e5&&clock.distantSpeedMetersPerSecond>100,'Readout must describe the local orbit, including the exchange frame.');
-  const local=new Set(renderer.objectFrames.map(o=>o.catalogId));
-  assert(local.has('nasa-janus'));assert.equal(local.has('sun'),route.currentLabel==='Earth');assert.equal(local.has('m31-lyra'),route.currentLabel==='Aster Vale');
-  previous=clock;completed=route.exchanges;
+ r.loadScene(id);r.sceneLoad=null;r.state.paused=false;r.lastTime=1000;
+ const pod=r.objects.find(o=>o.hullModel==='janusPod'),worlds=['earth','aster-vale'].map(key=>r.objects.find(o=>o.catalogId===key));
+ const gates=worlds.map(world=>r.objects.find(o=>o.type==='gate'&&o.parentId===world.id));
+ assert(gates.every(Boolean));assert.equal(r.focusId,pod.id);
+ let previous=0,crossings=0,underPower=false,seenPhases=[];
+ const visits=[],skies=[],seenPairs=new Set();
+ for(let tick=0;tick<=1000;tick++){
+  if(tick)r.advanceSimulation(1000+tick*100);
+  r.fillObjects();
+  const route=r.getJanusBridge(pod.id),clock=r.getObjectClock(pod.id);
+  assert.equal(r.focusId,pod.id);assert(!r.state.warp&&!pod.warpEnabled);
+  assert(clock.properSeconds>=previous,'Cabin clock is monotone across a crossing');
+  assert(clock.properSeconds-previous<3,'The short local pass does not charge time for the intergalactic separation');
+  if(route.active){
+   const thrust=clock.crewLoadG;
+   assert(thrust>=0&&thrust<=.3);
+   if(thrust>.001&&clock.speedMetersPerSecond>.01)underPower=true;
+   if(seenPhases.at(-1)?.name!==route.stage)seenPhases.push({name:route.stage,ticks:0});
+   seenPhases.at(-1).ticks++;
+   const gate=r.frameById.get(route.stage==='gateApproach'?route.entryGateId:route.exitGateId);
+   const coord=f=>f.janusLocalPosition||f.position;
+   const ship=coord(r.frameById.get(pod.id)),edge=coord(gate);
+   assert(Math.hypot(...ship.map((v,i)=>v-edge[i]))*REFERENCE_RG_METERS<=100.1);
+  }
+  previous=clock.properSeconds;
+  if(route.entryGateId&&route.exitGateId)seenPairs.add(route.entryGateId+'–'+route.exitGateId);
+  const sky=r.lastJanusView;
+  if(sky!==skies.at(-1))skies.push(sky);
+  const local=new Set(r.objectFrames.map(o=>o.catalogId));
+  assert(local.has('nasa-janus'));
+  assert.equal(local.has('sun'),sky==='sol');assert.equal(local.has('m31-lyra'),sky==='m31');
+  if(!route.active){
+   assert.equal(route.currentKind,'gate');
+   if(visits.at(-1)!==route.currentId)visits.push(route.currentId);
+   if(visits.length===3&&route.exchanges===2){crossings=route.exchanges;break;}
+  }
  }
- assert.deepEqual(visits,['Earth','Aster Vale','Earth']);
- assert(stages.has('charge')&&stages.has('settle')&&stages.has('return-closed'));
- assert(Math.max(...clockSteps)<1000,'Jump distance leaked into cabin time.');
- renderer.loadScene('shuttle-space');
- assert.equal(renderer.getJanusBridge(byModel().id).active,false);assert.equal(renderer.getJanusBridge(byModel().id).auto,false);
- renderer.loadScene(id);
- assert.equal(renderer.getJanusBridge(byModel().id).exchanges,0);
- assert.equal(renderer.getJanusBridge(byModel().id).currentLabel,'Earth');
- assert.equal(renderer.getObjectClock(byModel().id).properSeconds,0);
- console.log('PASS: an uninterrupted Earth–Aster Vale–Earth loop, local clocks and speeds at both exchanges, separate skies, clean fleet visit and scene replay.');
-}finally{renderer.dispose();}
+ assert.equal(crossings,2);assert(underPower);
+ assert.deepEqual(seenPhases.map(p=>p.name),['gateApproach','gateDeparture','gateApproach','gateDeparture']);
+ for(const phase of seenPhases)assert(Math.abs(phase.ticks*.1-10)<=.11,phase.name+' time '+phase.ticks*.1);
+ assert.deepEqual(visits,[gates[0].id,gates[1].id,gates[0].id]);assert.deepEqual(skies,['sol','m31','sol']);
+ assert.deepEqual(seenPairs,new Set([gates[0].id+'–'+gates[1].id,gates[1].id+'–'+gates[0].id]));
+ r.loadScene('shuttle-space');const parked=r.objects.find(o=>o.hullModel==='janusPod');assert(!r.getJanusBridge(parked.id).auto);
+ r.loadScene(id);const reset=r.getJanusBridge(r.focusId);assert.equal(reset.exchanges,0);assert.equal(reset.currentLabel,'Earth gate');
+ assert.equal(r.getObjectClock(r.focusId).properSeconds,0);
+ console.log('PASS: two ten-second local passes per crossing, 0.3g crew exposure, chart selection and replay on Earth–Andromeda.');
+}finally{r.dispose();}

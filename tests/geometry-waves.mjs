@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { GW150914_H1, GW150914_START } from '../dist/geometry-wave-data.js';
+import { WAVE_STUDIES, studyStrain, detectorResponse } from '../dist/geometry-waves.js';
+assert.equal(WAVE_STUDIES.length,5);
+assert.equal(GW150914_H1.length,1009);
+assert.equal(GW150914_START,-.19071660899999998);
+assert.equal(Math.max(...GW150914_H1),1226);
+assert(Math.abs(detectorResponse([0,1],0))<1e-12);
+assert(Math.abs(detectorResponse([0,1],Math.PI/4)-1)<1e-12);
+assert(Math.abs(detectorResponse([1,0],Math.PI/4))<1e-12);
+for(let i=0;i<101;i++)assert(Math.abs(Math.hypot(...studyStrain('circular',i/100))-1)<1e-12);
+assert.deepEqual(studyStrain('memory',0),[0,0]);
+assert(studyStrain('memory',.9)[0]>.6);
+assert.deepEqual(studyStrain('memory',.9),studyStrain('memory',1));
+for(let i=0;i<GW150914_H1.length;i+=8)assert(Math.abs(studyStrain('merger',i/1008)[0]-GW150914_H1[i]*.001)<1e-12);
+console.log('PASS: plus/cross detector nulls, circular quadrature, permanent displacement, 1009 published Hanford template samples.');

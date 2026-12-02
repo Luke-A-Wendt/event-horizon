@@ -1,3 +1,4 @@
+import {GATE_HARDWARE_GLSL} from './bridge-gate-glsl.js';
 import {DISC_RAINBOW_GLSL} from './disc-rainbow.js';
 import {TOROID_GLSL} from './toroid-swarm.js';
 import {installJanusAperture} from './janus-aperture-glsl.js';
@@ -15,13 +16,14 @@ import { hullPlumeGLSL } from './warp-plumes.js';
 import { createCraftGLSL } from './craft-glsl.js';
 import { WARP_PATCH_GLSL, warpFieldGLSL, warpTraceGLSL } from './warp-glsl.js';
 import { coordinateGridGLSL } from './grid-glsl.js';
+import { GATE_RAY_GLSL } from './gate-ray.js';
 import { bridgeGLSL } from './bridge-glsl.js';
 import { TIDAL_STREAM_GLSL } from './tidal-stream.js';
 import { nebulaVolumeGLSL } from './nebula-volume-glsl.js';
 import { CLUSTER_GLSL } from './cluster-glsl.js';
 
 import { planetMaterialGLSL, planetAtmosphereGLSL } from './planet-glsl.js';
-import { METRIC_GLSL } from './metric-glsl.js';
+import { METRIC_GLSL,OCT_DIRECTION_GLSL } from './metric-glsl.js';
 import { weakFieldMain,weakFieldHitGLSL,pruneUnreachableGLSL } from './weak-field-glsl.js';
 // All visual assets and ray integration are generated on the visitor's GPU.
 // The metric-inspired ray and emission fields are educational approximations.
@@ -62,7 +64,7 @@ const NO_GRID_GLSL = `
 vec4 coordinateGridSegment(vec3 start,vec3 end,float travelled,float pixelAngle){return vec4(0);}
 vec4 coordinateGridEscape(vec3 start,vec3 direction,float travelled,float pixelAngle){return vec4(0);}
 `;
-export function createFragment({fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
+export function createFragment({clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
  const slots=[2,4,6,8,12].includes(objectSlots)?objectSlots:12;
  const photoBudget=[1024,1536,3072].includes(photoSteps)?photoSteps:3072;
  craft=craft||warp||bridge;
@@ -74,6 +76,9 @@ export function createFragment({fleetView=false,fleetWarpHull=0,horizonGrid=fals
  // Higher sample/detail budgets do not require reintroducing the unused world
  // integrator or duplicating craft intersections inside its loop. Stills retain
  // their independent full photographic path.
+ // Only the Meridian and heritage shuttle enable uFlightMetrics.w. The
+ // Explorer and Janus have their own nozzle models and command uniforms.
+ const shuttleJets=craft&&!!(craftMask&(2|128));
  const lensedGrid=grid&&horizonGrid;
  const specializeWarp=warp&&!photo,janus=craft&&!!(craftMask&256),warpJets=craft&&!!(craftMask&264);
  let source = `
@@ -81,7 +86,7 @@ ${derivativeExtension?'#extension GL_OES_standard_derivatives : enable':''}
 precision highp float;
 uniform vec2 uResolution,uPhotoOffset,uPhotoJitter;
 uniform vec4 uRayViewport,uBridge,uBridgeWorldLayout;
-uniform vec2 uBridgeMoon;
+uniform vec2 uBridgeMoon,uBridgeOrbitPhase;
 uniform mat4 uInverseProjection;
 uniform int uProjectionMode;
 uniform float uWhiteHole,uCraftFocusType;
@@ -105,7 +110,7 @@ uniform vec4 uMetricOptions,uSceneOptions,uFlightMetrics,uDockJets;
 uniform vec3 uDockTorque;
 uniform vec2 uJetStructure;
 uniform int uSpectrum,uBinary,uSteps,uObjectCount,uGravityCount;
-uniform vec4 uObjects[12],uColors[12],uBodyParams[12];
+uniform vec4 uObjects[12],uColors[12],uBodyParams[12];${gateObjects?'\nuniform vec3 uGateFrame[12];':''}
 uniform float uBodyMasses[12];
 uniform vec4 uBodyOpacity[3];
 uniform int uTransparentBodies;
@@ -386,7 +391,7 @@ vec3 skyWithEnvironmentChart(vec3 direction,vec3 starRay,vec4 nebulaParams,vec3 
   }
   ${warp?'} if(streakBlend>0.00001)c+=warpStreakSky(starRay,starDensity,brightness,variety)*streakBlend;':''}
  }
- if(nebulaParams.z>0.0){
+ ${clearGateSky?'':`if(nebulaParams.z>0.0){
   vec3 nd=dir;nd.xz=rot(nebulaParams.w)*nd.xz;
   float scl=max(.2,nebulaParams.y),shape=nebulaParams.x;
   vec3 cloudPosition=nd*(3.3*scl)+vec3(2,6,1);
@@ -428,7 +433,7 @@ vec3 skyWithEnvironmentChart(vec3 direction,vec3 starRay,vec4 nebulaParams,vec3 
   // Dust extinction exposes luminous edges instead of uniformly bright fog.
   if(uSpectrum==0)c*=exp(-cloud*nebulaParams.z*.7);
   c+=nebulaHue*cloud*nebulaParams.z*bandWeight*.85;
- }
+ }`}
  return c;
 }
 
@@ -699,7 +704,7 @@ vec3 probeEmissionSegment(vec3 previous,vec3 next){
  return sum;
 }
 vec3 probeInspectorEmission(vec2 uv,float fov){
- if(uInspectIndex<0||sceneTransparent()${dyson||cylinder?'||true':''})return vec3(0);
+ if(uInspectIndex<0||sceneTransparent()${dyson||cylinder||gateObjects?'||true':''})return vec3(0);
  vec3 tint=vec3(0);float luminosity=1.0,type=-1.0;
  for(int j=0;j<12;j++){if(j==uInspectIndex){tint=uColors[j].rgb;type=uColors[j].a;luminosity=uLuminosities[j];}}
  if(type<.5||type>1.5)return vec3(0);
@@ -854,6 +859,7 @@ vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 l
 }
 ${planetary?planetMaterialGLSL({photo}):''}
 ${bodyGravity||planetary?planetAtmosphereGLSL({photo}):''}
+${bridgeHardware||gateObjects?GATE_HARDWARE_GLSL:''}${gateObjects?GATE_RAY_GLSL:''}
 ${cylinder?CYLINDER_GLSL:''}
 ${swarm?SWARM_GLSL:''}${toroid?TOROID_GLSL:''}
 ${brain?BRAIN_GLSL:''}
@@ -933,7 +939,7 @@ vec3 coronaRay(vec3 ro,vec3 rd,float maximum,vec3 tint,vec4 properties){
 vec3 stellarEmissionSegment(vec3 first,vec3 last){
  vec3 delta=last-first;float lengthWorld=length(delta);if(lengthWorld<=1e-20)return vec3(0);vec3 direction=delta/lengthWorld,sum=vec3(0);
  for(int j=0;j<12;j++){
-  if(j>=uObjectCount)break;if(uColors[j].a<1.5||uColors[j].a>2.5||j==uHideObjectIndex||(j==uInspectIndex${dyson||cylinder?'&&false':''}&&!sceneTransparent()&&2.0*(uBodyMasses[j]/4300000.0)/max(uObjects[j].w,1e-20)<=.01))continue;
+  if(j>=uObjectCount)break;if(uColors[j].a<1.5||uColors[j].a>2.5||j==uHideObjectIndex||(j==uInspectIndex${dyson||cylinder||gateObjects?'&&false':''}&&!sceneTransparent()&&2.0*(uBodyMasses[j]/4300000.0)/max(uObjects[j].w,1e-20)<=.01))continue;
   vec4 body=uObjects[j],params=uBodyParams[j];float radius=max(body.w,1e-20);
   if(params.z<0.0){if(params.x>8.5)sum+=whiteBoundaryEmission((first+last)*.5-body.xyz,lengthWorld,uBodyMasses[j]/4300000.0,radius);continue;}
   if(uSpectrum==5)continue;
@@ -1076,11 +1082,12 @@ vec3 ringPlanetShadow(vec3 color,vec3 worldHit,vec4 ring){
 }
 `:''}
 ${dyson?DYSON_GLSL+SHKADOV_GLSL:''}
+${(janus||gateObjects)&&!diagnostics?OCT_DIRECTION_GLSL:''}
 ${diagnostics?METRIC_GLSL:`
 vec3 diagnosticSegment(vec3 a,vec3 b,float travelled,float pixelAngle){return vec3(0);}
 vec3 flightGuideSegment(vec3 a,vec3 b,float travelled,float pixelAngle){return vec3(0);}
 `}
-${warpJets?hullPlumeGLSL(janus):''}
+${warpJets?hullPlumeGLSL(janus,!!(craftMask&8)):''}
 ${warp?warpTraceGLSL({janus,nebulaVolume:nebulaVolume&&warpOnly,grid,hullKind:specializeWarp?fleetWarpHull:0}).replaceAll('__WARP_TRACE_STEPS__',photo?'384':ultra?'192':'96').replaceAll('__WARP_TRACE_BUDGET__',photo?'384':ultra?'192':'96'):NO_WARP_TRACE_GLSL}
 
 vec3 rayFromFrame(vec3 forward,vec3 right,vec3 up,vec2 uv,float fov){
@@ -1120,7 +1127,7 @@ vec4 astronomicalInspector(vec3 worldRay,vec4 focus){
  return solid?vec4(solidColor,1):vec4(0);
 }
 vec4 inspector(vec2 uv,float fov){
- if(uInspectIndex<0||localWarpPass()||sceneTransparent()${dyson||cylinder?'||true':''})return vec4(0);
+ if(uInspectIndex<0||localWarpPass()||sceneTransparent()${dyson||cylinder||gateObjects?'||true':''})return vec4(0);
  vec4 tint=vec4(0),properties=vec4(0),focus=vec4(0);vec3 localLight=unit(vec3(-.4,.85,.65));vec2 heading=vec2(1,0);float luminosity=1.0,focusMass=0.0;
  for(int j=0;j<12;j++){if(j==uInspectIndex){tint=uColors[j];focus=uObjects[j];properties=uBodyParams[j];heading=uHeadings[j];luminosity=uLuminosities[j];focusMass=uBodyMasses[j];localLight=unit(craftFrame(bodyLight(uObjects[j].xyz),heading));}}
  vec3 ro=uInspectCamera,rd=rayFromFrame(uInspectForward,uInspectRight,uInspectUp,uv,fov);
@@ -1181,11 +1188,15 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
  float nearest=segmentLength,closestAlpha=1.0;int closestIndex=-1;bool found=false;vec3 closestColor=vec3(0);fraction=1.0;
  for(int j=0;j<12;j++){
   if(j>=uObjectCount)break;
-  if(j==uHideObjectIndex||(j==uInspectIndex${dyson||cylinder?'&&false':''}&&!sceneTransparent()&&!geometryFieldTrace(uColors[j].a)&&!(uColors[j].a>1.5&&uColors[j].a<2.5&&(uBodyParams[j].z<0.0||2.0*(uBodyMasses[j]/4300000.0)/max(uObjects[j].w,1e-20)>.01)))||(localWarpPass()&&j==uWarpObjectIndex))continue;
+  if(j==uHideObjectIndex||(j==uInspectIndex${dyson||cylinder||gateObjects?'&&false':''}&&!sceneTransparent()&&!geometryFieldTrace(uColors[j].a)&&!(uColors[j].a>1.5&&uColors[j].a<2.5&&(uBodyParams[j].z<0.0||2.0*(uBodyMasses[j]/4300000.0)/max(uObjects[j].w,1e-20)>.01)))||(localWarpPass()&&j==uWarpObjectIndex))continue;
   if(uColors[j].a>8.5&&uColors[j].a<10.5||(uColors[j].a>12.5&&uColors[j].a<13.5)${dyson?'':'||uColors[j].a>10.5&&uColors[j].a<11.5'})continue;
   vec4 obj=uObjects[j];if(obj.w<=1e-20)continue;if(uColors[j].a>1.5&&uColors[j].a<2.5&&uBodyParams[j].z<0.0)obj.w*=max(1.0,-uBodyParams[j].z);
   vec3 ro=(previous-obj.xyz)/obj.w,offAxis=cross(ro,rd);
-  float b=dot(ro,rd),disc=1.0-dot(offAxis,offAxis);
+  float b=dot(ro,rd),disc=1.0-dot(offAxis,offAxis);${gateObjects?`
+  // Open throats also bend rays that return to the resident universe.
+  if(uColors[j].a>18.5&&uColors[j].a<19.5&&uBodyParams[j].x>.001){
+   float bound=max(1.,18.*uBodyParams[j].x/3.38);disc=bound*bound-dot(offAxis,offAxis);
+  }`:''}
   if(!(disc>=0.0))continue;
   float root=sqrt(disc),enter=-b-root,leave=-b+root,maximum=min(segmentLength,nearest)/obj.w;
   if(!(leave>=0.0&&enter<=maximum&&maximum<1e30))continue;
@@ -1226,6 +1237,59 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
    if(ring.w<0.0)continue;t=ring.w;color=${toroid||swarm||brain||kardashev?'uBodyParams[j].x>2.5?ring.rgb:':''}ringPlanetShadow(ring.rgb,previous+rd*t*obj.w,obj);
    float density=.3+.7*noise(vec3(length((localOrigin+localDirection*t).xz)*137.0,4,1));
    alpha=${toroid||swarm||brain||kardashev?'uBodyParams[j].x>2.5?uBodyParams[j].w:':''}type>7.5?clamp(uBodyParams[j].w*.2,.01,.12):clamp(1.0-exp(-max(0.0,uBodyParams[j].w)*(.55+density*1.8)/max(.12,abs(localDirection.y))),0.0,.985);
+  }else `:''}${gateObjects?`if(type>18.5&&type<19.5){
+   float open=uBodyParams[j].x,throat=open/3.38;
+   vec3 axis=metricOctDirection(uGateFrame[j].xy),offset=cross(rd,offAxis),outgoing=rd;
+   bool peer=false;
+   // The closest point on the undeflected line sets the order of nearby
+   // subjects. A returning ray sees the resident host at its bent direction.
+   float reach=b<0.?length(offAxis):length(ro);
+   bool lens=open>.001&&reach<18.*throat;
+   if(lens)outgoing=gateRay(ro,rd,throat,axis,peer,offset);
+   float waist=max(0.,-b),first=max(0.,enter),last=min(maximum,leave);
+   vec4 hardware=vec4(0);
+   // Keep the nearby cabin/pod in front of the view through the neck.
+   // This ordering distance is independent of the geodesic's exit direction.
+   float collar=1.-smoothstep(1.,2.,length(ro)/max(throat,1e-10));
+   t=lens?min(last,max(first,waist)+(peer?collar:1.)):first;
+   for(int side=0;side<2;side++){
+    vec3 lineA,lineB;float lo,hi;
+    if(side==0){
+     lo=first;hi=lens?min(last,waist):last;
+     lineA=cross(rd,offAxis)+rd*(b+lo);lineB=lineA+rd*(hi-lo);
+    }else{
+     if(!lens)break;
+     // Follow the outgoing asymptote through the appropriate exit cage.
+     // Its impact offset is conserved even for rays that loop at the rim.
+     lo=max(0.,b);hi=min(1.01,lo+maximum-waist);
+     lineA=offset+outgoing*lo;lineB=offset+outgoing*hi;
+    }
+    if(hi<=lo)continue;
+    float f;hardware=gateLocalSegment(lineA*3.38,lineB*3.38,peer&&side==1,open,f);
+    if(hardware.a>.5){t=(side==1?waist:0.)+mix(lo,hi,f)-(side==1?lo:0.);break;}
+   }
+   if(hardware.a>.5)color=hardware.rgb;
+   else if(lens&&waist<=maximum){
+    vec3 skyRay=outgoing;vec4 world=uBodyShape[j],props=vec4(0,.35,0,1),profile=vec4(uBodyParams[j].yzw,0);
+    vec3 tint=uColors[j].rgb,light=metricOctDirection(uHeadings[j]);float kind=world.w>1.5?2.:0.;
+    if(peer){
+     float angle=uLuminosities[j],cs=cos(angle);vec3 skyAxis=vec3(.5773502692);
+     skyRay=outgoing*cs+cross(skyAxis,outgoing)*sin(angle)+skyAxis*dot(skyAxis,outgoing)*(1.-cs);
+    }else{
+     world.w=0.;
+     for(int k=0;k<12;k++){if(k>=uObjectCount)break;if(abs(uGateFrame[j].z-float(k))>.1)continue;
+      vec4 local=uObjects[k];world=vec4((local.xyz-obj.xyz)/max(1e-20,local.w),1.);
+      kind=uColors[k].a;tint=uColors[k].rgb;props=uBodyParams[k];
+      profile=surfaceProfile(props,uBodyShape[k],kind);
+      light=bodyLight(local.xyz);break;
+     }
+    }
+    vec3 miss=cross(world.xyz,outgoing);float impact=dot(miss,miss);
+    if(world.w>.5&&dot(world.xyz,outgoing)>0.&&impact<1.){
+     vec3 normal=normalize(cross(miss,outgoing)-outgoing*sqrt(1.-impact));
+     color=planetShade(planetFrame(normal,profile),vec3(1),normal,outgoing,tint,kind,props,profile,light);
+    }else color=uSpectrum==5?vec3(0):sky(skyRay);
+   }else continue;
   }else `:''}${cylinder?`if(type>16.5&&type<17.5){
    float along=max(b,-root-.01),advance=along-b;
    vec4 hit=cylinderHit(cross(rd,offAxis)+rd*along,rd,maximum-advance,uBodyParams[j].x,uBodyParams[j].y);
@@ -1236,19 +1300,25 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
    // otherwise subtract enormous, nearly equal values for metre-sized craft.
    float shiftedAlong=max(b,-root-.01),advance=shiftedAlong-b;
    vec3 origin=cross(rd,offAxis)+rd*shiftedAlong;
-   vec3 localOrigin=j==uDriveIndex?vec3(dot(origin,uDriveRight),dot(origin,uDriveUp),dot(origin,uDriveForward)):craftFrame(origin,heading),localDirection=j==uDriveIndex?vec3(dot(rd,uDriveRight),dot(rd,uDriveUp),dot(rd,uDriveForward)):craftFrame(rd,heading);
+   bool fullBasis=j==uDriveIndex;
+   vec3 hullRight=uDriveRight,hullUp=uDriveUp,hullBow=uDriveForward;
+   ${janus?`if(type>17.5&&type<18.5){
+    hullRight=metricOctDirection(uBodyShape[j].xy);hullBow=metricOctDirection(uBodyShape[j].zw);
+    hullUp=cross(hullBow,hullRight);fullBasis=true;
+   }`:''}
+   vec3 localOrigin=fullBasis?vec3(dot(origin,hullRight),dot(origin,hullUp),dot(origin,hullBow)):craftFrame(origin,heading),localDirection=fullBasis?vec3(dot(rd,hullRight),dot(rd,hullUp),dot(rd,hullBow)):craftFrame(rd,heading);
    float localMaximum=min(maximum-advance,2.1);
    CraftSurface surface=craftHit(localOrigin,localDirection,localMaximum,type,uBodyParams[j].x,uBodyParams[j].y);
    float normalSize=dot(surface.normal,surface.normal);
    if(!(surface.t>=0.0&&surface.t<=localMaximum&&normalSize>.5&&normalSize<1.5))continue;
    t=surface.t+advance;normal=surface.normal;vec3 hit=localOrigin+localDirection*surface.t;
    vec3 lightWorld=uHoles[0].xyz-obj.xyz+uPrimaryAxis*1.7*uMass;
-   vec3 light=unit(j==uDriveIndex?vec3(dot(lightWorld,uDriveRight),dot(lightWorld,uDriveUp),dot(lightWorld,uDriveForward)):craftFrame(lightWorld,heading));
-   vec3 reflected=reflect(localDirection,surface.normal),reflection=j==uDriveIndex?uDriveRight*reflected.x+uDriveUp*reflected.y+uDriveForward*reflected.z:craftWorld(reflected,heading);
+   vec3 light=unit(fullBasis?vec3(dot(lightWorld,hullRight),dot(lightWorld,hullUp),dot(lightWorld,hullBow)):craftFrame(lightWorld,heading));
+   vec3 reflected=reflect(localDirection,surface.normal),reflection=fullBasis?hullRight*reflected.x+hullUp*reflected.y+hullBow*reflected.z:craftWorld(reflected,heading);
    color=shadeCraft(surface,hit,localDirection,light,sky(reflection));
    color=surfaceSpectrum(color,max(dot(surface.normal,light),0.0),surface.material>19.5?.72:.35,(surface.material>4.5&&surface.material<5.5)?.98:.5);
    if(uSpectrum==5)color=vec3(.52,.88,1.35)*(1.0-smoothstep(.13,.32,abs(dot(surface.normal,localDirection))));
-   normal=j==uDriveIndex?uDriveRight*normal.x+uDriveUp*normal.y+uDriveForward*normal.z:craftWorld(normal,heading);
+   normal=fullBasis?hullRight*normal.x+hullUp*normal.y+hullBow*normal.z:craftWorld(normal,heading);
   }${bodyGravity||probe?`else{
    vec4 profile=surfaceProfile(uBodyParams[j],uBodyShape[j],type);vec3 shape=max(uBodyShape[j].xyz,vec3(.01));
    float shiftedAlong=max(b,-root-.01),advance=shiftedAlong-b;
@@ -1329,7 +1399,7 @@ vec4 attachmentEmissionSegment(vec3 a,vec3 b,float pixelAngle){
 }
 `:''}
 
-${craft?`
+${shuttleJets?`
 // Small analytic exhaust volumes. Their world segments follow the same bent
 // rays as spacecraft; the inspection pass uses the precise local ship chart.
 vec3 thrusterRay(vec3 ro,vec3 rd,float maximum,bool heritage){
@@ -1418,7 +1488,8 @@ void main(){
  ${nebulaVolume?'float nebulaDistance=0.0,nebulaSample=-1.0;vec4 nebulaCached=vec4(0);':''}
  float pixelAngle=uProjectionMode==1?length(rayFromFrame(forward,right,up,uv+vec2(0,1.0/uResolution.y),fov)-original):fov/uResolution.y;
  bool swallowed=false,object=false,miss=false,localWarp=${bridge?'false':'localWarpPass()'};
- vec4 inspected=vec4(0);if(uInspectIndex>=0)inspected=inspector(uv,fov);
+ vec4 inspected=vec4(0);
+ ${emptyObjects?'':'if(uInspectIndex>=0)inspected=inspector(uv,fov);'}
  if(inspected.a>.5){
   ${nebulaVolume?`float stop=0.0;for(int j=0;j<12;j++){if(j==uInspectIndex)stop=max(0.0,length(camera-uObjects[j].xyz)-uObjects[j].w);}
   nebulaVolumeSegment(camera,camera+original*stop,false,nebulaDistance,nebulaSample,nebulaCached,color,trans);color+=trans*inspected.rgb;`:'color=inspected.rgb;'}
@@ -1428,7 +1499,7 @@ void main(){
   if(!object)color=bridgeTrace(camera,original,pixelAngle)${warpJets?'+inspected.rgb':''};
   ${probe?'color+=probeInspectorEmission(uv,fov);':''}
  ${stellar?'color+=stellarInspectorEmission(uv,fov);':''}
- ${craft?'color+=thrusterInspectorEmission(uv,fov);':''}
+ ${shuttleJets?'color+=thrusterInspectorEmission(uv,fov);':''}
   color=pow(vec3(1)-exp(-max(color*uExposure,vec3(0))),vec3(.92));
   color*=1.0-.22*smoothstep(.35,1.3,length(uv));gl_FragColor=vec4(color,1);return;
  `:`
@@ -1507,7 +1578,7 @@ void main(){
      p+=(v+2.0*midV+2.0*v3+v4)*(dt/6.0);v+=(a+2.0*k2+2.0*k3+k4)*(dt/6.0);
    }else`:''}{v+=force(midP,midV)*dt;p+=midV*dt;}`}
    float hitFraction=1.0;vec4 obj=vec4(0);
-   if(uObjectCount>0)obj=objectHit(p,previous,v,hitFraction,transparentMask);
+   ${emptyObjects?'':'if(uObjectCount>0)obj=objectHit(p,previous,v,hitFraction,transparentMask);'}
    p=mix(previous,p,hitFraction);dt*=hitFraction;
    ${nebulaVolume?'nebulaVolumeSegment(previous,p,false,nebulaDistance,nebulaSample,nebulaCached,color,trans);':''}
    metricColor=max(metricColor,trans*diagnosticSegment(previous,p,travelled,pixelAngle));
@@ -1526,12 +1597,12 @@ void main(){
    vec4 d=discAt(p,previous,v,dt);color+=trans*d.rgb;trans*=1.0-d.a;
    color+=trans*jetField(previous,p,dt);
    ${probe?'color+=trans*probeEmissionSegment(previous,p);':''}
-   ${craft?'color+=trans*thrusterSegment(previous,p);':''}
+   ${shuttleJets?'color+=trans*thrusterSegment(previous,p);':''}
    ${warpJets?`color+=trans*warpJetSegment(previous,p,${dyson?'true':'sceneTransparent()||localWarp'});`:''}
    ${stellar?'color+=trans*stellarEmissionSegment(previous,p);':''}
    ${bodyGravity||planetary?(photo?'vec3 airBend=vec3(0);photoAtmosphere(previous,p,color,trans,airBend);v+=length(v)*airBend;':'color+=trans*planetAtmosphereSegment(previous,p);'):''}
    color+=trans*whiteHoleEmission(sampleP,dt);
-   vec4 tail=debris(sampleP,dt);color+=trans*tail.rgb;trans*=1.0-tail.a;
+   ${emptyObjects?'':'vec4 tail=debris(sampleP,dt);color+=trans*tail.rgb;trans*=1.0-tail.a;'}
    vec4 warp=warpWorldAppearance(p,previous,dt);color+=trans*warp.rgb;trans*=1.0-warp.a;
    if(obj.a>0.0){color+=trans*obj.rgb*obj.a;trans*=1.0-obj.a;if(obj.a>.999){object=true;break;}p+=unit(v)*max(1e-12,length(p)*1e-7);}
    if(trans<.015)break;
@@ -1547,7 +1618,7 @@ void main(){
  ${warpJets?'if(inspected.a<.5)color+=inspected.rgb;':''}
  ${probe?'color+=probeInspectorEmission(uv,fov);':''}
  ${stellar?'color+=stellarInspectorEmission(uv,fov);':''}
- ${craft?'color+=thrusterInspectorEmission(uv,fov);':''}
+ ${shuttleJets?'color+=thrusterInspectorEmission(uv,fov);':''}
 
  // Capture and white-hole emission use the same traced rays as Visible light.
  // No artificial cyan capture contour is composited over Geometry mode.
@@ -1560,7 +1631,9 @@ void main(){
  `}
 }
 `.replaceAll('[12]',`[${slots}]`).replaceAll('j<12',`j<${slots}`).replaceAll('k<12',`k<${slots}`);
- let prune=false;
+ // With no placed or built-in bodies, the catalog intersections, inspector
+ // materials and tidal debris are unreachable in both live views and stills.
+ let prune=emptyObjects;
  if(specializeWarp&&warpLocal){
   // The precision bubble pass owns this field. Do not ask the driver's loop
   // optimizer to discover this from several unrelated dynamic uniforms.
@@ -1629,11 +1702,11 @@ void main(){
  if(specializeWarp&&fleetWarpHull){
   // Outside the selected ship's curved bubble, empty space has straight rays.
   // Test the parked hulls once instead of inlining them in every world step.
-  source=source.slice(0,source.lastIndexOf('\nvoid main(){'))+'\n'+weakFieldHitGLSL(source,false,true)+'\n'+weakFieldMain({craft,warpJets,objectSlots:slots,fleetWarp:true,fleetView});
+  source=source.slice(0,source.lastIndexOf('\nvoid main(){'))+'\n'+weakFieldHitGLSL(source,false,true)+'\n'+weakFieldMain({shuttleJets,warpJets,objectSlots:slots,fleetWarp:true,fleetView});
   prune=true;
  }
  if(weakField&&!cylinder&&!cluster&&!warp&&!bridge&&!anomaly&&!attachments&&!dyson){
-  source=source.slice(0,source.lastIndexOf('\nvoid main(){'))+'\n'+weakFieldHitGLSL(source,craft&&(craftMask&34)===34)+'\n'+weakFieldMain({photo,stellar,craft,warpJets,probe,nebulaVolume,atmosphere:bodyGravity||planetary,objectSlots:slots,fleetView});
+  source=source.slice(0,source.lastIndexOf('\nvoid main(){'))+'\n'+weakFieldHitGLSL(source,craft&&(craftMask&34)===34)+'\n'+weakFieldMain({photo,stellar,shuttleJets,warpJets,probe,nebulaVolume,atmosphere:bodyGravity||planetary,objectSlots:slots,fleetView});
   prune=true;
  }
  // Bridge scenes have their own ray integrator. Remove unreachable strong-field

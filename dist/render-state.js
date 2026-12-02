@@ -1,3 +1,4 @@
+import {migrateFixedJanusTour} from './fixed-janus-gate.js';
 // Plain-data snapshots keep the UI controller independent of render-thread work.
 const FIELDS=['janusRoutes','dockingCoastId','dockingMission','meridianIrises','gapOrbitTime','routeChartY','routeVisualTime','navigationModes','flightSequences','bridgeParking','parkedCamera','autopilot','transfer','travelPreview','lastTransfer','sceneRevision','driveId','freeReferenceId','freeReferencePosition','state','camera','target','cameraGuide','focusReferenceFrame','objects','time','orbitOverrides','sceneId','sceneFocusId','bridgeObjectId','bridgeTime','bridgeTravelTime','freePosition','freeTarget','freeBasis','nextObjectId','selectedId','focusId','focusMode','warpObjectId','savedOverview','warpLocalGridPhase','warpTravelWorld','warpTravelPosition','warpTravelTime','travel'];
 const copy=value=>typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));
@@ -51,7 +52,9 @@ export function restoreRenderer(renderer,snapshot){
   if(playback)ship.wheelPlayback=playback;else delete ship.wheelPlayback;
   if(spindle)ship.transferSpindle=spindle;else delete ship.transferSpindle;
  }
- if(geometryChanged)renderer.refreshConfiguration();renderer.fillHoles();renderer.fillObjects();renderer.updateMeridianIrises?.();renderer.updateCameraFrame();
+ if(geometryChanged)renderer.refreshConfiguration();
+ if(saved.objects&&saved.transfer===null&&saved.autopilot===null&&renderer.state.bridge)migrateFixedJanusTour(renderer);
+ renderer.fillHoles();renderer.fillObjects();renderer.updateMeridianIrises?.();renderer.updateCameraFrame();
  if(snapshot.quality&&renderer.quality!==snapshot.quality)renderer.setQuality(snapshot.quality);
  // The worker receives snapshots rather than loadScene calls. Retain its
  // measured fidelity while resetting timing for a new scene/view; camera/time
@@ -84,13 +87,14 @@ export const CPU_SCENE_TIMEOUT_MS=60000;
 export const CPU_FRAME_TIMEOUT_MS=15000;
 export class SceneLoadLifecycle {
  constructor({cpu=false,now=()=>performance.now()}={}){this.now=now;this.loadTimeout=cpu?CPU_SCENE_TIMEOUT_MS:GPU_SCENE_LOAD_TIMEOUT_MS;this.frameTimeout=cpu?CPU_FRAME_TIMEOUT_MS:GPU_FRAME_TIMEOUT_MS;this.revision=0;this.begin();}
- begin(){this.revision++;this.state='loading';this.timeout=this.loadTimeout;this.error='';this.elapsed=0;this.suspended=false;this.lastCheck=this.now();return this.revision;}
+ begin(){this.revision++;this.recoveryAttempt=0;this.probe=null;this.lastProbeAt=0;this.lastProgressAt=0;this.probeAnswered=false;this.state='loading';this.timeout=this.loadTimeout;this.error='';this.elapsed=0;this.suspended=false;this.lastCheck=this.now();return this.revision;}
  // In-scene changes such as powering the Explorer can require a cold shader
  // without changing the scene revision. Keep all time since the last good
  // frame, even if the requested features change repeatedly during a stall.
  awaitChangedView(){if(this.state==='ready'){this.state='loading';this.timeout=this.loadTimeout;}}
  check(suspended=false){const now=this.now(),gap=Math.max(0,now-this.lastCheck);this.lastCheck=now;const wasSuspended=this.suspended;this.suspended=suspended;if(this.state==='failed')return false;if(!suspended&&!wasSuspended)this.elapsed+=gap;if(this.elapsed<this.timeout)return false;this.fail(this.state==='loading'?'This scene did not finish loading. Retry, or choose another scene.':'The renderer stopped producing complete frames. Retry, or choose another scene.');return true;}
- complete(revision){if(revision!==this.revision||this.state==='failed')return false;this.state='ready';this.timeout=this.frameTimeout;this.error='';this.elapsed=0;this.lastCheck=this.now();return true;}
+ retry(){this.recoveryAttempt=1;this.probe=null;this.lastProbeAt=this.elapsed;this.lastProgressAt=this.elapsed;this.probeAnswered=false;this.state='loading';this.timeout=this.loadTimeout;}
+ complete(revision){if(revision!==this.revision||this.state==='failed')return false;this.recoveryAttempt=0;this.probe=null;this.lastProbeAt=0;this.lastProgressAt=0;this.probeAnswered=false;this.state='ready';this.timeout=this.frameTimeout;this.error='';this.elapsed=0;this.lastCheck=this.now();return true;}
  fail(message){this.state='failed';this.error=String(message||'This scene could not load. Retry, or choose another scene.');}
  get stats(){return {sceneLoadState:this.state,sceneLoadRevision:this.revision,sceneLoadError:this.error};}
 }

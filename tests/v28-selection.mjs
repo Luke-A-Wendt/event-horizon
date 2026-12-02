@@ -6,7 +6,7 @@ import {mapModel,renderOrbitMap} from '../dist/orbit-map.js';
 
 const f=fixture(),r=new BlackHoleRenderer(f.canvas,{autoStart:false,bindControls:false});
 for(const ratio of [1,.5,2]){
- r.loadScene('mixed-merger');r.update({binaryRatio:ratio});r.time=r.state.mergerDuration;r.fillHoles();r.fillObjects();r.updateCameraFrame();r.render();
+ r.loadScene('mixed-merger');r.update({binaryRatio:ratio,mergerOutcome:'illustrative-cancellation'});r.time=r.state.mergerDuration;r.fillHoles();r.fillObjects();r.updateCameraFrame();r.render();
  const payload=captureAnnotationFrame(r);
  assert.deepEqual(payload.holes.map(b=>b.id),ratio===1?[]:[ratio<1?'primary':'secondary']);
  if(ratio!==1){const id=ratio<1?'primary':'secondary',model=mapModel(r,id);assert(Math.abs(model.host.massSolar-r.massScale*Math.abs(1-ratio)*4.3e6)<1,'Map shows the remaining field mass, not its initial value');}

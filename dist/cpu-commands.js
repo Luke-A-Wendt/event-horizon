@@ -1,4 +1,3 @@
-import {applyJanusCanvasLens} from './janus-canvas-lens.js';
 // Old browsers can run Workers without OffscreenCanvas. In that case the
 // worker records projected Canvas primitives; the UI paints bounded batches
 // into a back buffer and presents only a complete frame.
@@ -35,7 +34,6 @@ export class CpuCommandCanvas {
   const record=command=>{if(this.commands.length>=20000)throw new Error('CPU frame exceeded its bounded command budget.');this.commands.push(command);};
   // A mesh face is one bounded transfer record. Replay preserves its path,
   // fill rule, color, transparency and painter's order.
-  context.janusOptics=(op,...args)=>record(['janusOptics',op,...args]);
   context.fillMeshPolygon=points=>{
    if(points.length>MAX_POLYGON_VERTICES){
     context.beginPath();context.moveTo(...points[0]);
@@ -90,10 +88,6 @@ export class CpuCommandPlayer {
     if(gradientIndex<frame.gradients.length){this.timer=this.schedule(step);return;}
     while(index<frame.commands.length&&operations<192&&this.now()-began<4){
      const command=frame.commands[index];
-     if(Array.isArray(command)&&command[0]==='janusOptics'){
-      applyJanusCanvasLens(context,frame.width,frame.height,...command.slice(1));
-      index++;operations+=32;continue;
-     }
      if(Array.isArray(command)&&command[0]==='fillPolygon'){
       const vertices=(command.length-1)/2;
       if(!Number.isInteger(vertices)||vertices<3||vertices>MAX_POLYGON_VERTICES)throw new Error('A CPU mesh face has an invalid vertex count.');

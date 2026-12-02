@@ -90,10 +90,10 @@ export function gateChart(frame,throat,stage){
 }
 // Depths are expressed in scene units and can be sorted with planets and
 // the ship. Near clipping prevents a passing gantry from filling the canvas.
-export function gateCanvasLayers(frame,throat,basis,stage,width,height,detail,color){
- const chart=gateChart(frame,throat,stage),fov=.83*Math.max(1,1.35/(width/height)),f=height/fov;
+export function gateCanvasLayers(frame,throat,basis,stage,width,height,detail,color,localOffset=null){
+ const chart=localOffset?{origin:frame.observer,scale:throat,axis:v=>v}:gateChart(frame,throat,stage),fov=.83*Math.max(1,1.35/(width/height)),f=height/fov;
  const axes=[frame.right,frame.up,frame.forward].map(d=>basis.map(b=>dot(chart.axis(b),d)));
- const localDepth=frame.forward,offset=chart.origin.map((x,i)=>(x-frame.observer[i])/chart.scale);
+ const localDepth=frame.forward,offset=localOffset?localOffset.map(v=>v/throat):chart.origin.map((x,i)=>(x-frame.observer[i])/chart.scale);
  const off=[dot(offset,frame.right),dot(offset,frame.up),dot(offset,localDepth)];
  const layers=[],colors={};
  for(const [k,s] of Object.entries(palette)){
@@ -102,7 +102,7 @@ export function gateCanvasLayers(frame,throat,basis,stage,width,height,detail,co
  }
  for(const through of stage.open>.12?[false,true]:[false]){
   if(through&&off[2]<=0)continue;
-  const mesh=gateMesh(through?-1:detail?1:0);
+  const mesh=gateMesh(through||detail<0?-1:detail?1:0);
   const eye=axes[0].map((_,k)=>-axes.reduce((sum,row,i)=>sum+row[k]*off[i],0));
   const verts=mesh.vertices.map(v=>{
    const p=v.length>3?[v[0]+v[3]*stage.open,v[1]+v[4]*stage.open,v[2]+v[5]*stage.open]:v;

@@ -2,7 +2,7 @@ import { BlackHoleRenderer } from './renderer.js';
 import { CpuRenderer } from './cpu-renderer.js';
 import { CpuCommandCanvas, CpuCommandPlayer, createCpuTaskScheduler } from './cpu-commands.js';
 import { createPhotoRender, PHOTO_PRESETS } from './photo-renderer.js';
-import { RENDER_WORKER_SOURCE } from './render-worker-bundle.js';
+import { renderWorkerBlob } from './render-worker-bundle.js';
 import { PLANET_TEXTURE_DATA } from './planet-texture-data.js';
 import { captureAnnotationFrame } from './annotations.js';
 import { DiagnosticFramePresenter, waitForScenePaint } from './frame-presentation.js';
@@ -10,8 +10,39 @@ import { snapshotRenderer, restoreRenderer, renderSignature, LatestStateMailbox,
 
 const STALLED_VIEW_MS=1200;
 const SUPERSEDED_WORKER_MS=6000;
+const PROBE_INTERVAL_MS=1000;
+// Count active presentation time only. A busy synchronous driver can take
+// longer to compile than an ordinary state update or worker initialization.
+function nextLoadAction(host,phase){
+ const load=host.sceneLoad,elapsed=load.elapsed;
+ const coldGpu=!host.cpu&&load.state==='loading'&&host.workerReady&&
+  (host.workerAcceptedRevision===host.sceneRevision||host.workerStats.phaseRevision===host.sceneRevision);
+ let remainingMs=Math.max(0,load.timeout-elapsed),nextAction='offer-recovery';
+ // A responding compiler may be doing legitimate work. Retain its cache for
+ // the full deadline. A responding worker whose first draw never completes
+ // can be stuck behind a GPU fence and benefits from a fresh context.
+ if(host.worker&&load.probeAnswered&&phase!=='compiling'&&phase!=='starting'){
+  const frameGrace=coldGpu?35000:(load.recoveryAttempt?24000:14000);
+  const frameRemaining=Math.max(0,load.lastProgressAt+frameGrace-elapsed);
+  if(frameRemaining<remainingMs){remainingMs=frameRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
+ }
+ if(host.worker&&load.probe&&elapsed-load.probe.sentAt>=1500){
+  const grace=coldGpu||phase==='compiling'?35000:(load.recoveryAttempt?16000:9000);
+  const responseRemaining=Math.max(0,load.probe.sentAt+grace-elapsed);
+  if(responseRemaining<remainingMs){remainingMs=responseRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
+ }
+ return {remainingMs,nextAction};
+}
 const hostMethods=new Set(['startup','getState','captureImage','renderPicture','getVRSupport','enterVR','exitVR','dispose','restartRendering','workerMode','requestSceneLoad','prepareMutation','finishMutation','getDiagnostics','didRestoreSnapshot','loadScene','loadSnapshot','loadWarpScenario','setPresentationPaused','noteInteraction']);
-const interactionMethods=new Set(['startJanusExchange','setJanusAuto','setJanusLoop','setJanusItinerary','showVehicleLineup','startDocking','undock','cancelDocking','update','updateStellar','setFlightInput','setFlightPower','setFlightMode','setPodPropulsion','setFlightHeading','nudgeFlightTurn','resetFlight','brakeFlight','reverseFlight','setNavigationMode','setFlightSequence','startFlightSequence','stopFlightSequence','updateObject','updateTreeObject','addObject','addChildObject','removeObject','removeTreeObject','reparentObject','clearObjects','setObjectWarp','setBridgeTraveler','exploreWarp','setFreeDrive','startTravel','setTravelPreview','cancelTravel','freeRoamRelative','setQuality','setViewMode','setCameraPreset','setDistanceRg','setDistanceMeters','setOrbitRadiusMeters','setShuttleOrbitSpeed','focusTarget','focusObject','releaseFocus','resetCamera','resetSceneView','look','rotate','zoom','moveForward','resetAll']);
+const interactionMethods=new Set(['startGateTransit','startJanusExchange','setJanusAuto','setJanusLoop','setJanusItinerary','showVehicleLineup','startDocking','undock','cancelDocking','update','updateStellar','setFlightInput','setFlightPower','setFlightMode','setPodPropulsion','setFlightHeading','nudgeFlightTurn','resetFlight','brakeFlight','reverseFlight','setNavigationMode','setFlightSequence','startFlightSequence','stopFlightSequence','updateObject','updateTreeObject','addObject','addChildObject','addJanusAtGate','removeObject','removeTreeObject','reparentObject','clearObjects','setObjectWarp','setBridgeTraveler','exploreWarp','setFreeDrive','startTravel','setTravelPreview','cancelTravel','freeRoamRelative','setQuality','setViewMode','setCameraPreset','setDistanceRg','setDistanceMeters','setOrbitRadiusMeters','setShuttleOrbitSpeed','focusTarget','focusObject','releaseFocus','resetCamera','resetSceneView','look','rotate','zoom','moveForward','resetAll']);
+function dynamicSnapshotIds(renderer){
+ return renderer.objects.filter(o=>{
+  const route=renderer.janusRoutes?.[o.id];
+  return o.id===renderer.driveId||o.id===renderer.dockingMission?.craftId||o.driveReturn||
+   renderer.bridgeParking?.[o.id]||renderer.flightSequences?.[o.id]?.orbitWait||
+   (route&&(route.berth||route.auto||route.stage!=='orbit'));
+ }).map(o=>o.id);
+}
 const hostFrameKey=renderer=>JSON.stringify([renderer.meridianIrisRevision,renderer.dockingMission?.phase,renderer.dockingMission?.elapsed,renderer.dockingMission?.stationId,renderer.controlRevision,renderer.geometryRevision,renderer.sceneRevision,renderer.sceneId,renderer.quality,renderer.state,renderer.camera,renderer.target,renderer.focusId,renderer.focusMode,renderer.selectedId,renderer.driveId,renderer.objects.find(o=>o.driveReturn)?.driveReturn.elapsed,renderer.state.viewMode==='free'?renderer.freePosition:null,renderer.freeTarget,renderer.freeBasis,renderer.time,renderer.gapOrbitTime,renderer.routeVisualTime,renderer.warpLocalGridPhase,Object.values(renderer.flightSequences||{}).filter(q=>q.active&&q.orbitWait).map(q=>[q.craftId,q.orbitWait.lastPhase]),renderer.objects.length]);
 const viewport=canvas=>{const r=canvas.getBoundingClientRect();return {width:Math.max(2,r.width),height:Math.max(2,r.height),dpr:Math.min(3,window.devicePixelRatio||1),cssWidth:window.innerWidth||r.width,cssHeight:window.innerHeight||r.height};};
 const workerAvailable=()=>typeof Worker==='function'&&typeof Blob==='function'&&typeof URL?.createObjectURL==='function';
@@ -115,14 +146,34 @@ export class RenderHost extends BlackHoleRenderer {
   const waitingBehindOldScene=loading&&this.workerReady&&this.mailbox?.inflight&&
    this.workerAcceptedRevision!=null&&this.workerAcceptedRevision!==this.sceneRevision&&
    this.workerStats.phaseRevision!==this.sceneRevision&&this.retriedWorkerRevision!==this.sceneRevision;
-  if(!suspended&&!expired&&waitingBehindOldScene&&this.sceneLoad.elapsed>=SUPERSEDED_WORKER_MS){
-   this.retriedWorkerRevision=this.sceneRevision;
-   this.restartRendering();return;
+  const phase=this.commandPlayer?.busy?'presenting':!(this.workerReady||this.cpuProducer||this.delegate)?'starting':this.delegate?.pendingProgram?'compiling':phaseBeforeDeadline||'drawing';
+  if(!suspended&&!expired&&this.sceneLoad.elapsed>=STALLED_VIEW_MS&&(this.cpuProducer||this.delegate)){
+   // Page rAF can also be delayed independently of our watchdog. Wake only
+   // an overdue first frame; a native draw or scheduled CPU task still owns it.
+   const now=this.now();
+   if(this.cpuProducer)this.produceCpuFrame(now);
+   else if(!this.delegate.captureRequest&&!this.delegate.contextLost&&now-(this.lastDirectAttempt??-Infinity)>=PROBE_INTERVAL_MS)this.delegate.render(now,true);
+  }
+  if(!suspended&&!expired&&this.worker){
+   const load=this.sceneLoad;
+   // A single outstanding probe also requests one draw if a browser hasn't
+   // delivered the worker's animation callbacks. Never build a probe backlog.
+   if(!load.probe&&load.elapsed>=STALLED_VIEW_MS&&load.elapsed-load.lastProbeAt>=PROBE_INTERVAL_MS&&this.worker.postMessage){
+    const id=this.probeSerial=(this.probeSerial||0)+1;
+    load.probe={id,sentAt:load.elapsed};load.lastProbeAt=load.elapsed;
+    this.worker.postMessage({type:'frame-probe',id,signature,sceneRevision:this.sceneRevision});
+   }
+   const stalled=nextLoadAction(this,phase).remainingMs===0;
+   if(!load.recoveryAttempt&&(stalled||waitingBehindOldScene&&load.elapsed>=SUPERSEDED_WORKER_MS)){
+    this.retriedWorkerRevision=this.sceneRevision;load.retry();this.restartRendering();this.emitHostStats(true);return;
+   }
+   if(stalled&&load.recoveryAttempt){
+    this.workerFailed('The restarted renderer could not present a frame. Retry graphics or choose another scene.',{allowFallback:false});return;
+   }
   }
   if(expired){
-   const phase=this.commandPlayer?.busy?'presenting':!(this.workerReady||this.cpuProducer||this.delegate)?'starting':this.delegate?.pendingProgram?'compiling':phaseBeforeDeadline||'drawing';
    const stage=phase==='compiling'?'Graphics preparation':phase==='starting'?'The local renderer':phase==='presenting'?'Frame presentation':this.cpu?'The CPU preview':'The first GPU frame';
-   this.workerFailed(loading?`${stage} did not finish within 60 seconds. Retry graphics or choose another scene.`:this.sceneLoad.error,{allowFallback:false});
+   this.workerFailed(loading?`${stage} did not finish within ${Math.round(this.sceneLoad.timeout/1000)} seconds. Retry graphics or choose another scene.`:this.sceneLoad.error,{allowFallback:false});
   }
  }
  completedFrame(signature,revision=this.sceneRevision){
@@ -154,7 +205,7 @@ export class RenderHost extends BlackHoleRenderer {
   const workerPhase=this.workerStats.phaseSignature===signature&&this.workerStats.phaseRevision===this.sceneRevision?this.workerStats.renderPhase:null;
   const phase=failed?'failed':this.awaitingBackendChoice?'waiting-choice':this.preparedSceneLoad?'preparing':!(this.workerReady||this.cpuProducer||this.delegate)?'starting':this.commandPlayer?.busy?'presenting':this.delegate&&source.pendingProgram?'compiling':workerPhase||((this.sceneLoad?.state==='loading'||!this.frameSeen||!matching)?'drawing':'ready');
   const detail=backend==='main-gpu'?'Graphics runs on the page because worker WebGL is unavailable. Driver compilation may pause this browser.':backend==='cooperative-main'?'Workers are unavailable. CPU work yields in short batches; a browser task can still overrun.':backend==='worker-commands'?'Geometry runs in a local worker; complete frames are painted in short batches.':'Rendering runs in a local worker, separate from page controls.';
-  return {backend,phase,suspended:!!this.sceneLoad?.suspended,mainThread:backend==='main-gpu'||backend==='cooperative-main',frameAgeMs:this.frameSeen?Math.max(0,now-this.lastFrameAt):null,loadElapsedMs:this.sceneLoad?.elapsed||0,deadlineMs:this.sceneLoad?.timeout||0,workerAgeMs:this.lastWorkerAt?Math.max(0,now-this.lastWorkerAt):null,queuedStates:this.mailbox?.inflight?1:0,presentationBusy:!!this.commandPlayer?.busy,uiLagMs:this.uiLagMs||0,detail:detail+(source.textureError||this.workerStats.surfaceWarning||(!this.cpu&&source.shaderFeatures().planetary&&PLANET_TEXTURE_DATA.error)?' '+(source.textureError||this.workerStats.surfaceWarning||PLANET_TEXTURE_DATA.error):''),error:this.sceneLoad?.error||''};
+  return {backend,phase,...nextLoadAction(this,phase),recoveryAttempt:this.sceneLoad.recoveryAttempt,inactiveMs:this.sceneLoad.probe?Math.max(0,this.sceneLoad.elapsed-this.sceneLoad.probe.sentAt):0,suspended:!!this.sceneLoad?.suspended,mainThread:backend==='main-gpu'||backend==='cooperative-main',frameAgeMs:this.frameSeen?Math.max(0,now-this.lastFrameAt):null,loadElapsedMs:this.sceneLoad?.elapsed||0,deadlineMs:this.sceneLoad?.timeout||0,workerAgeMs:this.lastWorkerAt?Math.max(0,now-this.lastWorkerAt):null,queuedStates:this.mailbox?.inflight?1:0,presentationBusy:!!this.commandPlayer?.busy,uiLagMs:this.uiLagMs||0,detail:detail+(source.textureError||this.workerStats.surfaceWarning||(!this.cpu&&source.shaderFeatures().planetary&&PLANET_TEXTURE_DATA.error)?' '+(source.textureError||this.workerStats.surfaceWarning||PLANET_TEXTURE_DATA.error):''),error:this.sceneLoad?.error||''};
  }
  getState(){
   const source=this.delegate||this,base=this.delegate?this.delegate.getState():super.getState();
@@ -178,7 +229,7 @@ export class RenderHost extends BlackHoleRenderer {
   const signature=renderSignature(this);if(this.commandPlayer?.busy&&this.commandSignature!==signature)this.commandPlayer.cancelFrame();
   // Orbital time and camera changes do not mutate the catalog. Transfer its
   // 515+ records only after a model edit; the worker retains the prior copy.
-  const dynamicIds=this.objects.filter(o=>o.id===this.driveId||o.id===this.dockingMission?.craftId||o.driveReturn||this.bridgeParking?.[o.id]||this.flightSequences?.[o.id]?.orbitWait).map(o=>o.id);
+  const dynamicIds=dynamicSnapshotIds(this);
   const includeObjects=this.lastSnapshotObjects!==this.objects||this.lastSnapshotGeometry!==this.geometryRevision;
   const objectIds=[...new Set([...dynamicIds,...(this.lastSnapshotDynamicIds||[])])];
   this.workerSentRevision=this.sceneRevision;
@@ -187,18 +238,23 @@ export class RenderHost extends BlackHoleRenderer {
   this.lastSnapshotObjects=this.objects;this.lastSnapshotGeometry=this.geometryRevision;this.lastSnapshotDynamicIds=dynamicIds;
  }
  async startBackend(){
+  const generation=this.backendGeneration=(this.backendGeneration||0)+1;
   if(workerAvailable()&&(this.cpu||workerRenderingSupported(this.canvas))){
    let url;
    try{
-    url=URL.createObjectURL(new Blob([RENDER_WORKER_SOURCE],{type:'text/javascript'}));this.workerSourceUrl=url;this.workerAssetsSent=false;
+    url=URL.createObjectURL(renderWorkerBlob());this.workerSourceUrl=url;this.workerAssetsSent=false;
     this.workerInitRevision=this.sceneRevision;this.workerAcceptedRevision=null;
     const worker=new Worker(url,{name:'event-horizon-renderer'});this.worker=worker;this.workerMode=true;this.lastSnapshotKey=null;this.lastSnapshotObjects=null;this.lastSnapshotGeometry=null;this.lastSnapshotDynamicIds=[];
-    worker.addEventListener('message',event=>{if(this.worker===worker)this.handleWorker(event.data);});worker.addEventListener('error',event=>{if(this.worker===worker)this.workerFailed(event.message||'The render worker stopped.');});
+    worker.addEventListener('message',event=>{if(this.worker===worker)this.handleWorker(event.data);else event.data?.bitmap?.close?.();});worker.addEventListener('error',event=>{if(this.worker===worker)this.workerFailed(event.message||'The render worker stopped.');});
     this.mailbox=new LatestStateMailbox(message=>worker.postMessage(message));
     this.commandMode=!!(this.cpu&&(this.forceCpuCommands||!workerRenderingSupported(this.canvas)));
     if(this.commandMode)this.commandPlayer=new CpuCommandPlayer(this.canvas);
     const offscreen=this.commandMode?null:this.canvas.transferControlToOffscreen();this.transferred=!!offscreen;
-    worker.postMessage({type:'init',canvas:offscreen,commandMode:this.commandMode,cpu:this.cpu,viewport:viewport(this.canvas),snapshot:snapshotRenderer(this),signature:renderSignature(this),presentationPaused:this.presentationPaused||document.hidden},offscreen?[offscreen]:[]);
+    const initialViewport=this.hostViewport=viewport(this.canvas);
+    worker.postMessage({type:'init',canvas:offscreen,commandMode:this.commandMode,cpu:this.cpu,viewport:initialViewport,snapshot:snapshotRenderer(this),signature:renderSignature(this),presentationPaused:this.presentationPaused||document.hidden},offscreen?[offscreen]:[]);
+    // Init already carries a complete snapshot. Changes made while it starts
+    // still send the latest pose, viewport, assets or replacement catalog.
+    this.lastSnapshotKey=hostFrameKey(this);this.resizeSnapshotPending=false;this.lastSnapshotObjects=this.objects;this.lastSnapshotGeometry=this.geometryRevision;this.lastSnapshotDynamicIds=dynamicSnapshotIds(this);
     return;
    }catch(error){this.worker?.terminate();this.worker=null;this.mailbox?.close();this.workerMode=false;
     if(this.transferred)this.replaceCanvas();
@@ -206,13 +262,21 @@ export class RenderHost extends BlackHoleRenderer {
   }
   // Unsupported older browsers retain a limited main-thread renderer. Paint the
   // loading state first; a browser cannot promise isolation without Workers.
-  await waitForScenePaint();if(this.hostDisposed)return;
+  await waitForScenePaint();if(this.hostDisposed||generation!==this.backendGeneration)return;
   this.startDirectFallback();
+ }
+ deferDirectFallback(reason){
+  const generation=this.backendGeneration;
+  void waitForScenePaint().then(()=>{if(!this.hostDisposed&&generation===this.backendGeneration&&!this.worker&&!this.delegate)this.startDirectFallback(reason);});
  }
  startDirectFallback(reason=''){
   this.directFallbackAttempted=true;
   if(this.cpu){this.startLocalCpu(reason);return;}
-  try{this.switchToDirect();const available=this.cpu?!!this.delegate.ready:!!this.delegate.gl;this.awaitingBackendChoice=!available&&!this.cpu;this.sceneLoad?.check(true);this.resolveStartup?.({available,worker:false,cpu:this.cpu,reason});this.resolveStartup=null;this.onStats(this.getState());}
+  try{this.switchToDirect();const available=this.cpu?!!this.delegate.ready:!!this.delegate.gl;
+   // The startup promise can offer a backend choice only once. If a later
+   // restart exhausts WebGL as well, surface recovery through the live UI.
+   if(!available&&!this.resolveStartup){this.workerFailed('Graphics could not restart on this device. Retry graphics or choose another scene.',{allowFallback:false});return;}
+   this.awaitingBackendChoice=!available&&!this.cpu;this.sceneLoad?.check(true);this.resolveStartup?.({available,worker:false,cpu:this.cpu,reason});this.resolveStartup=null;this.onStats(this.getState());}
   catch(error){this.workerFailed(error?.message||'The local renderer could not start.');}
  }
  startLocalCpu(reason=''){
@@ -227,7 +291,7 @@ export class RenderHost extends BlackHoleRenderer {
  produceCpuFrame(now){
   if(this.preparedSceneLoad||this.cpuProducing||this.commandPlayer?.busy||now<(this.cpuProductionAfter||0)||!this.cpuProducer?.ready)return;
   const producer=this.cpuProducer,surface=producer.canvas,signature=renderSignature(this),revision=this.sceneRevision,frameStarted=now;this.cpuProducing=true;
-  let stages;try{const dynamicIds=this.objects.filter(o=>o.id===this.driveId||o.id===this.dockingMission?.craftId||o.driveReturn||this.bridgeParking?.[o.id]||this.flightSequences?.[o.id]?.orbitWait).map(o=>o.id),includeObjects=this.cpuSnapshotObjects!==this.objects||this.cpuSnapshotGeometry!==this.geometryRevision,objectIds=[...new Set([...dynamicIds,...(this.cpuSnapshotDynamicIds||[])])];restoreRenderer(producer,snapshotRenderer(this,{includeObjects,includeInteraction:true,objectIds}));this.cpuSnapshotObjects=this.objects;this.cpuSnapshotGeometry=this.geometryRevision;this.cpuSnapshotDynamicIds=dynamicIds;producer.resize();surface.beginFrame();stages=producer.renderStages(now,false,true);}catch(error){this.cpuProducing=false;this.workerFailed('CPU scene preparation failed: '+error.message,{allowFallback:false});return;}
+  let stages;try{const dynamicIds=dynamicSnapshotIds(this),includeObjects=this.cpuSnapshotObjects!==this.objects||this.cpuSnapshotGeometry!==this.geometryRevision,objectIds=[...new Set([...dynamicIds,...(this.cpuSnapshotDynamicIds||[])])];restoreRenderer(producer,snapshotRenderer(this,{includeObjects,includeInteraction:true,objectIds}));this.cpuSnapshotObjects=this.objects;this.cpuSnapshotGeometry=this.geometryRevision;this.cpuSnapshotDynamicIds=dynamicIds;producer.resize();surface.beginFrame();stages=producer.renderStages(now,false,true);}catch(error){this.cpuProducing=false;this.workerFailed('CPU scene preparation failed: '+error.message,{allowFallback:false});return;}
   const pump=()=>{
    this.cpuTask=null;if(this.hostDisposed||producer!==this.cpuProducer){this.cpuProducing=false;return;}
    if(this.presentationPaused||document.hidden||signature!==renderSignature(this)){this.cpuProducing=false;return;}
@@ -246,10 +310,15 @@ export class RenderHost extends BlackHoleRenderer {
  }
  handleWorker(message){
   if(this.hostDisposed)return;this.lastWorkerAt=this.now();
+  if(message.type==='probe-reply'){
+   if(this.sceneLoad.probe?.id===message.id){this.sceneLoad.probe=null;this.sceneLoad.probeAnswered=true;}
+   return;
+  }
   if(message.type==='render-phase'){
    if(message.signature!==this.currentSignature()||message.sceneRevision!==this.sceneRevision||this.preparedSceneLoad||this.sceneLoad?.state==='failed')return;
    if(!['compiling','drawing','presenting','ready'].includes(message.phase))return;
    if(message.phase==='compiling'&&this.frameSeen&&message.signature!==this.workerStats.renderedSignature)this.sceneLoad.awaitChangedView();
+   if(this.workerStats.renderPhase!==message.phase||this.workerStats.phaseRevision!==message.sceneRevision)this.sceneLoad.lastProgressAt=this.sceneLoad.elapsed;
    this.workerStats.renderPhase=message.phase;this.workerStats.phaseSignature=message.signature;this.workerStats.phaseRevision=message.sceneRevision;this.emitHostStats(true);return;
   }
   if(message.type==='ready'){
@@ -259,7 +328,7 @@ export class RenderHost extends BlackHoleRenderer {
     // ordinary GPU backend before deciding that graphics are unavailable.
     this.worker?.terminate();this.worker=null;this.mailbox?.close();this.gpuUnavailable=false;
     if(this.cpu&&!this.commandMode){this.forceCpuCommands=true;this.unbind();if(this.transferred)this.replaceCanvas();this.bindControls();void this.startBackend();return;}
-    void waitForScenePaint().then(()=>{if(!this.hostDisposed)this.startDirectFallback('This browser uses graphics on the main thread.');});return;
+    this.deferDirectFallback('This browser uses graphics on the main thread.');return;
    }else{this.ready=true;if(!this.cpu)this.gl={worker:true};this.queueSnapshot();}
    this.resolveStartup?.({available:!!message.available,worker:true,cpu:this.cpu,reason:message.reason});this.resolveStartup=null;this.emitHostStats(true);return;
   }
@@ -310,7 +379,7 @@ export class RenderHost extends BlackHoleRenderer {
   this.noteInteraction();
   // A blocked Blob/CSP or unsupported worker context must not strand a browser
   // that can use ordinary WebGL. Attempt this only before its first worker ready.
-  if(allowFallback&&this.resolveStartup&&!this.workerReady&&!this.directFallbackAttempted){this.directFallbackAttempted=true;this.worker?.terminate();this.worker=null;this.mailbox?.close();void waitForScenePaint().then(()=>{if(!this.hostDisposed)this.startDirectFallback('Worker graphics unavailable; using this browser’s main renderer.');});return;}
+  if(allowFallback&&this.resolveStartup&&!this.workerReady&&!this.directFallbackAttempted){this.directFallbackAttempted=true;this.worker?.terminate();this.worker=null;this.mailbox?.close();this.deferDirectFallback('Worker graphics unavailable; using this browser’s main renderer.');return;}
   this.sceneLoad?.fail(message);this.delegate?.setPresentationPaused(true);cancelAnimationFrame(this.raf);this.raf=0;
   this.cancelCpuWork();this.worker?.terminate();this.worker=null;this.mailbox?.close();this.workerReady=false;this.gpuUnavailable=true;this.ready=false;
   for(const request of this.pendingRequests.values()){clearTimeout(request.timeout);request.cleanup?.();request.reject(new Error(message));}this.pendingRequests.clear();
@@ -324,8 +393,8 @@ export class RenderHost extends BlackHoleRenderer {
   return new Promise((resolve,reject)=>{
    const request={resolve,reject,onProgress:options.onProgress};
    if(options.signal){const cancel=()=>{this.worker?.postMessage({type:'cancel-photo',id});request.cancelTimer=setTimeout(()=>{if(this.pendingRequests.has(id))this.workerFailed('The picture renderer did not stop. It was closed safely; retry graphics to continue.');},4000);};options.signal.addEventListener('abort',cancel,{once:true});request.cleanup=()=>{clearTimeout(request.cancelTimer);options.signal.removeEventListener('abort',cancel);};if(options.signal.aborted){request.cleanup();reject(Object.assign(new Error('Picture rendering cancelled.'),{name:'AbortError'}));return;}}
-   request.timeout=setTimeout(()=>{this.pendingRequests.delete(id);request.cleanup?.();this.worker?.postMessage({type:'cancel-photo',id});this.ignoredRequestIds??=new Set();this.ignoredRequestIds.add(id);if(this.ignoredRequestIds.size>16)this.ignoredRequestIds.delete(this.ignoredRequestIds.values().next().value);if(type==='photo'&&options.baseline){resolve({...options.baseline,presetId:options.presetId,fallback:true,budgetLimited:true,elapsedMs:options.budgetMs,complete:true});this.workerFailed('Picture time budget reached while graphics were unresponsive. The current frame was saved; retry graphics to continue.',{allowFallback:false});}else reject(new Error('The renderer did not finish. You can retry without reloading the page.'));},type==='photo'?(options.budgetMs||120000)+300:Math.max(1,Math.min(10000,Number(options.timeoutMs)||8000))+100);
-   this.pendingRequests.set(id,request);this.worker.postMessage({type,id,snapshot:snapshotRenderer(this),viewport:viewport(this.canvas),options:{presetId:options.presetId,baseline:options.baseline,budgetMs:options.budgetMs,timeoutMs:options.timeoutMs,allowPreview:options.allowPreview}});
+   if(type!=='photo'||Number.isFinite(options.budgetMs))request.timeout=setTimeout(()=>{this.pendingRequests.delete(id);request.cleanup?.();this.worker?.postMessage({type:'cancel-photo',id});this.ignoredRequestIds??=new Set();this.ignoredRequestIds.add(id);if(this.ignoredRequestIds.size>16)this.ignoredRequestIds.delete(this.ignoredRequestIds.values().next().value);if(type==='photo'&&options.baseline){resolve({...options.baseline,presetId:options.presetId,fallback:true,budgetLimited:true,elapsedMs:options.budgetMs,complete:true});this.workerFailed('Picture time budget reached while graphics were unresponsive. The current frame was saved; retry graphics to continue.',{allowFallback:false});}else reject(new Error('The renderer did not finish. You can retry without reloading the page.'));},type==='photo'?(options.budgetMs||120000)+300:Math.max(1,Math.min(10000,Number(options.timeoutMs)||8000))+100);
+   this.pendingRequests.set(id,request);this.worker.postMessage({type,id,snapshot:snapshotRenderer(this),viewport:viewport(this.canvas),options:{studioScript:options.studioScript,presetId:options.presetId,baseline:options.baseline,budgetMs:options.budgetMs,timeoutMs:options.timeoutMs,allowPreview:options.allowPreview}});
   });
  }
  async captureImage({signal,timeoutMs=8000,onProgress=()=>{},allowPreview=true}={}){
@@ -347,29 +416,41 @@ export class RenderHost extends BlackHoleRenderer {
   const preset=PHOTO_PRESETS.find(p=>p.id===requested);if(!preset)throw new Error('Choose a picture quality.');
   if(preset.id!=='quick'&&this.cpu)throw new Error('Choose Quick to save the CPU preview.');
   this.noteInteraction();this.sceneLoad?.check(true);this.photoRunning=true;cancelAnimationFrame(this.raf);this.raf=0;
+  const workBudgetMs=Number.isFinite(options.budgetMs)?Math.max(0,options.budgetMs):preset.budgetMs;
   const started=this.now();let removeCaptureAbort=()=>{},captureHeartbeat=null,refineHeartbeat=null,capturePhase='Capturing current frame…',captureWarning='';
   try{
-   const captureProgress=()=>options.onProgress?.({progress:0,indeterminate:true,phase:capturePhase,elapsedMs:this.now()-started,remainingMs:preset.id==='quick'?null:Math.max(0,preset.budgetMs-(this.now()-started))});
+   const captureProgress=()=>options.onProgress?.({progress:0,indeterminate:true,phase:capturePhase,elapsedMs:this.now()-started,remainingMs:preset.id==='quick'||!Number.isFinite(workBudgetMs)?null:Math.max(0,workBudgetMs-(this.now()-started))});
    captureProgress();captureHeartbeat=setInterval(captureProgress,250);
    const capture=this.captureImage({signal:options.signal,timeoutMs:8000,onProgress:p=>{capturePhase=p.phase||capturePhase;if(p.warning)captureWarning=p.warning;captureProgress();}});
    const abort=new Promise((_,reject)=>{const stop=()=>{reject(cancelled());this.delegate?.cancelCapture?.('Picture cancelled.');};options.signal?.addEventListener('abort',stop,{once:true});removeCaptureAbort=()=>options.signal?.removeEventListener('abort',stop);if(options.signal?.aborted)stop();});
-   const blob=await Promise.race([capture,abort]);removeCaptureAbort();clearInterval(captureHeartbeat);captureHeartbeat=null;
+   let baseline=null;
+   try{
+    const blob=await Promise.race([capture,abort]);
+    if(!blob?.size)throw new Error('The current frame could not be captured.');
+    const bytes=new DataView(await blob.slice(0,24).arrayBuffer());
+    const png=bytes.byteLength===24&&bytes.getUint32(0)===0x89504e47&&bytes.getUint32(4)===0x0d0a1a0a;
+    const state=this.getState(),width=png?bytes.getUint32(16):(state.width||this.canvas.width||1),height=png?bytes.getUint32(20):(state.height||this.canvas.height||1);
+    baseline={blob,width,height,samples:1,steps:0,detail:0,complete:true,...(captureWarning?{warning:captureWarning}:{})};
+   }catch(error){
+    // The optional emergency screenshot and the studio's tile target use
+    // separate framebuffer paths. A failed screenshot needn't prevent a still.
+    if(preset.id==='quick'||error.name==='AbortError'||this.hostDisposed||this.gpuUnavailable)throw error;
+   }finally{removeCaptureAbort();clearInterval(captureHeartbeat);captureHeartbeat=null;}
    if(options.signal?.aborted)throw cancelled();
-   if(!blob?.size)throw new Error('The current frame could not be captured.');
-   const bytes=new DataView(await blob.slice(0,24).arrayBuffer()),png=bytes.byteLength===24&&bytes.getUint32(0)===0x89504e47&&bytes.getUint32(4)===0x0d0a1a0a;
-   const state=this.getState(),width=png?bytes.getUint32(16):(state.width||this.canvas.width||1),height=png?bytes.getUint32(20):(state.height||this.canvas.height||1);
-   if(options.signal?.aborted)throw cancelled();
-   const baseline={blob,width,height,samples:1,steps:0,detail:0,complete:true,...(captureWarning?{warning:captureWarning}:{})};
    if(preset.id==='quick')return {...baseline,presetId:'quick',elapsedMs:this.now()-started,fallback:false,budgetLimited:false};
-   const captureMs=this.now()-started,remaining=Math.max(0,preset.budgetMs-captureMs);
-   if(remaining<100)return {...baseline,presetId:preset.id,elapsedMs:this.now()-started,fallback:true,budgetLimited:true,workBudgetMs:preset.budgetMs};
-   let latestProgress={progress:.05,indeterminate:true,phase:'Preparing GPU renderer',elapsedMs:0,remainingMs:remaining};
-   const refinementProgress=()=>{const elapsedMs=Math.max(this.now()-started,captureMs+(latestProgress.elapsedMs||0));options.onProgress?.({...latestProgress,elapsedMs,remainingMs:Math.max(0,preset.budgetMs-elapsedMs),workBudgetMs:preset.budgetMs});};
+   const captureMs=this.now()-started,remaining=Math.max(0,workBudgetMs-captureMs);
+   if(baseline&&remaining<100)return {...baseline,presetId:preset.id,elapsedMs:this.now()-started,fallback:true,budgetLimited:true,workBudgetMs};
+   let latestProgress={progress:.05,indeterminate:true,phase:'Loading Picture studio',elapsedMs:0,remainingMs:Number.isFinite(remaining)?remaining:null};
+   const refinementProgress=()=>{const elapsedMs=Math.max(this.now()-started,captureMs+(latestProgress.elapsedMs||0));options.onProgress?.({...latestProgress,elapsedMs,remainingMs:Number.isFinite(workBudgetMs)?Math.max(0,workBudgetMs-elapsedMs):latestProgress.remainingMs,workBudgetMs});};
    refinementProgress();refineHeartbeat=setInterval(refinementProgress,250);
    const settings={...options,presetId:preset.id,baseline,budgetMs:remaining,onProgress:progress=>{latestProgress=progress;refinementProgress();}};
+   if(globalThis.__EH_PREPARE_STUDIO){
+    try{settings.studioScript=await globalThis.__EH_PREPARE_STUDIO(options.signal);}
+    catch(error){if(error.name==='AbortError'||!baseline)throw error;return {...baseline,presetId:preset.id,elapsedMs:this.now()-started,fallback:true,refinementError:error.message};}
+   }
    const result=this.delegate?await createPhotoRender(this.delegate,settings):await this.rpc('photo',settings);
    if(options.signal?.aborted)throw cancelled();
-   return {...result,elapsedMs:this.now()-started,workBudgetMs:preset.budgetMs};
+   return {...result,elapsedMs:this.now()-started,workBudgetMs};
   }finally{
    removeCaptureAbort();clearInterval(captureHeartbeat);clearInterval(refineHeartbeat);this.sceneLoad?.check(true);this.photoRunning=false;this.lastTime=0;
    if(!this.hostDisposed){this.queueSnapshot();if(!this.delegate&&!document.hidden&&!this.presentationPaused&&!this.raf)this.raf=requestAnimationFrame(this.frame);}
@@ -402,7 +483,7 @@ export class RenderHost extends BlackHoleRenderer {
   const Base=this.cpu?CpuRenderer:BlackHoleRenderer,host=this;
   const Direct=class extends Base{
    gpuAvailable(now){const fence=this.gpuFence,available=super.gpuAvailable(now);if(fence&&available&&!this.gpuFence)host.completedFrame(fence.renderedSignature,fence.sceneRevision);return available;}
-   render(...args){if(host.preparedSceneLoad)return false;if(host.deferDirectDraw){host.deferDirectDraw=false;return false;}const signature=renderSignature(this),revision=this.sceneRevision;let drawn;try{drawn=super.render(...args);}catch(error){host.workerFailed('This scene could not render: '+(error?.message||error),{allowFallback:false});return false;}if(drawn){const annotationFrame=captureAnnotationFrame(this);if(this.gpuFence){this.gpuFence.renderedSignature=signature;this.gpuFence.sceneRevision=revision;this.gpuFence.annotationFrame=annotationFrame;}host.presentAnnotations(annotationFrame,signature,revision);if(!this.gpuFence)host.completedFrame(signature,revision);}return drawn;}
+   render(...args){if(host.preparedSceneLoad)return false;host.lastDirectAttempt=this.now();if(host.deferDirectDraw){host.deferDirectDraw=false;return false;}const signature=renderSignature(this),revision=this.sceneRevision;let drawn;try{drawn=super.render(...args);}catch(error){host.workerFailed('This scene could not render: '+(error?.message||error),{allowFallback:false});return false;}if(drawn){const annotationFrame=captureAnnotationFrame(this);if(this.gpuFence){this.gpuFence.renderedSignature=signature;this.gpuFence.sceneRevision=revision;this.gpuFence.annotationFrame=annotationFrame;}host.presentAnnotations(annotationFrame,signature,revision);if(!this.gpuFence)host.completedFrame(signature,revision);}return drawn;}
   };
   this.delegate=new Direct(this.canvas,{...this.callbacks,deferProgram:true,onStats:()=>this.emitHostStats(),onError:message=>{if(message&&this.delegate)this.workerFailed(message,{allowFallback:false});else this.onError(message);}});restoreRenderer(this.delegate,saved);this.delegate.setPresentationPaused(this.presentationPaused);this.workerMode=false;
   this.bindPageVisibility();return this.delegate;

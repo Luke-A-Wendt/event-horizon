@@ -1,10 +1,13 @@
-import {bridgeWorldLayout,PROXIMA_GATE_MOON,PROXIMA_GATE_SCENE_ID} from './proxima-gate-layout.js';
+import {gatePassCameraWeight,JANUS_GATE_STANDOFF} from './janus-gate-lane.js';
+import {activeGate,gateOpening,isGateStage,gateAnchorId,gateBerthBasis} from './gate-transit.js';
+import {gateView,gateWorld} from './gate-optics.js';
+import {bridgeWorldLayout,gateOrbitPhase,PROXIMA_GATE_MOON,PROXIMA_GATE_SCENE_ID} from './proxima-gate-layout.js';
 import {JANUS_EYE} from './janus-hull.js';
 import {TOROID_ID,TOROID_SUN_DISPLAY_RADIUS} from './toroid-swarm.js';
 import {warpStudyId} from './warp-studies.js';
-import {janusChartOwner,janusLapSample,isJanusParkingWarp,janusTrimJets,syncJanusLocal} from './janus-local.js';
+import {janusChartOwner,syncJanusLocal} from './janus-local.js';
 import {JANUS_APERTURE_UNIFORMS,sendJanusAperture} from './janus-aperture.js';
-import {startJanusGo,janusTargets,janusSequence,setJanusSequence,ensureJanusParking,setupJanusRoutes,janusBridgeState,janusExchangeOptics,startJanusExchange,setJanusLoop,setJanusAuto,setJanusItinerary,advanceJanusExchanges,handJanusToPilot,reconcileJanusRoutes} from './janus-exchange.js';
+import {startGateTransit,parkJanusAtGate,isJanusAtBerth,startJanusGo,janusTargets,janusSequence,setJanusSequence,ensureJanusParking,setupJanusRoutes,janusBridgeState,janusExchangeOptics,startJanusExchange,setJanusLoop,setJanusAuto,setJanusItinerary,advanceJanusExchanges,handJanusToPilot,reconcileJanusRoutes} from './janus-exchange.js';
 import {janusViewChart,rebaseJanusFrames} from './janus-charts.js';
 import {networkPhase} from './kardashev-earth.js';
 import {SWARM_LANES,ASTER_LANE,ASTER_BERTH,formationPose} from './dyson-swarm.js';
@@ -57,9 +60,9 @@ export const MAX_RENDER_OBJECTS=12;
 // cameras and GPU programs never enter this small, process-local cache.
 const PRESET_OBJECT_TEMPLATES=new WeakMap();
 const OBJECT_PROPERTY_RANGES=[['anomalyStrength',0,3],['anomalyScale',.3,3],['anomalyMotion',0,2],['dysonCutaway',0,.8],['tidalDeformation',0,1],['angularVelocity',-1e5,1e5],['collapsePeriod',4,300],['collapseRadiusMin',.01,1e15],['collapseRadiusMax',.01,1e15],['surfaceId',0,100],['axialTilt',-360,360],['surfaceRotationPhase',-1e6,1e6],['rotationPeriodSeconds',-1e12,1e12],['orbitInclination',-180,180],['orbitNode',-360,360],['argumentPeriapsis',-360,360],['orbitalPeriodSeconds',-1e20,1e20],['opacity',0,1],['eccentricity',0,.99],['heightMeters',-1e17,1e17],['radiusMeters',.01,1e15],['massSolar',0,1e12],['radiusProxyMeters',0,1e15],['orbitMeters',1,1e17],['spots',0,1],['corona',0,2],['rotation',0,10],['innerRadiusRatio',.05,.9999],['thicknessRatio',.00001,.2]];
-const UNIFORM_NAMES=[...JANUS_APERTURE_UNIFORMS,'uSolarPorts[0]','uDockTorque','uDockJets','uPelagia[0]','uClusterCount','uClusterBodies[0]','uClusterParams[0]','uClusterColors[0]','uClusterAxes[0]','uNebulaVolume','uNebulaVolumeStyle','uNebulaVolumeWorld','uNebulaMulticolor','uNebulaSecondaryColor','uCraftFocusType','uAnomalyCount','uAnomalies[0]','uAnomalyParams[0]','uResolution','uTime','uStellarTime','uExposure','uDistance','uYaw','uPitch','uLookYaw','uLookPitch','uMass','uBounds','uStars','uPrimaryAxis','uPrimaryDiscAxis','uSecondaryAxis','uSpin','uHorizon','uIsco','uDiskOuter','uHoles[0]','uFlags','uFlags2','uDiskParams','uDiskColor','uNebulaParams','uNebulaColor','uJets','uJetColor','uSpectrum','uBinary','uSteps','uObjectCount','uGravityCount','uObjects[0]','uColors[0]','uTidal','uStarColor','uObserver','uForward','uRight','uUp','uInspectIndex','uHideObjectIndex','uInspectCamera','uInspectForward','uInspectRight','uInspectUp','uHeadings[0]','uWarpCenter','uWarpAxis','uWarpRadius','uWarpStrength','uWarpThickness','uWarpFlags','uWarpObserver','uWarpObjectIndex','uWarpGridOffset','uWarpGridRotation','uWarpGridLocalPatch','uLabNebulaVisibility','uWarpMotion','uWarpStarStyle','uDetail','uRayViewport','uInverseProjection','uProjectionMode','uBridge','uBridgeWorldLayout','uBridgeMoon','uBridgeGridAxis','uBridgeStage','uBridgeBubble','uBridgeBubbleAxis','uWhiteHole','uBridgeSkyColor','uBridgeSkyParams','uBridgeOtherNebula','uLuminosities[0]','uCockpitMode','uBodyParams[0]','uBodyMasses[0]','uBodyOpacity[0]','uTransparentBodies','uBridgeStars','uSkyParams','uDriveIndex','uDriveRight','uDriveUp','uDriveForward','uDiskSecondaryParams','uDiskSecondaryColor','uJetSecondaryParams','uJetSecondaryColor','uBodyShape[0]','uGridDensity','uGridAnchor','uGridHigh','uGridFlowWindow','uRainOrigin','uRainFlow','uRainKerr','uWorldOrigin','uPlanetAtlas','uPlanetFocus','uPlanetAtlasReady','uPlanetFocusId','uMetricOptions','uSceneOptions','uJetStructure','uFlightMetrics'];
+const UNIFORM_NAMES=[...JANUS_APERTURE_UNIFORMS,'uGateFrame[0]','uSolarPorts[0]','uDockTorque','uDockJets','uPelagia[0]','uClusterCount','uClusterBodies[0]','uClusterParams[0]','uClusterColors[0]','uClusterAxes[0]','uNebulaVolume','uNebulaVolumeStyle','uNebulaVolumeWorld','uNebulaMulticolor','uNebulaSecondaryColor','uCraftFocusType','uAnomalyCount','uAnomalies[0]','uAnomalyParams[0]','uResolution','uTime','uStellarTime','uExposure','uDistance','uYaw','uPitch','uLookYaw','uLookPitch','uMass','uBounds','uStars','uPrimaryAxis','uPrimaryDiscAxis','uSecondaryAxis','uSpin','uHorizon','uIsco','uDiskOuter','uHoles[0]','uFlags','uFlags2','uDiskParams','uDiskColor','uNebulaParams','uNebulaColor','uJets','uJetColor','uSpectrum','uBinary','uSteps','uObjectCount','uGravityCount','uObjects[0]','uColors[0]','uTidal','uStarColor','uObserver','uForward','uRight','uUp','uInspectIndex','uHideObjectIndex','uInspectCamera','uInspectForward','uInspectRight','uInspectUp','uHeadings[0]','uWarpCenter','uWarpAxis','uWarpRadius','uWarpStrength','uWarpThickness','uWarpFlags','uWarpObserver','uWarpObjectIndex','uWarpGridOffset','uWarpGridRotation','uWarpGridLocalPatch','uLabNebulaVisibility','uWarpMotion','uWarpStarStyle','uDetail','uRayViewport','uInverseProjection','uProjectionMode','uBridge','uBridgeWorldLayout','uBridgeMoon','uBridgeOrbitPhase','uBridgeGridAxis','uBridgeStage','uBridgeBubble','uBridgeBubbleAxis','uWhiteHole','uBridgeSkyColor','uBridgeSkyParams','uBridgeOtherNebula','uLuminosities[0]','uCockpitMode','uBodyParams[0]','uBodyMasses[0]','uBodyOpacity[0]','uTransparentBodies','uBridgeStars','uSkyParams','uDriveIndex','uDriveRight','uDriveUp','uDriveForward','uDiskSecondaryParams','uDiskSecondaryColor','uJetSecondaryParams','uJetSecondaryColor','uBodyShape[0]','uGridDensity','uGridAnchor','uGridHigh','uGridFlowWindow','uRainOrigin','uRainFlow','uRainKerr','uWorldOrigin','uPlanetAtlas','uPlanetFocus','uPlanetAtlasReady','uPlanetFocusId','uMetricOptions','uSceneOptions','uJetStructure','uFlightMetrics'];
 const LIMITS={sceneGridDensity:GRID_DENSITY_RANGE,warpGridDensity:GRID_DENSITY_RANGE,nebulaVolumeDensity:[0,2],nebulaVolumeDepth:[.25,3],nebulaVolumeScale:[.25,4],nebulaVolumeSpeed:[0,3],nebulaColorMix:[0,1],mergerDuration:[5,300],waveAmplitude:[0,2],waveFrequency:[.1,5],secondaryDiskOuter:[6.1,60],secondaryDiskThickness:[.15,6],secondaryDiskDensity:[0,4],secondaryJetSpread:[.15,5],secondaryJetLength:[.2,3],secondaryJetIntensity:[0,4],starBrightness:[0,5],starVariety:[0,2],bridgeOtherStarDensity:[0,3],bridgeOtherStarBrightness:[0,5],bridgeOtherStarVariety:[0,2],mass:[.000001,100000],spin:[0,.998],secondarySpin:[0,.998],speed:[0,10],exposure:[.1,5],starDensity:[0,3],diskOuter:[6.1,60],diskThickness:[.15,6],diskDensity:[0,4],nebulaScale:[.2,4],nebulaIntensity:[0,4],nebulaRotation:[-360,360],planetMass:[.01,10000],planetRadius:[.1,15],planetDistance:[4,100],starRadius:[.1,5],disruptionStrength:[.1,3],starDistance:[5,40],binaryRatio:[.1,4],binarySeparation:[12,100],primaryTilt:[0,180],primaryAzimuth:[-360,360],secondaryTilt:[0,180],secondaryAzimuth:[-360,360],jetSpread:[.15,5],jetLength:[.2,3],jetIntensity:[0,4],warpFactor:[0,10],warpRadius:[1.3,8],warpThickness:[1,20],bridgeRadius:[.61,30],bridgeOtherScale:[.2,4],bridgeOtherIntensity:[0,4],bridgeOtherRotation:[-360,360]};
-const ENUMS={nebulaVolumePreset:['wisps','clouds','storm'],mergerOutcome:['coalescence','illustrative-cancellation'],binaryMotion:['orbit','merger'],bridgeMode:['single','crossed'],bridgeGridOrientation:['perpendicular','parallel'],bridgeLifecycle:['steady','open-transit-close'],bridgeWorlds:['caladan','earth-proxima','earth-proxima-star'],diskPalette:['physical','artistic','rainbow'],secondaryDiskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],secondaryJetStructure:['steady','knots','helix'],secondaryDiskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],bridgeTravelerType:['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'],bridgeOtherShape:['cloud','shell','filaments','spiral'],objectScaleMode:['physical'],warpScenario:['isolated','orbit','excursion'],spectrum:['visible','infrared','xray','radio','gamma','geometry'],viewMode:['orbit','look','free'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],nebulaShape:['cloud','shell','filaments','spiral']};
+const ENUMS={nebulaVolumePreset:['wisps','clouds','storm'],mergerOutcome:['coalescence','illustrative-cancellation','close-approach'],binaryMotion:['orbit','merger'],bridgeMode:['single','crossed'],bridgeGridOrientation:['perpendicular','parallel'],bridgeLifecycle:['steady','open-transit-close'],bridgeWorlds:['caladan','earth-proxima','earth-proxima-star'],diskPalette:['physical','artistic','rainbow'],secondaryDiskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],secondaryJetStructure:['steady','knots','helix'],secondaryDiskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],bridgeTravelerType:['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'],bridgeOtherShape:['cloud','shell','filaments','spiral'],objectScaleMode:['physical'],warpScenario:['isolated','orbit','excursion'],spectrum:['visible','infrared','xray','radio','gamma','geometry'],viewMode:['orbit','look','free'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],nebulaShape:['cloud','shell','filaments','spiral']};
 const NUMERIC_STATE_KEYS=Object.keys(DEFAULTS).filter(key=>typeof DEFAULTS[key]==='number');
 const CAMERA_KEYS=['yaw','pitch','distance','lookYaw','lookPitch','focusDistance'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -103,6 +106,11 @@ const objectScale=obj=>Number.isFinite(obj.scale)?obj.scale:1;
 const wrap=a=>((a%TAU)+TAU)%TAU;
 function finiteVector(vector,length=vector?.length){if(!vector||vector.length!==length)return false;for(let i=0;i<length;i++)if(!Number.isFinite(vector[i]))return false;return true;}
 function validBasis(right,up,forward){if(!finiteVector(right,3)||!finiteVector(up,3)||!finiteVector(forward,3))return false;return Math.abs(dot(right,right)-1)<.002&&Math.abs(dot(up,up)-1)<.002&&Math.abs(dot(forward,forward)-1)<.002&&Math.abs(dot(right,up))<.002&&Math.abs(dot(right,forward))<.002&&Math.abs(dot(up,forward))<.002;}
+function renderedSpinPhase(body,sceneTime){
+ const period=body.rotationPeriodSeconds;
+ const spin=body.tidallyLocked?body.headingAngle+Math.PI:Math.abs(period)>1?-sceneTime*(18*REFERENCE_RG_METERS/299792458)*TAU/period:-sceneTime*(body.rotation??1)*.05;
+ return wrap((body.surfaceRotationPhase||0)+spin);
+}
 export function metricOctDirection(vector){const norm=Math.abs(vector[0])+Math.abs(vector[1])+Math.abs(vector[2]);if(norm<1e-30)return [2,2];let x=vector[0]/norm,y=vector[1]/norm,z=vector[2]/norm;if(z<0){const old=x;x=(1-Math.abs(y))*(old>=0?1:-1);y=(1-Math.abs(old))*(y>=0?1:-1);}return [x,y];}
 export function packMetricDirection(vector){const [x,y]=metricOctDirection(vector);return x>1?0:1+Math.round((x*.5+.5)*1023)+1024*Math.round((y*.5+.5)*1023);}
 function rocheFraction(q){const x=Math.cbrt(q);return .49*x*x/(.6*x*x+Math.log1p(x));}
@@ -148,30 +156,90 @@ export class BlackHoleRenderer {
   // A cold start never compiles the craft, warp or Ultra branches unnecessarily.
   if(!this.deferProgram)this.requestProgram(this.shaderFeatures());
  }
- usesWeakField(){return this.sceneId!=='kardashev-2'&&!!this.configCache.weakFieldBodies&&!this.state.blackHole&&!this.state.bridge&&!this.state.tidalStar&&(!(this.state.warp&&this.warpObjectId)||this.configCache.flatFleet&&this.state.warpFactor===0||isJanusParkingWarp(this))&&!this.state.interiorView;}
- shaderObjectSlots(){if(this.sceneId==='horizon-hierarchy')return 2;const count=this.objects.reduce((n,o)=>n+(o.type==='anomaly'||o.type==='waypoint'?0:1),0)+(this.state.planet?1:0)+(this.state.tidalStar?1:0);return Math.min(this.usesWeakField()?6:MAX_RENDER_OBJECTS,this.shaderSlotLimits?.get(this.sceneId)||this.gpuObjectLimit||MAX_RENDER_OBJECTS,count<=2?2:count<=4?4:count<=6?6:count<=8?8:12);}
+ usesWeakField(){return this.sceneId!=='kardashev-2'&&!!this.configCache.weakFieldBodies&&!this.state.blackHole&&!this.state.bridge&&!this.state.tidalStar&&(!(this.state.warp&&this.warpObjectId)||this.configCache.flatFleet&&this.state.warpFactor===0)&&!this.state.interiorView;}
+ shaderCatalog(){
+  // Topology and materials change with a model edit. Focus, navigation and
+  // adaptive quality change much more often and are evaluated separately.
+  const objects=this.objects;
+  const cached=this.shaderCatalogCache;
+  if(cached&&cached.revision===this.geometryRevision&&cached.objects===objects&&cached.length===objects.length)return cached;
+  let craftMask=0;
+  for(const object of objects){
+   const kind=OBJECT_KIND[hullType(object)];
+   if(kind>=3&&kind<=6)craftMask|=1<<(kind-3);
+   else if(kind===12)craftMask|=16;
+   else if(kind===14)craftMask|=32;
+   else if(kind===15)craftMask|=64;
+   else if(kind===16)craftMask|=128;
+   else if(kind===18)craftMask|=256;
+  }
+  const features={
+   craftMask,craft:craftMask!==0,
+   gateObjects:objects.some(o=>o.type==='gate'),
+   kardashev:(objects.some(o=>o.catalogId==='earth-elevator-network')?1:0)|(objects.some(o=>o.catalogId===K2_GRID)?2:0),
+   cylinder:objects.some(o=>o.type==='cylinder'),
+   brain:objects.some(o=>brainTier(o.catalogId)),
+   toroid:objects.some(o=>o.catalogId===TOROID_ID),
+   swarm:objects.some(o=>o.catalogId==='dyson-collectors'||o.catalogId==='swarm-aster'),
+   pelagia:objects.some(o=>o.catalogId==='pelagia-ocean'&&o.planetStyle==='ocean'),
+   anomaly:objects.some(o=>o.type==='anomaly'),
+   dyson:objects.some(o=>o.type==='dyson'),
+   attachments:objects.some(o=>o.type==='disk'||o.type==='jets'),
+   rings:objects.some(o=>['ring','belt','disk','jets'].includes(o.type)),
+   probe:objects.some(o=>o.type==='probe')
+  };
+  this.shaderCatalogCache={
+   objects,length:objects.length,revision:this.geometryRevision,features,
+   slots:objects.reduce((n,o)=>n+(o.type==='anomaly'||o.type==='waypoint'?0:1),0),
+   chartAnchor:objects.some(o=>o.janusChartAnchor),
+   planetary:objects.some(o=>isPlanetarySurface(o.type)&&o.surfaceId>0),
+   gravity:objects.some(o=>['star','planet','moon','planetoid','asteroid','blackhole','whitehole'].includes(o.type)),
+   stellar:objects.some(o=>['star','blackhole','whitehole'].includes(o.type)),
+   gridSubjects:objects.every(o=>(o.opacity??1)>=1&&!o.collapseEnabled&&o.catalogId!=='geometry-rain-tracer'&&
+    ['planet','moon','planetoid','asteroid','star','probe','waypoint','astronaut','shuttle','enterprise','habitat'].includes(o.type))
+  };
+  return this.shaderCatalogCache;
+ }
+ shaderObjectSlots(){
+  if(this.sceneId==='horizon-hierarchy')return 2;
+  const count=this.shaderCatalog().slots+(this.state.planet?1:0)+(this.state.tidalStar?1:0);
+  return Math.min(this.usesWeakField()?6:MAX_RENDER_OBJECTS,this.shaderSlotLimits?.get(this.sceneId)||this.gpuObjectLimit||MAX_RENDER_OBJECTS,count<=2?2:count<=4?4:count<=6?6:count<=8?8:12);
+ }
  hasBridgeHardware(){return !!this.state.bridge&&(this.sceneId==='bridge'||this.state.bridgeWorlds==='earth-proxima-star');}
  shaderFeatures(){
   const cluster=this.sceneId==='horizon-hierarchy',nebulaVolume=!!this.state.nebulaVolume&&this.state.spectrum!=='geometry'&&(!!this.state.nebula||!!this.state.bridge&&this.state.bridgeOtherNebula!==false);
-  const warp=!!this.state.warp&&!!this.warpObjectId&&!this.state.bridge&&!isJanusParkingWarp(this)&&!(this.configCache.flatFleet&&this.state.warpFactor===0);let craftMask=0;
+  const catalog=this.shaderCatalog();
+  const warp=!!this.state.warp&&!!this.warpObjectId&&!this.state.bridge&&!(this.configCache.flatFleet&&this.state.warpFactor===0);
   // A model-based analytic path avoids compiling the strong-field marcher
   // for ordinary systems. Camera changes never churn this shader feature.
   // Record crossings in the empty diagnostic view and with opaque subjects.
   // Material/volumetric scenes keep their existing ordered compositing path.
   const s=this.state,horizonGrid=s.spectrum==='geometry'&&s.blackHole&&!s.binary&&!s.bridge&&!warp&&!s.disk&&!s.jets&&!s.interiorView&&!s.whiteHole&&!s.tidalStar&&
-    this.objects.every(o=>(o.opacity??1)>=1&&!o.collapseEnabled&&o.catalogId!=='geometry-rain-tracer'&&
-     ['planet','moon','planetoid','asteroid','star','probe','waypoint','astronaut','shuttle','enterprise','habitat'].includes(o.type));
+    catalog.gridSubjects;
   const weakField=this.usesWeakField();
   const warpLocal=warp&&(!this.state.blackHole||this.focusId===this.warpObjectId&&['track','onboard','chase'].includes(this.focusMode));
   const warpLocalOnlyCraft=warpLocal&&this.objects.every(o=>{const kind=OBJECT_KIND[hullType(o)];return o.id===this.warpObjectId||!(kind>=3&&kind<=6||kind===12||kind===14||kind===15||kind===16||kind===18);});
   const warpOnly=warpLocal&&!this.state.blackHole&&!this.state.bridge&&!this.state.planet&&!this.state.tidalStar&&this.objects.every(o=>o.id===this.warpObjectId||o.type==='waypoint');
-  for(const object of this.objects){const kind=OBJECT_KIND[hullType(object)];if(kind>=3&&kind<=6)craftMask|=1<<(kind-3);else if(kind===12)craftMask|=16;else if(kind===14)craftMask|=32;else if(kind===15)craftMask|=64;else if(kind===16)craftMask|=128;else if(kind===18)craftMask|=256;}
   const fleetWarpHull=warpLocal&&!warpOnly&&this.configCache.flatFleet&&!nebulaVolume?OBJECT_KIND[hullType(this.objects.find(o=>o.id===this.warpObjectId))]:0;
-  const fleetView=this.configCache.flatFleet&&!Object.keys(this.janusRoutes||{}).length&&!this.objects.some(o=>o.janusChartAnchor);
-  return {fleetView,fleetWarpHull,horizonGrid,kardashev:(this.objects.some(o=>o.catalogId==='earth-elevator-network')?1:0)|(this.objects.some(o=>o.catalogId===K2_GRID)?2:0),cylinder:this.objects.some(o=>o.type==='cylinder'),brain:this.objects.some(o=>brainTier(o.catalogId)),toroid:this.objects.some(o=>o.catalogId===TOROID_ID),swarm:this.objects.some(o=>o.catalogId==='dyson-collectors'||o.catalogId==='swarm-aster'),bridgeHardware:this.hasBridgeHardware(),pelagia:this.objects.some(o=>o.catalogId==='pelagia-ocean'&&o.planetStyle==='ocean'),cluster,nebulaVolume,weakField,warpLocal,warpOnly,warpLocalOnlyCraft,anomaly:this.objects.some(o=>o.type==='anomaly'),dyson:this.objects.some(o=>o.type==='dyson'),derivatives:!!this.supportsDerivatives,derivativeExtension:!!this.supportsDerivatives&&!this.webgl2,diagnostics:!!this.state.metrics||this.state.spectrum==='geometry'||!!this.state.interiorView,attachments:this.objects.some(o=>['disk','jets'].includes(o.type)),objectSlots:this.shaderObjectSlots(),planetary:(s.bridge&&s.bridgeWorlds==='earth-proxima-star')||this.objects.some(o=>isPlanetarySurface(o.type)&&o.surfaceId>0),bodyGravity:!!this.state.planet||!!this.state.tidalStar||this.objects.some(o=>['star','planet','moon','planetoid','asteroid','blackhole','whitehole'].includes(o.type)),stellar:!!this.state.tidalStar||this.objects.some(o=>['star','blackhole','whitehole'].includes(o.type)),rings:this.objects.some(o=>['ring','belt','disk','jets'].includes(o.type)),ultra:this.budget.effectiveQuality==='ultra',craft:craftMask!==0,craftMask,warp,grid:!!(this.state.grid||this.state.warpGridOnly),bridge:!!this.state.bridge,probe:this.objects.some(object=>object.type==='probe')};
+  const fleetView=this.configCache.flatFleet&&!Object.keys(this.janusRoutes||{}).length&&!catalog.chartAnchor;
+  return {...catalog.features,
+   clearGateSky:catalog.features.gateObjects&&!s.nebula&&!s.bridge,
+   emptyObjects:!s.planet&&!s.tidalStar&&!this.objects.length,
+   fleetView,fleetWarpHull,horizonGrid,bridgeHardware:this.hasBridgeHardware(),cluster,
+   nebulaVolume,weakField,warpLocal,warpOnly,warpLocalOnlyCraft,
+   derivatives:!!this.supportsDerivatives,derivativeExtension:!!this.supportsDerivatives&&!this.webgl2,
+   diagnostics:!!s.metrics||s.spectrum==='geometry'||!!s.interiorView,objectSlots:this.shaderObjectSlots(),
+   planetary:(s.bridge&&s.bridgeWorlds==='earth-proxima-star')||catalog.planetary,
+   bodyGravity:!!s.planet||!!s.tidalStar||catalog.gravity,stellar:!!s.tidalStar||catalog.stellar,
+   ultra:this.budget.effectiveQuality==='ultra',warp,grid:!!(s.grid||s.warpGridOnly),bridge:!!s.bridge
+  };
  }
- programKey(features){return `${features.horizonGrid?1:0}${features.kardashev||0}${features.cylinder?1:0}${features.brain?1:0}${features.swarm?1:0}${features.toroid?1:0}${features.bridgeHardware?1:0}${features.pelagia?1:0}${features.cluster?1:0}${features.nebulaVolume?1:0}${features.weakField?1:0}${features.warpLocal?1:0}${features.warpOnly?1:0}${features.warpLocalOnlyCraft?1:0}${features.anomaly?1:0}${features.dyson?1:0}${features.derivatives?1:0}${features.derivativeExtension?1:0}${features.diagnostics?1:0}${features.attachments?1:0}${features.ultra?1:0}${features.warp?1:0}${features.grid?1:0}${features.bridge?1:0}${features.probe?1:0}${features.stellar?1:0}${features.rings?1:0}${features.bodyGravity?1:0}${features.planetary?1:0}:${features.craftMask??(features.craft?15:0)}:${features.objectSlots||MAX_RENDER_OBJECTS}:${features.fleetWarpHull||0}:${features.fleetView?1:0}`;}
- programSupports(features,active=this.activeProgram){const mask=features.craftMask??(features.craft?15:0);return !!active&&!!features.fleetView===!!active.features.fleetView&&(features.fleetWarpHull||0)===(active.features.fleetWarpHull||0)&&!!features.horizonGrid===!!active.features.horizonGrid&&(features.kardashev||0)===(active.features.kardashev||0)&&!!features.cylinder===!!active.features.cylinder&&(!features.brain||active.features.brain)&&(!features.swarm||active.features.swarm)&&(!features.toroid||active.features.toroid)&&!!features.bridgeHardware===!!active.features.bridgeHardware&&(!features.pelagia||active.features.pelagia)&&!!features.cluster===!!active.features.cluster&&!!features.nebulaVolume===!!active.features.nebulaVolume&&!!features.weakField===!!active.features.weakField&&!!features.warpLocal===!!active.features.warpLocal&&!!features.warpOnly===!!active.features.warpOnly&&!!features.warpLocalOnlyCraft===!!active.features.warpLocalOnlyCraft&&(!features.anomaly||active.features.anomaly)&&(!features.dyson||active.features.dyson)&&(active.features.objectSlots||MAX_RENDER_OBJECTS)===(features.objectSlots||MAX_RENDER_OBJECTS)&&((active.features.craftMask??(active.features.craft?15:0))&mask)===mask&&(!features.warp||active.features.warp)&&(!features.grid||active.features.grid)&&(!!features.bridge===!!active.features.bridge)&&(!features.diagnostics||active.features.diagnostics)&&(!features.attachments||active.features.attachments)&&(!features.probe||active.features.probe)&&(!features.stellar||active.features.stellar)&&(!features.rings||active.features.rings)&&(!features.bodyGravity||active.features.bodyGravity)&&(!features.planetary||active.features.planetary); }
+ programKey(features){return `${features.clearGateSky?1:0}${features.emptyObjects?1:0}${features.gateObjects?1:0}${features.horizonGrid?1:0}${features.kardashev||0}${features.cylinder?1:0}${features.brain?1:0}${features.swarm?1:0}${features.toroid?1:0}${features.bridgeHardware?1:0}${features.pelagia?1:0}${features.cluster?1:0}${features.nebulaVolume?1:0}${features.weakField?1:0}${features.warpLocal?1:0}${features.warpOnly?1:0}${features.warpLocalOnlyCraft?1:0}${features.anomaly?1:0}${features.dyson?1:0}${features.derivatives?1:0}${features.derivativeExtension?1:0}${features.diagnostics?1:0}${features.attachments?1:0}${features.ultra?1:0}${features.warp?1:0}${features.grid?1:0}${features.bridge?1:0}${features.probe?1:0}${features.stellar?1:0}${features.rings?1:0}${features.bodyGravity?1:0}${features.planetary?1:0}:${features.craftMask??(features.craft?15:0)}:${features.objectSlots||MAX_RENDER_OBJECTS}:${features.fleetWarpHull||0}:${features.fleetView?1:0}`;}
+ programSupports(features,active=this.activeProgram){const mask=features.craftMask??(features.craft?15:0);return !!active&&(!active.features.clearGateSky||features.clearGateSky)&&(!active.features.emptyObjects||features.emptyObjects)&&!!features.gateObjects===!!active.features.gateObjects&&!!features.fleetView===!!active.features.fleetView&&(features.fleetWarpHull||0)===(active.features.fleetWarpHull||0)&&!!features.horizonGrid===!!active.features.horizonGrid&&(features.kardashev||0)===(active.features.kardashev||0)&&!!features.cylinder===!!active.features.cylinder&&(!features.brain||active.features.brain)&&(!features.swarm||active.features.swarm)&&(!features.toroid||active.features.toroid)&&!!features.bridgeHardware===!!active.features.bridgeHardware&&(!features.pelagia||active.features.pelagia)&&!!features.cluster===!!active.features.cluster&&!!features.nebulaVolume===!!active.features.nebulaVolume&&!!features.weakField===!!active.features.weakField&&!!features.warpLocal===!!active.features.warpLocal&&!!features.warpOnly===!!active.features.warpOnly&&!!features.warpLocalOnlyCraft===!!active.features.warpLocalOnlyCraft&&(!features.anomaly||active.features.anomaly)&&(!features.dyson||active.features.dyson)&&(active.features.objectSlots||MAX_RENDER_OBJECTS)===(features.objectSlots||MAX_RENDER_OBJECTS)&&((active.features.craftMask??(active.features.craft?15:0))&mask)===mask&&(!features.warp||active.features.warp)&&(!features.grid||active.features.grid)&&(!!features.bridge===!!active.features.bridge)&&(!features.diagnostics||active.features.diagnostics)&&(!features.attachments||active.features.attachments)&&(!features.probe||active.features.probe)&&(!features.stellar||active.features.stellar)&&(!features.rings||active.features.rings)&&(!features.bodyGravity||active.features.bodyGravity)&&(!features.planetary||active.features.planetary); }
+ frameProgramFeatures(features=this.shaderFeatures()){
+  // Request and failure handling must agree while the cold preview is active.
+  return this.scenePreview&&features.ultra?{...features,ultra:false}:features;
+ }
  requestProgram(features=this.shaderFeatures()){
   if(!this.gl||this.contextLost||this.disposed)return;
   const sceneKey=this.programKey({...features,ultra:false});
@@ -179,7 +247,7 @@ export class BlackHoleRenderer {
   this.requestedSceneKey=sceneKey;
   // Only a cold renderer gets a cheap complete frame before Ultra compiles.
   // Later scene and Drive changes retain the measured/selected fidelity.
-  if(this.scenePreview&&features.ultra)features={...features,ultra:false};
+  features=this.frameProgramFeatures(features);
   const key=this.programKey(features),cached=this.programs.get(key);
   // Switching scenes must not wait for an abandoned asynchronous compile.
   if(this.pendingProgram&&this.pendingProgram.key!==key){const old=this.pendingProgram;this.pendingProgram=null;old.shaders.forEach(shader=>this.gl.deleteShader(shader));this.gl.deleteProgram(old.program);}
@@ -191,7 +259,7 @@ export class BlackHoleRenderer {
    if(this.webgl2){vs='#version 300 es\n'+vs.replace('attribute','in');fs='#version 300 es\n'+fs.replace('precision highp float;','precision highp float;\nout vec4 outColor;').replaceAll('gl_FragColor','outColor');}
    for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const shader=gl.createShader(type);shaders.push(shader);gl.shaderSource(shader,source);gl.compileShader(shader);}
    program=gl.createProgram();for(const shader of shaders)gl.attachShader(program,shader);gl.linkProgram(program);
-   this.pendingProgram={key,features:{...features},program,shaders};
+   this.pendingProgram={key,sceneGeneration:this.sceneGeneration,features:{...features},program,shaders};
    // LINK_STATUS / shader logs can synchronize. With KHR, only ask after its
    // completion bit becomes true in a later animation frame.
    if(!this.parallelCompile)this.pollProgram();
@@ -220,7 +288,7 @@ export class BlackHoleRenderer {
    pending.shaders.forEach(shader=>gl.deleteShader(shader));gl.deleteProgram(pending.program);
    // An abandoned scene may finish compiling after another scene was selected.
    // Its failure must not abort the new scene or its loading lifecycle.
-   if(pending.key===this.programKey(this.shaderFeatures())){this.failedPrograms.add(pending.key);if(this.quality==='adaptive'&&pending.features.ultra){this.budget.limitUltra(this.now());this.resizePending=true;this.requestProgram();}else if(!this.retrySmallerProgram(pending.features,message)){this.cancelCapture('The selected graphics could not compile.');this.onError('This graphics mode could not start. '+message);}}return;
+   if(pending.sceneGeneration===this.sceneGeneration&&pending.key===this.programKey(this.frameProgramFeatures())){this.failedPrograms.add(pending.key);if(this.quality==='adaptive'&&pending.features.ultra){this.budget.limitUltra(this.now());this.resizePending=true;this.requestProgram();}else if(!this.retrySmallerProgram(pending.features,message)){this.cancelCapture('The selected graphics could not compile.');this.onError('This graphics mode could not start. '+message);}}return;
   }
   pending.shaders.forEach(shader=>gl.deleteShader(shader));delete pending.shaders;
   pending.uniforms={};for(const name of UNIFORM_NAMES)pending.uniforms[name]=gl.getUniformLocation(pending.program,name);
@@ -272,7 +340,7 @@ export class BlackHoleRenderer {
   if(signal?.aborted)return Promise.reject(Object.assign(new Error('Picture cancelled.'),{name:'AbortError'}));
   if(this.disposed||this.contextLost||document.hidden||this.photoActive||this.xr?.active)return Promise.reject(new Error('The page must be visible and the GPU available to save an image.'));
   if(!this.gl||(!this.ready&&!this.pendingProgram))return Promise.reject(new Error('Start the GPU renderer before saving an image.'));
-  if(this.failedPrograms.has(this.programKey(this.shaderFeatures())))return Promise.reject(new Error('The selected graphics could not compile. Choose another quality or retry the renderer.'));
+  if(this.failedPrograms.has(this.programKey(this.frameProgramFeatures())))return Promise.reject(new Error('The selected graphics could not compile. Choose another quality or retry the renderer.'));
   if(typeof this.canvas.toBlob!=='function'&&typeof this.canvas.convertToBlob!=='function')return Promise.reject(new Error('This browser cannot save a canvas image.'));
   if(this.captureRequest)return this.captureRequest.promise;
   let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});
@@ -416,7 +484,7 @@ export class BlackHoleRenderer {
 
  }
  update(partial={}){
-  const manualEnterprise=this.objects.some(o=>o.id===this.driveId&&o.type==='enterprise'),wasSpectrum=this.state.spectrum,wasBinary=this.state.binary,wasWarpScenario=this.state.warpScenario,wasViewMode=this.state.viewMode,wasBridge=this.state.bridge,wasBlackHole=this.state.blackHole,wasWarp=this.state.warp;
+  const manualEnterprise=this.objects.some(o=>o.id===this.driveId&&usesWarpHelm(o)),wasSpectrum=this.state.spectrum,wasBinary=this.state.binary,wasWarpScenario=this.state.warpScenario,wasViewMode=this.state.viewMode,wasBridge=this.state.bridge,wasBlackHole=this.state.blackHole,wasWarp=this.state.warp;
   this.fillHoles();this.fillObjects();const previousFrames=new Map(this.objectFrames.map(o=>[o.id,{position:[...o.position],heading:o.headingAngle}]));
   if(partial.warp===false&&this.warpObjectId)this.setObjectWarp(this.warpObjectId,false);
   if(Object.hasOwn(partial,'bridgeTravel')&&partial.bridgeTravel!==this.state.bridgeTravel)this.fillObjects();
@@ -462,7 +530,7 @@ export class BlackHoleRenderer {
   if(this.state.blackHole&&!this.state.binary&&!this.focusId&&this.state.viewMode!=='free'){this.target.distance=Math.max(this.minDistance,this.target.distance);this.camera.distance=Math.max(this.minDistance,this.camera.distance);}
   if(wasBinary!==this.state.binary){this.time=0;if(this.state.binary)for(const [secondary,primary] of Object.entries({secondaryDisk:'disk',secondaryJets:'jets',secondaryDiskOuter:'diskOuter',secondaryDiskStyle:'diskStyle',secondaryDiskColor:'diskColor',secondaryDiskThickness:'diskThickness',secondaryDiskDensity:'diskDensity',secondaryJetColor:'jetColor',secondaryJetSpread:'jetSpread',secondaryJetLength:'jetLength',secondaryJetIntensity:'jetIntensity'}))if(!Object.hasOwn(partial,secondary))this.state[secondary]=this.state[primary];this.refreshConfiguration();}
   if(wasWarpScenario!==this.state.warpScenario)this.resetWarpTravel();
-  if(this.state.warp&&(!wasWarp||!this.objects.some(o=>o.id===this.warpObjectId))){const ship=this.objects.find(o=>o.id===this.selectedId&&o.type==='enterprise')||this.objects.find(o=>o.type==='enterprise')||this.addObject('enterprise',14,1.3,1);if(ship)this.setObjectWarp(ship.id,true);else this.state.warp=false;}
+  if(this.state.warp&&(!wasWarp||!this.objects.some(o=>o.id===this.warpObjectId))){const ship=this.objects.find(o=>o.id===this.selectedId&&usesWarpHelm(o))||this.objects.find(usesWarpHelm)||this.addObject('enterprise',14,1.3,1);if(ship)this.setObjectWarp(ship.id,true);else this.state.warp=false;}
   if(!this.state.warp){this.warpObjectId=null;for(const object of this.objects)object.warpEnabled=false;}
   if(Object.hasOwn(partial,'warpFactor')&&this.driveId===this.warpObjectId){const pilot=this.objects.find(o=>o.id===this.driveId);if(pilot?.flight)pilot.flight.speed=speedForWarp(this.state.warpFactor);}
   if(Object.hasOwn(partial,'warpFactor')&&this.focusId===this.warpObjectId)this.resumeWarpCameraFit();
@@ -703,7 +771,7 @@ export class BlackHoleRenderer {
  }
  getObjectTree(){
   const nodes=[{id:'space',parentId:null,type:'space',label:'Space',component:'space',enabled:true,canAdd:!this.state.bridge,canTrack:false,canBoard:false}],preset=SCENE_PRESETS.find(p=>p.id===this.sceneId);
-  const add=(id,parentId,type,label,component)=>nodes.push({id,parentId,type,label,component,enabled:true,canAdd:!['disk','jets','ring','belt','dyson','anomaly','waypoint'].includes(type),canTrack:type!=='waypoint',canBoard:this.objectById?.get(id)?.catalogId!=='shkadov-mirror'&&!['disk','jets','ring','belt','waypoint'].includes(type)});
+  const add=(id,parentId,type,label,component)=>nodes.push({id,parentId,type,label,component,enabled:true,canAdd:!['disk','jets','ring','belt','dyson','anomaly','waypoint','gate'].includes(type),canTrack:type!=='waypoint',canBoard:this.objectById?.get(id)?.catalogId!=='shkadov-mirror'&&!['disk','jets','ring','belt','waypoint','gate'].includes(type)});
   if(this.state.blackHole){add('primary','space',this.state.whiteHole?'whitehole':'blackhole',holeDisplayName(this.state,0,preset),'blackHole');if(this.state.disk)add('disk','primary','disk','Accretion disc','disk');if(this.state.jets)add('jets','primary','jets','Polar jets','jets');if(this.state.binary){add('secondary','primary',this.state.secondaryWhiteHole?'whitehole':'blackhole',holeDisplayName(this.state,1,preset),'binary');if(this.state.secondaryDisk)add('secondary-disk','secondary','disk','Accretion disc','secondary-disk');if(this.state.secondaryJets)add('secondary-jets','secondary','jets','Polar jets','secondary-jets');}}
   if(this.state.planet)add('planet',this.state.blackHole?'primary':'space','planet','Planet A','planet');if(this.state.tidalStar)add('tidalStar',this.state.blackHole?'primary':'space','star','Disrupting star','tidalStar');
   for(const object of this.objects)add(object.id,object.parentId||(object.referenceId||(this.state.blackHole?'primary':'space')),object.type,object.name||`${OBJECT_TYPES.find(t=>t.id===hullType(object))?.label||object.type} ${object.id.replace('body-','')}`);
@@ -711,8 +779,8 @@ export class BlackHoleRenderer {
   const output=[],visited=new Set();const visit=node=>{if(visited.has(node.id))return;visited.add(node.id);output.push(node);for(const id of node.children)visit(byId.get(id));};visit(nodes[0]);for(const node of nodes)if(!visited.has(node.id)){node.parentId='space';visit(node);}return output;
  }
  compactNodeMass(id){if(id==='primary')return this.state.mass*1e6;if(id==='secondary')return this.state.mass*1e6*this.state.binaryRatio;return this.objectMassSolar(this.objects.find(o=>o.id===id)||{});}
- canParentObject(type,parentId='space',excludeId=null,properties={}){
-  const nodes=this.getObjectTree(),parent=nodes.find(n=>n.id===parentId),parentMass=this.compactNodeMass(parentId),candidateMass=Number(properties.massSolar??(excludeId?this.compactNodeMass(excludeId):parentId==='primary'&&!this.state.binary?this.state.mass*1e6*this.state.binaryRatio:Math.max(.000001,parentMass*.02))),satellite=compactSatellite(type,candidateMass,parent?.type,parentMass);let reason='';
+ canParentObject(type,parentId='space',excludeId=null,properties={},nodes=this.getObjectTree()){
+  const parent=nodes.find(n=>n.id===parentId),parentMass=this.compactNodeMass(parentId),candidateMass=Number(properties.massSolar??(excludeId?this.compactNodeMass(excludeId):parentId==='primary'&&!this.state.binary?this.state.mass*1e6*this.state.binaryRatio:Math.max(.000001,parentMass*.02))),satellite=compactSatellite(type,candidateMass,parent?.type,parentMass);let reason='';
   if(this.state.bridge)reason='The bridge has one route traveler; change it in the bridge properties.';
   else if(!parent)reason='Choose an existing parent.';
   else if(!parent.canAdd)reason='Attachments cannot contain orbiting objects.';
@@ -732,7 +800,19 @@ export class BlackHoleRenderer {
   if(!reason&&OBJECT_CLASS[type]===OBJECT_CLASS[parent.type]&&!satellite){const grand=nodes.find(n=>n.id===parent.parentId),comparable=(child,host)=>OBJECT_CLASS[child?.type]===OBJECT_CLASS[host?.type]&&!compactSatellite(child?.type,this.compactNodeMass(child?.id),host?.type,this.compactNodeMass(host?.id));if((grand&&comparable(parent,grand))||nodes.some(n=>n.id!==excludeId&&n.parentId===parentId&&comparable(n,parent))||(excludeId&&nodes.some(n=>n.parentId===excludeId&&comparable(n,{id:excludeId,type}))))reason='Comparable-mass compact bodies and equal-class objects are restricted to a pair; smaller compact satellites must be at most one tenth of their host mass.';}
   return {ok:!reason,reason};
  }
- allowedChildTypes(parentId='space'){return OBJECT_TYPES.filter(t=>this.canParentObject(t.id,parentId).ok).map(t=>t.id);}
+ allowedChildTypes(parentId='space',nodes=this.getObjectTree()){return OBJECT_TYPES.filter(t=>this.canParentObject(t.id,parentId,null,{},nodes).ok).map(t=>t.id);}
+ addJanusAtGate(id){
+  const station=this.objects.find(o=>o.id===id&&o.type==='gate');
+  if(!station||this.state.bridge){this.lastTreeError='Select a gate in Objects.';return false;}
+  const parked=Object.values(this.janusRoutes||{}).find(p=>p.locationId===id&&isJanusAtBerth(p));
+  if(parked)return this.objectById.get(parked.craftId);
+  const added=this.addChildObject('space','janusPod');if(!added)return false;
+  const pod=this.objectById.get(added.id);
+  if(!parkJanusAtGate(this,pod,station)){
+   this.removeTreeObject(added.id);this.lastTreeError='Unable to position Janus at this gate.';return false;
+  }
+  return pod;
+ }
  addChildObject(parentId,type,options={}){
   const permission=this.canParentObject(type,parentId,null,options);this.lastTreeError=permission.reason;if(!permission.ok)return false;
   if(isCompactType(type)&&((parentId==='space'&&!this.state.blackHole)||(parentId==='primary'&&!this.state.binary&&!Object.hasOwn(options,'massSolar')))){this.update(parentId==='space'?{blackHole:true,whiteHole:type==='whitehole'}:{binary:true,secondaryWhiteHole:type==='whitehole'});return {id:parentId==='space'?'primary':'secondary',type};}
@@ -741,7 +821,7 @@ export class BlackHoleRenderer {
   if(this.objects.length>=MAX_SCENE_OBJECTS){this.lastTreeError='This scene supports up to 1,024 catalog objects; only visible bodies use detailed GPU slots.';return false;}
   const added=this.addObject(type,options.radius??12,options.phase??0,options.scale??1);if(!added)return false;
   const obj=this.objects.find(o=>o.id===added.id);obj.parentId=parentId;obj.referenceId=null;
-  if(parentId==='space'){obj.placement='local';for(const k of ['x','y','z'])obj[k]=options[k]??(type==='waypoint'?obj[k]:0);}
+  if(parentId==='space'){obj.placement='local';for(const k of ['x','y','z'])obj[k]=options[k]??(type==='waypoint'||type==='gate'?obj[k]:0);}
   else{obj.placement='orbit';const parent=this.objects.find(o=>o.id===parentId);if(parent)obj.orbitMeters=options.orbitMeters??Math.max(10,(this.objectRadius(parent)+this.objectRadius(obj))*REFERENCE_RG_METERS*3);else if(['planet','tidalStar'].includes(parentId)){this.fillObjects();const frame=this.getFocusFrame(parentId);obj.orbitMeters=options.orbitMeters??Math.max(10,((frame?.radius||0)+this.objectRadius(obj))*REFERENCE_RG_METERS*3);}else if(parentId==='secondary')obj.radius=options.radius??6;}
   if(['disk','jets'].includes(type)){const parent=this.objects.find(o=>o.id===parentId);obj.radiusMeters=this.objectRadius(parent)*REFERENCE_RG_METERS*(type==='disk'?5:12);obj.innerRadiusRatio=type==='disk'?.23:.01;obj.thicknessRatio=.025;obj.color=type==='disk'?'#83bfff':'#65b8ff';}
   if(type==='dyson'){const parent=this.objects.find(o=>o.id===parentId);obj.radiusMeters=dysonHabitableRadius(parent);obj.dysonCutaway=0;obj.opacity=1;obj.massSolar=0;obj.color='#a5bdce';obj.height=0;obj.orbitMeters=1;obj.radius=0;obj.rotation=0;obj.dataNote='Fictional rigid collector shell. Rotation provides 1g at the sealed equatorial garden floor, accounting for the central body’s gravity. The shell requires active structural support.';}
@@ -831,10 +911,6 @@ export class BlackHoleRenderer {
   return motion;
  }
  clockRateForObject(object,sources=null,sampleOverride=null){
-  if(isJanusParkingWarp(this,object.id)){
-   const p=this.janusRoutes[object.id],local=p.stage==='local'?Math.max(0,p.localSpeed||0):janusLapSample(this,object)?.localSpeed||0,frame=this.frameById?.get(object.id),distant=frame?.velocity?Math.hypot(...frame.velocity)*LIGHT_SPEED/18:local;
-   return {...PROTECTED_CLOCK_RATE,orbitalClock:p.stage==='orbit',localSpeedMetersPerSecond:local,speedMetersPerSecond:local,distantSpeedMetersPerSecond:distant,accelerationMode:'warp',referenceId:object.parentId};
-  }
   if(usesWarpHelm(object))return PROTECTED_CLOCK_RATE;
   sources??=this.clockSources(true);
   const frame=this.frameById?.get(object.id);
@@ -850,6 +926,17 @@ export class BlackHoleRenderer {
   if(prescribedRadialClock)dominant=sources.find(source=>source.id==='primary')||dominant;
   let rate=clockRate({id:object.id,positionMeters:position,bodyRadiusMeters:(frame.physicalRadius||frame.radius)*REFERENCE_RG_METERS,rapidityVector:object.clock?.rapidityVector,sources});
   const docking=dockClock(this,object,rate);if(docking)return docking;
+  const passage=this.janusRoutes?.[object.id];
+  if(gateAnchorId(passage)){
+   // A station in free orbit carries its waiting pod. The onboard accelerometer
+   // measures the tender's own thrust; the distant clock also sees the orbit.
+   const manual=this.driveId===object.id&&this.navigationModes?.[object.id]==='manual'&&object.flight;
+   const relativeSpeed=manual?manual.speed:passage.localSpeed||0;
+   const load=manual?Math.abs(manual.thrust||0):passage.localThrustG||0;
+   const distantSpeed=Math.hypot(...frame.velocity)*LIGHT_SPEED/18,clock=circularClockRate(rate,distantSpeed);
+   return {...clock,orbitalClock:false,model:'Gate-relative flight',distantSpeedMetersPerSecond:distantSpeed,speedMetersPerSecond:clock.localSpeedMetersPerSecond,
+    gateRelativeSpeedMetersPerSecond:relativeSpeed,accelerationMode:load?'thrust':'coast',crewLoadG:load,thrustG:load,accelerationG:load,requiredSupportG:load};
+  }
   const t=this.transfer?.craftId===object.id?this.transfer:null,f=object.flight,sample=sampleOverride||t?.sample;
   const bridgeOrbit=bridgeClock?this.getBridgeParkingOrbit(object.id):null,orbiting=hasOnboardClock(object.type)&&!t&&(bridgeOrbit||object.placement==='orbit'&&!prescribedRadialClock&&!object.waypointHoldId&&(this.driveId!==object.id||!f||f.orbitHold));
   // Reconstruct q from the same local velocity used by the flight and HUD.
@@ -1062,14 +1149,14 @@ export class BlackHoleRenderer {
   const object=this.objectById?.get(id)||this.objects.find(o=>o.id===id);if(!object||!hasOnboardClock(object.type)||!this.objects.includes(object))return null;
   return objectClockReading(object.clock,this.clockRateForObject(object),{id:object.id,type:object.type,name:object.name||OBJECT_TYPES.find(t=>t.id===hullType(object))?.label||object.type,properSecondsPerWallSecond:1});
  }
- getTravelTargets(options){if(isJanusPod(this.objectById?.get(options?.craftId)))return janusTargets(this,options.craftId);return this.state.bridge?bridgeTravelTargets(this,options):travelTargets(this,options);}
- getNavigationWaypoints(craftId){return this.state.bridge?bridgeTravelTargets(this,{craftId:craftId||this.bridgeObjectId}):[];}
+ getTravelTargets(options){if(!this.state.bridge&&isJanusPod(this.objectById?.get(options?.craftId)))return janusTargets(this,options.craftId);return this.state.bridge?bridgeTravelTargets(this,options):travelTargets(this,options);}
+ getNavigationWaypoints(craftId){return this.state.bridge?bridgeTravelTargets(this,{craftId:craftId||this.bridgeObjectId,includeHosts:true}):[];}
  getBridgeParkingOrbit(craftId){return bridgeParkingOrbit(this,craftId||this.focusId||this.bridgeObjectId);}
  previewTravel(targetId,options){return this.state.bridge?previewBridgeRoute(this,targetId,options):previewRoute(this,targetId,options);}
- startTravel(targetId,options={}){const podId=options.craftId||this.driveId||this.selectedId;if(isJanusPod(this.objectById?.get(podId)))return startJanusGo(this,podId,targetId);const janus=this.janusRoutes?.[options.craftId||this.driveId||this.selectedId];if(janus?.stage&&janus.stage!=='orbit')return {error:'Wait for the local exchange to settle.'};if(janus)janus.auto=false;if(this.dockingMission)return {error:'Finish docking or leave guidance first.'};this.travelPreview=null;
+ startTravel(targetId,options={}){const podId=options.craftId||this.driveId||this.selectedId;if(!this.state.bridge&&isJanusPod(this.objectById?.get(podId)))return startJanusGo(this,podId,targetId);const janus=this.janusRoutes?.[options.craftId||this.driveId||this.selectedId];if(janus?.stage&&janus.stage!=='orbit')return {error:'Wait for the local exchange to settle.'};if(janus)janus.auto=false;if(this.dockingMission)return {error:'Finish docking or leave guidance first.'};this.travelPreview=null;
   // Public Go must acquire the tangent before the line launcher takes over.
   const id=options.craftId||this.selectedId||this.focusId,craft=this.objects.find(o=>o.id===id);
-  const bridgeDeparture=this.state.bridge&&this.state.bridgeSurfaces&&craft?.type==='shuttle'&&this.getBridgeParkingOrbit(craft.id)?.targetId;
+  const bridgeDeparture=this.state.bridge&&this.state.bridgeSurfaces&&(craft?.type==='shuttle'||isJanusPod(craft))&&this.getBridgeParkingOrbit(craft.id)?.targetId;
   const rest=craft?.waypointHoldId&&(!this.driveId||craft.flight?.speed===0)?craft.waypointHoldId:null,departure=bridgeDeparture||rest||(isParkingCraft(craft||{})&&(!this.driveId||craft.flight?.orbitHold)?craft.parentId:null);
   if((!this.state.bridge||bridgeDeparture)&&!options.sequenceManaged&&!options.fromSequence&&((departure&&departure!==targetId)||(!departure&&Number.isFinite(options.heading)&&this.getFocusFrame(targetId)?.type==='waypoint'))){
    const checked=this.previewTravel(targetId,options);if(checked.error)return checked;
@@ -1078,9 +1165,9 @@ export class BlackHoleRenderer {
    if(!q||!this.startFlightSequence(id))return false;this.state.paused=false;return true;
   }
   const result=this.state.bridge?beginBridgeRoute(this,targetId,options):beginRoute(this,targetId,options);if(result&&!result.error&&!options.fromSequence&&!options.sequenceManaged)stopFlightSequence(this,options.craftId||this.transfer?.craftId);return result;}
- getFlightSequence(craftId){return janusSequence(this,craftId)||flightSequenceState(this,craftId);}
+ getFlightSequence(craftId){return (!this.state.bridge&&janusSequence(this,craftId))||flightSequenceState(this,craftId);}
  setFlightSequence(craftId,nodes,options){
-  if(isJanusPod(this.objectById?.get(craftId)))return setJanusSequence(this,craftId,nodes,options);
+  if(!this.state.bridge&&isJanusPod(this.objectById?.get(craftId)))return setJanusSequence(this,craftId,nodes,options);
   if(this.dockingMission?.craftId===craftId&&options?.flyNow){
    if(nodes?.length!==1)return false;const q=setFlightSequence(this,craftId,nodes,{loop:false,index:0,active:true});if(q&&!q.error)this.state.paused=false;return q;
   }
@@ -1094,8 +1181,8 @@ export class BlackHoleRenderer {
   if(!started)return {error:this.flightSequences[craftId]?.error||'Unable to reach this destination.'};
   this.state.paused=false;return this.getFlightSequence(craftId);
  }
- startFlightSequence(craftId,options){if(isJanusPod(this.objectById?.get(craftId)))return setJanusAuto(this,craftId,true);return startFlightSequence(this,craftId,options);}
- stopFlightSequence(craftId){if(isJanusPod(this.objectById?.get(craftId)))return setJanusAuto(this,craftId,false);return stopFlightSequence(this,craftId);}
+ startFlightSequence(craftId,options){if(!this.state.bridge&&isJanusPod(this.objectById?.get(craftId)))return setJanusAuto(this,craftId,true);return startFlightSequence(this,craftId,options);}
+ stopFlightSequence(craftId){if(!this.state.bridge&&isJanusPod(this.objectById?.get(craftId)))return setJanusAuto(this,craftId,false);return stopFlightSequence(this,craftId);}
  setTravelPreview(preview){this.travelPreview=preview&&!preview.error?preview:null;return true;}
  cancelTravel(){return cancelRoute(this);}
  getTravelState(){return routeState(this);}
@@ -1182,28 +1269,15 @@ export class BlackHoleRenderer {
  }
  getStellarInfo(id){const obj=this.objects.find(o=>o.id===id&&o.type==='star');return obj?stellarInfo(obj,this.time):null;}
  updateStellar(id,patch={}){const obj=this.objects.find(o=>o.id===id&&o.type==='star');if(!obj)return false;const phases=this.objects.filter(o=>o.parentId===id).map(o=>[o,this.currentPhase(o)]),result=this.updateObject(id,stellarPatch(obj,patch));for(const [child,phase]of phases){child.phase=phase;child.epoch=this.time;if(child.orbitMeters){const mu=1.32712440018e20*this.orbitMassSolar(child);if(mu>0)child.orbitalPeriodSeconds=TAU*Math.sqrt(child.orbitMeters**3/mu);}}this.refreshConfiguration();this.fillObjects();this.updateCameraFrame();return result;}
- // Manual NASA Warp Explorer piloting always uses warp. Automatic bridge routes are
- // prescribed impulse journeys and never enter this controller.
- // The bubble transports the cabin. Disengaging it restores the ordinary
- // inertial velocity from engagement; a warp speed is never a thruster speed.
+ // Accept impulse queries from older controls; a pod has no selectable drive.
  setPodPropulsion(id,mode){
-  const o=this.objects.find(b=>b.id===id),f=o?.flight;
-  if(!isJanusPod(o)||!['warp','impulse'].includes(mode)||this.driveId!==id||!f||this.navigationModes?.[id]!=='manual'||this.transfer?.active||this.dockingMission)return false;
-  if(f.mode===mode)return this.getFlightState();
-  return this.setFlightMode(mode);
+  const pod=this.objectById.get(id);
+  if(mode!=='impulse'||!isJanusPod(pod)||this.driveId!==id||!pod.flight||this.navigationModes?.[id]!=='manual'||this.transfer?.active||this.dockingMission)return false;
+  return this.getFlightState();
  }
  setFlightMode(mode,{fitCamera=true}={}){
   const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(obj?.type!=='enterprise'||!f||!['warp','impulse'].includes(mode)||mode==='impulse'&&!isJanusPod(obj))return false;
-  if(isJanusPod(obj)){
-   if(mode==='warp'&&f.mode!=='warp'){f.impulseVelocity=[...(f.velocity||[0,0,0])];f.warpSetting=0;delete f.coastDirection;}
-   obj.podPropulsion=mode;
-   if(mode==='impulse'){
-    if(f.mode==='warp')f.velocity=[...(f.impulseVelocity||[0,0,0])];f.speed=Math.hypot(...(f.velocity||[0,0,0]));
-    Object.assign(f,{mode,thrust:0,warpSetting:0,starBeta:0,escapeBlend:0,brakeSpeed:false});delete f.impulseVelocity;delete f.coastDirection;
-    if(this.warpObjectId===obj.id){this.state.warp=false;this.state.warpFactor=0;this.warpObjectId=null;}obj.warpEnabled=false;
-    this.setFlightInput({});this.refreshConfiguration();this.fillObjects();if(fitCamera)this.updateCameraFrame();return this.getFlightState();
-   }
-  }
+  if(isJanusPod(obj))return mode==='impulse'?this.getFlightState():false;
   if(f.mode!=='warp'){f.speed=speedForWarp(f.warpSetting??0);f.thrust=0;f.mode='warp';f.brakeSpeed=false;this.setFlightInput({});}
   this.state.warp=true;this.warpObjectId=obj.id;this.state.warpFactor=warpForSpeed(f.speed);
   for(const body of this.objects)body.warpEnabled=body.id===obj.id;
@@ -1219,21 +1293,24 @@ export class BlackHoleRenderer {
  setFlightInput(input={}){if((this.transfer?.active||this.dockingMission)&&(input.speed||input.curvature||input.torsion))return false;if(input.speed||input.curvature||input.torsion){this.cancelTravel();this.noteCameraInteraction();}this.flightInput={speed:clamp(Number(input.speed)||0,-1,1),curvature:-clamp(Number(input.curvature)||0,-1,1),torsion:clamp(Number(input.torsion)||0,-1,1)};return this.getFlightState();}
  getFlightState(){
   const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(!obj||!f)return {active:false,id:null};
-  const enterprise=obj.type==='enterprise',warp=usesWarpHelm(obj),maxThrustG=isJanusPod(obj)?JANUS_THRUST_MAX_G:enterprise?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,relativity=warp?null:shuttleRelativity(f,{maxThrustG}),velocity=warp?((f.orbitHold||this.transfer?.craftId===obj.id)&&f.velocity?[...f.velocity]:warpVelocity(f)):relativity.velocity,speed=warp?f.speed:relativity.speed,warpFactor=warp&&!f.orbitHold?warpForSpeed(speed):0,maxSpeed=warp?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):LIGHT_SPEED,rates=flightControlRates(f,{warp,lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters}),thrustSetting=warp?0:f.brakeSpeed?clamp(f.thrust||0,0,maxThrustG):impulseThrustSetting(f.thrust,maxThrustG),requested=this.flightInput?.speed||(f.brakeSpeed?-1:0),stopped=this.state.paused||this.state.speed===0;
+  const warp=usesWarpHelm(obj),enterprise=warp,maxThrustG=isJanusPod(obj)?JANUS_THRUST_MAX_G:enterprise?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,relativity=warp?null:shuttleRelativity(f,{maxThrustG}),velocity=warp?((f.orbitHold||this.transfer?.craftId===obj.id)&&f.velocity?[...f.velocity]:warpVelocity(f)):relativity.velocity,speed=warp?f.speed:relativity.speed,warpFactor=warp&&!f.orbitHold?warpForSpeed(speed):0,maxSpeed=warp?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):LIGHT_SPEED,rates=flightControlRates(f,{warp,lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters}),thrustSetting=warp?0:f.brakeSpeed?clamp(f.thrust||0,0,maxThrustG):impulseThrustSetting(f.thrust,maxThrustG),requested=this.flightInput?.speed||(f.brakeSpeed?-1:0),stopped=this.state.paused||this.state.speed===0;
   const throttle=warp?(stopped||speed<=0&&requested<0||speed>=maxSpeed&&requested>0?0:requested):(stopped?0:thrustSetting/maxThrustG),accelerationMetersPerSecondSquared=warp?throttle*rates.speedRate:stopped?0:relativity.coordinateAcceleration;
   const clock=objectClockReading(obj.clock),coordinateTimeSeconds=clock.coordinateSeconds,timeLagSeconds=clock.lagSeconds,properTimeSeconds=clock.properSeconds,properAcceleration=warp?null:stopped?0:relativity.properAcceleration;
   const docking=this.dockingMission?.craftId===obj.id?this.dockingMission.sample:null;
   return {active:true,id:obj.id,type:obj.type,navigationMode:this.navigationModes?.[obj.id]||'auto',guided:!!(this.transfer?.active&&this.transfer.craftId===obj.id),flightMode:warp?'warp':'impulse',canWarp:enterprise,maxThrustG,coordinateTimeSeconds,properTimeSeconds,timeLagSeconds,properAcceleration,coordinateAcceleration:accelerationMetersPerSecondSquared,lorentzFactor:warp?null:relativity.lorentzFactor,beta:warp?null:relativity.beta,clockModel:warp?'Protected warp model: onboard and distant elapsed time agree':'Since creation · approximate gravity + local SR',speed:speed,curvature:f.curvature,torsion:f.torsion,speedMetersPerSecond:speed,velocity,velocityMetersPerSecond:[...velocity],curvaturePerMeter:f.curvature,torsionPerMeter:f.torsion,warpFactor,...(warp?{localCruiseMetersPerSecond:warpFactor>0?warpCruiseSplit(speed).local:0,warpTransportMetersPerSecond:warpFactor>0?warpCruiseSplit(speed).shift:0}:{}),thrustSetting,thrustSettingG:thrustSetting,standardGravityMetersPerSecondSquared:FLIGHT_STANDARD_GRAVITY,steeringInput:stopped?0:f.visualJet||0,holdingOrbit:!!f.orbitHold,headingDegrees:-Math.atan2(Math.sin(f.headingAngle||0),Math.cos(f.headingAngle||0))*180/Math.PI,headingTargetDegrees:-Math.atan2(Math.sin(f.headingTarget||0),Math.cos(f.headingTarget||0))*180/Math.PI,travelDirection:warp?(f.travelDirection||1):1,bridgeNavigation:!!this.state.bridge,warpRatePerSecond:throttle*rates.warpRate,curvatureRatePerMeterSecond:stopped?0:(this.flightInput?.curvature||0)*rates.curvatureRate,torsionRatePerMeterSecond:stopped?0:(this.flightInput?.torsion||0)*rates.torsionRate,turnRateRadiansPerSecond:f.angularVelocity||0,twistRateRadiansPerSecond:speed*f.torsion,throttle,accelerationMetersPerSecondSquared,accelerationVectorMetersPerSecondSquared:warp?f.basis[2].map(v=>v*accelerationMetersPerSecondSquared):stopped?[0,0,0]:[...relativity.coordinateAccelerationVector],speedFraction:Math.min(1,speed/maxSpeed),basis:f.basis.map(v=>[...v]),position:[...f.position],travelCompression:f.travelCompression||1,...(docking?{guided:true,throttle:docking.mainThrustG,thrustSettingG:docking.mainThrustG,thrustSetting:docking.mainThrustG,steeringInput:0,properAcceleration:Math.hypot(...docking.properAcceleration),accelerationMetersPerSecondSquared:Math.hypot(...docking.acceleration),accelerationVectorMetersPerSecondSquared:[...docking.acceleration]}:{})};
  }
  brakeFlight(axis='speed'){if(this.dockingMission||this.transfer?.active)return false;this.cancelTravel();const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(!f)return false;if(axis==='turn')f.brakeTurn=true;else{f.brakeSpeed=true;f.brakeInitialSpeed=usesWarpHelm(obj)?f.speed:Math.max(0,f.thrust||0);}return true;}
- reverseFlight(){if(this.transfer?.active)return false;const o=this.objects.find(o=>o.id===this.driveId);if(!o?.flight||o.type!=='enterprise'||!this.state.bridge)return false;o.flight.travelDirection=-(o.flight.travelDirection||1);return true;}
+ reverseFlight(){if(this.transfer?.active)return false;const o=this.objects.find(o=>o.id===this.driveId);if(!o?.flight||!usesWarpHelm(o)||!this.state.bridge)return false;o.flight.travelDirection=-(o.flight.travelDirection||1);return true;}
  resetFlight(){if(this.dockingMission||this.transfer?.active)return false;const obj=this.objects.find(o=>o.id===this.driveId);if(!obj?.flight)return false;if(usesWarpHelm(obj))obj.flight.speed=0;else{obj.flight.thrust=0;obj.flight.brakeSpeed=false;}obj.flight.curvature=0;obj.flight.torsion=0;obj.flight.visualJet=0;obj.flight.angularVelocity=0;obj.flight.headingTarget=obj.flight.headingAngle||0;if(obj.id===this.warpObjectId||obj.id===this.bridgeObjectId)this.state.warpFactor=0;if(obj.type==='enterprise'&&this.focusId===obj.id)this.resumeWarpCameraFit();this.setFlightInput({});return this.getFlightState();}
  releaseOrbitHold(obj){
   if(!obj?.flight?.orbitHold)return false;this.fillObjects();const frame=this.frameById.get(obj.id),f=obj.flight;f.orbitHold=false;if(this.state.bridge){delete this.bridgeParking?.[obj.id];return true;}if(frame){f.position=frame.position.map(v=>v*REFERENCE_RG_METERS);obj.drivePosition=[...frame.position];if(!usesWarpHelm(obj)){f.velocity=(frame.velocity||[0,0,0]).map(v=>v*LIGHT_SPEED/18);const speed=Math.hypot(...f.velocity);if(speed>=LIGHT_SPEED)f.velocity=f.velocity.map(v=>v/speed*LIGHT_SPEED*(1-8*Number.EPSILON));f.speed=Math.hypot(...f.velocity);}}return true;
  }
  // Navigation mode is independent of camera mode. Changing authority never
  // respawns the craft or restarts either lifetime clock.
- getJanusBridge(craftId){return janusBridgeState(this,craftId);}
+ startGateTransit(craftId,entryGateId,exitGateId){return startGateTransit(this,craftId,entryGateId,exitGateId);}
+ gateOpenFor(id){return gateOpening(this,id);}
+ gatePeerFor(id){const pair=activeGate(this,id)?.passage;return !pair?null:pair.entryGateId===id?pair.exitGateId:pair.entryGateId;}
+ getJanusBridge(craftId){return this.state.bridge?null:janusBridgeState(this,craftId);}
  getJanusExchangeVisual(craftId){return janusExchangeOptics(this,craftId);}
  startJanusExchange(craftId,target){return startJanusExchange(this,craftId,target);}
  setJanusAuto(craftId,enabled){return setJanusAuto(this,craftId,enabled);}
@@ -1248,6 +1325,11 @@ export class BlackHoleRenderer {
  // Take the snapshot before releasing guidance. Displayed arc playback is
  // time-compressed, and the hull can point backwards during a retroburn.
  manualHandoff(obj,frame){
+  const local=this.janusRoutes?.[obj.id];
+  if(local?.berth){
+   const velocity=local.localVelocity?.slice()||[0,0,0];
+   return {position:mul(frame.janusLocalPosition||frame.position,REFERENCE_RG_METERS),basis:orthonormalFrame(frame.frame),velocity,speed:Math.hypot(...velocity)};
+  }
   const f=this.driveId===obj.id&&obj.flight,trip=this.transfer?.active&&this.transfer.craftId===obj.id;
   const bridge=this.getBridgeParkingOrbit(obj.id),arc=this.flightSequences?.[obj.id]?.orbitWait;
   const guided=f&&(trip||!f.orbitHold);
@@ -1277,7 +1359,6 @@ export class BlackHoleRenderer {
    return this.getNavigationState(craftId);
   }
   this.fillHoles();this.fillObjects();const frame=this.getFocusFrame(craftId);if(!frame)return false;
-  if(mode==='manual'&&isJanusParkingWarp(this,craftId))obj.podPropulsion='warp';
   const handoff=mode==='manual'?this.manualHandoff(obj,frame):null;
   if(this.parkedCamera?.craftId===craftId)releaseRouteCamera(this);
   if(mode==='manual'){handJanusToPilot(this,craftId);suspendForDrive(this,obj);}
@@ -1309,7 +1390,7 @@ export class BlackHoleRenderer {
    f.visualJet=0;f.jetStart=f.headingAngle||0;f.headingTarget=f.headingAngle||0;f.angularVelocity=0;f.curvature=0;f.torsion=0;f.brakeTurn=false;f.brakeSpeed=false;f.travelCompression=1;
    if(mode==='auto'&&!usesWarpHelm(obj))f.thrust=0;
    this.driveId=craftId;obj.drivePosition=f.position.map(v=>v/REFERENCE_RG_METERS);obj.driveBasis=f.basis.map(v=>[...v]);delete obj.driveReturn;
-   if(isJanusPod(obj)&&!usesWarpHelm(obj)){f.mode='impulse';if(this.warpObjectId===craftId){this.warpObjectId=null;this.state.warp=false;this.state.warpFactor=0;obj.warpEnabled=false;this.refreshConfiguration();}}
+   if(isJanusPod(obj)){f.mode='impulse';if(this.warpObjectId===craftId){this.warpObjectId=null;this.state.warp=false;this.state.warpFactor=0;obj.warpEnabled=false;this.refreshConfiguration();}}
    if(usesWarpHelm(obj)){
     f.mode='warp';f.warpSetting=f.orbitHold?0:warpForSpeed(f.speed);this.state.warp=true;this.state.warpFactor=f.warpSetting;this.warpObjectId=craftId;this.state.warpScenario=obj.placement==='orbit'&&obj.parentId!=='space'?'orbit':'isolated';for(const body of this.objects)body.warpEnabled=body.id===craftId;this.refreshConfiguration();
    }
@@ -1319,7 +1400,7 @@ export class BlackHoleRenderer {
   if(mode==='auto'&&obj.waypointHoldId&&f&&f.speed===0){
    obj.waypointHoldBasis=f.basis.map(v=>[...v]);[obj.x,obj.y,obj.z]=f.position;
    delete obj.drivePosition;delete obj.driveReturn;delete obj.driveRestore;this.driveId=null;
-   if(obj.type==='enterprise'){const shield=this.state.blackHole||this.objectFrames.some(body=>body.collapsed);obj.warpEnabled=this.state.warp=shield;this.state.warpFactor=0;this.warpObjectId=shield?obj.id:null;this.state.warpScenario=shield&&warpStudyId(this.sceneId)==='warp-excursion'?'excursion':'orbit';this.refreshConfiguration();}
+   if(usesWarpHelm(obj)){const shield=this.state.blackHole||this.objectFrames.some(body=>body.collapsed);obj.warpEnabled=this.state.warp=shield;this.state.warpFactor=0;this.warpObjectId=shield?obj.id:null;this.state.warpScenario=shield&&warpStudyId(this.sceneId)==='warp-excursion'?'excursion':'orbit';this.refreshConfiguration();}
    this.lastGeometryTime=null;
   }
   this.lastFlightError='';this.fillObjects();
@@ -1341,28 +1422,29 @@ export class BlackHoleRenderer {
   if(enabled){
    if(this.driveId===id)return true;if(this.driveId)this.setFreeDrive(this.driveId,false);
    if(this.dockingCoastId!==id)this.dockingCoastId=null;
-   if(obj.type==='enterprise')obj.driveRestore={warp:this.state.warp,warpObjectId:this.warpObjectId||null,warpFactor:this.state.warpFactor,warpScenario:this.state.warpScenario,warpTravelWorld:this.warpTravelWorld||0,warpTravelPosition:this.warpTravelPosition?[...this.warpTravelPosition]:null,warpTravelTime:this.warpTravelTime||0};
+   if(usesWarpHelm(obj))obj.driveRestore={warp:this.state.warp,warpObjectId:this.warpObjectId||null,warpFactor:this.state.warpFactor,warpScenario:this.state.warpScenario,warpTravelWorld:this.warpTravelWorld||0,warpTravelPosition:this.warpTravelPosition?[...this.warpTravelPosition]:null,warpTravelTime:this.warpTravelTime||0};
    obj.drivePosition=[...frame.position];obj.driveBasis=orthonormalFrame(frame.frame);obj.driveReturn=null;
-   obj.flight={position:frame.position.map(v=>v*REFERENCE_RG_METERS),basis:obj.driveBasis.map(v=>[...v]),speed:0,curvature:0,torsion:0,angularVelocity:0,headingAngle:0,headingTarget:0,thrust:0,velocity:[0,0,0],orbitHold:!this.state.bridge&&obj.placement==='orbit'&&(!obj.motion||obj.motion==='orbit')&&!(this.state.warp&&id===this.warpObjectId&&this.state.warpScenario!=='orbit'),escapeBlend:0,...(obj.type==='enterprise'?{warpSetting:0}:{mode:'impulse'})};
+   obj.flight={position:frame.position.map(v=>v*REFERENCE_RG_METERS),basis:obj.driveBasis.map(v=>[...v]),speed:0,curvature:0,torsion:0,angularVelocity:0,headingAngle:0,headingTarget:0,thrust:0,velocity:[0,0,0],orbitHold:!this.state.bridge&&obj.placement==='orbit'&&(!obj.motion||obj.motion==='orbit')&&!(this.state.warp&&id===this.warpObjectId&&this.state.warpScenario!=='orbit'),escapeBlend:0,...(usesWarpHelm(obj)?{warpSetting:0}:{mode:'impulse'})};
+   if(this.janusRoutes?.[id]?.berth)Object.assign(obj.flight,this.manualHandoff(obj,frame),{orbitHold:false});
    const parent=this.getFocusFrame(obj.parentId),anchor=parent?.position||frame.position;obj.flight.escapeAnchor=anchor.map(v=>v*REFERENCE_RG_METERS);obj.flight.escapeRadiusMeters=Math.max(Math.hypot(...frame.position.map((v,i)=>v-anchor[i]))*REFERENCE_RG_METERS,(parent?.physicalRadius||parent?.radius||0)*REFERENCE_RG_METERS*8,this.objectRadius(obj)*REFERENCE_RG_METERS*200);
    resetFlightClocks(obj.flight);if(obj.clock){obj.flight.coordinateTimeSeconds=obj.clock.coordinateSeconds;obj.flight.timeLagSeconds=obj.clock.lagSeconds;obj.flight.coordinateTimeCompensation=obj.clock.coordinateCompensation;obj.flight.timeLagCompensation=obj.clock.lagCompensation;}
-   this.driveId=id;this.setFlightInput({});if(obj.type==='enterprise')this.setFlightMode(usesWarpHelm(obj)||guidance?'warp':'impulse',{fitCamera:!guidance});this.fillObjects();
+   this.driveId=id;this.setFlightInput({});if(usesWarpHelm(obj))this.setFlightMode('warp',{fitCamera:!guidance});this.fillObjects();
   }
-  else if(this.driveId===id){if(this.dockingCoastId===id)this.dockingCoastId=null;if(this.state.bridge&&id===this.bridgeObjectId&&this.state.bridgeLifecycle!=='open-transit-close'){const b=this.configCache.bridgeRadius,l=bridgeProperRadius(Math.hypot(...obj.drivePosition),b),phase=Math.acos(clamp(l/(6*b),-1,1)),velocity=obj.type==='enterprise'?obj.driveBasis[2].map(v=>v*(obj.flight?.travelDirection||1)):obj.flight?.velocity||obj.driveBasis[2],inward=dot(velocity,obj.drivePosition)<0;this.bridgeTime=(inward?phase:TAU-phase)/.12;}obj.driveReturn={position:[...obj.drivePosition],basis:(obj.driveBasis||frame.frame).map(v=>[...v]),elapsed:0};delete obj.drivePosition;this.driveId=null;this.setFlightInput({});
-   const saved=obj.driveRestore;if(saved){const owner=this.objects.find(o=>o.id===saved.warpObjectId&&o.type==='enterprise');this.state.warp=saved.warp&&!!owner;this.warpObjectId=owner?saved.warpObjectId:null;this.state.warpFactor=saved.warpFactor;this.state.warpScenario=saved.warpScenario;this.warpTravelWorld=saved.warpTravelWorld;this.warpTravelPosition=saved.warpTravelPosition;this.warpTravelTime=saved.warpTravelTime;for(const body of this.objects)body.warpEnabled=this.state.warp&&body.id===this.warpObjectId;delete obj.driveRestore;this.refreshConfiguration();}
+  else if(this.driveId===id){if(this.dockingCoastId===id)this.dockingCoastId=null;if(this.state.bridge&&id===this.bridgeObjectId&&this.state.bridgeLifecycle!=='open-transit-close'){const b=this.configCache.bridgeRadius,l=bridgeProperRadius(Math.hypot(...obj.drivePosition),b),phase=Math.acos(clamp(l/(6*b),-1,1)),velocity=obj.type==='enterprise'?obj.driveBasis[2].map(v=>v*(obj.flight?.travelDirection||1)):obj.flight?.velocity||obj.driveBasis[2],inward=dot(velocity,obj.drivePosition)<0;this.bridgeTime=(inward?phase:TAU-phase)/.12;}obj.driveReturn={position:[...obj.drivePosition],basis:(obj.driveBasis||frame.frame).map(v=>[...v]),elapsed:0};delete obj.drivePosition;if(this.janusRoutes?.[id]?.berth)delete obj.driveReturn;this.driveId=null;this.setFlightInput({});
+   const saved=obj.driveRestore;if(saved){const owner=this.objects.find(o=>o.id===saved.warpObjectId&&usesWarpHelm(o));this.state.warp=saved.warp&&!!owner;this.warpObjectId=owner?saved.warpObjectId:null;this.state.warpFactor=saved.warpFactor;this.state.warpScenario=saved.warpScenario;this.warpTravelWorld=saved.warpTravelWorld;this.warpTravelPosition=saved.warpTravelPosition;this.warpTravelTime=saved.warpTravelTime;for(const body of this.objects)body.warpEnabled=this.state.warp&&body.id===this.warpObjectId;delete obj.driveRestore;this.refreshConfiguration();}
   }
   return true;
  }
  freeRoamRelative(id){if(this.driveId&&this.driveId!==id)this.setFreeDrive(this.driveId,false);this.fillObjects();const frame=this.getFocusFrame(id);if(!frame&&id!=='space')return false;if(frame)this.focusTarget(id,'track');this.setViewMode('free');this.freeReferenceId=id==='space'?null:id;this.freeReferencePosition=frame?[...frame.position]:null;return true;}
  getObjectContext(){
-  if(this.state.bridge)return {kind:'bridge',referenceId:this.bridgeObjectId,referenceLabel:'Bridge route',unit:'m',addMode:'traveler',allowedTypes:['enterprise','classicEnterprise','shuttle','astronaut','heighliner','blackhole','whitehole']};
+  if(this.state.bridge)return {kind:'bridge',referenceId:this.bridgeObjectId,referenceLabel:'Bridge route',unit:'m',addMode:'traveler',allowedTypes:['janusPod','enterprise','classicEnterprise','shuttle','astronaut','heighliner','blackhole','whitehole']};
   if(this.state.blackHole)return {kind:'orbit',referenceId:'primary',referenceLabel:'Black hole',unit:'r_g',addMode:'object',allowedTypes:OBJECT_TYPES.filter(o=>Object.hasOwn(OBJECT_KIND,o.id)).map(o=>o.id)};
   const lookup=id=>this.sceneBuildObjects?this.sceneBuildObjects.get(id):this.objects.find(o=>o.id===id),reference=lookup(this.warpObjectId)||lookup(this.focusId)||lookup(this.selectedId)||this.objects.find(o=>OBJECT_KIND[o.type]>=3)||this.objects[0];
   return {kind:'local',referenceId:reference?.id||null,referenceLabel:reference?OBJECT_TYPES.find(t=>t.id===reference.type)?.label||reference.type:'World origin',unit:'m',addMode:'object',allowedTypes:OBJECT_TYPES.filter(o=>Object.hasOwn(OBJECT_KIND,o.id)).map(o=>o.id)};
  }
  addObject(type='planet',radius,phase=0,scale=1){
   const kind=type==='janusPod'?'enterprise':Object.hasOwn(OBJECT_KIND,type)?type:'planet',context=this.getObjectContext();
-  if(context.kind==='bridge'){if(!context.allowedTypes.includes(type))return false;if(this.objects.some(o=>o.id===this.bridgeObjectId))return this.setBridgeTraveler(kind);}
+  if(context.kind==='bridge'){if(!context.allowedTypes.includes(type))return false;if(this.objects.some(o=>o.id===this.bridgeObjectId))return this.setBridgeTraveler(type);}
   if(kind==='anomaly'&&this.objects.filter(o=>o.type==='anomaly').length>=4){this.lastTreeError='Up to four gravity anomaly regions can be combined.';return false;}
   if(this.objects.length>=MAX_SCENE_OBJECTS)return false;
   const obj={type:kind,...(type==='janusPod'?{hullModel:'janusPod',name:'NASA Janus',podPropulsion:'impulse'}:{}),radius:clamp(Number(radius)||12,2.2,1e7),phase:Number.isFinite(Number(phase))?Number(phase):0,parentId:context.kind==='orbit'?'primary':'space',height:OBJECT_KIND[kind]>=3?1.1:.1,scale:clamp(Number(scale)||1,.25,4),epoch:this.time,id:`body-${this.nextObjectId++}`,placement:context.kind==='orbit'?'orbit':'local',referenceId:null,x:0,y:0,z:0,warpEnabled:false,motion:'orbit',motionEpoch:this.time,logLuminosity:0};
@@ -1370,6 +1452,11 @@ export class BlackHoleRenderer {
   if(kind==='planetoid'){obj.massSolar=4.72e-10;obj.radiusMeters=469700;obj.planetStyle='rocky';}
   if(kind==='asteroid'){obj.massSolar=4.2e-15;obj.radiusMeters=10000;obj.planetStyle='rocky';obj.shapeAxes=[1,.72,.84];}
   if(context.kind==='local'&&context.referenceId){const reference=this.sceneBuildObjects?this.sceneBuildObjects.get(context.referenceId):this.objects.find(o=>o.id===context.referenceId);obj.referenceId=reference.id;obj.x=Math.max(50,(objectRadiusMeters(hullType(reference),reference.scale)+objectRadiusMeters(hullType(obj),obj.scale))*2.5);}
+  if(kind==='gate'){
+   const gates=this.objects.filter(o=>o.type==='gate'),used=new Set(gates.map(o=>o.name));
+   let number=gates.length+1;while(used.has('Gate '+number))number++;
+   obj.name='Gate '+number;obj.massSolar=0;obj.radiusMeters=100;obj.x=1000*number;
+  }
   if(kind==='waypoint'){
    const ship=[this.selectedId,this.focusId].map(id=>this.objects.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type))).find(Boolean)||this.objects.find(o=>['shuttle','enterprise'].includes(o.type));
    const shipFrame=ship&&this.getFocusFrame(ship.id),parent=ship&&this.getFocusFrame(ship.parentId),axis=this.configCache.primaryBasis[0],origin=shipFrame?.position||this.getFocusFrame('primary')?.position||[0,0,0];
@@ -1419,7 +1506,7 @@ export class BlackHoleRenderer {
   }
   if(Number.isFinite(Number(patch.scale)))obj.scale=clamp(Number(patch.scale),.001,1000);
   if(acceptsHull(obj.type,patch.hullModel))obj.hullModel=patch.hullModel;
-  if(isJanusPod(obj)&&!obj.flight&&['warp','impulse'].includes(patch.podPropulsion))obj.podPropulsion=patch.podPropulsion;
+  if(isJanusPod(obj))obj.podPropulsion='impulse';
   if(typeof patch.name==='string')obj.name=patch.name.trim().slice(0,64);
   if(/^#[0-9a-f]{6}$/i.test(patch.color))obj.color=patch.color;if(/^#[0-9a-f]{6}$/i.test(patch.surfaceTint))obj.surfaceTint=patch.surfaceTint;
   for(const key of ['catalogId','dataNote','sourceKey','reference','bodyClass','sourceFrame','orbitReferenceFrame'])if(typeof patch[key]==='string')obj[key]=patch[key].slice(0,1000);
@@ -1453,8 +1540,9 @@ export class BlackHoleRenderer {
   return this.buildingScene?{...obj}:this.getObjects().find(o=>o.id===id);
  }
  setObjectWarp(id,enabled){
-  const ship=this.objects.find(o=>o.id===id&&o.type==='enterprise');if(!ship)return false;if(this.driveId===id&&ship.flight&&isJanusPod(ship))return this.setPodPropulsion(id,enabled?'warp':'impulse');if(this.driveId===id&&ship.flight)return enabled?this.setFlightMode('warp'):this.setFlightPower(0);if(this.state.bridge)return false;
-  if(isJanusPod(ship))ship.podPropulsion=enabled?'warp':'impulse';
+  const ship=this.objects.find(o=>o.id===id&&usesWarpHelm(o));if(!ship)return false;
+  if(this.driveId===id&&ship.flight)return enabled?this.setFlightMode('warp'):this.setFlightPower(0);
+  if(this.state.bridge)return false;
   this.fillHoles();this.fillObjects();const current=this.objectFrames.find(o=>o.id===id),position=current?[...current.position]:[0,0,0];
   if(enabled){
    if(this.state.warp&&this.warpObjectId===id){this.selectedId=id;return this.getObjects().find(o=>o.id===id);}
@@ -1476,17 +1564,17 @@ export class BlackHoleRenderer {
  }
  exploreWarp(){
   if(this.state.bridge)this.update({bridge:false});
-  const ship=this.objects.find(o=>o.id===this.selectedId&&o.type==='enterprise')||this.objects.find(o=>o.type==='enterprise')||this.addObject('enterprise',14,1.3,1);
+  const ship=this.objects.find(o=>o.id===this.selectedId&&usesWarpHelm(o))||this.objects.find(usesWarpHelm)||this.addObject('enterprise',14,1.3,1);
   if(!ship)return false;this.setObjectWarp(ship.id,true);this.focusTarget(ship.id,'track');this.camera.focusDistance=this.target.focusDistance=10;this.updateCameraFrame();return this.getObjects().find(o=>o.id===ship.id);
  }
  setBridgeTraveler(type){
-  const classic=type==='classicEnterprise';if(classic)type='enterprise';
+  const classic=type==='classicEnterprise',janus=type==='janusPod';if(classic||janus)type='enterprise';
   if(!this.state.bridge||!['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(type))return false;
   let traveler=this.objects.find(o=>o.id===this.bridgeObjectId);
   if(!traveler){traveler=this.addObject(type,12,0,1);if(!traveler)return false;traveler=this.objects.find(o=>o.id===traveler.id);this.bridgeObjectId=traveler.id;}
-  const wasClassic=hullType(traveler)==='classicEnterprise',typeChanged=traveler.type!==type;
-  if(typeChanged||classic!==wasClassic){delete traveler.hullModel;if(classic){traveler.hullModel='classicEnterprise';traveler.name='USS Enterprise';}else if(wasClassic)delete traveler.name;}
-  if(typeChanged){for(const key of ['radiusMeters','massSolar','shapeAxes','surfaceId','surfaceTint','starStyle','angularVelocity','flight','drivePosition','driveBasis','driveReturn','clock'])delete traveler[key];traveler.scale=1;if(['blackhole','whitehole'].includes(type))traveler.massSolar=10;}traveler.type=type;traveler.warpEnabled=false;if(this.warpObjectId===traveler.id)this.warpObjectId=null;traveler.placement='local';traveler.referenceId=null;this.state.bridgeTravelerType=type;
+  const wasClassic=hullType(traveler)==='classicEnterprise',wasJanus=isJanusPod(traveler),typeChanged=traveler.type!==type;
+  if(typeChanged||classic!==wasClassic||janus!==wasJanus){delete traveler.hullModel;delete traveler.podPropulsion;if(janus){traveler.hullModel='janusPod';traveler.name='NASA Janus';traveler.podPropulsion='impulse';}else if(classic){traveler.hullModel='classicEnterprise';traveler.name='USS Enterprise';}else if(wasClassic||wasJanus)delete traveler.name;}
+  if(typeChanged){for(const key of ['radiusMeters','massSolar','shapeAxes','surfaceId','surfaceTint','starStyle','angularVelocity','flight','drivePosition','driveBasis','driveReturn','clock'])delete traveler[key];traveler.scale=1;if(['blackhole','whitehole'].includes(type))traveler.massSolar=10;}traveler.type=type;traveler.warpEnabled=false;if(janus||this.warpObjectId===traveler.id){this.warpObjectId=null;this.state.warp=false;if(janus)this.state.warpFactor=0;}traveler.placement='local';traveler.referenceId=null;this.state.bridgeTravelerType=type;
   this.refreshConfiguration();this.fillObjects();if(typeChanged&&['enterprise','shuttle','heighliner'].includes(type))this.resetCamera();else if(!this.focusId||this.focusId==='bridge')this.focusTarget(traveler.id,'track');else this.updateCameraFrame();
   return this.getObjects().find(o=>o.id===traveler.id);
  }
@@ -1535,7 +1623,7 @@ export class BlackHoleRenderer {
  focusTarget(id,mode='track',prepared=false,reset=false){
   this.focusReferenceFrame=null;this.cameraGuide=null;
   if(!reset&&id===this.focusId&&mode==='track'&&['onboard','chase'].includes(this.focusMode)){this.detachRide();return true;}
-  if(!prepared){this.fillHoles();this.fillObjects();}const obj=this.getFocusFrame(id);if(!obj||obj.type==='waypoint'||(obj.catalogId==='shkadov-mirror'&&mode!=='track')||(['bridge','ring','belt','disk','jets'].includes(obj.type)&&mode==='onboard'))return false;
+  if(!prepared){this.fillHoles();this.fillObjects();}const obj=this.getFocusFrame(id);if(!obj||obj.type==='waypoint'||(obj.catalogId==='shkadov-mirror'&&mode!=='track')||(['bridge','ring','belt','disk','jets','gate'].includes(obj.type)&&mode==='onboard'))return false;
   if(id!==this.focusId)this.beginSceneRendering();
   if(!this.focusId)this.savedOverview={camera:{...this.camera},target:{...this.target},viewMode:this.state.viewMode,travel:this.travel,freePosition:this.freePosition?[...this.freePosition]:null,freeTarget:this.freeTarget?[...this.freeTarget]:null,freeBasis:this.freeBasis?{forward:[...this.freeBasis.forward],right:[...this.freeBasis.right],up:[...this.freeBasis.up]}:null};
   // Set the navigation mode directly: changing from free flight must not replace
@@ -1566,7 +1654,11 @@ export class BlackHoleRenderer {
  }
  resetWarpTravel(){this.warpLocalGridPhase=0;this.warpTravelWorld=0;this.warpTravelPosition=[0,0,0];this.warpTravelTime=this.time;}
  beginSceneRendering(){
+  this.planetTextures?.clearArrival();
   this.sceneGeneration=(this.sceneGeneration||0)+1;
+  // Successful programs are reusable. A failed first frame belongs to the
+  // abandoned view; another scene with the same features gets its own retry.
+  this.failedPrograms?.clear();
   this.warpWorkloadProbe=null;this.warpProbeDraw=null;
   this.budget.beginScene(this.now());this.resizePending=true;
   this.lastSubmit=0;this.nextSubmit=0;this.statsStart=0;this.frames=0;
@@ -1617,7 +1709,7 @@ export class BlackHoleRenderer {
    }finally{this.buildingScene=false;this.sceneBuildObjects=null;}
   }
   for(const o of this.objects)if(limitedCrew(o.type))this.applyCrewOrbitDefault(o);
-  if(this.state.warp){const ship=this.objects.find(o=>o.type==='enterprise')||this.addObject('enterprise',14,1.3,1);if(ship){this.warpObjectId=ship.id;this.selectedId=ship.id;const raw=this.objects.find(o=>o.id===ship.id);raw.warpEnabled=true;}}
+  if(this.state.warp){const ship=this.objects.find(usesWarpHelm)||this.addObject('enterprise',14,1.3,1);if(ship){this.warpObjectId=ship.id;this.selectedId=ship.id;const raw=this.objects.find(o=>o.id===ship.id);raw.warpEnabled=true;}}
   this.bridgeObjectId=this.state.bridge?this.objects.find(o=>['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(o.type))?.id||null:null;this.sceneFocusId=Number.isInteger(preset.camera?.focusIndex)?this.objects[preset.camera.focusIndex]?.id||null:this.state.warp&&this.state.warpScenario==='isolated'?this.warpObjectId:null;this.refreshConfiguration();configureAutopilot(this,preset);
   setupJanusRoutes(this,preset);
   startFerry(this,preset);
@@ -1665,7 +1757,7 @@ export class BlackHoleRenderer {
   if(hardware||natural||(s.bridge&&s.bridgeWorlds==='earth-proxima')){
    const craft=this.objectById?.get(this.bridgeObjectId)||this.objects.find(o=>o.id===this.bridgeObjectId),position=craft?.drivePosition||this.frameById?.get(this.bridgeObjectId)?.position;
    if(natural){const r=Math.max(1e-30,Math.hypot(...(position||[0,0,6*b]))),l=bridgeProperRadius(r,b);return {r,l,open:1,far:l<0,phase:'Open natural wormhole',hardware:false};}
-   return {...bridgeResearchGateStage(position,b,craft?.flight?.velocity,hardware),hardware};
+   return {...bridgeResearchGateStage(position,b,craft?.flight?.velocity,hardware,hardware&&isJanusPod(craft)?JANUS_GATE_STANDOFF/REFERENCE_RG_METERS:undefined),hardware};
   }
   return {...bridgeJourney(this.bridgeTime,b,s.bridgeLifecycle),hardware:false};
  }
@@ -1688,9 +1780,15 @@ export class BlackHoleRenderer {
  fillHoles(){
   const s=this.state,m=this.massScale,h=this.holeData,previous=Array.from(h);h.fill(0);h[3]=m;this.mergerProgress=0;this.mergerComplete=false;this.holeVelocities=[[0,0,0],[0,0,0]];
   this.cancellationFlat=false;this.cancellationFraction=1;
-  if(s.binary){const total=m*(1+s.binaryRatio),initialSecondary=m*s.binaryRatio,progress=s.binaryMotion==='merger'?clamp(this.time/(s.mergerDuration||45),0,1):0,t=clamp(progress/.82,0,1),smooth=t*t*(3-2*t),fusion=clamp((progress-.82)/.18,0,1),blend=fusion*fusion*(3-2*fusion),secondary=initialSecondary*(1-blend),primary=total-secondary;
-   const initialD=s.binarySeparation*m,d=initialD*(1-smooth)+.3*total*smooth,duration=s.mergerDuration||45,omega=15*Math.sqrt(total/Math.pow(initialD,3)),angle=this.componentOrbitPhase('secondary',omega)-30*progress**3,r1=d*secondary/total,r2=d*primary/total;
-   const dp=progress>0&&progress<1?1/duration:0,dsmooth=t>0&&t<1?6*t*(1-t)*dp/.82:0,dd=(.3*total-initialD)*dsmooth,df=fusion>0&&fusion<1?6*fusion*(1-fusion)*dp/.18:0,dm2=-initialSecondary*df,da=-omega-90*progress*progress*dp,dr1=(dd*secondary+d*dm2)/total,dr2=(dd*primary-d*dm2)/total;
+  if(s.binary){
+   const total=m*(1+s.binaryRatio),initialSecondary=m*s.binaryRatio,duration=s.mergerDuration||45;
+   const elapsed=s.binaryMotion==='merger'?clamp(this.time/duration,0,1):0;
+   const closeApproach=s.mergerOutcome==='close-approach'&&s.whiteHole!==s.secondaryWhiteHole;
+   // The mixed encounter levels off outside contact, with both fields still present.
+   const progress=closeApproach?elapsed*(1-.5*elapsed):elapsed;
+   const t=clamp(progress/.82,0,1),smooth=t*t*(3-2*t),fusion=clamp((progress-.82)/.18,0,1),blend=fusion*fusion*(3-2*fusion),secondary=initialSecondary*(1-blend),primary=total-secondary;
+   const initialD=s.binarySeparation*m,d=initialD*(1-smooth)+.3*total*smooth,omega=15*Math.sqrt(total/Math.pow(initialD,3)),angle=this.componentOrbitPhase('secondary',omega)-30*progress**3,r1=d*secondary/total,r2=d*primary/total;
+   const dp=elapsed>0&&elapsed<1?(closeApproach?1-elapsed:1)/duration:0,dsmooth=t>0&&t<1?6*t*(1-t)*dp/.82:0,dd=(.3*total-initialD)*dsmooth,df=fusion>0&&fusion<1?6*fusion*(1-fusion)*dp/.18:0,dm2=-initialSecondary*df,da=-omega-90*progress*progress*dp,dr1=(dd*secondary+d*dm2)/total,dr2=(dd*primary-d*dm2)/total;
    this.holeVelocities=[[Math.cos(angle)*dr1-Math.sin(angle)*r1*da,0,Math.sin(angle)*dr1+Math.cos(angle)*r1*da],[-Math.cos(angle)*dr2+Math.sin(angle)*r2*da,0,-Math.sin(angle)*dr2-Math.cos(angle)*r2*da]];
    h[0]=Math.cos(angle)*r1;h[2]=Math.sin(angle)*r1;h[3]=primary;h[4]=-Math.cos(angle)*r2;h[6]=-Math.sin(angle)*r2;h[7]=secondary;this.mergerProgress=progress;this.mergerComplete=progress>=1;
    if(this.mergerComplete){h[4]=h[5]=h[6]=0;h[7]=0;this.holeVelocities=[[0,0,0],[0,0,0]];}
@@ -1880,14 +1978,22 @@ export class BlackHoleRenderer {
     if(['disk','jets'].includes(object.type)&&parent){const reference=this.frameById.get(parent.id);entry.frame=reference.frame.map(v=>[...v]);entry.headingAngle=reference.headingAngle;entry.axialTilt=parent.axialTilt||0;entry.bodyParams[3]=reference.spinParameter||0;}
     if(this.driveId===object.id&&object.flight?.orbitHold&&(!this.janusRoutes?.[object.id]||this.janusRoutes[object.id].stage==='orbit')&&!(s.bridge&&object.id===this.bridgeObjectId&&this.autopilot?.kind==='bridge')){object.drivePosition=[...entry.position];object.flight.position=entry.position.map(v=>v*REFERENCE_RG_METERS);object.flight.velocity=(entry.velocity||[0,0,0]).map(v=>v*LIGHT_SPEED/18);object.flight.speed=Math.hypot(...object.flight.velocity);}
     if(object.drivePosition)entry.position=[...object.drivePosition];else if(object.driveReturn?.attitudeOnly){if(object.driveReturn.elapsed>=TURN_SECONDS)delete object.driveReturn;}else if(object.driveReturn){const t=Math.min(1,object.driveReturn.elapsed/3),smooth=t*t*(3-2*t);entry.position=entry.position.map((v,i)=>object.driveReturn.position[i]*(1-smooth)+v*smooth);if(t>=1)delete object.driveReturn;}
-    if(this.driveId===object.id&&object.driveBasis){entry.frame=object.driveBasis.map(v=>[...v]);if(!object.flight?.orbitHold)entry.velocity=object.flight?.velocity?mul(object.type==='enterprise'&&this.transfer?.craftId!==object.id?warpVelocity(object.flight):object.flight.velocity,1/REFERENCE_RG_METERS):mul(entry.frame[2],(object.flight?.speed||0)/REFERENCE_RG_METERS);}
+    if(this.driveId===object.id&&object.driveBasis){entry.frame=object.driveBasis.map(v=>[...v]);if(!object.flight?.orbitHold)entry.velocity=object.flight?.velocity?mul(usesWarpHelm(object)&&this.transfer?.craftId!==object.id?warpVelocity(object.flight):object.flight.velocity,1/REFERENCE_RG_METERS):mul(entry.frame[2],(object.flight?.speed||0)/REFERENCE_RG_METERS);}
     else if(object.waypointHoldId&&object.waypointHoldBasis){entry.frame=object.waypointHoldBasis.map(v=>[...v]);entry.velocity=[0,0,0];}
     else if(!(this.sceneId==='gravity-anomaly'&&object.id===this.warpObjectId)){const a=entry.headingAngle,plane=this.orbitGeometryById.get(object.id).basis,ca=Math.cos(a),sa=Math.sin(a);entry.frame=[transform(plane,[-ca,0,-sa]),plane[1],transform(plane,[sa,0,-ca])];
      // Local-vertical / local-horizontal attitude: put the ISS truss across
      // the ground track, its local +Y toward the zenith, and +Z along-track.
      if(object.type==='iss'&&object.orbitReferenceFrame==='equatorial'){const [nadir,normal,along]=entry.frame;entry.frame=[normal,mul(nadir,-1),along];}
     }
-    const local=this.janusRoutes?.[object.id];if(local?.stage==='local'){
+    const local=this.janusRoutes?.[object.id],stationId=gateAnchorId(local);
+    const station=stationId&&this.objectById.get(stationId);
+    if(station?.type==='gate'){
+     resolve(station);
+     const host=this.frameById.get(stationId);
+     entry.position=add(host.position,mul(local.berth,1/REFERENCE_RG_METERS));
+     entry.velocity=add(host.velocity||[0,0,0],mul(local.localVelocity||[0,0,0],18/LIGHT_SPEED));
+     entry.frame=object.driveBasis||(local.stage==='orbit'?gateBerthBasis(local.berth):entry.frame);
+    }else if(local?.stage==='local'){
      if(object.driveBasis)entry.frame=object.driveBasis.map(v=>v.slice());entry.velocity=mul(local.localVelocity||mul(entry.frame[2],local.localSpeed||0),18/LIGHT_SPEED);
     }
     if(object.driveReturn?.basis)entry.frame=handoffAttitude(object.driveReturn,entry.frame);
@@ -1917,17 +2023,21 @@ export class BlackHoleRenderer {
    }
    if(entry.type==='enterprise'){
     entry.warpImpulse=Number(s.warp&&entry.id===this.warpObjectId&&s.warpFactor>0);
-    if(isJanusPod(object)){const helm=entry.id===this.driveId&&object.flight;entry.warpImpulse=helm&&!usesWarpHelm(object)?(helm.orbitHold?0:clamp((helm.thrust||0)/JANUS_THRUST_MAX_G,0,1)):entry.warpImpulse*.25;}
+    if(isJanusPod(object)){
+     const helm=entry.id===this.driveId&&object.flight,route=this.janusRoutes?.[object.id];
+     const thrust=isGateStage(route)?route.localThrustG:helm&&!helm.orbitHold?helm.thrust:0;
+     entry.warpImpulse=clamp((thrust||0)/JANUS_THRUST_MAX_G,0,1);
+    }
     const queue=this.flightSequences?.[entry.id],arc=queue?.active&&queue.orbitWait;
     if(arc){
      const {offset,jet}=warpArcSteering(arc),[right,up,nose]=entry.frame,c=Math.cos(offset),sn=Math.sin(offset);
      entry.frame=[add(mul(right,c),mul(nose,-sn)),up,add(mul(nose,c),mul(right,sn))];
      entry.headingAngle-=offset;entry.warpYawJet=jet;
-    }else if(isJanusParkingWarp(this,object.id)){
-     const route=this.janusRoutes[object.id],trim=janusTrimJets({phase:entry.angle});
-     entry.warpImpulse=route.stage==='local'?(route.localSpeed>0?.36:0):trim.aft;
-     entry.warpYawJet=route.stage==='local'?(route.localYawJet||0):trim.side;
     }else entry.warpYawJet=explorerYawJet(this,object);
+   }
+   if(entry.type==='gate'){
+    entry.frame=[[1,0,0],[0,1,0],[0,0,1]];
+    entry.bodyParams=[this.gateOpenFor?.(entry.id)||0,0,0,1];
    }
    if(entry.type==='cylinder'){
     const scale=entry.radius*REFERENCE_RG_METERS/CYLINDER_BOUND,omega=CYLINDER_OMEGA/Math.sqrt(Math.max(1e-12,scale)),theta=(object.phase+this.time*DESCENT_SECONDS_PER_SCENE_SECOND*omega)%TAU;
@@ -2184,6 +2294,22 @@ export class BlackHoleRenderer {
    return visible&&(source||projected>=.25)?Math.max(source ? .25 : 0,projected*projected):0;
   };
   const ranked=all.map((entry,order)=>({entry,order,score:score(entry)}));
+  // Near an active throat, rays can curve toward a host behind the observer.
+  // Keep that gate and world available to the lens independently of flat-view culling.
+  let gateViews;
+  if(this.shaderCatalog().features.gateObjects){
+   for(const rankedGate of ranked){
+    const gate=rankedGate.entry;
+    if(gate.type!=='gate'||!(gate.bodyParams[0]>0))continue;
+    const view=gateView(this,gate);
+    if(!view)continue;
+    (gateViews||=new Map()).set(gate.id,view);
+    if(!frame||Math.hypot(...cameraRelative(gate.position,frame))>gate.radius*12)continue;
+    rankedGate.score=Math.max(rankedGate.score,2e13);
+    const host=view.near.host&&ranked.find(item=>item.entry===view.near.host);
+    if(host)host.score=Math.max(host.score,9e11);
+   }
+  }
   // Keep one luminous source for reflected surfaces even when it lies behind
   // the camera. This does not force all distant moons into the ray loop.
   const luminous=ranked.filter(v=>v.entry.type==='star').sort((a,b)=>{const center=this.frameById?.get(this.focusId)?.position||frame?.observer||[0,0,0],da=Math.hypot(...a.entry.position.map((x,i)=>x-center[i])),db=Math.hypot(...b.entry.position.map((x,i)=>x-center[i]));return da-db;})[0];if(luminous)luminous.score=Math.max(luminous.score,1e11);
@@ -2202,18 +2328,33 @@ export class BlackHoleRenderer {
   candidates.sort((a,b)=>Number(b.entry.lensingActive)-Number(a.entry.lensingActive)||a.order-b.order);for(const value of candidates)selected.push(value.entry);
   this.gravityCount=selected.filter(entry=>entry.lensingActive).length;
   for(const entry of all)entry.index=-1;
+  // A gate may precede its host in catalog order.
+  selected.forEach((entry,index)=>{entry.index=index;});
   this.objectData.fill(0);this.colorData.fill(0);this.headingData.fill(0);this.bodyMassData.fill(0);this.bodyOpacityData.fill(1);this.transparentBodyCount=0;this.bodyParamData.fill(0);this.bodySurfaceData.fill(0);this.bodyShapeData.fill(1);this.luminosityData.fill(1);
   for(let index=0;index<selected.length;index++){
-   const entry=selected[index],o=index*4;entry.index=index;this.objectData.set([...entry.position,entry.drawRadius??entry.radius],o);this.colorData.set([...entry.tint,OBJECT_KIND[hullType(entry)]??0],o);this.headingData.set([Math.cos(entry.headingAngle),Math.sin(entry.headingAngle)],index*2);this.bodyMassData[index]=entry.massSolar;this.bodyOpacityData[index]=this.state.spectrum==='geometry'||entry.collapsed||['blackhole','whitehole'].includes(entry.type)?1:clamp(entry.opacity??1,0,1);if(this.bodyOpacityData[index]<.999&&!['ring','belt','disk','jets'].includes(entry.type))this.transparentBodyCount++;this.bodyParamData.set(entry.bodyParams,o);this.luminosityData[index]=entry.type==='probe'?entry.luminosity:packMetricDirection(Math.hypot(...(entry.velocity||[0,0,0]))>entry.radius*1e-7?entry.velocity:[0,0,0]);
+   const entry=selected[index],o=index*4;this.objectData.set([...entry.position,entry.drawRadius??entry.radius],o);this.colorData.set([...entry.tint,OBJECT_KIND[hullType(entry)]??0],o);this.headingData.set([Math.cos(entry.headingAngle),Math.sin(entry.headingAngle)],index*2);this.bodyMassData[index]=entry.massSolar;this.bodyOpacityData[index]=this.state.spectrum==='geometry'||entry.collapsed||['blackhole','whitehole'].includes(entry.type)?1:clamp(entry.opacity??1,0,1);if(this.bodyOpacityData[index]<.999&&!['ring','belt','disk','jets'].includes(entry.type))this.transparentBodyCount++;this.bodyParamData.set(entry.bodyParams,o);this.luminosityData[index]=entry.type==='probe'?entry.luminosity:packMetricDirection(Math.hypot(...(entry.velocity||[0,0,0]))>entry.radius*1e-7?entry.velocity:[0,0,0]);
    const parent=this.objectById?.get(entry.parentId),tilt=entry.axialTilt??(['ring','belt','disk','jets'].includes(entry.type)?parent?.axialTilt:0)??0,axes=entry.shapeAxes||[1,1,1],maximum=Math.max(...axes);
    if(entry.type==='dyson'&&this.focusId===entry.id&&this.focusMode==='onboard')this.bodyParamData[o]=0;
    if(entry.type==='enterprise'){this.bodyParamData[o]=entry.warpImpulse;this.bodyParamData[o+1]=entry.warpYawJet;}
    if(entry.type==='shuttle'){this.bodyParamData[o]=entry.irisClosure??0;this.bodyParamData[o+1]=entry.dockExtension??0;}
    if(entry.type==='probe')this.headingData.set(metricOctDirection(entry.velocity||[0,0,0]),index*2);else if(['star','planet','moon','planetoid','asteroid','blackhole','whitehole'].includes(entry.type)){const sign=entry.type==='star'?Math.sign(entry.stellar?.angularVelocity??1):Math.sign(entry.rotationPeriodSeconds||1),angle=radians(tilt);entry.spinAxis=mul(transform(this.configCache.primaryBasis,[0,Math.cos(angle),Math.sin(angle)]),sign||1);const spinning=entry.type==='star'?Math.abs(entry.stellar?.angularVelocity||0)>1e-12:['blackhole','whitehole'].includes(entry.type)?Math.abs(entry.spinParameter||0)>.001:Math.abs(entry.rotationPeriodSeconds||entry.rotation||0)>0;this.headingData.set(metricOctDirection(spinning?entry.spinAxis:[0,0,0]),index*2);}
-   const period=entry.rotationPeriodSeconds,spin=entry.tidallyLocked?entry.headingAngle+Math.PI:Math.abs(period)>1?-this.time*(18*REFERENCE_RG_METERS/299792458)*TAU/period:-this.time*(entry.rotation??1)*.05;
    if(['disk','jets'].includes(entry.type)){const owner=this.frameById?.get(entry.parentId);this.bodyShapeData.set([entry.innerRadiusRatio??Math.max(.05,(owner?.radius||0)/entry.radius),owner?.spinParameter||0,entry.diskPalette==='rainbow'?2:entry.diskPalette==='artistic'?1:0,radians(tilt)],o);}
-   this.bodySurfaceData.set([entry.surfaceId||0,radians(tilt),wrap((entry.surfaceRotationPhase||0)+spin),entry.shapeStyle==='watercap'?3:entry.shapeStyle==='contact'?1:entry.shapeStyle==='rubble'?2:0],o);if(!['disk','jets'].includes(entry.type))this.bodyShapeData.set([...(entry.waterCap?[1,entry.waterCap.radiusRatio,entry.waterCap.offsetRatio].map(v=>v*entry.coreRadius/entry.radius):axes.map(v=>v/maximum)),radians(tilt)],o);
+   this.bodySurfaceData.set([entry.surfaceId||0,radians(tilt),renderedSpinPhase(entry,this.time),entry.shapeStyle==='watercap'?3:entry.shapeStyle==='contact'?1:entry.shapeStyle==='rubble'?2:0],o);if(!['disk','jets'].includes(entry.type))this.bodyShapeData.set([...(entry.waterCap?[1,entry.waterCap.radiusRatio,entry.waterCap.offsetRatio].map(v=>v*entry.coreRadius/entry.radius):axes.map(v=>v/maximum)),radians(tilt)],o);
+   if(isJanusPod(entry))this.bodyShapeData.set([...metricOctDirection(entry.frame[0]),...metricOctDirection(entry.frame[2])],o);
    if(isPlanetarySurface(entry.type)||entry.type==='probe')this.bodyParamData.set([entry.bodyParams[0]+4*(entry.surfaceId||0),this.bodySurfaceData[o+2],this.bodySurfaceData[o+3],entry.rotation??1],o);
+   if(entry.type==='gate'&&entry.bodyParams[0]>0){
+    const remote=gateViews?.get(entry.id);
+    this.gateFrameData??=new Float32Array(MAX_RENDER_OBJECTS*3);
+    this.gateFrameData.set([...metricOctDirection(remote?.axis||[0,0,1]),remote?.near.host?.index??-1],index*3);
+    this.luminosityData[index]=remote?.skyRotation||0;
+    if(remote?.host){
+     const {host,center,light}=remote;
+     this.bodyShapeData.set([...center,host.type==='star'?2:1],o);
+     this.bodyParamData.set([entry.bodyParams[0],host.surfaceId||0,radians(host.axialTilt||0),renderedSpinPhase(host,this.time)],o);
+     this.colorData.set(host.tint,o);
+     this.headingData.set(metricOctDirection(light),index*2);
+    }else this.bodyShapeData[o+3]=0;
+   }
    if(entry.oceanTide){
     const tide=entry.oceanTide,angle=Math.atan2(dot(entry.tidalBasis[0],this.configCache.primaryBasis[2]),dot(entry.tidalBasis[0],this.configCache.primaryBasis[0]));
     this.bodyShapeData.set([...tide.seaAxesMeters.map(v=>v/tide.boundMeters),0],o);
@@ -2346,6 +2487,31 @@ export class BlackHoleRenderer {
    let aim=guide?unit(inverse(reference,guide.cameraAimOffset.map((v,i)=>v-transform(reference,mul(eye,focused.radius))[i]))):null;
    if(guide?.cameraTargetBody&&guide.cameraTargetOffset){const parentAim=unit(inverse(reference,guide.cameraTargetOffset.map((v,i)=>v-transform(reference,mul(eye,focused.radius))[i])));aim=directionBlend(aim||unit(mul(eye,-1)),parentAim,guide.cameraTargetBlend??1);}
    if(aim){const center=unit(mul(eye,-1)),cosine=clamp(dot(center,aim),-1,1),angle=Math.acos(cosine),limit=focused.type==='shuttle'?.22:.13+(guide?.cameraTargetBody ? .09*(guide.cameraTargetBlend??1) : 0);if(angle>limit){const lateral=unit(aim.map((v,i)=>v-center[i]*cosine));aim=add(mul(center,Math.cos(limit)),mul(lateral,Math.sin(limit)));}}
+   if(focused.hullModel==='janusPod'&&this.focusMode==='track'&&!this.state.bridge&&c.focusDistance>8&&this.navigationModes?.[focused.id]!=='manual'){
+    const gate=this.frameById.get(gateAnchorId(this.janusRoutes?.[focused.id]));
+    if(gate?.type==='gate'){
+     // A wide tracking shot follows both the pod and the station, even as
+     // the pod turns to face the return passage. Zoom in to inspect the pod.
+     const zoom=clamp((c.focusDistance-8)/20,0,1),weight=.5*zoom*zoom*(3-2*zoom);
+     const podCenter=focused.janusLocalPosition||focused.position;
+     const offset=(gate.janusLocalPosition||gate.position).map((x,i)=>x-podCenter[i]);
+     aim=unit(mul(eye,-1));
+     eye=add(eye,mul(inverse(reference,offset),weight/focused.radius));
+    }
+   }
+   if(focused.hullModel==='janusPod'&&!this.state.bridge&&(chase||this.focusMode==='track')){
+    const passage=gatePassCameraWeight(this.janusRoutes?.[focused.id]);
+    if(passage>0){
+     // The outside observer passes just above the sphere, abreast of Janus.
+     // At the throat, both charts therefore describe the same eye position
+     // along the lane. Orbiting around the hull keeps the boom outside it.
+     const roof=inverse(reference,focused.frame[1]),bow=inverse(reference,focused.frame[2]);
+     const alongHull=unit(add(bow,mul(roof,-.055)));
+     const range=Math.hypot(...eye);
+     aim=directionBlend(aim||(chase?[0,0,1]:unit(mul(eye,-1))),alongHull,passage);
+     eye=mul(directionBlend(unit(eye),roof,passage),range**(1-passage)*.835**passage);
+    }
+   }
    const aimUp=garden?[0,0,1]:guide?.cameraPathUp?inverse(reference,guide.cameraPathUp):[0,1,0];
    let baseForward=aim||(cylinderCabin?unit(CYLINDER_AIM):garden?[1,0,0]:onboard&&hullType(focused)==='janusPod'?unit([0,-.14,1]):onboard||chase?[0,0,1]:unit(mul(eye,-1)));
    const baseRight=unit(cross(baseForward,Math.abs(dot(baseForward,aimUp))>.9999?(Math.abs(baseForward[2])<.9?[0,0,1]:[1,0,0]):aimUp));let baseUp=cross(baseRight,baseForward);
@@ -2416,7 +2582,7 @@ export class BlackHoleRenderer {
   // precision even when their whole system is millions of r_g from a hole.
   const focused=this.getFocusFrame(),origin=s.bridge?[0,0,0]:focused?[...focused.position]:Math.hypot(...frame.observer)>64?[...frame.observer]:[0,0,0];
   this.renderOrigin=origin;
-  if(u.uJanusLens!=null)sendJanusAperture(this,frame,width,height,g,u);
+  if(u.uJanusSkyAngle!=null)sendJanusAperture(this,frame,width,height,g,u);
   const observer=cameraRelative(origin,frame).map(v=>-v),objects=new Float32Array(48),holes=new Float32Array(8);
   for(const body of this.renderObjects||[])objects.set([...body.position.map((v,i)=>v-origin[i]),body.drawRadius??body.radius],body.index*4);
   for(let j=0;j<2;j++)holes.set([this.holeData[j*4]-origin[0],this.holeData[j*4+1]-origin[1],this.holeData[j*4+2]-origin[2],this.holeData[j*4+3]],j*4);
@@ -2462,9 +2628,11 @@ export class BlackHoleRenderer {
   g.uniform4f(u.uRayViewport,...viewport);g.uniform1i(u.uProjectionMode,projectionMode);g.uniformMatrix4fv(u.uInverseProjection,false,inverseProjection);g.uniform4f(u.uBridge,s.bridge?1:0,k.bridgeRadius||1,s.bridgeSurfaces?1:0,s.bridgeWorlds==='earth-proxima-star'?2:s.bridgeWorlds==='earth-proxima'?1:0);
   if(s.bridge&&s.bridgeWorlds==='earth-proxima-star'){
    const earth=bridgeWorldLayout(false,PROXIMA_GATE_SCENE_ID),star=bridgeWorldLayout(true,PROXIMA_GATE_SCENE_ID);
+   const gateClock=this.objectById.get(this.bridgeObjectId)?.clock?.coordinateSeconds||0;
+   g.uniform2f(u.uBridgeOrbitPhase,gateOrbitPhase(false,gateClock),gateOrbitPhase(true,gateClock));
    g.uniform4f(u.uBridgeWorldLayout,earth.distance,earth.radius,star.distance,star.radius);g.uniform2f(u.uBridgeMoon,PROXIMA_GATE_MOON.distance,PROXIMA_GATE_MOON.radius);
   }
-  g.uniform3fv(u.uBridgeGridAxis,s.bridgeGridOrientation==='parallel'?k.primaryBasis[1]:k.primaryBasis[2]);const bridgeStage=this.getBridgeStage();g.uniform3f(u.uBridgeStage,bridgeStage.open,bridgeStage.far?1:0,(bridgeStage.hardware?2:0)+(s.bridgeLifecycle==='open-transit-close'?1:0));const bridgeCraft=s.bridge?this.frameById.get(this.bridgeObjectId):null,bridgeBubble=bridgeCraft?.type==='enterprise'&&this.driveId===bridgeCraft.id&&s.warp&&s.warpFactor>0;g.uniform4f(u.uBridgeBubble,...(bridgeCraft?.position||[0,0,0]),bridgeBubble?bridgeCraft.radius*effectiveWarpRadius(s.warpFactor):0);g.uniform3fv(u.uBridgeBubbleAxis,bridgeCraft?.frame?.[2]||k.primaryBasis[2]);g.uniform1f(u.uWhiteHole,s.whiteHole?1:0);g.uniform3fv(u.uBridgeSkyColor,k.bridgeOtherColor);g.uniform1f(u.uBridgeOtherNebula,s.bridgeOtherNebula?1:0);g.uniform4f(u.uBridgeSkyParams,ENUMS.bridgeOtherShape.indexOf(s.bridgeOtherShape),s.bridgeOtherScale,s.bridgeOtherIntensity,radians(s.bridgeOtherRotation));
+  g.uniform3fv(u.uBridgeGridAxis,s.bridgeGridOrientation==='parallel'?k.primaryBasis[1]:k.primaryBasis[2]);const bridgeStage=this.getBridgeStage();g.uniform3f(u.uBridgeStage,bridgeStage.open,bridgeStage.far?1:0,(bridgeStage.hardware?2:0)+(s.bridgeLifecycle==='open-transit-close'?1:0));const bridgeCraft=s.bridge?this.frameById.get(this.bridgeObjectId):null,bridgeBubble=usesWarpHelm(bridgeCraft)&&this.driveId===bridgeCraft.id&&s.warp&&s.warpFactor>0;g.uniform4f(u.uBridgeBubble,...(bridgeCraft?.position||[0,0,0]),bridgeBubble?bridgeCraft.radius*effectiveWarpRadius(s.warpFactor):0);g.uniform3fv(u.uBridgeBubbleAxis,bridgeCraft?.frame?.[2]||k.primaryBasis[2]);g.uniform1f(u.uWhiteHole,s.whiteHole?1:0);g.uniform3fv(u.uBridgeSkyColor,k.bridgeOtherColor);g.uniform1f(u.uBridgeOtherNebula,s.bridgeOtherNebula?1:0);g.uniform4f(u.uBridgeSkyParams,ENUMS.bridgeOtherShape.indexOf(s.bridgeOtherShape),s.bridgeOtherScale,s.bridgeOtherIntensity,radians(s.bridgeOtherRotation));
   const scalar={uTime:this.time+(this.routeVisualTime||0),uStellarTime:this.stellarVisualTime()+(this.routeVisualTime||0),uExposure:s.exposure,uDistance:c.distance,uYaw:c.yaw,uPitch:c.pitch,uLookYaw:c.lookYaw,uLookPitch:c.lookPitch,uMass:this.massScale,uBounds:opticalBounds,uStars:s.starDensity};
   for(const name in scalar)g.uniform1f(u[name],scalar[name]);
   g.uniform3fv(u.uPrimaryAxis,k.primaryAxis);g.uniform3fv(u.uPrimaryDiscAxis,k.primaryDiscAxis);g.uniform3fv(u.uSecondaryAxis,k.secondaryAxis);
@@ -2486,6 +2654,7 @@ export class BlackHoleRenderer {
   g.uniform4f(u.uJets,s.jetSpread,s.jetLength,s.jetIntensity,0);g.uniform3fv(u.uJetColor,k.jetColor);g.uniform3fv(u.uStarColor,k.starColor);
   g.uniform1i(u.uSpectrum,ENUMS.spectrum.indexOf(s.spectrum));g.uniform1i(u.uBinary,s.binary&&this.holeData[7]>0?1:0);g.uniform1i(u.uSteps,steps);
   if(this.solarPorts)g.uniform4fv(u['uSolarPorts[0]'],this.solarPorts);
+  if(this.gateFrameData&&u['uGateFrame[0]']!=null)g.uniform3fv(u['uGateFrame[0]'],this.gateFrameData.subarray(0,3*(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())));
   g.uniform1i(u.uObjectCount,this.objectCount||0);g.uniform1i(u.uGravityCount,this.gravityCount||0);g.uniform4fv(u['uObjects[0]'],objects.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*4));g.uniform4fv(u['uColors[0]'],this.colorData.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*4));g.uniform1fv(u['uLuminosities[0]'],this.luminosityData.subarray(0,this.activeProgram?.features.objectSlots||this.shaderObjectSlots()));g.uniform4fv(u['uBodyParams[0]'],this.bodyParamData.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*4));g.uniform1fv(u['uBodyMasses[0]'],this.bodyMassData.subarray(0,this.activeProgram?.features.objectSlots||this.shaderObjectSlots()));g.uniform4fv(u['uBodyOpacity[0]'],this.bodyOpacityData);g.uniform1i(u.uTransparentBodies,this.transparentBodyCount);if(this.activeProgram?.features.pelagia)g.uniform4fv(u['uPelagia[0]'],this.oceanData.subarray(0,this.activeProgram.features.objectSlots*4));g.uniform4fv(u['uBodyShape[0]'],this.bodyShapeData.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*4));g.uniform2f(u.uBridgeStars,s.stars?s.starDensity:0,s.bridgeOtherStars===false?0:(s.bridgeOtherStarDensity??1));g.uniform4f(u.uSkyParams,s.starBrightness??1,s.starVariety??1,s.bridgeOtherStarBrightness??1,s.bridgeOtherStarVariety??1);g.uniform4fv(u.uTidal,this.tidalData);
   // The locator solver consumes the exact submitted optical chart, including
   // floating-origin rebasing and quality step budget, never a later camera.
@@ -2522,6 +2691,17 @@ export class BlackHoleRenderer {
  getVRSupport(){if(!this.xr)this.xr=new XRViewController(this);return this.xr.support();}
  enterVR(session=null){if(!this.xr)this.xr=new XRViewController(this);return this.xr.enter(session);}
  exitVR(){return this.xr?.exit()||Promise.resolve();}
+ gateArrivalSurface(){
+  // Fixed bridge endpoints share one chart and shader. Only Earth has a
+  // photographic map on the Earth–Proxima route; stars draw procedurally.
+  if(this.state.bridge){
+   return this.sceneId===PROXIMA_GATE_SCENE_ID&&this.transfer?.janusGatePass?.sign<0?1:0;
+  }
+  const routes=this.janusRoutes;
+  const passage=routes?.[this.focusId]?.passage||routes?.[this.driveId]?.passage||
+   Object.values(routes||{}).find(route=>route.passage)?.passage;
+  return passage?gateWorld(this,this.frameById.get(passage.exitGateId)).host?.surfaceId||0:0;
+ }
  render(now=this.now(),fromFrame=false){
   if(this.disposed||this.contextLost||document.hidden||(this.presentationPaused&&!this.captureDrawing)||this.photoActive||this.xr?.active)return false;
   // Retire the outstanding draw before shader compilation/activation. A
@@ -2541,7 +2721,8 @@ export class BlackHoleRenderer {
   if(this.resizePending)this.resize();
   const started=this.now(),g=this.gl,u=this.uniforms,s=this.state,c=this.camera,k=this.configCache;
   this.fillHoles();this.protectObserver();const count=this.fillObjects();this.updateCameraFrame();g.useProgram(this.program);
-  if(this.shaderFeatures().planetary){
+  const features=this.shaderFeatures();
+  if(features.planetary){
    if(!this.planetTextures)this.planetTextures=new PlanetTextureCache(g);
    let surface=this.getFocusFrame()?.surfaceId?this.getFocusFrame():[...(this.renderObjects||[])].filter(o=>o.surfaceId>0).sort((a,b)=>(b.projectedPixels||0)-(a.projectedPixels||0))[0];
    if(s.bridge&&s.bridgeWorlds==='earth-proxima-star'&&!this.getBridgeStage().far&&!surface){
@@ -2552,10 +2733,13 @@ export class BlackHoleRenderer {
    const pixels=surface?surface.radius/Math.max(surface.radius,Math.hypot(...surface.position.map((v,i)=>v-this.cameraFrame.observer[i])))*this.canvas.height/.83:0;
    this.focusSurfaceId=pixels>=40?surface?.surfaceId||0:0;
    const cap=({low:512,medium:1024,high:2048,ultra:4096})[this.scenePreview?'low':this.budget.effectiveQuality]||1024,size=Math.min(cap,Math.max(256,2**Math.ceil(Math.log2(Math.max(1,pixels*4)))));
+   if(features.gateObjects||this.sceneId===PROXIMA_GATE_SCENE_ID)this.planetTextures.prepareArrival(this.gateArrivalSurface());
    // Draw procedural surfaces immediately; refine with the atlas/map when its
    // local decode finishes. A failed optional texture must not blank the scene.
    this.textureError=this.planetTextures.error?'Included surface detail unavailable; using procedural/atlas surfaces.':'';
-   if(!this.planetTextures.ready(this.focusSurfaceId,size)&&(!this.planetTextures.error||this.planetTextures.targetId!==this.focusSurfaceId))this.planetTextures.ensure(this.focusSurfaceId,{maxSize:size}).catch(()=>{});
+   const maps=this.planetTextures,id=this.focusSurfaceId;
+   const changedGateView=(features.gateObjects||this.sceneId===PROXIMA_GATE_SCENE_ID)&&maps.pending&&maps.targetId!==id;
+   if(changedGateView||!maps.ready(id,size)&&(!maps.error||maps.targetId!==id))maps.ensure(id,{maxSize:size}).catch(()=>{});
   }
   let query=null;if(this.completionQuery){query=this.completionQuery.createQueryEXT();if(query)this.completionQuery.beginQueryEXT(this.completionQuery.TIME_ELAPSED_EXT,query);}
   let drawn;try{drawn=this.drawScene();}finally{if(query)this.completionQuery.endQueryEXT(this.completionQuery.TIME_ELAPSED_EXT);}
@@ -2669,8 +2853,20 @@ export class BlackHoleRenderer {
     // toward the nose when the user changes heading.
     const angle=heldPhase-this.currentPhase(obj),normal=this.configCache.primaryBasis[1],co=Math.cos(angle),si=Math.sin(angle);
     if(angle)obj.flight.basis=obj.flight.basis.map(v=>add(add(mul(v,co),mul(cross(normal,v),si)),mul(normal,dot(normal,v)*(1-co))));
-   }const before=[...obj.flight.position];if(!usesWarpHelm(obj)){this.clockSweepStarts??=new Map();this.clockSweepStarts.set(obj.id,before.map(v=>v/REFERENCE_RG_METERS));}if(!obj.flight.orbitHold)driveStep={id:obj.id,localSeconds:0};integratePlanar(obj.flight,ready&&gap?dt*this.state.speed:0,this.flightInput,{clockStep:driveStep,lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters,maxSpeed:usesWarpHelm(obj)?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):undefined,warp:usesWarpHelm(obj),maxThrustG:isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,clockExempt:usesWarpHelm(obj),controlled:true});if(obj.flight.orbitHold)obj.flight.position=before;if(obj.waypointHoldId&&obj.flight.speed>0){delete obj.waypointHoldId;delete obj.waypointHoldBasis;}this.updateDriveEnvironment(obj,dt);if(this.state.bridge&&obj.id===this.bridgeObjectId&&!obj.flight.orbitHold){
- const f=obj.flight,b=this.configCache.bridgeRadius*REFERENCE_RG_METERS,nominal=Math.hypot(...f.position.map((v,i)=>v-before[i])),limit=b*.40*dt*this.state.speed*Math.min(3,obj.type==='enterprise'?warpForSpeed(f.speed)/4:f.speed/100),travel=Math.min(nominal,limit),direction=nominal>0?f.position.map((v,i)=>(v-before[i])/nominal*(obj.type==='enterprise'?(f.travelDirection||1):1)):[0,0,0];
+   }const before=[...obj.flight.position];if(!usesWarpHelm(obj)){this.clockSweepStarts??=new Map();this.clockSweepStarts.set(obj.id,before.map(v=>v/REFERENCE_RG_METERS));}if(!obj.flight.orbitHold)driveStep={id:obj.id,localSeconds:0};
+    const gatePilot=this.janusRoutes?.[obj.id];
+    if(gatePilot?.berth)obj.flight.position=gatePilot.berth.slice();
+    integratePlanar(obj.flight,ready&&gap?dt*this.state.speed:0,this.flightInput,{clockStep:driveStep,lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters,maxSpeed:usesWarpHelm(obj)?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):undefined,warp:usesWarpHelm(obj),maxThrustG:isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,clockExempt:usesWarpHelm(obj),controlled:true});
+    if(gatePilot?.berth){
+     // Integrate small displacements in metres in the station's moving chart.
+     gatePilot.berth=obj.flight.position.slice();
+     gatePilot.localVelocity=obj.flight.velocity.slice();gatePilot.localSpeed=obj.flight.speed;
+     this.fillObjects();
+     const station=this.frameById.get(gatePilot.locationId);
+     if(station)obj.flight.position=(station.janusLocalPosition||station.position).map((v,i)=>v*REFERENCE_RG_METERS+gatePilot.berth[i]);
+    }
+    if(obj.flight.orbitHold)obj.flight.position=before;if(obj.waypointHoldId&&obj.flight.speed>0){delete obj.waypointHoldId;delete obj.waypointHoldBasis;}this.updateDriveEnvironment(obj,dt);if(this.state.bridge&&obj.id===this.bridgeObjectId&&!obj.flight.orbitHold){
+ const f=obj.flight,b=this.configCache.bridgeRadius*REFERENCE_RG_METERS,nominal=Math.hypot(...f.position.map((v,i)=>v-before[i])),limit=b*.40*dt*this.state.speed*Math.min(3,usesWarpHelm(obj)?warpForSpeed(f.speed)/4:f.speed/100),travel=Math.min(nominal,limit),direction=nominal>0?f.position.map((v,i)=>(v-before[i])/nominal*(usesWarpHelm(obj)?(f.travelDirection||1):1)):[0,0,0];
  f.position=[...before];for(let j=0;j<12;j++){const r=Math.hypot(...f.position),conformal=bridgeConformal(r,b),step=travel/12/conformal;f.position=f.position.map((v,i)=>v+direction[i]*step);const radius=Math.hypot(...f.position);if(radius<b*.025)f.position=f.position.map(v=>v/radius*b*.025);}
  f.travelCompression=nominal>0?Math.max(1e-15,travel/nominal):1;
  }obj.drivePosition=obj.flight.position.map(v=>v/REFERENCE_RG_METERS);obj.driveBasis=obj.flight.basis.map(v=>[...v]);if(obj.type==='enterprise'&&obj.id===this.warpObjectId)this.state.warpFactor=this.getFlightState().warpFactor;this.state.warpRadius=effectiveWarpRadius(this.state.warpFactor);}}if(!this.state.paused&&!this.presentationPaused&&!document.hidden&&!this.photoActive&&!this.photoRunning&&this.sceneLoad?.state!=='loading'&&gap>0)

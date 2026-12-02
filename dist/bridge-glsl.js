@@ -186,6 +186,10 @@ vec3 bridgeRegionSky(vec3 direction,bool other){
  if(uSpectrum==5)return vec3(0);
  // Each end has its own cloud morphology, orientation, size and emission color.
  // The broad diffuse envelope is part of the nebula, not a tint on the universe.
+ if(uBridge.w>1.5){
+  float phase=other?uBridgeOrbitPhase.y:uBridgeOrbitPhase.x,c=cos(phase);
+  direction=direction*c+cross(uPrimaryAxis,direction)*sin(phase)+uPrimaryAxis*dot(uPrimaryAxis,direction)*(1.0-c);
+ }
  vec3 d=other?unit(vec3(-direction.z,direction.y,-direction.x)):unit(direction);
  vec4 parameters=other?uBridgeSkyParams:uNebulaParams;
  vec3 hue=other?uBridgeSkyColor:uNebulaColor;
@@ -252,7 +256,7 @@ vec3 bridgeFlatTrace(vec3 camera,vec3 original,float pixelAngle){
   float scale=far?4.0*dot(p,p):1.0;
   vec3 localOrigin=localPoint(far?p/(4.0*max(dot(p,p),1e-20)):p,uPrimaryAxis);
   vec3 localRay=localPoint(skyDirection,uPrimaryAxis);
-  float gf;vec4 hardware=gateLocalSegment(localOrigin,localOrigin+localRay*50.0,far,gf);
+  float gf;vec4 hardware=gateLocalSegment(localOrigin,localOrigin+localRay*50.0,far,clamp(uBridgeStage.x,0.,1.),gf);
   float hitDistance=gf*50.0*scale;
   if(hardware.a>.5&&(body.a<=0.0||hitDistance<span*min(fraction,planetFraction))){
    body=hardware;fraction=min(1.0,hitDistance/span);planetFraction=fraction;

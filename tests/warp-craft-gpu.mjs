@@ -78,6 +78,10 @@ const probes=[
  ['Janus cockpit is glazing', [0,.186,2],[0,0,-1],2-Math.sqrt(.8**2-.186**2),71,18],
  ['Janus service hatch is opaque shell', [0,-.18,2],[0,0,-1],2-Math.sqrt(.8**2-.18**2),70,18],
  ['Janus true sphere spans 5.4 m',[2,0,0],[-1,0,0],1.2,70,18],
+ ...[0,1,2].map(leg=>{
+  const a=leg*2*Math.PI/3,x=.387*Math.sin(a),z=.387*Math.cos(a);
+  return ['Janus hull above stowed foot '+leg,[x,-2,z],[0,1,0],2-Math.sqrt(.8**2-x*x-z*z),70,18];
+ }),
  ['Janus has no outboard service packs',[.84,.027,2],[0,0,-1],null,0,18],
  ['classic Enterprise saucer',[0,.056,2],[0,0,-1],null,7,15],
 ];

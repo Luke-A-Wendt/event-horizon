@@ -75,12 +75,7 @@ export const JANUS_GEOMETRY=`
     vec4 cabin=janusCabin(p+rd*.0005,rd);selectSurface(shell,cabin.rgb,71.0,s);
    }else selectSurface(shell,vec3(.89,.90,.875),70.0,s);
   }
-  for(int leg=0;leg<3;leg++){
-   float a=float(leg)*2.0943951;vec3 radial=vec3(sin(a),0,cos(a)),foot=radial*.387+vec3(0,-.843,0);
-   selectSurface(capsuleHit(ro,rd,radial*.357+vec3(0,-.690,0),foot,.021),vec3(.33,.37,.375),0.0,s);
-   selectSurface(capsuleHit(ro,rd,radial*.454+vec3(0,-.636,0),foot+vec3(0,.012,0),.010),vec3(.20,.25,.265),0.0,s);
-   selectSurface(ellipsoidHit(ro,rd,foot,vec3(.068,.018,.056)),vec3(.29,.33,.34),0.0,s);
-  }`;
+`;
 export const JANUS_FINISH=`
  if(material>69.5&&material<70.5){
   vec3 surface=normalize(hit);

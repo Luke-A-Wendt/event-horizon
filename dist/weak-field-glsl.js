@@ -2,7 +2,7 @@
 // Keep the same analytic surfaces and local inspection precision, but trace
 // only visible intersections. The nearest transparent layer is composited over the nearest opaque hit.
 // This keeps rings and cutaways without repeating the spacecraft union.
-export function weakFieldMain({photo=false,stellar=false,craft=false,warpJets=false,probe=false,nebulaVolume=false,atmosphere=false,objectSlots=12,fleetWarp=false,fleetView=false}={}){return `
+export function weakFieldMain({photo=false,stellar=false,shuttleJets=false,warpJets=false,probe=false,nebulaVolume=false,atmosphere=false,objectSlots=12,fleetWarp=false,fleetView=false}={}){return `
 vec3 weakFieldBackgroundRay(vec3 origin,vec3 direction){
  if(uFlags.z<.5)return direction;
  vec3 bend=vec3(0);
@@ -42,7 +42,7 @@ void main(){
    if(uFlags.x>.5){vec4 grid=coordinateGridSegment(p,end,travelled,pixelAngle);color+=trans*grid.rgb;trans*=1.0-grid.a;}
    ${stellar?'color+=trans*stellarEmissionSegment(p,end);':''}
    ${atmosphere?(photo?'photoAtmosphere(p,end,color,trans,airBend);':'color+=trans*planetAtmosphereSegment(p,end);'):''}
-   ${craft?'color+=trans*thrusterSegment(p,end);':''}${fleetView&&craft?`
+   ${shuttleJets?'color+=trans*thrusterSegment(p,end);':''}${fleetView&&shuttleJets?`
    // The analytic pass just measured the visible surface. Clip inspection
    // exhaust to that same depth without retracing the entire fleet.
    if(uDriveIndex>=0&&uDriveIndex==uInspectIndex&&uFlightMetrics.w>.5){
@@ -64,7 +64,7 @@ void main(){
   }
  }
  ${stellar?'color+=stellarInspectorEmission(uv,fov);':''}
- ${craft&&!fleetView?'color+=thrusterInspectorEmission(uv,fov);':''}
+ ${shuttleJets&&!fleetView?'color+=thrusterInspectorEmission(uv,fov);':''}
  ${probe?'color+=probeInspectorEmission(uv,fov);':''}
  color=pow(vec3(1)-exp(-max(color*uExposure,vec3(0))),vec3(.92));
  color*=1.0-.22*smoothstep(.35,1.3,length(uv));gl_FragColor=vec4(color,1);

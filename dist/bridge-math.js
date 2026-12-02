@@ -87,6 +87,7 @@ export const BRIDGE_VEHICLE_CAMERA=Object.freeze({mode:'track',lookYaw:0,lookPit
 // when a tangent inferred from velocity would be undefined.
 export const BRIDGE_HULL_CAMERAS=Object.freeze({
  'bridge':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
+ 'earth-proxima-gates':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
  'bridge-nebulae':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:-Math.PI/2,pitch:0,focusDistance:5})
 });
 
@@ -99,9 +100,10 @@ export function bridgeMetricScale(open,far=false){const radius=Math.max(1e-4,Mat
 // reaches the throat and closes only after it clears the opening on either
 // side. Its phase is derived from the live pose, so pause/save/manual flight
 // and render-worker snapshots cannot desynchronize an extra gate timer.
-export function bridgeResearchGateStage(position,throatRadius,velocity,hardware=false){
+export function bridgeResearchGateStage(position,throatRadius,velocity,hardware=false,standoff=null){
  const b=Math.max(1e-30,throatRadius),r=Math.max(1e-30,Math.hypot(...(position||[0,0,6*b]))),l=bridgeProperRadius(r,b),distance=Math.abs(l)/b;
- const t=Math.max(0,Math.min(1,(distance-1.25)/2.25)),open=1-t*t*(3-2*t);
+ const ramp=standoff?(Math.abs(l)/standoff-.38)/.52:(distance-1.25)/2.25;
+ const t=Math.max(0,Math.min(1,ramp)),open=1-t*t*(3-2*t);
  // The sign of d|l|/dt reverses at the throat and on the return leg.
  const outward=velocity&&position?Math.sign(l)*position.reduce((sum,x,i)=>sum+x*velocity[i],0):0;
  return {r,l,open,far:l<0,phase:open<=0?'Gate on standby':open>=1?'Gate open':outward<0?'Opening gate':outward>0?'Closing gate':'Gate partially open'};

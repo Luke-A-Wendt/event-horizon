@@ -33,7 +33,7 @@ const describeStop=(s,n)=>{
   if(has(s.stationOrbit))fields+=pair('Station orbit radius',size(s.stationOrbit));
  }
  if(n.extraLaps!=null&&s.kind==='orbit')fields+=pair('Full laps',String(n.extraLaps));
- return '<h4>'+esc(s.name)+'</h4>'+(fields?'<dl>'+fields+'</dl>':'')+(s.flyThrough?'<p>Fly through the throat on the way to the next stop.</p>':s.kind==='dock'?'<p>Match the station’s orbit, then approach the nonrotating hub on rim jets.</p>':s.kind==='waypoint'?'<p>Stationary waypoint · come to rest here.</p>':'');
+ return '<h4>'+esc(s.name)+'</h4>'+(fields?'<dl>'+fields+'</dl>':'')+(n.entryGateId?'<p>Janus flies through the entry gate and emerges at this exit.</p>':s.flyThrough?'<p>Fly through the throat on the way to the next stop.</p>':s.kind==='dock'?'<p>Match the station’s orbit, then approach the nonrotating hub on rim jets.</p>':s.kind==='waypoint'?'<p>Stationary waypoint · come to rest here.</p>':'');
 };
 // A single visit row contains the editable stop and its outbound connection.
 // The closing connection belongs to the last visit only when Loop is on.

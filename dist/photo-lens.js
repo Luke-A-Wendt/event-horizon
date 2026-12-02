@@ -19,7 +19,7 @@ function sampleCoordinates(out,src,step){
  return {lo,hi,f};
 }
 // check() handles cancellation, context loss, and the enclosing capture budget.
-async function applyPhotoLens(mean,width,height,ctx,check=()=>{}){
+async function applyPhotoLens(mean,width,height,ctx,check=()=>{},addReflections){
  if(!lensEncode)lensEncode=Uint8Array.from({length:65536},(_,i)=>{const v=i/65535;return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));});
  let last=Date.now();
  async function checkpoint(){check();if(Date.now()-last>=12){await new Promise(r=>setTimeout(r,0));check();last=Date.now();}}
@@ -72,6 +72,7 @@ async function applyPhotoLens(mean,width,height,ctx,check=()=>{}){
   broad=out;levels[i].data=null;
  }
  w=levels[0].w;h=levels[0].h;
+ if(addReflections)await addReflections(base,broad,w,h,check);
  const sx=sampleCoordinates(width,w,stride),sy=sampleCoordinates(height,h,stride);
  for(let y0=0;y0<height;y0+=16){
   const rows=Math.min(16,height-y0),image=ctx.createImageData(width,rows);

@@ -14,7 +14,7 @@ export function installRenderWorker(scope,dependencies={}){
  let bitmapFrame=null,bitmapSerial=0,bitmapPresentation=false;
  let renderer=null,viewport={width:640,height:400,dpr:1},signature='',lastReport=0,frameReported=false,photoAbort=null,photoRequestId=null,captureAbort=null,captureRequestId=null,deferredState=null,presentationIntent=false,commandCanvas=null,commandFrame=null,commandSerial=0;
  const send=(message,transfer=[])=>scope.postMessage(message,transfer);
- let lastPhaseKey='';
+ let lastPhaseKey='',lastRenderAttempt=-Infinity;
  const phase=stage=>{
   if(!renderer)return;
   const key=JSON.stringify([signature,renderer.sceneRevision,stage]);if(key===lastPhaseKey)return;lastPhaseKey=key;
@@ -45,6 +45,7 @@ export function installRenderWorker(scope,dependencies={}){
    if(!frameReported||now-lastReport>250){frameReported=signatureAtDraw===signature;lastReport=now;status({renderedSignature:signatureAtDraw,sceneRevision,frameReady:true});}if(annotationFrame)send({type:'annotation-frame',signature:signatureAtDraw,sceneRevision,frame:annotationFrame});}
   gpuAvailable(now){const fence=this.gpuFence,available=super.gpuAvailable(now);if(fence&&available&&!this.gpuFence&&!fence.presented)this.completed(fence.renderedSignature||signature,now,fence.sceneRevision,fence.annotationFrame);return available;}
   render(now=this.now(),fromFrame=false,...rest){
+   lastRenderAttempt=now;
    if(commandCanvas&&commandFrame||bitmapFrame)return false;
    // Send a real stage before entering a driver call that may be slow. The
    // loading UI never infers shader progress from elapsed time or warmup flags.
@@ -86,7 +87,9 @@ export function installRenderWorker(scope,dependencies={}){
     if(!canvas.toBlob&&canvas.convertToBlob)canvas.toBlob=(callback,type='image/png')=>canvas.convertToBlob({type}).then(callback,()=>callback(null));
     const Class=makeClass(message.cpu?Cpu:Gpu);
     renderer=new Class(canvas,{bindControls:false,deferProgram:true,onError:error=>send({type:'render-error',signature,sceneRevision:renderer?.sceneRevision,message:String(error||'')}),onStats:sample=>status({},sample)});
-    canvas.addEventListener?.('webglcontextlost',event=>{event.preventDefault?.();renderer.ready=false;renderer.contextLost=true;renderer.gpuFence=null;photoAbort?.abort();renderer.cancelCapture('The GPU context was lost.');frameReported=false;status();send({type:'render-error',message:'Graphics paused while the GPU recovers.'});});
+    // Allow the browser to restore a transient context loss. The host still
+    // enforces its completed-frame deadline if the context never recovers.
+    canvas.addEventListener?.('webglcontextlost',event=>{event.preventDefault?.();renderer.ready=false;renderer.contextLost=true;renderer.gpuFence=null;photoAbort?.abort();renderer.cancelCapture('The GPU context was lost.');frameReported=false;status();});
     canvas.addEventListener?.('webglcontextrestored',()=>{renderer.initGL();renderer.resize();frameReported=false;status();});
     if(message.snapshot)apply(message.snapshot);
     presentationIntent=!!message.presentationPaused;renderer.setPresentationPaused(presentationIntent);
@@ -96,6 +99,16 @@ export function installRenderWorker(scope,dependencies={}){
     signature=message.signature||'';status();return;
    }
    if(!renderer)return;
+   if(message.type==='frame-probe'){
+    send({type:'probe-reply',id:message.id});
+    // Worker rAF can be throttled independently of the visible page.
+    // Drive at most one overdue draw, without advancing the simulation or
+    // starting another animation loop. Respect capture and gallery ownership.
+    const now=renderer.now();
+    if(now-lastRenderAttempt>=500&&message.signature===signature&&message.sceneRevision===renderer.sceneRevision&&
+       !presentationIntent&&!document.hidden&&!photoAbort&&!captureAbort&&!renderer.contextLost)renderer.render(now,true);
+    return;
+   }
    if(message.type==='state'){
     // Controls may change while an explicitly requested picture is finishing
     // a bounded tile. Keep the latest state, abort it, and restore only

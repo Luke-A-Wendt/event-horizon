@@ -9,7 +9,7 @@ export const TRANSFER_LIGHT_SPEED=299792458;
 export const TRANSFER_GRAVITY=9.80665;
 const MAX_DISTANCE=1e100;
 const clamp01=x=>Math.max(0,Math.min(1,Number.isFinite(x)?x:0));
-const c=TRANSFER_LIGHT_SPEED,a=TRANSFER_GRAVITY,clockScale=c/a;
+const c=TRANSFER_LIGHT_SPEED,a=TRANSFER_GRAVITY;
 function sinhExcess(x){
  // sinh(x)-x loses all significant digits for ordinary short Shuttle trips.
  if(Math.abs(x)<.02){const x2=x*x;return x*x2*(1/6+x2*(1/120+x2*(1/5040+x2*(1/362880+x2/39916800))));}
@@ -18,8 +18,9 @@ function sinhExcess(x){
 const speedAt=eta=>Math.min(c*(1-8*Number.EPSILON),c*Math.tanh(eta));
 const rapidityFor=v=>Math.atanh(Math.min(1-8*Number.EPSILON,Math.max(0,Number(v)||0)/c));
 const gammaExcess=eta=>2*Math.sinh(eta*.5)**2;
-export function minimumTransferDistance(initialSpeed=0,finalSpeed=0){return c*c/a*Math.abs(gammaExcess(rapidityFor(initialSpeed))-gammaExcess(rapidityFor(finalSpeed)));}
+export function minimumTransferDistance(initialSpeed=0,finalSpeed=0,acceleration=a){return c*c/acceleration*Math.abs(gammaExcess(rapidityFor(initialSpeed))-gammaExcess(rapidityFor(finalSpeed)));}
 export function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options={}){
+ const a=TRANSFER_GRAVITY*(options.thrustG??1),clockScale=c/a;
  const requested=Math.max(0,Math.min(MAX_DISTANCE,Number.isFinite(distanceMeters)?distanceMeters:0));
  const initialSpeed=Math.max(0,Number(options.initialSpeed)||0),finalSpeed=Math.max(0,Number(options.finalSpeed)||0);
  if(type==='enterprise'){
@@ -64,7 +65,7 @@ export function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,o
  if(options.parkingArrival&&finalSpeed>0&&finalSpeed<c){
   const gamma=Math.cosh(rapidityFor(finalSpeed)),turnSeconds=8;
   const duration=turnSeconds*gamma,coastMeters=duration*finalSpeed;
-  if(requested-coastMeters>minimumTransferDistance(initialSpeed,finalSpeed)){
+  if(requested-coastMeters>minimumTransferDistance(initialSpeed,finalSpeed,a)){
    const approach=estimateTransfer(requested-coastMeters,type,requestedWarp,{...options,parkingArrival:false});
    if(approach.downRapidity>1e-12&&approach.coast){
     const lag=turnSeconds*gammaExcess(approach.finalRapidity);
@@ -74,11 +75,11 @@ export function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,o
   }
  }
  if(options.flipCoast&&requested>0){
-  const minimum=minimumTransferDistance(initialSpeed,finalSpeed);
-  if(requested<minimum-Math.max(1e-8,16*Number.EPSILON*minimum))return {error:'Insufficient distance to match parking speed at 1g.',minimumDistanceMeters:minimum};
+  const minimum=minimumTransferDistance(initialSpeed,finalSpeed,a);
+  if(requested<minimum-Math.max(1e-8,16*Number.EPSILON*minimum))return {error:'Insufficient distance to match parking speed at '+(options.thrustG??1)+'g.',minimumDistanceMeters:minimum};
   const coast=Math.max(0,(requested-minimum)*.018);
   if(coast>Math.max(1e-9,requested*1e-13)){
-   const burnPlan=estimateTransfer(requested-coast,'shuttle',requestedWarp,{initialSpeed,finalSpeed});
+   const burnPlan=estimateTransfer(requested-coast,'shuttle',requestedWarp,{initialSpeed,finalSpeed,thrustG:options.thrustG});
    const peak=sampleTransfer(burnPlan,burnPlan.upRapidity/(burnPlan.upRapidity+burnPlan.downRapidity));
    const coastT=coast/burnPlan.peakSpeed,coastTau=coastT/Math.cosh(burnPlan.peakRapidity),coastLag=coastTau*gammaExcess(burnPlan.peakRapidity);
    return {...burnPlan,burnPlan,peak,coast,coastT,coastTau,coastLag,distanceMeters:requested,properSeconds:burnPlan.properSeconds+coastTau,coordinateSeconds:burnPlan.coordinateSeconds+coastT,dilationSeconds:burnPlan.dilationSeconds+coastLag};
@@ -87,7 +88,7 @@ export function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,o
  // Integrate two constant-proper-acceleration rapidity intervals. The planner
  // lengthens too-short paths to the stopping distance instead of teleporting
  // away a moving ship's kinetic state. cosh(eta)-1 avoids low-speed loss.
- const initialRapidity=rapidityFor(initialSpeed),finalRapidity=rapidityFor(finalSpeed),minimumDistanceMeters=minimumTransferDistance(initialSpeed,finalSpeed),distance=Math.max(requested,minimumDistanceMeters),g0=gammaExcess(initialRapidity),gf=gammaExcess(finalRapidity);
+ const initialRapidity=rapidityFor(initialSpeed),finalRapidity=rapidityFor(finalSpeed),minimumDistanceMeters=minimumTransferDistance(initialSpeed,finalSpeed,a),distance=Math.max(requested,minimumDistanceMeters),g0=gammaExcess(initialRapidity),gf=gammaExcess(finalRapidity);
  const peakRapidity=2*Math.asinh(Math.sqrt(Math.max(0,(distance*a/(c*c)+g0+gf)*.25))),upRapidity=Math.max(0,peakRapidity-initialRapidity),downRapidity=Math.max(0,peakRapidity-finalRapidity),properSeconds=clockScale*(upRapidity+downRapidity),coordinateSeconds=clockScale*(2*Math.sinh(peakRapidity)-Math.sinh(initialRapidity)-Math.sinh(finalRapidity)),dilationSeconds=clockScale*(2*sinhExcess(peakRapidity)-sinhExcess(initialRapidity)-sinhExcess(finalRapidity));
  return {type:'shuttle',distanceMeters:distance,properSeconds,coordinateSeconds:Math.max(0,coordinateSeconds),dilationSeconds:Math.max(0,dilationSeconds),peakSpeed:speedAt(peakRapidity),peakRapidity,initialRapidity,finalRapidity,upRapidity,downRapidity,initialSpeed:speedAt(initialRapidity),finalSpeed:speedAt(finalRapidity),minimumDistanceMeters,accelerationMetersPerSecondSquared:a,warpFactor:0};
 }
@@ -241,9 +242,10 @@ export function sampleTransfer(plan,fraction){
   const distanceFraction=u===0?0:u===1?1:scalarBezier(integral,u)/(integral.at(-1)||1),seconds=u*plan.coordinateSeconds;
   return {fraction:u,distanceFraction,distanceMeters:distance*distanceFraction,speedMetersPerSecond:scalarBezier(velocity,u),properSeconds:seconds,coordinateSeconds:seconds,dilationSeconds:0,rapidity:0,lorentzFactor:1,accelerationSign:u===0||u===.5||u===1?0:u<.5?1:-1};
  }
+ const a=plan.accelerationMetersPerSecondSquared||TRANSFER_GRAVITY;
  const eta0=plan.initialRapidity||0,etaf=plan.finalRapidity||0,up=plan.upRapidity??plan.peakRapidity,total=up+(plan.downRapidity??plan.peakRapidity),elapsed=u*total,outward=elapsed<=up,rapidity=Math.max(0,outward?eta0+elapsed:plan.peakRapidity-(elapsed-up));
  const initialGamma=gammaExcess(eta0),finalGamma=gammaExcess(etaf),x=outward?c*c/a*(gammaExcess(rapidity)-initialGamma):distance-c*c/a*(gammaExcess(rapidity)-finalGamma),distanceFraction=u===0?0:u===1?1:Math.max(0,Math.min(1,x/distance));
- const localCoordinate=clockScale*(Math.sinh(rapidity)-Math.sinh(outward?eta0:etaf)),localDifference=clockScale*(sinhExcess(rapidity)-sinhExcess(outward?eta0:etaf));
+ const clockScale=c/a,localCoordinate=clockScale*(Math.sinh(rapidity)-Math.sinh(outward?eta0:etaf)),localDifference=clockScale*(sinhExcess(rapidity)-sinhExcess(outward?eta0:etaf));
  return {fraction:u,distanceFraction,distanceMeters:distance*distanceFraction,speedMetersPerSecond:u===0?plan.initialSpeed||0:u===1?plan.finalSpeed||0:speedAt(rapidity),properSeconds:u*plan.properSeconds,coordinateSeconds:outward?localCoordinate:plan.coordinateSeconds-localCoordinate,dilationSeconds:Math.max(0,outward?localDifference:plan.dilationSeconds-localDifference),rapidity,lorentzFactor:Math.cosh(rapidity),accelerationSign:u===0||u===1?0:outward?1:-1};
 }
 
@@ -361,6 +363,7 @@ export function sampleTransferAtDistance(plan,fraction,remainingFraction=1-fract
   return {...sampleTransfer(plan,proper/plan.properSeconds),distanceFraction:d,distanceMeters:x};
  }
  if(plan.type==='enterprise'){let lo=0,hi=1;for(let i=0;i<24;i++){const mid=(lo+hi)/2;if(sampleTransfer(plan,mid).distanceFraction<d)lo=mid;else hi=mid;}return {...sampleTransfer(plan,(lo+hi)/2),distanceFraction:d,distanceMeters:d*plan.distanceMeters};}
+ const a=plan.accelerationMetersPerSecondSquared||TRANSFER_GRAVITY;
  const eta0=plan.initialRapidity||0,etaf=plan.finalRapidity||0,up=plan.upRapidity??plan.peakRapidity,down=plan.downRapidity??plan.peakRapidity,peakDistance=c*c/a*(gammaExcess(plan.peakRapidity)-gammaExcess(eta0)),x=d*plan.distanceMeters,outward=x<=peakDistance;
  const g=(outward?gammaExcess(eta0)+x*a/(c*c):gammaExcess(etaf)+remainingFraction*plan.distanceMeters*a/(c*c)),eta=2*Math.asinh(Math.sqrt(Math.max(0,g)*.5)),elapsed=outward?eta-eta0:up+plan.peakRapidity-eta;
  return {...sampleTransfer(plan,elapsed/Math.max(1e-30,up+down)),distanceFraction:d,distanceMeters:x};
