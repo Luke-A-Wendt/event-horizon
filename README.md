@@ -1,8 +1,10 @@
-# [Event Horizon](https://luke-a-wendt.github.io/event-horizon/)
+# Event Horizon
 
 An interactive spacetime observatory that runs entirely on your own device. Fly around black holes, change their mass and spin, assemble scenes, place orbiting objects, inspect a white-hole model, traverse an illustrative wormhole, and explore the mathematics.
 
 Author: [Dr. Luke A. Wendt](https://github.com/Luke-A-Wendt) · Co-author: [Astra Ultra](https://openai.com/index/gpt-6-astra/)
+
+[Event Horizon](https://luke-a-wendt.github.io/event-horizon/)
 
 <img width="3840" height="2158" alt="image" src="https://github.com/user-attachments/assets/2a2e9208-f0bb-4257-8e0f-0df1fb2f8c6b" />
 <img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/2ce9ad45-2b71-455c-bf9f-292cea929ecf" />
@@ -265,7 +267,7 @@ The falling-apple experiment plays the same release on two synchronized charts. 
 
 ## Performance behavior
 
-Adaptive starts with a small preview and aims for 30 completed frames per second. As frames finish, it raises the live resolution even on a 30 Hz display or while a flight control is held. At low resolution, sustained pressure can switch the target to 15 FPS. The renderer periodically tries 30 FPS again at the same resolution. Both GPU and CPU paths reserve their smallest images for startup or recovery. Scene changes and Drive views inherit the current fidelity. Manual quality settings keep their selected profile. A newly powered warp field is measured in a small image before Adaptive assigns its rendering budget. Live Ultra retains the specialized local warp renderer. The status readout shows the selected mode, active tier, frame rate, and GPU ON or GPU OFF. If a driver rejects a dense scene shader, compilation retries with smaller body-array capacities for that scene.
+Adaptive starts with a small preview and aims for 30 completed frames per second. As frames finish, it raises the live resolution even on a 30 Hz display or while a flight control is held. At low resolution, sustained pressure can switch the target to 15 FPS. The renderer periodically tries 30 FPS again at the same resolution. Both GPU and CPU paths reserve their smallest images for startup or recovery. Within the same renderer, scene changes and Drive views inherit the current fidelity. Manual quality settings keep their selected profile. A newly powered warp field is measured in a small image before Adaptive assigns its rendering budget. Live Ultra retains the specialized local warp renderer. The status readout shows the selected mode, active tier, frame rate, and GPU ON or GPU OFF. If a driver rejects a dense scene shader, compilation retries with smaller body-array capacities for that scene.
 
 The full Solar System catalog remains available to the tree, map, labels, and cameras. Large authored catalogs retain validated templates in memory for subsequent scene loads; each visit creates independent objects, so scene edits do not change the template. Detailed shading is limited to relevant visible bodies. Negligible weak-field contributions are omitted from costly light-ray integration, while physical masses and prescribed orbital motion remain intact. Planets and moons at or below one rendered pixel in diameter skip surface and occlusion work, including tracked objects and their parents. They remain selectable and reappear when resolved. Stars and compact objects retain their luminous or gravitational footprints; GPU selection also conservatively retains potential lens-magnified planets. Close-up surface detail is concentrated on the inspected world. Ordinary weak-field systems use a compact analytic renderer with bounded surface layers and a thin-lens sky approximation, avoiding the strong-field ray marcher. Compact sources, wormholes, and active warp fields use their specialized optical paths.
 
@@ -279,7 +281,7 @@ Pausing keeps the selected live quality and camera controls active. Use **Pictur
 
 ### CPU preview when WebGL is unavailable
 
-The site attempts WebGL first. If WebGL cannot start, it offers a low-fidelity CPU preview or a retry of GPU rendering. Adaptive quality handles low GPU frame rates within the WebGL renderer.
+Each scene starts with GPU graphics. While it loads, the status shows progress and the renderer retries stalled preparation. If the browser reports that WebGL is unavailable, you can retry GPU graphics or choose a simplified CPU view for that scene. In the CPU view, select **Retry GPU** in the status notice to return to hardware rendering. Selecting another scene also tries GPU graphics again.
 
 The CPU preview uses Canvas 2D with independent Low, Medium, High, and Ultra profiles. Their pixel ceilings are 224×148, 320×212, 448×296, and 720×472; grid, shadow, surface, and visible-body budgets scale with each level. The 64×42 startup profile gives way to larger live frames as draws complete. Adaptive can trade cadence for resolution under load, using the same 15 and 30 FPS targets as the GPU renderer. All scene types remain available as schematic previews. A compact viewport status shows the selected mode, effective quality, FPS, and GPU ON or GPU OFF.
 

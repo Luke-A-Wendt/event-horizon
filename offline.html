@@ -339,6 +339,7 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:2px}
 
 .inspector-camera-actions{flex-wrap:wrap}.inspector-camera-actions>.cockpit-action{flex:1 0 100%}.object-camera-actions>.cockpit-action{grid-column:1/-1}@media(pointer:coarse){.inspector-camera-actions>button,.camera-target-controls>.cockpit-action{min-height:44px}}
 
+#retryGpuFromNotice{pointer-events:auto;min-height:44px;margin-top:8px}
 .cpu-quality-notice small{display:block;color:#9cacc0;font-size:8px;margin-top:4px}.cpu-quality-notice small:empty{display:none}
 
 /* Publication status: fixed columns keep the mode anchored as the tier / FPS
@@ -840,7 +841,7 @@ body,main,.workspace,.workspace>.scene{width:100%;max-width:none;box-sizing:bord
 #sceneLoadTiming{font-size:.8rem;font-variant-numeric:tabular-nums;color:#b3c9de}
 #sceneLoadHint{font-size:.83rem;line-height:1.45;color:#b3c9de}
 #sceneLoadTiming:empty,#sceneLoadHint:empty{display:none}
-#entryRetry,#slowScenePreview{pointer-events:auto;min-height:44px;margin-top:.25rem}
+#entryRetry{pointer-events:auto;min-height:44px;margin-top:.25rem}
 
 @media(max-width:600px){.pilot-auto-controls{gap:5px}.flight-plan-stops li:not(.flight-plan-empty){gap:6px;padding:9px 7px}.flight-plan-number{flex-basis:20px;height:20px;font-size:10px}.flight-plan-stop-name strong{font-size:13px}.flight-plan-stop-name small{font-size:10px}.flight-plan-stop-actions{gap:3px}.flight-plan-stop-actions button{width:32px;min-width:32px;height:42px}.flight-plan-pickers button{flex:1}.flight-plan-actions small{max-width:calc(100% - 92px)}}
 
@@ -1513,7 +1514,6 @@ body,main,.workspace,.workspace>.scene{width:100%;max-width:none;box-sizing:bord
         <span id="sceneLoadTiming" role="timer" aria-live="off"></span>
         <span id="sceneLoadHint" aria-live="polite"></span>
         <button id="entryRetry" class="outline-button" hidden>Retry download</button>
-        <button id="slowScenePreview" class="outline-button" title="Switch to simplified graphics for this scene" hidden>Use CPU preview</button>
       </div>
       <div class="scene-heading"><span class="eyebrow" id="sceneNumber">01 / THE EDGE OF INFINITY</span><h2 id="sceneTitle">The edge of infinity</h2><p id="sceneSubtitle">Light bent around a shadow</p><label id="engineeringView" class="engineering-view" hidden><span>View</span><select id="engineeringTarget" aria-label="Choose an infrastructure viewpoint"></select></label></div>
       <div class="focus-banner" id="focusBanner" hidden><span id="focusBannerText"></span><button id="releaseFocus">← Previous view</button></div>
@@ -1523,8 +1523,8 @@ body,main,.workspace,.workspace>.scene{width:100%;max-width:none;box-sizing:bord
       <div class="scene-bottom"><div class="distance-readout"><span class="eyebrow" id="observerLabel">OBSERVER DISTANCE</span><div><strong id="distance">—</strong> <span id="distanceUnit">r<sub>g</sub></span><small id="physicalDistance">from the center</small><small id="bridgeRegion" class="bridge-region" hidden></small></div></div></div>
       <div class="gesture-hint"><svg class="icon"><use href="#i-orbit"/></svg><span class="desktop-hint" id="desktopHint">Drag to orbit <b>·</b> Middle-drag to look <b>·</b> Scroll to zoom</span><span class="touch-hint" id="touchHint">Orbit mode <b>·</b> Drag to orbit <b>·</b> Pinch to zoom</span></div>
       <div id="pilotControls" class="pilot-controls" hidden></div>
-      <div id="cpuFallbackPrompt" class="cpu-fallback-prompt" hidden><svg class="icon" aria-hidden="true"><use href="#i-blackhole"/></svg><h3>Hardware graphics unavailable</h3><p>This browser could not start WebGL. Continue with a simplified CPU preview?</p><strong>Visual quality is much better with a GPU.</strong><div><button id="continueCPU" class="outline-button">Continue · low fidelity</button><button id="retryGPU" class="text-button">Retry GPU</button></div></div>
-      <div class="scene-error" id="renderError" role="alert" hidden><h3>Failed to load</h3><p id="errorText"></p><div class="scene-error-actions"><button id="retryRenderer" class="outline-button">Retry graphics</button><button id="previewCPU" class="outline-button" hidden>Use CPU preview</button><button id="chooseAnotherScene" class="outline-button">Choose another scene</button></div><small>Your scene controls are still available.</small></div>
+      <div id="cpuFallbackPrompt" class="cpu-fallback-prompt" hidden><svg class="icon" aria-hidden="true"><use href="#i-blackhole"/></svg><h3>Hardware graphics unavailable</h3><p>This browser could not start WebGL. Retry GPU graphics or open this scene in a simplified CPU view.</p><div><button id="retryGPU" class="outline-button">Retry GPU</button><button id="continueCPU" class="text-button">Use CPU for this scene</button></div></div>
+      <div class="scene-error" id="renderError" role="alert" hidden><h3>Failed to load</h3><p id="errorText"></p><div class="scene-error-actions"><button id="retryRenderer" class="outline-button">Retry graphics</button><button id="chooseAnotherScene" class="outline-button">Choose another scene</button></div><small>Your scene controls are still available.</small></div>
     </div>
     <aside class="controls is-open" aria-label="Simulation controls">
       <div class="controls-fixed">
@@ -30852,9 +30852,10 @@ function installViewportUI(api){
    <fieldset class="display-grid-detail"><legend>Grid resolution</legend><div class="display-grid-sliders">${densityFields.map(([id,label])=>`<div><div class="range-header"><label for="${id}">${label}</label><output id="${id}Value" for="${id}"></output></div><input id="${id}" type="range" min="${GRID_DENSITY_RANGE[0]}" max="${GRID_DENSITY_RANGE[1]}" step=".25" value="${DEFAULTS[id]}" aria-describedby="gridResolutionNote"></div>`).join('')}</div><p id="gridResolutionNote">Higher values draw more lines.</p></fieldset>
   </div><div id="displayControlSlot"></div><details class="render-diagnostics"><summary>Rendering diagnostics</summary><p id="renderDiagnostics" role="status">Waiting for the renderer…</p><small id="applicationVersion">Version ${SCENE_FILE_VERSION}</small></details>
  </section>
- <div id="cpuQualityNotice" class="cpu-quality-notice" hidden><strong>Low-fidelity CPU view</strong><span>Visual quality is much better with a GPU.</span><small id="cpuBackendStatus"></small></div>
+ <div id="cpuQualityNotice" class="cpu-quality-notice" hidden><strong>Low-fidelity CPU view</strong><span>This scene is using compatibility graphics.</span><small id="cpuBackendStatus"></small><button type="button" class="outline-button" id="retryGpuFromNotice">Retry GPU graphics</button></div>
  </div>`;
  scene.append(shell);scene.classList.add('has-viewport-ui');
+ $('retryGpuFromNotice').addEventListener('click',()=>$('restoreGPUGraphics').click());
  const inspectorHeader=document.createElement('div');inspectorHeader.className='viewport-inspector-heading';inspectorHeader.innerHTML=`<button id="inspectorBack" title="Back to scene elements" aria-label="Back to scene elements">‹</button><div><small>SELECTED ELEMENT</small><h3 id="inspectorTitle">Black hole</h3></div><button class="icon-button" id="closeInspector" aria-label="Close properties">${icon('close')}</button>`;
  const inspectorActions=document.createElement('div');inspectorActions.className='inspector-camera-actions';inspectorActions.innerHTML=`<button id="inspectorDrive" class="outline-button drive-action" hidden>Drive</button><button id="inspectorLineup" class="outline-button" hidden>View all vehicles</button><button id="inspectorGatePod" class="outline-button" hidden>Add Janus here</button><button id="inspectorGateRoute" class="outline-button" hidden>Plan gate passage</button><details class="inspector-view-menu" id="inspectorViewMenu"><summary>${icon('video')}Viewpoint${icon('down')}</summary><div class="inspector-view-options"><button id="inspectorTrack" class="outline-button">Track</button><button id="inspectorRide" class="outline-button">Ride · 360°</button><button id="inspectorChase" class="outline-button" hidden>Chase · 360°</button><button id="inspectorFree" class="outline-button">Free roam here</button><button id="inspectorMap" class="outline-button">Orbit map</button></div></details>`;
  const branchActions=document.createElement('div');branchActions.className='inspector-branch-actions';branchActions.innerHTML='<button id="inspectorAddChild" class="outline-button">＋ Add child</button><button id="inspectorDeleteBranch" class="text-button">Delete object</button>';const inspectorFeatures=document.createElement('div');inspectorFeatures.className='object-feature-links';controls.prepend(inspectorFeatures);controls.prepend(branchActions);controls.prepend(inspectorActions);controls.prepend(inspectorHeader);controls.classList.add('viewport-inspector');controls.hidden=true;controls.setAttribute('aria-label','Selected element properties');scene.append(controls);
@@ -31723,20 +31724,9 @@ const sceneLoadStages={
  starting:'Starting graphics',preparing:'Preparing scene objects',compiling:'Compiling scene graphics',
  drawing:'Drawing the first frame',presenting:'Displaying the first frame',ready:'Displaying the first frame'
 };
-function showSlowScenePreview(show){
- const button=$('slowScenePreview');
- if(button.hidden===!show)return;
- const hadFocus=document.activeElement===button;
- button.hidden=!show;
- if(hadFocus&&!show&&!document.querySelector('dialog[open]')){
-  const next=!$('renderError').hidden?'retryRenderer':!$('cpuFallbackPrompt').hidden?'continueCPU':'viewportScenes';
-  $(next)?.focus({preventScroll:true});
- }
-}
-function updateSceneLoadCopy(diagnostic={},onGpu=false){
+function updateSceneLoadCopy(diagnostic={}){
  const elapsed=Math.floor((diagnostic.loadElapsedMs||0)/1000),retry=!!diagnostic.recoveryAttempt;
  const stage=sceneLoadStages[diagnostic.phase]||sceneLoadStages.preparing;
- showSlowScenePreview(onGpu&&elapsed>=8&&!diagnostic.suspended&&!document.hidden&&!document.querySelector('dialog[open]'));
  const timing=elapsed>0||retry?elapsed+' s elapsed':'';
  let hint='';
  if(retry)hint='Graphics restarted. Trying this scene again.';
@@ -31759,8 +31749,7 @@ function handleStats(stats){
  if(pendingScene&&(pendingScene.phase==='paint'||(Number.isFinite(pendingScene.revision)&&Number.isFinite(stats.sceneLoadRevision)&&stats.sceneLoadRevision<pendingScene.revision)))return;
  if(typeof stats.awaitingBackendChoice==='boolean')showGraphicsChoice(stats.awaitingBackendChoice&&stats.sceneLoadState!=='failed');
  const diagnostic=stats.diagnostics;
- if(diagnostic&&$('scene').classList.contains('scene-awaiting-frame')&&!stats.awaitingBackendChoice&&!stats.renderFailed)updateSceneLoadCopy(diagnostic,!usingCpuPreview&&!stats.cpu);
- else showSlowScenePreview(false);
+ if(diagnostic&&$('scene').classList.contains('scene-awaiting-frame')&&!stats.awaitingBackendChoice&&!stats.renderFailed)updateSceneLoadCopy(diagnostic);
  if(diagnostic&&$('renderDiagnostics')&&!$('displayPanel')?.hidden){const isLoading=stats.sceneLoadState==='loading';setLoadText('renderDiagnostics',[diagnostic.backend,diagnostic.phase,`Last frame ${Number.isFinite(diagnostic.frameAgeMs)?(diagnostic.frameAgeMs/1000).toFixed(1)+'s ago':'pending'}`,isLoading?`${(diagnostic.loadElapsedMs/1000).toFixed(1)}s elapsed`:'',diagnostic.detail,diagnostic.error].filter(Boolean).join(' · '));}
  lastStats=stats;lastStatsAt=performance.now();
  if(stats.sceneLoadState==='failed'){pendingScene=null;const error=stats.sceneLoadError||'This scene could not finish loading. Retry, or choose another scene.';if(lastRendererError!==error)handleError(error);}
@@ -31786,16 +31775,15 @@ function handleError(error){
  $('renderError').hidden=!lastRendererError;$('scene').classList.toggle('render-failed',!!lastRendererError);
  syncPlayLock();
  if(!lastRendererError)return;
- showGraphicsChoice(false);showSlowScenePreview(false);$('previewCPU').hidden=usingCpuPreview;
+ showGraphicsChoice(false);
  $('errorText').textContent=lastRendererError;console.error('Renderer:',error);
 }
-let usingCpuPreview=false;
-async function initRenderer(cpu=false,initialScene=null){
- ++mutationSerial;usingCpuPreview=cpu;
- const pendingFile=pendingScene?.phase==='paint'&&pendingScene.snapshot;
- const requestedScene=initialScene||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
+async function initRenderer(cpu=false,initialScene=null,initialFile=null){
+ ++mutationSerial;
+ const pendingFile=initialFile||(!initialScene&&pendingScene?.phase==='paint'&&pendingScene.snapshot);
+ const requestedScene=initialScene||pendingFile?.snapshot.sceneId||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
  try{
-  const previous=renderer,preserved=previous?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
+  const previous=renderer,preserved=previous&&!initialScene&&!initialFile?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
   // Each backend needs its own canvas; a transferred OffscreenCanvas cannot be reused.
   if(previous){const fresh=$('universe').cloneNode(false);$('universe').replaceWith(fresh);}
   renderer=createRenderHost($('universe'),{onStats:stats=>{if(generation===rendererGeneration)handleStats(stats);},onFrame:frame=>{if(generation===rendererGeneration){displayStudyReplay($('sceneReplay'),frame?.replayShade);annotationsUI?.update(frame);}},onError:error=>{if(generation===rendererGeneration)handleError(error);},onCanvasChanged:()=>viewportUI?.rendererChanged()},{cpu,presentationPaused:!!requestedScene||!!document.querySelector('dialog[open]')});
@@ -31810,20 +31798,32 @@ async function initRenderer(cpu=false,initialScene=null){
   renderer.setPresentationPaused(!!requestedScene||!!document.querySelector('dialog[open]'));
   $('cpuQualityNotice')&&($('cpuQualityNotice').hidden=!cpu);viewportUI?.rendererChanged();handleStats(renderer.getState());
   window.observatory={get renderer(){return renderer;},get state(){return {...state};}};
-  if(pendingFile)void loadSceneSnapshot(pendingFile.snapshot,pendingFile.fileName).catch(error=>{if(generation===rendererGeneration)handleError(error);});
-  else if(requestedScene)void applyPreset(requestedScene);
+  // Apply the requested destination on the new host while graphics starts.
+  const selection=pendingFile?loadSceneSnapshot(pendingFile.snapshot,pendingFile.fileName)
+   :requestedScene?applyPreset(requestedScene):Promise.resolve(true);
+  const request=sceneRequestSerial;
+  const accepted=await selection;
+  if(generation!==rendererGeneration)return false;
   const startup=await renderer.startup;if(generation!==rendererGeneration)return;
   if(startup.workerFailed){handleError(startup.reason||'The renderer could not start. Please retry.');return;}
-  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;showGraphicsChoice(true);$('cpuQualityNotice').hidden=true;syncPlayLock();return;}
-  handleStats(renderer.getState());
- }catch(e){if(generation===rendererGeneration)handleError(e.message);}
+  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;showGraphicsChoice(true);$('cpuQualityNotice').hidden=true;syncPlayLock();return accepted&&request===sceneRequestSerial;}
+  handleStats(renderer.getState());return accepted&&request===sceneRequestSerial;
+ }catch(e){if(generation===rendererGeneration)handleError(e.message);return false;}
 }
-$('retryRenderer').addEventListener('click',()=>initRenderer(usingCpuPreview));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));for(const id of ['previewCPU','slowScenePreview'])$(id).addEventListener('click',()=>initRenderer(true));
+$('retryRenderer').addEventListener('click',()=>initRenderer(false));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));
 
 $('restoreGPUGraphics').addEventListener('click',()=>{
  viewportUI?.close();$('displayToggle')?.focus({preventScroll:true});void initRenderer(false);
 });
 
+// A compatibility fallback belongs to the current scene only.
+function openPreset(id){
+ return renderer?.cpu?initRenderer(false,id):applyPreset(id);
+}
+function openSceneSnapshot(snapshot,fileName){
+ if(renderer?.cpu&&!renderer.getState().photoActive)return initRenderer(false,null,{snapshot,fileName});
+ return loadSceneSnapshot(snapshot,fileName);
+}
 async function applyPreset(id){
  $('engineeringView').hidden=true;
  displayStudyReplay($('sceneReplay'));
@@ -31877,7 +31877,7 @@ async function loadSceneSnapshot(snapshot,fileName){
  finally{if(token===sceneRequestSerial&&generation===rendererGeneration)pauseCoveredView(!!document.querySelector('dialog[open]'));}
 }
 async function selectCatalogScene(id){
- if(await applyPreset(id))replaceSceneAddress(id);
+ if(await openPreset(id))replaceSceneAddress(id);
 }
 document.querySelectorAll('[data-scene]').forEach(el=>el.addEventListener('click',()=>{void selectCatalogScene(el.dataset.scene);}));
 
@@ -32072,7 +32072,7 @@ if(typeof installStellarControls==='function')stellarUI=installStellarControls({
 if(typeof installAnomalyControls==='function')anomalyUI=installAnomalyControls({container:$('objectEditor'),renderer:()=>renderer,changed:()=>{syncRendererState();markCustom();renderObjectManager();}});
 $('objectEditor').prepend($('objectOpacity'));
 if(typeof installAnnotations==='function')annotationsUI=installAnnotations($('scene'),()=>renderer,{...lineupPicking(()=>renderer,id=>viewportUI?.select(id),takeLineupHelm),onSelect:id=>viewportUI?.select(id),onTrack:id=>viewportUI?.track(id),onLabelTap:id=>pilotUI?.previewTravel(id)||false,onLabelDoubleTap:id=>pilotUI?.goToLabel(id)||false,getInteractionRevision:()=>[renderer?.sceneRevision,renderer?.selectedId,renderer?.driveId,renderer?.getNavigationState?.()?.mode].join('|')});
-if(typeof installSceneFiles==='function')sceneFilesUI=installSceneFiles({saveButton:$('sceneSave'),loadButton:$('sceneLoad'),fileInput:$('sceneFileInput'),status:$('sceneFileStatus'),renderer:()=>renderer,context:()=>sceneRequestSerial,load:loadSceneSnapshot,onMessage:message=>toast(message)});
+if(typeof installSceneFiles==='function')sceneFilesUI=installSceneFiles({saveButton:$('sceneSave'),loadButton:$('sceneLoad'),fileInput:$('sceneFileInput'),status:$('sceneFileStatus'),renderer:()=>renderer,context:()=>sceneRequestSerial,load:openSceneSnapshot,onMessage:message=>toast(message)});
 function showVisitEntrance(){
  replaceSceneAddress(null);
  $('quality').value='adaptive';
@@ -32088,14 +32088,14 @@ function restartVisit(){
  $('quality').value='adaptive';renderer?.setQuality('adaptive');
  // applyPreset clears the previous scene before yielding; the gallery remains
  // visible throughout preparation, and opening it never counts as discovery.
- const loading=applyPreset('disk');showVisitEntrance();return loading;
+ const loading=openPreset('disk');showVisitEntrance();return loading;
 }
 document.querySelector('.brand').addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();void restartVisit();});
 window.addEventListener('pageshow',event=>{
  if(!event.persisted||mathIsOpen())return;
  const id=warpStudyId(new URLSearchParams(window.location.search).get('scene'));
  if(!SCENE_PRESETS.some(scene=>scene.id===id)){void restartVisit();return;}
- if(activePreset!==id)void applyPreset(id);
+ if(activePreset!==id)void openPreset(id);
 });
 const query=window.location?.search&&new URLSearchParams(window.location.search);
 const linkedScene=query&&warpStudyId(query.get('scene'));

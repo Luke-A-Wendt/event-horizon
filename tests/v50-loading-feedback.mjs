@@ -20,18 +20,16 @@ update({phase:'starting',loadElapsedMs:100,nextAction:'offer-recovery',remaining
 assert.equal($('sceneLoadStage').textContent,'Starting graphics');
 assert.match($('sceneLoadHint').textContent,/restarted/);
 assert.match($('sceneLoadTiming').textContent,/recovery options in 16 s/);
-assert.equal($('slowScenePreview').hidden,true);
-for(const diag of [{phase:'starting',loadElapsedMs:7999},{phase:'compiling',loadElapsedMs:9000,suspended:true}]){
- update(diag,true);assert.equal($('slowScenePreview').hidden,true);
+// An ordinary slow compile keeps its diagnostics and stays on the GPU.
+update({phase:'compiling',loadElapsedMs:15000,nextAction:'retry',remainingMs:21000});
+assert.match($('sceneLoadTiming').textContent,/15 s elapsed/);
+assert.equal($('slowScenePreview'),null);
+assert.equal($('previewCPU'),null);
+for(const region of [$('sceneLoading'),$('renderError')]){
+ assert(!region.querySelectorAll('button').some(button=>/CPU/i.test(button.textContent)));
 }
-update({phase:'compiling',loadElapsedMs:9000},true);
-assert.equal($('slowScenePreview').hidden,false);
-$('atlasDialog').open=true;
-update({phase:'compiling',loadElapsedMs:9000},true);
-assert.equal($('slowScenePreview').hidden,true);
-$('atlasDialog').open=false;
-update({phase:'drawing',loadElapsedMs:15000},false);
-assert.equal($('slowScenePreview').hidden,true);
+assert.equal($('cpuFallbackPrompt').hidden,true);
+assert($('cpuFallbackPrompt').contains($('continueCPU')));
 update({phase:'preparing'});
 assert.equal($('sceneLoadTiming').textContent,'');
 assert.equal($('sceneLoadHint').textContent,'');
@@ -53,5 +51,13 @@ const run=new Function('renderer','handleStats','handleError',`let mutationSeria
  ()=>events.push('stats'),()=>assert.fail('Unexpected error'));
 assert.equal(run('Track target',()=>{events.push('edit');return 7;}),7);
 assert.deepEqual(events,['prepare','edit','finish','stats']);
-assert(app.includes("['previewCPU','slowScenePreview'])$(id).addEventListener('click',()=>initRenderer(true))"));
+const viewport=read('viewport-ui.js');
+const noticeMarkup=viewport.match(/<div id="cpuQualityNotice"[\s\S]*?<\/div>/)[0];
+const notice=uiDomFixture(noticeMarkup).getElementById('cpuQualityNotice');
+const retry=notice.querySelector('#retryGpuFromNotice');
+assert(retry&&retry.tagName==='BUTTON'&&/GPU/i.test(retry.textContent),'CPU mode exposes a clearly labeled return-to-GPU action in the notice');
+// Selecting compatibility graphics is possible only through the separate
+// hardware-unavailable prompt. A GPU retry cannot switch the user to CPU.
+assert.equal([...app.matchAll(/initRenderer\(true\)/g)].length,1);
+assert.match(app,/\$\('continueCPU'\)\.addEventListener\('click',\(\)=>initRenderer\(true\)\)/);
 console.log('PASS: pre-app loading, renderer phases, elapsed time, conditional retry, accessible feedback, recovery controls, and scene edits.');

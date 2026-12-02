@@ -374,20 +374,9 @@ const sceneLoadStages={
  starting:'Starting graphics',preparing:'Preparing scene objects',compiling:'Compiling scene graphics',
  drawing:'Drawing the first frame',presenting:'Displaying the first frame',ready:'Displaying the first frame'
 };
-function showSlowScenePreview(show){
- const button=$('slowScenePreview');
- if(button.hidden===!show)return;
- const hadFocus=document.activeElement===button;
- button.hidden=!show;
- if(hadFocus&&!show&&!document.querySelector('dialog[open]')){
-  const next=!$('renderError').hidden?'retryRenderer':!$('cpuFallbackPrompt').hidden?'continueCPU':'viewportScenes';
-  $(next)?.focus({preventScroll:true});
- }
-}
-function updateSceneLoadCopy(diagnostic={},onGpu=false){
+function updateSceneLoadCopy(diagnostic={}){
  const elapsed=Math.floor((diagnostic.loadElapsedMs||0)/1000),retry=!!diagnostic.recoveryAttempt;
  const stage=sceneLoadStages[diagnostic.phase]||sceneLoadStages.preparing;
- showSlowScenePreview(onGpu&&elapsed>=8&&!diagnostic.suspended&&!document.hidden&&!document.querySelector('dialog[open]'));
  const timing=elapsed>0||retry?elapsed+' s elapsed':'';
  let hint='';
  if(retry)hint='Graphics restarted. Trying this scene again.';
@@ -410,8 +399,7 @@ function handleStats(stats){
  if(pendingScene&&(pendingScene.phase==='paint'||(Number.isFinite(pendingScene.revision)&&Number.isFinite(stats.sceneLoadRevision)&&stats.sceneLoadRevision<pendingScene.revision)))return;
  if(typeof stats.awaitingBackendChoice==='boolean')showGraphicsChoice(stats.awaitingBackendChoice&&stats.sceneLoadState!=='failed');
  const diagnostic=stats.diagnostics;
- if(diagnostic&&$('scene').classList.contains('scene-awaiting-frame')&&!stats.awaitingBackendChoice&&!stats.renderFailed)updateSceneLoadCopy(diagnostic,!usingCpuPreview&&!stats.cpu);
- else showSlowScenePreview(false);
+ if(diagnostic&&$('scene').classList.contains('scene-awaiting-frame')&&!stats.awaitingBackendChoice&&!stats.renderFailed)updateSceneLoadCopy(diagnostic);
  if(diagnostic&&$('renderDiagnostics')&&!$('displayPanel')?.hidden){const isLoading=stats.sceneLoadState==='loading';setLoadText('renderDiagnostics',[diagnostic.backend,diagnostic.phase,`Last frame ${Number.isFinite(diagnostic.frameAgeMs)?(diagnostic.frameAgeMs/1000).toFixed(1)+'s ago':'pending'}`,isLoading?`${(diagnostic.loadElapsedMs/1000).toFixed(1)}s elapsed`:'',diagnostic.detail,diagnostic.error].filter(Boolean).join(' · '));}
  lastStats=stats;lastStatsAt=performance.now();
  if(stats.sceneLoadState==='failed'){pendingScene=null;const error=stats.sceneLoadError||'This scene could not finish loading. Retry, or choose another scene.';if(lastRendererError!==error)handleError(error);}
@@ -437,16 +425,15 @@ function handleError(error){
  $('renderError').hidden=!lastRendererError;$('scene').classList.toggle('render-failed',!!lastRendererError);
  syncPlayLock();
  if(!lastRendererError)return;
- showGraphicsChoice(false);showSlowScenePreview(false);$('previewCPU').hidden=usingCpuPreview;
+ showGraphicsChoice(false);
  $('errorText').textContent=lastRendererError;console.error('Renderer:',error);
 }
-let usingCpuPreview=false;
-async function initRenderer(cpu=false,initialScene=null){
- ++mutationSerial;usingCpuPreview=cpu;
- const pendingFile=pendingScene?.phase==='paint'&&pendingScene.snapshot;
- const requestedScene=initialScene||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
+async function initRenderer(cpu=false,initialScene=null,initialFile=null){
+ ++mutationSerial;
+ const pendingFile=initialFile||(!initialScene&&pendingScene?.phase==='paint'&&pendingScene.snapshot);
+ const requestedScene=initialScene||pendingFile?.snapshot.sceneId||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
  try{
-  const previous=renderer,preserved=previous?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
+  const previous=renderer,preserved=previous&&!initialScene&&!initialFile?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
   // Each backend needs its own canvas; a transferred OffscreenCanvas cannot be reused.
   if(previous){const fresh=$('universe').cloneNode(false);$('universe').replaceWith(fresh);}
   renderer=createRenderHost($('universe'),{onStats:stats=>{if(generation===rendererGeneration)handleStats(stats);},onFrame:frame=>{if(generation===rendererGeneration){displayStudyReplay($('sceneReplay'),frame?.replayShade);annotationsUI?.update(frame);}},onError:error=>{if(generation===rendererGeneration)handleError(error);},onCanvasChanged:()=>viewportUI?.rendererChanged()},{cpu,presentationPaused:!!requestedScene||!!document.querySelector('dialog[open]')});
@@ -461,20 +448,32 @@ async function initRenderer(cpu=false,initialScene=null){
   renderer.setPresentationPaused(!!requestedScene||!!document.querySelector('dialog[open]'));
   $('cpuQualityNotice')&&($('cpuQualityNotice').hidden=!cpu);viewportUI?.rendererChanged();handleStats(renderer.getState());
   window.observatory={get renderer(){return renderer;},get state(){return {...state};}};
-  if(pendingFile)void loadSceneSnapshot(pendingFile.snapshot,pendingFile.fileName).catch(error=>{if(generation===rendererGeneration)handleError(error);});
-  else if(requestedScene)void applyPreset(requestedScene);
+  // Apply the requested destination on the new host while graphics starts.
+  const selection=pendingFile?loadSceneSnapshot(pendingFile.snapshot,pendingFile.fileName)
+   :requestedScene?applyPreset(requestedScene):Promise.resolve(true);
+  const request=sceneRequestSerial;
+  const accepted=await selection;
+  if(generation!==rendererGeneration)return false;
   const startup=await renderer.startup;if(generation!==rendererGeneration)return;
   if(startup.workerFailed){handleError(startup.reason||'The renderer could not start. Please retry.');return;}
-  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;showGraphicsChoice(true);$('cpuQualityNotice').hidden=true;syncPlayLock();return;}
-  handleStats(renderer.getState());
- }catch(e){if(generation===rendererGeneration)handleError(e.message);}
+  if(!cpu&&!startup.available){renderer.setPresentationPaused(true);$('renderError').hidden=true;showGraphicsChoice(true);$('cpuQualityNotice').hidden=true;syncPlayLock();return accepted&&request===sceneRequestSerial;}
+  handleStats(renderer.getState());return accepted&&request===sceneRequestSerial;
+ }catch(e){if(generation===rendererGeneration)handleError(e.message);return false;}
 }
-$('retryRenderer').addEventListener('click',()=>initRenderer(usingCpuPreview));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));for(const id of ['previewCPU','slowScenePreview'])$(id).addEventListener('click',()=>initRenderer(true));
+$('retryRenderer').addEventListener('click',()=>initRenderer(false));$('chooseAnotherScene').addEventListener('click',()=>openDialog('atlasDialog',$('chooseAnotherScene')));$('retryGPU').addEventListener('click',()=>initRenderer(false));$('continueCPU').addEventListener('click',()=>initRenderer(true));
 
 $('restoreGPUGraphics').addEventListener('click',()=>{
  viewportUI?.close();$('displayToggle')?.focus({preventScroll:true});void initRenderer(false);
 });
 
+// A compatibility fallback belongs to the current scene only.
+function openPreset(id){
+ return renderer?.cpu?initRenderer(false,id):applyPreset(id);
+}
+function openSceneSnapshot(snapshot,fileName){
+ if(renderer?.cpu&&!renderer.getState().photoActive)return initRenderer(false,null,{snapshot,fileName});
+ return loadSceneSnapshot(snapshot,fileName);
+}
 async function applyPreset(id){
  $('engineeringView').hidden=true;
  displayStudyReplay($('sceneReplay'));
@@ -528,7 +527,7 @@ async function loadSceneSnapshot(snapshot,fileName){
  finally{if(token===sceneRequestSerial&&generation===rendererGeneration)pauseCoveredView(!!document.querySelector('dialog[open]'));}
 }
 async function selectCatalogScene(id){
- if(await applyPreset(id))replaceSceneAddress(id);
+ if(await openPreset(id))replaceSceneAddress(id);
 }
 document.querySelectorAll('[data-scene]').forEach(el=>el.addEventListener('click',()=>{void selectCatalogScene(el.dataset.scene);}));
 
@@ -723,7 +722,7 @@ if(typeof installStellarControls==='function')stellarUI=installStellarControls({
 if(typeof installAnomalyControls==='function')anomalyUI=installAnomalyControls({container:$('objectEditor'),renderer:()=>renderer,changed:()=>{syncRendererState();markCustom();renderObjectManager();}});
 $('objectEditor').prepend($('objectOpacity'));
 if(typeof installAnnotations==='function')annotationsUI=installAnnotations($('scene'),()=>renderer,{...lineupPicking(()=>renderer,id=>viewportUI?.select(id),takeLineupHelm),onSelect:id=>viewportUI?.select(id),onTrack:id=>viewportUI?.track(id),onLabelTap:id=>pilotUI?.previewTravel(id)||false,onLabelDoubleTap:id=>pilotUI?.goToLabel(id)||false,getInteractionRevision:()=>[renderer?.sceneRevision,renderer?.selectedId,renderer?.driveId,renderer?.getNavigationState?.()?.mode].join('|')});
-if(typeof installSceneFiles==='function')sceneFilesUI=installSceneFiles({saveButton:$('sceneSave'),loadButton:$('sceneLoad'),fileInput:$('sceneFileInput'),status:$('sceneFileStatus'),renderer:()=>renderer,context:()=>sceneRequestSerial,load:loadSceneSnapshot,onMessage:message=>toast(message)});
+if(typeof installSceneFiles==='function')sceneFilesUI=installSceneFiles({saveButton:$('sceneSave'),loadButton:$('sceneLoad'),fileInput:$('sceneFileInput'),status:$('sceneFileStatus'),renderer:()=>renderer,context:()=>sceneRequestSerial,load:openSceneSnapshot,onMessage:message=>toast(message)});
 function showVisitEntrance(){
  replaceSceneAddress(null);
  $('quality').value='adaptive';
@@ -739,14 +738,14 @@ function restartVisit(){
  $('quality').value='adaptive';renderer?.setQuality('adaptive');
  // applyPreset clears the previous scene before yielding; the gallery remains
  // visible throughout preparation, and opening it never counts as discovery.
- const loading=applyPreset('disk');showVisitEntrance();return loading;
+ const loading=openPreset('disk');showVisitEntrance();return loading;
 }
 document.querySelector('.brand').addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();void restartVisit();});
 window.addEventListener('pageshow',event=>{
  if(!event.persisted||mathIsOpen())return;
  const id=warpStudyId(new URLSearchParams(window.location.search).get('scene'));
  if(!SCENE_PRESETS.some(scene=>scene.id===id)){void restartVisit();return;}
- if(activePreset!==id)void applyPreset(id);
+ if(activePreset!==id)void openPreset(id);
 });
 const query=window.location?.search&&new URLSearchParams(window.location.search);
 const linkedScene=query&&warpStudyId(query.get('scene'));

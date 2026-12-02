@@ -14,7 +14,7 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
 .scene-loading-label{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;width:min(25rem,85%);text-align:center}
 .scene-load-activity{width:20px;height:20px;border:2px solid #324457;border-top-color:#b5d9f9;border-radius:50%;animation:scene-load-turn 1.1s linear infinite}
 @keyframes scene-load-turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.scene-load-activity{animation:none}}#sceneLoadHint,#sceneLoadTiming{color:#b3c9de}#entryRetry{padding:8px 14px;min-height:44px;background:#11202d;color:#ecf5fd;border:1px solid #62809b;border-radius:6px}
-</style><script id="scene-entry-preload" data-app="dist/assets/entry-app-3548cfbfff70264f.js" data-style="dist/assets/entry-style-bd228f70125c889f.css">(function preloadEntry(release) {
+</style><script id="scene-entry-preload" data-app="dist/assets/entry-app-34f98be1e0dbed07.js" data-style="dist/assets/entry-style-0e236c3bd43f6f65.css">(function preloadEntry(release) {
   const {app,style}=document.currentScript.dataset;
   const params=new URLSearchParams(location.search);
   const recovery=params.get('eh-refresh')===release && /^https?:$/.test(location.protocol);
@@ -34,7 +34,7 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
   };
   sheet.onerror=()=>{entry.styleFailed=true;window.eventHorizonEntryFailed?.();};
   document.head.append(sheet);
-})("3548cfbfff70264f");</script><!-- Hosted head end -->
+})("34f98be1e0dbed07");</script><!-- Hosted head end -->
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -83,7 +83,6 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
         <span id="sceneLoadTiming" role="timer" aria-live="off"></span>
         <span id="sceneLoadHint" aria-live="polite"></span>
         <button id="entryRetry" class="outline-button" hidden>Retry download</button>
-        <button id="slowScenePreview" class="outline-button" title="Switch to simplified graphics for this scene" hidden>Use CPU preview</button>
       </div>
       <div class="scene-heading"><span class="eyebrow" id="sceneNumber">01 / THE EDGE OF INFINITY</span><h2 id="sceneTitle">The edge of infinity</h2><p id="sceneSubtitle">Light bent around a shadow</p><label id="engineeringView" class="engineering-view" hidden><span>View</span><select id="engineeringTarget" aria-label="Choose an infrastructure viewpoint"></select></label></div>
       <div class="focus-banner" id="focusBanner" hidden><span id="focusBannerText"></span><button id="releaseFocus">← Previous view</button></div>
@@ -93,8 +92,8 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
       <div class="scene-bottom"><div class="distance-readout"><span class="eyebrow" id="observerLabel">OBSERVER DISTANCE</span><div><strong id="distance">—</strong> <span id="distanceUnit">r<sub>g</sub></span><small id="physicalDistance">from the center</small><small id="bridgeRegion" class="bridge-region" hidden></small></div></div></div>
       <div class="gesture-hint"><svg class="icon"><use href="#i-orbit"/></svg><span class="desktop-hint" id="desktopHint">Drag to orbit <b>·</b> Middle-drag to look <b>·</b> Scroll to zoom</span><span class="touch-hint" id="touchHint">Orbit mode <b>·</b> Drag to orbit <b>·</b> Pinch to zoom</span></div>
       <div id="pilotControls" class="pilot-controls" hidden></div>
-      <div id="cpuFallbackPrompt" class="cpu-fallback-prompt" hidden><svg class="icon" aria-hidden="true"><use href="#i-blackhole"/></svg><h3>Hardware graphics unavailable</h3><p>This browser could not start WebGL. Continue with a simplified CPU preview?</p><strong>Visual quality is much better with a GPU.</strong><div><button id="continueCPU" class="outline-button">Continue · low fidelity</button><button id="retryGPU" class="text-button">Retry GPU</button></div></div>
-      <div class="scene-error" id="renderError" role="alert" hidden><h3>Failed to load</h3><p id="errorText"></p><div class="scene-error-actions"><button id="retryRenderer" class="outline-button">Retry graphics</button><button id="previewCPU" class="outline-button" hidden>Use CPU preview</button><button id="chooseAnotherScene" class="outline-button">Choose another scene</button></div><small>Your scene controls are still available.</small></div>
+      <div id="cpuFallbackPrompt" class="cpu-fallback-prompt" hidden><svg class="icon" aria-hidden="true"><use href="#i-blackhole"/></svg><h3>Hardware graphics unavailable</h3><p>This browser could not start WebGL. Retry GPU graphics or open this scene in a simplified CPU view.</p><div><button id="retryGPU" class="outline-button">Retry GPU</button><button id="continueCPU" class="text-button">Use CPU for this scene</button></div></div>
+      <div class="scene-error" id="renderError" role="alert" hidden><h3>Failed to load</h3><p id="errorText"></p><div class="scene-error-actions"><button id="retryRenderer" class="outline-button">Retry graphics</button><button id="chooseAnotherScene" class="outline-button">Choose another scene</button></div><small>Your scene controls are still available.</small></div>
     </div>
     <aside class="controls is-open" aria-label="Simulation controls">
       <div class="controls-fixed">
@@ -288,7 +287,7 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
   document.addEventListener('visibilitychange',update);
   const timer=setInterval(update,500);
   update();
-})("3548cfbfff70264f");</script><script>globalThis.__EVENT_HORIZON_LOAD_PLANETS=function(){if(globalThis.__EVENT_HORIZON_PLANETS_REQUESTED)return;globalThis.__EVENT_HORIZON_PLANETS_REQUESTED=true;var s=document.createElement('script');s.src=(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-data-4c15970d3b1ee520.js';s.onerror=function(){(globalThis.__EVENT_HORIZON_PLANET_DATA||(globalThis.__EVENT_HORIZON_PLANET_DATA={atlas:'',maps:{},meta:{}})).error='Included surface detail unavailable; using procedural surfaces.';};document.head.append(s);};</script><script id="scene-entry-start">(function deferEntry() {
+})("34f98be1e0dbed07");</script><script>globalThis.__EVENT_HORIZON_LOAD_PLANETS=function(){if(globalThis.__EVENT_HORIZON_PLANETS_REQUESTED)return;globalThis.__EVENT_HORIZON_PLANETS_REQUESTED=true;var s=document.createElement('script');s.src=(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-data-4c15970d3b1ee520.js';s.onerror=function(){(globalThis.__EVENT_HORIZON_PLANET_DATA||(globalThis.__EVENT_HORIZON_PLANET_DATA={atlas:'',maps:{},meta:{}})).error='Included surface detail unavailable; using procedural surfaces.';};document.head.append(s);};</script><script id="scene-entry-start">(function deferEntry() {
   const entry=window.__EH_ENTRY;
   let inserted=false;
   entry.start=()=>{

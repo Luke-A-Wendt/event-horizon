@@ -331,6 +331,7 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:2px}
 
 .inspector-camera-actions{flex-wrap:wrap}.inspector-camera-actions>.cockpit-action{flex:1 0 100%}.object-camera-actions>.cockpit-action{grid-column:1/-1}@media(pointer:coarse){.inspector-camera-actions>button,.camera-target-controls>.cockpit-action{min-height:44px}}
 
+#retryGpuFromNotice{pointer-events:auto;min-height:44px;margin-top:8px}
 .cpu-quality-notice small{display:block;color:#9cacc0;font-size:8px;margin-top:4px}.cpu-quality-notice small:empty{display:none}
 
 /* Publication status: fixed columns keep the mode anchored as the tier / FPS
@@ -390,6 +391,7 @@ main>footer{padding:15px 8px;font-size:9px}
 .math-hub-content h4{font-size:1.05rem;font-weight:550;margin:1.35rem 0 .25rem;color:#d3e3ef}
 .math-hub-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .math-hub-card{display:grid;align-content:start;gap:.4rem;text-align:left;border:1px solid #38556d;border-radius:8px;background:#0b1723;padding:1rem 1.15rem;color:#edf7ff;transition:background .15s,border-color .15s}
+.math-hub-card>.icon{width:2.5rem;height:2.5rem;color:#a9d8f3;margin-bottom:.35rem}
 .math-hub-card:only-child{grid-column:1/-1}
 .math-hub-card:hover,.math-hub-card:focus-visible{background:#122b3e;border-color:#95caeb}
 .math-hub-card:focus-visible,.math-example-link:focus-visible{outline:2px solid #95caeb;outline-offset:2px}
@@ -831,7 +833,7 @@ body,main,.workspace,.workspace>.scene{width:100%;max-width:none;box-sizing:bord
 #sceneLoadTiming{font-size:.8rem;font-variant-numeric:tabular-nums;color:#b3c9de}
 #sceneLoadHint{font-size:.83rem;line-height:1.45;color:#b3c9de}
 #sceneLoadTiming:empty,#sceneLoadHint:empty{display:none}
-#entryRetry,#slowScenePreview{pointer-events:auto;min-height:44px;margin-top:.25rem}
+#entryRetry{pointer-events:auto;min-height:44px;margin-top:.25rem}
 
 @media(max-width:600px){.pilot-auto-controls{gap:5px}.flight-plan-stops li:not(.flight-plan-empty){gap:6px;padding:9px 7px}.flight-plan-number{flex-basis:20px;height:20px;font-size:10px}.flight-plan-stop-name strong{font-size:13px}.flight-plan-stop-name small{font-size:10px}.flight-plan-stop-actions{gap:3px}.flight-plan-stop-actions button{width:32px;min-width:32px;height:42px}.flight-plan-pickers button{flex:1}.flight-plan-actions small{max-width:calc(100% - 92px)}}
 
