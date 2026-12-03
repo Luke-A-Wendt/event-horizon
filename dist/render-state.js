@@ -93,7 +93,7 @@ export class SceneLoadLifecycle {
  // frame, even if the requested features change repeatedly during a stall.
  awaitChangedView(){if(this.state==='ready'){this.state='loading';this.timeout=this.loadTimeout;}}
  check(suspended=false){const now=this.now(),gap=Math.max(0,now-this.lastCheck);this.lastCheck=now;const wasSuspended=this.suspended;this.suspended=suspended;if(this.state==='failed')return false;if(!suspended&&!wasSuspended)this.elapsed+=gap;if(this.elapsed<this.timeout)return false;this.fail(this.state==='loading'?'This scene did not finish loading. Retry, or choose another scene.':'The renderer stopped producing complete frames. Retry, or choose another scene.');return true;}
- retry(){this.recoveryAttempt=1;this.probe=null;this.lastProbeAt=this.elapsed;this.lastProgressAt=this.elapsed;this.probeAnswered=false;this.state='loading';this.timeout=this.loadTimeout;}
+ retry(){this.recoveryAttempt=1;this.probe=null;this.lastProbeAt=this.elapsed;this.lastProgressAt=this.elapsed;this.probeAnswered=false;this.state='loading';this.error='';this.timeout=this.elapsed+this.loadTimeout;}
  complete(revision){if(revision!==this.revision||this.state==='failed')return false;this.recoveryAttempt=0;this.probe=null;this.lastProbeAt=0;this.lastProgressAt=0;this.probeAnswered=false;this.state='ready';this.timeout=this.frameTimeout;this.error='';this.elapsed=0;this.lastCheck=this.now();return true;}
  fail(message){this.state='failed';this.error=String(message||'This scene could not load. Retry, or choose another scene.');}
  get stats(){return {sceneLoadState:this.state,sceneLoadRevision:this.revision,sceneLoadError:this.error};}

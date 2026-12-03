@@ -430,8 +430,10 @@ function handleError(error){
 }
 async function initRenderer(cpu=false,initialScene=null,initialFile=null){
  ++mutationSerial;
- const pendingFile=initialFile||(!initialScene&&pendingScene?.phase==='paint'&&pendingScene.snapshot);
- const requestedScene=initialScene||pendingFile?.snapshot.sceneId||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
+ const queued=!initialScene&&pendingScene?.phase==='paint'?pendingScene:null;
+ const pendingFile=initialFile??queued?.snapshot;
+ const requestedScene=initialScene??pendingFile?.snapshot.sceneId??queued?.id;
+ const generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
  try{
   const previous=renderer,preserved=previous&&!initialScene&&!initialFile?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
   // Each backend needs its own canvas; a transferred OffscreenCanvas cannot be reused.

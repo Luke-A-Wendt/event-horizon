@@ -14,27 +14,44 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
 .scene-loading-label{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;width:min(25rem,85%);text-align:center}
 .scene-load-activity{width:20px;height:20px;border:2px solid #324457;border-top-color:#b5d9f9;border-radius:50%;animation:scene-load-turn 1.1s linear infinite}
 @keyframes scene-load-turn{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.scene-load-activity{animation:none}}#sceneLoadHint,#sceneLoadTiming{color:#b3c9de}#entryRetry{padding:8px 14px;min-height:44px;background:#11202d;color:#ecf5fd;border:1px solid #62809b;border-radius:6px}
-</style><script id="scene-entry-preload" data-app="assets/entry-app-34f98be1e0dbed07.js" data-style="assets/entry-style-0e236c3bd43f6f65.css">(function preloadEntry(release) {
+</style><script id="scene-entry-preload" data-app="assets/entry-app-301fc80f675758e1.js" data-style="assets/entry-style-0e236c3bd43f6f65.css">(function preloadEntry(release) {
   const {app,style}=document.currentScript.dataset;
   const params=new URLSearchParams(location.search);
   const recovery=params.get('eh-refresh')===release && /^https?:$/.test(location.protocol);
   const attempt=params.get('eh-attempt')||'';
   const suffix=recovery?'?eh-retry='+release+(/^\d{1,16}$/.test(attempt)?'-'+attempt:''):'';
   const entry={src:app+suffix,styleReady:false,styleFailed:false};
+  entry.freshURL=src=>src+(src.includes('?')?'&':'?')+'eh-fresh='+Date.now();
   window.__EH_ENTRY=entry;
   const preload=document.createElement('link');
   preload.rel='preload';preload.as='script';preload.href=entry.src;
   document.head.append(preload);
-  const sheet=document.createElement('link');
-  sheet.rel='stylesheet';sheet.media='print';sheet.fetchPriority='high';sheet.href=style+suffix;
-  sheet.onload=()=>{
-    sheet.media='all';
-    document.getElementById('entry-paint').media='not all';
-    entry.styleReady=true;entry.start?.();
+  let pendingSheets=0,retriedSheet=false;
+  function addSheet(src){
+    const sheet=document.createElement('link');
+    sheet.rel='stylesheet';sheet.media='print';sheet.fetchPriority='high';sheet.href=src;
+    pendingSheets++;
+    sheet.onload=()=>{
+      if(entry.styleReady)return;
+      entry.styleReady=true;
+      sheet.media='all';
+      document.getElementById('entry-paint').media='not all';
+      entry.start?.();
+    };
+    sheet.onerror=()=>{
+      if(--pendingSheets||entry.styleReady)return;
+      entry.styleFailed=true;window.eventHorizonEntryFailed?.();
+    };
+    document.head.append(sheet);
+  }
+  entry.retryTransfer=()=>{
+    if(entry.styleReady)return entry.retryScript?.()===true;
+    if(retriedSheet||entry.styleFailed)return false;
+    retriedSheet=true;
+    addSheet(entry.freshURL(style+suffix));return true;
   };
-  sheet.onerror=()=>{entry.styleFailed=true;window.eventHorizonEntryFailed?.();};
-  document.head.append(sheet);
-})("34f98be1e0dbed07");</script><!-- Hosted head end -->
+  addSheet(style+suffix);
+})("301fc80f675758e1");</script><!-- Hosted head end -->
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -227,6 +244,7 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
   const retried=url.searchParams.get('eh-refresh')===release;
   const write=(node,message)=>{if(node.textContent!==message)node.textContent=message;};
   let visibleSince=performance.now(),wasVisible=!document.hidden,elapsed=0,failed=false,navigating=false;
+  let transferPhase='',phaseStart=0,recovering=false;
 
   function reload(manual=false) {
     if(navigating||window.__EH_APP_STARTED)return;
@@ -256,6 +274,11 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
     }
     if(document.hidden)return;
     const seconds=Math.floor(elapsed/1000);
+    const entry=window.__EH_ENTRY;
+    const phase=entry?.styleReady?'script':'stylesheet';
+    if(phase!==transferPhase||navigator.onLine===false){
+      transferPhase=phase;phaseStart=elapsed;recovering=false;
+    }
     if(seconds>=1)write(timing,seconds+' s elapsed');
     if(navigator.onLine===false&&hosted){
       write(stage,'Waiting for a connection');
@@ -267,7 +290,13 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
       retry.hidden=false;
     }else if(seconds>=8){
       write(stage,'Opening the observatory');
-      write(hint,'Still waiting for the application. You can keep waiting or retry the download.');
+      // A browser need not report an error for a connection that stops
+      // delivering bytes. Let the first transfer finish even while a fresh
+      // request is in flight, especially on slow mobile connections.
+      if(hosted&&!recovering&&elapsed-phaseStart>=(phase==='stylesheet'?15000:30000)){
+        recovering=entry?.retryTransfer?.()===true;
+      }
+      write(hint,recovering?'Retrying the stalled download.':'Waiting for the application download.');
       retry.hidden=false;
     }else{
       write(stage,'Opening the observatory');
@@ -287,20 +316,68 @@ main{padding:7px 9px}.scene{position:relative;height:calc(100vh - 72px);height:c
   document.addEventListener('visibilitychange',update);
   const timer=setInterval(update,500);
   update();
-})("34f98be1e0dbed07");</script><script>globalThis.__EVENT_HORIZON_LOAD_PLANETS=function(){if(globalThis.__EVENT_HORIZON_PLANETS_REQUESTED)return;globalThis.__EVENT_HORIZON_PLANETS_REQUESTED=true;var s=document.createElement('script');s.src=(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-data-4c15970d3b1ee520.js';s.onerror=function(){(globalThis.__EVENT_HORIZON_PLANET_DATA||(globalThis.__EVENT_HORIZON_PLANET_DATA={atlas:'',maps:{},meta:{}})).error='Included surface detail unavailable; using procedural surfaces.';};document.head.append(s);};</script><script id="scene-entry-start">(function deferEntry() {
+})("301fc80f675758e1");</script><script>globalThis.__EVENT_HORIZON_LOAD_PLANETS=function(){if(globalThis.__EVENT_HORIZON_PLANETS_REQUESTED)return;globalThis.__EVENT_HORIZON_PLANETS_REQUESTED=true;var s=document.createElement('script');s.src=(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-data-4c15970d3b1ee520.js';s.onerror=function(){(globalThis.__EVENT_HORIZON_PLANET_DATA||(globalThis.__EVENT_HORIZON_PLANET_DATA={atlas:'',maps:{},meta:{}})).error='Included surface detail unavailable; using procedural surfaces.';};document.head.append(s);};</script><script id="scene-entry-start">(function deferEntry() {
   const entry=window.__EH_ENTRY;
-  let inserted=false;
+  let inserted=false,retriedScript=false,pendingScripts=0;
+  function addScript(src,backup){
+    const script=document.createElement('script');
+    // The backup may run first if the original connection is still stuck.
+    // The bundle itself guards against initializing the app a second time.
+    script.async=backup;script.src=src;pendingScripts++;
+    script.onload=()=>{if(!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
+    script.onerror=()=>{if(--pendingScripts===0&&!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
+    document.head.append(script);
+  }
   entry.start=()=>{
     if(inserted||!entry.styleReady||document.readyState==='loading')return;
     inserted=true;
-    const script=document.createElement('script');
-    script.async=false;script.src=entry.src;
-    script.onload=()=>{if(!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
-    script.onerror=window.eventHorizonEntryFailed;
-    document.head.append(script);
+    addScript(entry.src,false);
+  };
+  entry.retryScript=()=>{
+    if(!inserted||retriedScript||window.__EH_APP_STARTED)return false;
+    retriedScript=true;
+    addScript(entry.freshURL(entry.src),true);return true;
   };
   if(entry.styleFailed){window.eventHorizonEntryFailed();return;}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',entry.start,{once:true});
   entry.start();
-})();</script><!-- Hosted entry end -->
+})();</script><script id="scene-release-check">(function watchRelease(release) {
+  if(!/^https?:$/.test(location.protocol)||typeof fetch!=='function'||typeof AbortController!=='function')return;
+  const path=(window.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-release.json';
+  let pending=false,navigating=false,interacted=false,checkWhenVisible=false;
+  for(const type of ['pointerdown','keydown','wheel','input']){
+    window.addEventListener(type,()=>{interacted=true;},{capture:true,passive:true,once:true});
+  }
+  async function check(){
+    if(document.hidden){checkWhenVisible=true;return;}
+    checkWhenVisible=false;
+    if(pending||navigating||navigator.onLine===false)return;
+    pending=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(path,{cache:'no-store',signal:controller.signal,priority:'low'});
+      if(!response.ok)return;
+      const latest=await response.json();
+      if(typeof latest!=='string'||!/^[0-9a-f]{16}$/.test(latest))return;
+      const url=new URL(location.href);
+      if(latest===release){
+        if(url.searchParams.get('eh-release')===release){
+          url.searchParams.delete('eh-release');
+          history.replaceState(history.state,'',url.href);
+        }
+      }else if(!interacted&&!document.hidden&&!url.searchParams.has('eh-release')){
+        navigating=true;
+        url.searchParams.set('eh-release',latest);
+        location.replace(url.href);
+      }
+    }catch{
+      // A network failure must never hold up the local entry.
+    }finally{clearTimeout(timeout);pending=false;}
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)check();});
+  window.addEventListener('online',check);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&checkWhenVisible)check();});
+  check();
+})("2a216b99022c09c5");</script><!-- Hosted entry end -->
 </body></html>

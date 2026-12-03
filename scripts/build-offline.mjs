@@ -4,7 +4,7 @@ import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pictureModules, studioScript, hostedStudioLoader, hostedStudioProxy } from './build-still-studio.mjs';
 import { buildPlanetAssets } from './build-planet-assets.mjs';
-import { monitorEntry, preloadEntry, deferEntry } from './entry-recovery.mjs';
+import { monitorEntry, preloadEntry, deferEntry, watchRelease } from './entry-recovery.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -116,7 +116,7 @@ javascript+='})();\n';
 const studio=studioScript(modules,factory),studioName=`entry-studio-${digest(studio)}.js`;
 await writeFile(path.join(source,'assets',studioName),studio);
 const captureOnly=name=>pictureModules.includes(name)&&name!=='photo-renderer.js';
-let webJavascript=`'use strict';\n(() => {\nconst __modules=Object.create(null);\nconst __factories=Object.create(null);\nconst __thumbnails=${JSON.stringify(thumbnails)};\n${hostedDecodeSetup}\n${hostedStudioLoader(studioName)}\nglobalThis.__EH_LOAD_MATH_EXPERIMENTS=(${lazyGeometry.toString()})(${JSON.stringify(geometryName)});\n`;
+let webJavascript=`'use strict';\n(() => {\nif(globalThis.__EH_HOSTED_BUNDLE_RUN)return;\nglobalThis.__EH_HOSTED_BUNDLE_RUN=true;\nconst __modules=Object.create(null);\nconst __factories=Object.create(null);\nconst __thumbnails=${JSON.stringify(thumbnails)};\n${hostedDecodeSetup}\n${hostedStudioLoader(studioName)}\nglobalThis.__EH_LOAD_MATH_EXPERIMENTS=(${lazyGeometry.toString()})(${JSON.stringify(geometryName)});\n`;
 for (const [name,sourceCode] of [...modules, ...workers.map(w=>[w.entry,w.code])]) {
   if(workers.some(w=>w.bundle===name)||captureOnly(name))continue;
   if(name==='photo-renderer.js'){webJavascript+=`__factories["photo-renderer.js"]=${hostedStudioProxy};\n`;continue;}
@@ -206,9 +206,13 @@ const headingBoot=`<script id="scene-link-heading">(() => {
 })();</script>`;
 const paint=await readFile(path.join(root,'scripts/entry-paint.css'),'utf8');
 const head=`<!-- Hosted head start --><style id="entry-paint">${paint}</style><script id="scene-entry-preload" data-app="assets/${appName}" data-style="assets/${styleName}">(${preloadEntry.toString()})(${JSON.stringify(digest(webJavascript))});</script><!-- Hosted head end -->`;
-const entry=`<!-- Hosted entry start -->${headingBoot}${recovery}${planetLoader}<script id="scene-entry-start">(${deferEntry.toString()})();</script><!-- Hosted entry end -->`;
-const hosted=webShell.replace('<link rel="stylesheet" href="style.css">',head).replace('<script type="module" src="app.js"></script>',entry);
+const entry=`<!-- Hosted entry start -->${headingBoot}${recovery}${planetLoader}<script id="scene-entry-start">(${deferEntry.toString()})();</script><script id="scene-release-check">(${watchRelease.toString()})("__EH_ENTRY_RELEASE__");</script><!-- Hosted entry end -->`;
+const template=webShell.replace('<link rel="stylesheet" href="style.css">',()=>head).replace('<script type="module" src="app.js"></script>',()=>entry);
+const release=digest(template);
+const hosted=template.replace('"__EH_ENTRY_RELEASE__"',JSON.stringify(release));
+await writeFile(path.join(source,'assets','entry-release.json'),JSON.stringify(release)+'\n');
 await writeFile(path.join(source,'index.html'),hosted);
+await writeFile(path.join(source,'observatory-gpu.html'),hosted);
 // GitHub Pages at repository root uses the same immutable local assets as
 // dist/. Classic scripts also work from an extracted file:// directory.
 // Rewrite explicit resource paths only: no base element can change SVG #uses.

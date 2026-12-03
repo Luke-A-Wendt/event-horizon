@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {uiDomFixture} from './ui-dom-fixture.mjs';
 
 for(const entry of ['index.html','dist/index.html']){
   const page=await readFile(new URL('../'+entry,import.meta.url),'utf8');
@@ -60,4 +61,28 @@ for(const entry of ['index.html','dist/index.html']){
     }
   }
 }
+// Run both successful requests' actual packaged bytes against the same page.
+// Leave animation frame callbacks queued so GPU hardware is unnecessary.
+const dist=new URL('../dist/',import.meta.url);
+const html=await readFile(new URL('index.html',dist),'utf8');
+const app=await readFile(new URL(html.match(/data-app="([^"]+)"/)[1],dist),'utf8');
+const document=uiDomFixture(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,''));
+document.body=document.querySelector('body');document.documentElement=document.querySelector('html');
+document.baseURI='https://example.test/?scene=disk';
+document.createElementNS=(_,tag)=>document.createElement(tag);
+const events=[];
+const scope={
+  document,URL,URLSearchParams,Blob,performance,location:new URL(document.baseURI),navigator:{},
+  matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},
+  setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},console,
+  addEventListener:type=>events.push(type),removeEventListener(){},devicePixelRatio:1,
+  MutationObserver:class{observe(){}}
+};
+scope.window=scope;
+let starts=0;
+Object.defineProperty(scope,'__EH_APP_STARTED',{get:()=>starts>0,set:()=>{starts++;}});
+const context=vm.createContext(scope),bundle=new vm.Script(app);
+bundle.runInContext(context);bundle.runInContext(context);
+assert.equal(starts,1);
+assert.equal(events.filter(type=>type==='pagehide').length,1,'Only one app lifecycle is installed');
 console.log('PASS: root/dist hosted and file entries paint through a slow or failed stylesheet, wait for parsed controls, reuse the preload, and recover failed cached transfers with release-bound fresh URLs.');

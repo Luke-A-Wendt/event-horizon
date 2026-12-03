@@ -10,6 +10,19 @@ assert(empty.emptyObjects);
 const compact=createFragment(empty);
 assert(!compact.includes('vec4 objectHit(')&&!compact.includes('vec4 debris('));
 assert(compact.includes('vec4 discAt('));
+assert(empty.isolatedBlackHole);
+assert(!compact.includes('vec3 jetField(')&&!compact.includes('vec3 whiteHoleEmission('));
+assert(!compact.includes('if(nebulaParams.z>0.0)'));
+for(const feature of ['binary','whiteHole','nebula','jets']){
+ renderer.update({[feature]:true});
+ const changed=renderer.shaderFeatures();
+ assert(!changed.isolatedBlackHole);
+ assert(!renderer.programSupports(changed,{features:empty}));
+ assert(renderer.programSupports(empty,{features:changed}));
+ renderer.update({[feature]:false});
+}
+assert.equal(createFragment({...empty,photo:true}),createFragment({...empty,isolatedBlackHole:false,photo:true}));
+
 renderer.update({planet:true});
 let populated=renderer.shaderFeatures();
 assert(!populated.emptyObjects);
@@ -41,6 +54,22 @@ assert.notEqual(renderer.shaderCatalog(),catalog);
 assert(createFragment(renderer.shaderFeatures()).includes('vec3 thrusterRay('));
 renderer.dispose();
 console.log('PASS: object-free shaders, model cache invalidation, Janus gate details and live nebula/ship edits.');
+
+// Some offscreen drivers retain the initial link in their command batch
+// until it is explicitly submitted. Polling KHR alone must not deadlock.
+{
+ const f=fixture({parallelCompile:true,compileComplete:false});
+ const flush=f.gl.flush;
+ f.gl.flush=()=>{flush();f.control.compileComplete=true;};
+ const r=new BlackHoleRenderer(f.canvas,{autoStart:false,bindControls:false,deferProgram:true});
+ r.loadScene('disk');
+ r.requestProgram();
+ assert.equal(f.calls.flush,1);
+ assert.equal(f.calls.linkStatus,0);
+ r.render(1000);
+ assert(r.ready&&f.draws>0);
+ r.dispose();
+}
 
 // The requested first frame for Ultra is a non-Ultra preview. A driver
 // rejecting that preview must take the same bounded ladder as a live shader.

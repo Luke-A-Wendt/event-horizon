@@ -64,8 +64,12 @@ const NO_GRID_GLSL = `
 vec4 coordinateGridSegment(vec3 start,vec3 end,float travelled,float pixelAngle){return vec4(0);}
 vec4 coordinateGridEscape(vec3 start,vec3 direction,float travelled,float pixelAngle){return vec4(0);}
 `;
-export function createFragment({clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
+export function createFragment({isolatedBlackHole=false,clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
  const slots=[2,4,6,8,12].includes(objectSlots)?objectSlots:12;
+ // Stills keep their existing independent shader. In the live renderer,
+ // isolatedBlackHole is valid only for an empty, single-hole chart.
+ isolatedBlackHole=isolatedBlackHole&&!photo&&emptyObjects;
+ const holeCount=isolatedBlackHole?1:2;
  const photoBudget=[1024,1536,3072].includes(photoSteps)?photoSteps:3072;
  craft=craft||warp||bridge;
  craftMask=(Number.isInteger(craftMask)?craftMask:15)&511;
@@ -391,7 +395,7 @@ vec3 skyWithEnvironmentChart(vec3 direction,vec3 starRay,vec4 nebulaParams,vec3 
   }
   ${warp?'} if(streakBlend>0.00001)c+=warpStreakSky(starRay,starDensity,brightness,variety)*streakBlend;':''}
  }
- ${clearGateSky?'':`if(nebulaParams.z>0.0){
+ ${clearGateSky||isolatedBlackHole?'':`if(nebulaParams.z>0.0){
   vec3 nd=dir;nd.xz=rot(nebulaParams.w)*nd.xz;
   float scl=max(.2,nebulaParams.y),shape=nebulaParams.x;
   vec3 cloudPosition=nd*(3.3*scl)+vec3(2,6,1);
@@ -466,7 +470,7 @@ vec3 force(vec3 p,vec3 v){
   vec3 angular=cross(q,v);total-=3.0*mass*dot(angular,angular)*q/max(rr*rr*r,1e-30);
  }`:''}
  if(uWarpFlags.w<.5)return total;
- for(int k=0;k<2;k++){
+ for(int k=0;k<${holeCount};k++){
   if(k==1&&uBinary==0)break;
   vec3 q=p-uHoles[k].xyz;float m=uHoles[k].w;if(m<=0.0)continue;
   float rr=max(dot(q,q),m*m*.05),r=sqrt(rr);
@@ -492,7 +496,7 @@ float diskVerticalMean(float y0,float y1,float thickness){
 vec4 discAt(vec3 p,vec3 previous,vec3 tangent,float dt){
  if(uSpectrum==5||(uFlags.y<.5&&uDiskSecondaryParams.w<.5)||uWarpFlags.w<.5)return vec4(0);
  vec3 color=vec3(0);float alpha=0.0;
- for(int k=0;k<2;k++){
+ for(int k=0;k<${holeCount};k++){
   if(k==1&&uBinary==0)break;
   if((k==0?uFlags.y:uDiskSecondaryParams.w)<.5)continue;
   vec4 diskParams=k==0?uDiskParams:uDiskSecondaryParams;vec3 diskColor=k==0?uDiskColor:uDiskSecondaryColor;
@@ -1529,7 +1533,7 @@ void main(){
    if(i>=uSteps)break;
    float closest=100000.0,stepLimit=max(.000001,uBounds*.06);
    ${anomaly?'stepLimit=anomalyStepLimit(p,stepLimit);':''}
-   for(int k=0;k<2;k++){
+   for(int k=0;k<${holeCount};k++){
     if(uWarpFlags.w<.5)break;
     if(k==1&&uBinary==0)break;
     float r=length(p-uHoles[k].xyz),m=uHoles[k].w;if(m<=0.0)continue;
@@ -1595,13 +1599,13 @@ void main(){
    vec3 sampleP=(p+previous)*.5;
    ${attachments?'vec4 attachment=attachmentEmissionSegment(previous,p,pixelAngle);color+=trans*attachment.rgb;trans*=1.0-attachment.a;':''}
    vec4 d=discAt(p,previous,v,dt);color+=trans*d.rgb;trans*=1.0-d.a;
-   color+=trans*jetField(previous,p,dt);
+   ${isolatedBlackHole?'':'color+=trans*jetField(previous,p,dt);'}
    ${probe?'color+=trans*probeEmissionSegment(previous,p);':''}
    ${shuttleJets?'color+=trans*thrusterSegment(previous,p);':''}
    ${warpJets?`color+=trans*warpJetSegment(previous,p,${dyson?'true':'sceneTransparent()||localWarp'});`:''}
    ${stellar?'color+=trans*stellarEmissionSegment(previous,p);':''}
    ${bodyGravity||planetary?(photo?'vec3 airBend=vec3(0);photoAtmosphere(previous,p,color,trans,airBend);v+=length(v)*airBend;':'color+=trans*planetAtmosphereSegment(previous,p);'):''}
-   color+=trans*whiteHoleEmission(sampleP,dt);
+   ${isolatedBlackHole?'':'color+=trans*whiteHoleEmission(sampleP,dt);'}
    ${emptyObjects?'':'vec4 tail=debris(sampleP,dt);color+=trans*tail.rgb;trans*=1.0-tail.a;'}
    vec4 warp=warpWorldAppearance(p,previous,dt);color+=trans*warp.rgb;trans*=1.0-warp.a;
    if(obj.a>0.0){color+=trans*obj.rgb*obj.a;trans*=1.0-obj.a;if(obj.a>.999){object=true;break;}p+=unit(v)*max(1e-12,length(p)*1e-7);}

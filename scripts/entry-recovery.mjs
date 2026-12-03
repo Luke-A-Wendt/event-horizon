@@ -10,6 +10,7 @@ export function monitorEntry(release) {
   const retried=url.searchParams.get('eh-refresh')===release;
   const write=(node,message)=>{if(node.textContent!==message)node.textContent=message;};
   let visibleSince=performance.now(),wasVisible=!document.hidden,elapsed=0,failed=false,navigating=false;
+  let transferPhase='',phaseStart=0,recovering=false;
 
   function reload(manual=false) {
     if(navigating||window.__EH_APP_STARTED)return;
@@ -39,6 +40,11 @@ export function monitorEntry(release) {
     }
     if(document.hidden)return;
     const seconds=Math.floor(elapsed/1000);
+    const entry=window.__EH_ENTRY;
+    const phase=entry?.styleReady?'script':'stylesheet';
+    if(phase!==transferPhase||navigator.onLine===false){
+      transferPhase=phase;phaseStart=elapsed;recovering=false;
+    }
     if(seconds>=1)write(timing,seconds+' s elapsed');
     if(navigator.onLine===false&&hosted){
       write(stage,'Waiting for a connection');
@@ -50,7 +56,13 @@ export function monitorEntry(release) {
       retry.hidden=false;
     }else if(seconds>=8){
       write(stage,'Opening the observatory');
-      write(hint,'Still waiting for the application. You can keep waiting or retry the download.');
+      // A browser need not report an error for a connection that stops
+      // delivering bytes. Let the first transfer finish even while a fresh
+      // request is in flight, especially on slow mobile connections.
+      if(hosted&&!recovering&&elapsed-phaseStart>=(phase==='stylesheet'?15000:30000)){
+        recovering=entry?.retryTransfer?.()===true;
+      }
+      write(hint,recovering?'Retrying the stalled download.':'Waiting for the application download.');
       retry.hidden=false;
     }else{
       write(stage,'Opening the observatory');
@@ -81,36 +93,106 @@ export function preloadEntry(release) {
   const attempt=params.get('eh-attempt')||'';
   const suffix=recovery?'?eh-retry='+release+(/^\d{1,16}$/.test(attempt)?'-'+attempt:''):'';
   const entry={src:app+suffix,styleReady:false,styleFailed:false};
+  entry.freshURL=src=>src+(src.includes('?')?'&':'?')+'eh-fresh='+Date.now();
   window.__EH_ENTRY=entry;
   const preload=document.createElement('link');
   preload.rel='preload';preload.as='script';preload.href=entry.src;
   document.head.append(preload);
-  const sheet=document.createElement('link');
-  sheet.rel='stylesheet';sheet.media='print';sheet.fetchPriority='high';sheet.href=style+suffix;
-  sheet.onload=()=>{
-    sheet.media='all';
-    document.getElementById('entry-paint').media='not all';
-    entry.styleReady=true;entry.start?.();
+  let pendingSheets=0,retriedSheet=false;
+  function addSheet(src){
+    const sheet=document.createElement('link');
+    sheet.rel='stylesheet';sheet.media='print';sheet.fetchPriority='high';sheet.href=src;
+    pendingSheets++;
+    sheet.onload=()=>{
+      if(entry.styleReady)return;
+      entry.styleReady=true;
+      sheet.media='all';
+      document.getElementById('entry-paint').media='not all';
+      entry.start?.();
+    };
+    sheet.onerror=()=>{
+      if(--pendingSheets||entry.styleReady)return;
+      entry.styleFailed=true;window.eventHorizonEntryFailed?.();
+    };
+    document.head.append(sheet);
+  }
+  entry.retryTransfer=()=>{
+    if(entry.styleReady)return entry.retryScript?.()===true;
+    if(retriedSheet||entry.styleFailed)return false;
+    retriedSheet=true;
+    addSheet(entry.freshURL(style+suffix));return true;
   };
-  sheet.onerror=()=>{entry.styleFailed=true;window.eventHorizonEntryFailed?.();};
-  document.head.append(sheet);
+  addSheet(style+suffix);
 }
 
 // The shell is fully parsed before app code measures or mutates the stage,
 // matching the original defer timing. The preload is reused by its exact URL.
 export function deferEntry() {
   const entry=window.__EH_ENTRY;
-  let inserted=false;
+  let inserted=false,retriedScript=false,pendingScripts=0;
+  function addScript(src,backup){
+    const script=document.createElement('script');
+    // The backup may run first if the original connection is still stuck.
+    // The bundle itself guards against initializing the app a second time.
+    script.async=backup;script.src=src;pendingScripts++;
+    script.onload=()=>{if(!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
+    script.onerror=()=>{if(--pendingScripts===0&&!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
+    document.head.append(script);
+  }
   entry.start=()=>{
     if(inserted||!entry.styleReady||document.readyState==='loading')return;
     inserted=true;
-    const script=document.createElement('script');
-    script.async=false;script.src=entry.src;
-    script.onload=()=>{if(!window.__EH_APP_STARTED)window.eventHorizonEntryFailed();};
-    script.onerror=window.eventHorizonEntryFailed;
-    document.head.append(script);
+    addScript(entry.src,false);
+  };
+  entry.retryScript=()=>{
+    if(!inserted||retriedScript||window.__EH_APP_STARTED)return false;
+    retriedScript=true;
+    addScript(entry.freshURL(entry.src),true);return true;
   };
   if(entry.styleFailed){window.eventHorizonEntryFailed();return;}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',entry.start,{once:true});
   entry.start();
+}
+
+// A back/forward restore can reuse the whole old document without making
+// an HTTP request. Revalidate the small release identifier in parallel with
+// normal startup. Keep an offline session or a scene the user has edited.
+export function watchRelease(release) {
+  if(!/^https?:$/.test(location.protocol)||typeof fetch!=='function'||typeof AbortController!=='function')return;
+  const path=(window.__EVENT_HORIZON_ASSET_BASE||'')+'assets/entry-release.json';
+  let pending=false,navigating=false,interacted=false,checkWhenVisible=false;
+  for(const type of ['pointerdown','keydown','wheel','input']){
+    window.addEventListener(type,()=>{interacted=true;},{capture:true,passive:true,once:true});
+  }
+  async function check(){
+    if(document.hidden){checkWhenVisible=true;return;}
+    checkWhenVisible=false;
+    if(pending||navigating||navigator.onLine===false)return;
+    pending=true;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(path,{cache:'no-store',signal:controller.signal,priority:'low'});
+      if(!response.ok)return;
+      const latest=await response.json();
+      if(typeof latest!=='string'||!/^[0-9a-f]{16}$/.test(latest))return;
+      const url=new URL(location.href);
+      if(latest===release){
+        if(url.searchParams.get('eh-release')===release){
+          url.searchParams.delete('eh-release');
+          history.replaceState(history.state,'',url.href);
+        }
+      }else if(!interacted&&!document.hidden&&!url.searchParams.has('eh-release')){
+        navigating=true;
+        url.searchParams.set('eh-release',latest);
+        location.replace(url.href);
+      }
+    }catch{
+      // A network failure must never hold up the local entry.
+    }finally{clearTimeout(timeout);pending=false;}
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)check();});
+  window.addEventListener('online',check);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&checkWhenVisible)check();});
+  check();
 }

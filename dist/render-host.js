@@ -27,7 +27,10 @@ function nextLoadAction(host,phase){
   if(frameRemaining<remainingMs){remainingMs=frameRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
  }
  if(host.worker&&load.probe&&elapsed-load.probe.sentAt>=1500){
-  const grace=coldGpu||phase==='compiling'?35000:(load.recoveryAttempt?16000:9000);
+  // A synchronous driver cannot answer messages while linking. Keep the
+  // in-flight compile for the same budget as a parallel, responsive one.
+  if(phase==='compiling')return {remainingMs,nextAction:load.recoveryAttempt?'offer-recovery':'retry'};
+  const grace=coldGpu?35000:(load.recoveryAttempt?16000:9000);
   const responseRemaining=Math.max(0,load.probe.sentAt+grace-elapsed);
   if(responseRemaining<remainingMs){remainingMs=responseRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
  }
@@ -154,20 +157,28 @@ export class RenderHost extends BlackHoleRenderer {
    if(this.cpuProducer)this.produceCpuFrame(now);
    else if(!this.delegate.captureRequest&&!this.delegate.contextLost&&now-(this.lastDirectAttempt??-Infinity)>=PROBE_INTERVAL_MS)this.delegate.render(now,true);
   }
-  if(!suspended&&!expired&&this.worker){
+  if(!suspended&&this.worker){
    const load=this.sceneLoad;
    // A single outstanding probe also requests one draw if a browser hasn't
    // delivered the worker's animation callbacks. Never build a probe backlog.
-   if(!load.probe&&load.elapsed>=STALLED_VIEW_MS&&load.elapsed-load.lastProbeAt>=PROBE_INTERVAL_MS&&this.worker.postMessage){
+   if(!expired&&!load.probe&&load.elapsed>=STALLED_VIEW_MS&&load.elapsed-load.lastProbeAt>=PROBE_INTERVAL_MS&&this.worker.postMessage){
     const id=this.probeSerial=(this.probeSerial||0)+1;
     load.probe={id,sentAt:load.elapsed};load.lastProbeAt=load.elapsed;
     this.worker.postMessage({type:'frame-probe',id,signature,sceneRevision:this.sceneRevision});
    }
    const stalled=nextLoadAction(this,phase).remainingMs===0;
-   if(!load.recoveryAttempt&&(stalled||waitingBehindOldScene&&load.elapsed>=SUPERSEDED_WORKER_MS)){
-    this.retriedWorkerRevision=this.sceneRevision;load.retry();this.restartRendering();this.emitHostStats(true);return;
+   const blockedCompiler=expired&&phase==='compiling'&&!!load.probe;
+   if(!load.recoveryAttempt&&(blockedCompiler||!expired&&(stalled||waitingBehindOldScene&&load.elapsed>=SUPERSEDED_WORKER_MS))){
+    this.retriedWorkerRevision=this.sceneRevision;load.retry();
+    if(!this.workerReady&&!this.cpu){
+     // Some browsers expose worker graphics but never finish creating the
+     // worker's context. The page can still use the same WebGL renderer.
+     this.releaseWorkerSource();this.worker.terminate();this.worker=null;this.mailbox?.close();
+     this.deferDirectFallback('Worker graphics did not start. Trying WebGL on the page.');
+    }else this.restartRendering();
+    this.emitHostStats(true);return;
    }
-   if(stalled&&load.recoveryAttempt){
+   if(!expired&&stalled&&load.recoveryAttempt){
     this.workerFailed('The restarted renderer could not present a frame. Retry graphics or choose another scene.',{allowFallback:false});return;
    }
   }

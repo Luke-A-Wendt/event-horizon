@@ -19,7 +19,7 @@ class Element{
  get id(){return this.attrs.get('id')||'';}set id(v){this.attrs.set('id',v);}
  get className(){return this.attrs.get('class')||'';}set className(v){this.attrs.set('class',v);}
  get value(){if(this._value!==null)return this._value;if(this.tagName==='SELECT'){const options=this.querySelectorAll('option');return (options.find(o=>o.attrs.has('selected'))||options[0])?.value||'';}return this.attrs.get('value')||'';}set value(v){this._value=String(v);}
- get type(){return this.attrs.get('type')||'';}get min(){return this.attrs.get('min')||'';}get max(){return this.attrs.get('max')||'';}set min(v){this.attrs.set('min',String(v));}
+ get type(){return this.attrs.get('type')||'';}get min(){return this.attrs.get('min')||'';}get max(){return this.attrs.get('max')||'';}set min(v){this.attrs.set('min',String(v));}set max(v){this.attrs.set('max',String(v));}
  get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}set textContent(v){this.children=[];this._text=String(v);}
  get innerHTML(){return this._html||'';}set innerHTML(v){for(const child of this.children)child.parentNode=null;this.children=[];this._text='';this._html=String(v);parse(String(v),this,this.ownerDocument);if(this.tagName==='SELECT')this._value=null;}
  setAttribute(name,value){this.attrs.set(name,String(value));if(name.startsWith('data-'))this.dataset[camel(name.slice(5))]=String(value);if(['hidden','open','checked','disabled'].includes(name))this[name]=true;}

@@ -17,7 +17,8 @@ function setup(){
  const {canvas}=fixture();
  const decorate=node=>Object.assign(node,{transferControlToOffscreen:()=>({}),cloneNode:()=>decorate({...node,listeners:new Map()}),replaceWith(){}});
  const host=new RenderHost(decorate(canvas));let now=host.now();host.now=()=>now;
- function tick(ms){now+=ms;host.checkSceneLoad();}
+ const checkLoad=host.checkSceneLoad;
+ function tick(ms){now+=ms;checkLoad();}
  function advance(ms,onTick){
   for(let t=250;t<=ms;t+=250){tick(250);onTick?.(workers.at(-1));}
  }
@@ -26,35 +27,35 @@ function setup(){
  return {host,tick,advance,ready,finish};
 }
 try{
- // Never-ready worker, including background suspension, followed by a valid
- // first frame. An obsolete message cannot complete the replacement attempt.
+ // A never-ready worker tries ordinary WebGL with the chosen scene. Time
+ // spent in a hidden tab cannot trigger this fallback.
  {
-  const {host,advance,ready,finish}=setup();const first=workers.at(-1);
+  const {host,advance,finish}=setup(),first=workers.at(-1);
   host.loadScene('solar-system-natural');const revision=host.sceneRevision;
   advance(6500);assert(!first.terminated);
   document.hidden=true;document.emit('visibilitychange');advance(95000);document.hidden=false;document.emit('visibilitychange');
   advance(6500);
-  const second=workers.at(-1);assert.notEqual(first,second);assert(first.terminated);
+  assert(first.terminated);assert.equal(workers.at(-1),first);
   assert.equal(host.getDiagnostics().recoveryAttempt,1);
+  finish(first);assert.equal(host.sceneLoad.state,'loading');
+  const started=await host.startup;
+  assert(started.available&&!started.worker&&!started.cpu);
+  assert.equal(host.getDiagnostics().backend,'main-gpu');
   assert.equal(host.sceneRevision,revision);assert.equal(host.sceneId,'solar-system-natural');
-  const init=second.messages.find(m=>m.type==='init');
-  assert.equal(init.snapshot.objects.length,host.objects.length);assert(host.objects.length>500);
-  ready(second);
-  assert(!second.messages.some(m=>m.type==='state'&&m.snapshot.objects),'No second full catalog after the replacement worker accepts its snapshot');
-  finish(first);assert.equal(host.sceneLoad.state,'loading');finish(second);
-  assert.equal(host.sceneLoad.state,'ready');assert.equal(host.getDiagnostics().recoveryAttempt,0);
-  host.dispose();
+  assert(host.objects.length>500);
+  advance(3000);
+  assert.equal(host.getState().sceneLoadState,'ready');host.dispose();
  }
- // Two silent workers produce an actionable failure without reloading or
- // silently changing rendering modes. One unanswered probe per worker.
+ // A worker that accepted the scene but stopped drawing can restart in a
+ // worker. A second unresponsive worker fails without an endless retry loop.
  {
-  const {host,advance}=setup(),first=workers.at(-1),base=workers.length;
-  advance(45000);
+  const {host,advance,ready}=setup(),first=workers.at(-1),base=workers.length;
+  ready(first);advance(58000);
   assert.equal(workers.length,base+1);assert.equal(host.sceneLoad.state,'failed');
   assert.match(host.sceneLoad.error,/restarted renderer/);
   assert.equal(first.messages.filter(m=>m.type==='frame-probe').length,1);
   assert.equal(workers.at(-1).messages.filter(m=>m.type==='frame-probe').length,1);
-  assert(!host.cpu);assert.equal((await host.startup).workerFailed,true);host.dispose();
+  assert(!host.cpu);host.dispose();
  }
  // A cold, blocking first GPU draw can legitimately take 20+ seconds.
  // A responding compiler can take longer still. Neither loses its context.
@@ -68,13 +69,38 @@ try{
   });
   assert(!worker.terminated,phase);finish(worker);assert.equal(host.sceneLoad.state,'ready');host.dispose();
  }
+ // A synchronous compiler can stay inside a native link for 45 seconds.
+ // Silence during that call is not grounds to discard its program.
+ {
+  const {host,advance,ready,finish}=setup(),first=workers.at(-1);ready(first);
+  first.emit({type:'render-phase',phase:'compiling',signature:renderSignature(host),sceneRevision:host.sceneRevision});
+  advance(45000);
+  assert(!first.terminated);finish(first);assert.equal(host.sceneLoad.state,'ready');host.dispose();
+ }
+ // A genuinely blocked compiler gets one fresh attempt with its own full
+ // budget. The replacement can finish after the first attempt's deadline.
+ {
+  const {host,advance,ready,finish}=setup(),first=workers.at(-1);ready(first);
+  const phase={type:'render-phase',phase:'compiling',signature:renderSignature(host),sceneRevision:host.sceneRevision};
+  first.emit(phase);advance(61000);
+  const replacement=workers.at(-1);assert.notEqual(replacement,first);assert(first.terminated);
+  ready(replacement);replacement.emit(phase);advance(45000);
+  assert(!replacement.terminated);finish(first);assert.equal(host.sceneLoad.state,'loading');
+  finish(replacement);assert.equal(host.sceneLoad.state,'ready');host.dispose();
+ }
  // A healthy worker can answer messages while an asynchronous GPU fence
  // never completes. It gets one fresh renderer within the cold-load budget.
  {
-  const {host,advance,ready,finish}=setup(),worker=workers.at(-1);ready(worker);
+  const {host,advance,ready,finish}=setup(),worker=workers.at(-1);
+  host.loadScene('solar-system-natural');ready(worker);
   worker.emit({type:'render-phase',phase:'drawing',signature:renderSignature(host),sceneRevision:host.sceneRevision});
   advance(36000,w=>{const p=w.messages.at(-1);if(w===worker&&p?.type==='frame-probe')w.emit({type:'probe-reply',id:p.id});});
-  const replacement=workers.at(-1);assert.notEqual(replacement,worker);ready(replacement);finish(replacement);
+  const replacement=workers.at(-1);assert.notEqual(replacement,worker);
+  const init=replacement.messages.find(m=>m.type==='init');
+  assert.equal(init.snapshot.objects.length,host.objects.length);assert(host.objects.length>500);
+  ready(replacement);
+  assert(!replacement.messages.some(m=>m.type==='state'&&m.snapshot.objects),'The replacement receives the full catalog only once');
+  finish(replacement);
   assert.equal(host.sceneLoad.state,'ready');host.dispose();
  }
  // If WebGL disappears after the original startup promise already settled,

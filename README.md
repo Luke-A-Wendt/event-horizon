@@ -1,8 +1,10 @@
-# [Event Horizon](https://luke-a-wendt.github.io/event-horizon/)
+# Event Horizon
 
 An interactive spacetime observatory that runs entirely on your own device. Fly around black holes, change their mass and spin, assemble scenes, place orbiting objects, inspect a white-hole model, traverse an illustrative wormhole, and explore the mathematics.
 
 Author: [Dr. Luke A. Wendt](https://github.com/Luke-A-Wendt) · Co-author: [Astra Ultra](https://openai.com/index/gpt-6-astra/)
+
+[Event Horizon](https://luke-a-wendt.github.io/event-horizon/)
 
 <img width="3840" height="2158" alt="image" src="https://github.com/user-attachments/assets/2a2e9208-f0bb-4257-8e0f-0df1fb2f8c6b" />
 <img width="1920" height="1079" alt="image" src="https://github.com/user-attachments/assets/2ce9ad45-2b71-455c-bf9f-292cea929ecf" />
@@ -309,7 +311,7 @@ No `npm install` is needed; there are no package dependencies. The generated roo
 
 ## Runtime architecture
 
-Rendering uses WebGL2, with a WebGL1 fallback and an optional Canvas 2D CPU preview. The hosted page downloads its controller and stylesheet in parallel. The controller shares code with its local rendering and scene-file workers. Opening the scene gallery requests screenshots for nearby cards in small batches. Planetary scenes can draw their first frame with procedural surfaces and request the overview atlas and focused map as needed. These assets have content-based filenames, and the previous release’s files remain available to cached entry pages. The standalone `offline.html` embeds the runtime modules, worker bundle, procedural models, diagrams, catalog data, thumbnails, and reference surface maps. All computation and assets remain local, and both editions can run offline.
+Rendering uses WebGL2, with a WebGL1 fallback and an optional Canvas 2D CPU preview. The hosted page downloads its controller and stylesheet in parallel. A small release check runs alongside startup and on back/forward restores. An untouched page can reopen the same URL with the current release. If a startup transfer stalls, the page retries the individual file and can use whichever request finishes first. The controller shares code with its local rendering and scene-file workers. Opening the scene gallery requests screenshots for nearby cards in small batches. Planetary scenes can draw their first frame with procedural surfaces and request the overview atlas and focused map as needed. These assets have content-based filenames, and the previous release’s files remain available to cached entry pages. The standalone `offline.html` embeds the runtime modules, worker bundle, procedural models, diagrams, catalog data, thumbnails, and reference surface maps. All computation and assets remain local, and both editions can run offline.
 
 ## Model boundaries
 
