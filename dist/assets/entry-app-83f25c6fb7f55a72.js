@@ -1,8 +1,10 @@
 'use strict';
 (() => {
+if(globalThis.__EH_HOSTED_BUNDLE_RUN)return;
+globalThis.__EH_HOSTED_BUNDLE_RUN=true;
 const __modules=Object.create(null);
 const __factories=Object.create(null);
-const __thumbnails={"disk":"entry-thumb-4cabc28a960250ba.webp","horizon-watch":"entry-thumb-fe33175b5f00a829.webp","nasa-shuttle":"entry-thumb-85aee070c4d3a0fd.webp","warp-lab":"entry-thumb-7ae6bf736361ee82.webp","warp-orbit":"entry-thumb-d5ac400445608090.webp","warp-excursion":"entry-thumb-8b708ab78ff0a46f.webp","nebula":"entry-thumb-4917254c3afe2cce.webp","prism-disc":"entry-thumb-1758b65309dee714.webp","rainbow-disc":"entry-thumb-8bfe8fa0ac76c758.webp","polar":"entry-thumb-1ee5b07092be76fb.webp","braided-jets":"entry-thumb-6a918eee89abbbfc.webp","radio-observatory":"entry-thumb-6a2035248c9c92d5.webp","gamma-engine":"entry-thumb-e44deff95677cd13.webp","radiant-descent":"entry-thumb-0da7cb5db8c3421a.webp","sagittarius-a":"entry-thumb-863613ef878421ba.webp","ton-618":"entry-thumb-2656a0c1611e7f66.webp","binary":"entry-thumb-6288d4e45f913c47.webp","xray-binary":"entry-thumb-ac06e60ed03901ca.webp","lens-alignment":"entry-thumb-d87f87d8535413ff.webp","horizon-hierarchy":"entry-thumb-fd3598672ea510a5.webp","disruption":"entry-thumb-00c8a9ea575f0182.webp","planet":"entry-thumb-73dc7c5f2b1022ca.webp","collapse-cycle":"entry-thumb-de7060d6f00e7d76.webp","extreme-kerr":"entry-thumb-8a3ac5ac008930a5.webp","dust-cathedral":"entry-thumb-2b317cb2af8c3327.webp","enterprise-solar-tour":"entry-thumb-98631ec37d7e7f63.webp","warp-cruise":"entry-thumb-ed84ce5badbba354.webp","gravity-anomaly":"entry-thumb-8a8d1a71fbac185c.webp","warp-proxima-direct":"entry-thumb-249fc154e29f3962.webp","warp-sgra-direct":"entry-thumb-31438eda88cf058e.webp","earth-vulcan":"entry-thumb-782ff6e0be77a639.webp","bridge":"entry-thumb-7d43a54f694511e0.webp","bridge-nebulae":"entry-thumb-0bc2f44e770ee651.webp","earth-proxima-gates":"entry-thumb-798f1e88709a17b1.webp","earth-andromeda-bridge":"entry-thumb-d395d44895e4e98d.webp","janus-solar-tour":"entry-thumb-650c7cfc9c4350da.webp","bridge-planets":"entry-thumb-4856964ee770cfcc.webp","solar-system-natural":"entry-thumb-b604a63053a79e8b.webp","thorne-zytkow":"entry-thumb-43813523d5f92d8c.webp","proxima-centauri":"entry-thumb-7a3462da43cb3b54.webp","alpha-centauri":"entry-thumb-81799e37c3f99a27.webp","oneill-cylinder":"entry-thumb-73c27fa5f20da123.webp","ringworld":"entry-thumb-b227ebc99e46aae6.webp","dyson-swarm":"entry-thumb-d495a5d2e3617419.webp","toroid-swarm":"entry-thumb-b68088b8d4b59cc8.webp","dyson-garden":"entry-thumb-c2dcf99e89bc3284.webp","matrioshka-brain":"entry-thumb-b5b57f137c801e3e.webp","kardashev-1":"entry-thumb-f7686036868a9c66.webp","empty-space":"entry-thumb-e7025b3c1ff108b7.webp","shuttle-space":"entry-thumb-dd154cdf0fcdce84.webp","iss-earth-orbit":"entry-thumb-2ac5971d0209d961.webp","earth-mars-station-ferry":"entry-thumb-4bb672a597a6a2e5.webp","shuttle-earth-moon-loop":"entry-thumb-5d07187c6719f6ce.webp","shuttle-earth-mars-loop":"entry-thumb-6377ee87df35af19.webp","shuttle-proxima-direct":"entry-thumb-7ee90d6e27467344.webp","shuttle-sgra-direct":"entry-thumb-985dadc6c2dbe0ad.webp","orbital-expedition":"entry-thumb-fc15e075f547910c.webp","solar-system":"entry-thumb-7b4761e2f6fc2db6.webp","geometry":"entry-thumb-691e7bacbea3e078.webp","white-hole":"entry-thumb-7941147242e21c55.webp","geometry-orbit":"entry-thumb-05fd9e57706aae1e.webp","geometry-freefall":"entry-thumb-352b645ae389d1fd.webp","geometry-freefall-kerr":"entry-thumb-1687d46358d05810.webp","grid-kerr":"entry-thumb-a67936e578f042d9.webp","grid-binary":"entry-thumb-4f19e4b97d0e0409.webp","merger":"entry-thumb-5c50986201bca8b7.webp","mixed-pair-geometry":"entry-thumb-0e86e0848770f450.webp","mixed-merger":"entry-thumb-5612719a0875ad76.webp","bridge-blackhole":"entry-thumb-b16d541252be72a9.webp","bridge-whitehole":"entry-thumb-c9c94e4acd23a474.webp"};
+const __thumbnails={"disk":"entry-thumb-4cabc28a960250ba.webp","horizon-watch":"entry-thumb-fe33175b5f00a829.webp","nasa-shuttle":"entry-thumb-85aee070c4d3a0fd.webp","warp-lab":"entry-thumb-7ae6bf736361ee82.webp","warp-orbit":"entry-thumb-d5ac400445608090.webp","warp-excursion":"entry-thumb-8b708ab78ff0a46f.webp","nebula":"entry-thumb-4917254c3afe2cce.webp","prism-disc":"entry-thumb-1758b65309dee714.webp","rainbow-disc":"entry-thumb-8bfe8fa0ac76c758.webp","polar":"entry-thumb-1ee5b07092be76fb.webp","braided-jets":"entry-thumb-6a918eee89abbbfc.webp","radio-observatory":"entry-thumb-6a2035248c9c92d5.webp","gamma-engine":"entry-thumb-e44deff95677cd13.webp","radiant-descent":"entry-thumb-0da7cb5db8c3421a.webp","sagittarius-a":"entry-thumb-863613ef878421ba.webp","ton-618":"entry-thumb-2656a0c1611e7f66.webp","binary":"entry-thumb-6288d4e45f913c47.webp","xray-binary":"entry-thumb-ac06e60ed03901ca.webp","lens-alignment":"entry-thumb-d87f87d8535413ff.webp","horizon-hierarchy":"entry-thumb-fd3598672ea510a5.webp","disruption":"entry-thumb-00c8a9ea575f0182.webp","planet":"entry-thumb-73dc7c5f2b1022ca.webp","collapse-cycle":"entry-thumb-de7060d6f00e7d76.webp","extreme-kerr":"entry-thumb-8a3ac5ac008930a5.webp","dust-cathedral":"entry-thumb-2b317cb2af8c3327.webp","enterprise-solar-tour":"entry-thumb-98631ec37d7e7f63.webp","warp-cruise":"entry-thumb-ed84ce5badbba354.webp","gravity-anomaly":"entry-thumb-8a8d1a71fbac185c.webp","warp-proxima-direct":"entry-thumb-249fc154e29f3962.webp","warp-sgra-direct":"entry-thumb-31438eda88cf058e.webp","earth-vulcan":"entry-thumb-782ff6e0be77a639.webp","bridge-planets":"entry-thumb-4856964ee770cfcc.webp","bridge":"entry-thumb-7d43a54f694511e0.webp","janus-solar-tour":"entry-thumb-31f725a0f1207321.webp","earth-proxima-gates":"entry-thumb-83cbd9407f61754b.webp","earth-andromeda-bridge":"entry-thumb-358ca2d38b2a4cd9.webp","nearby-wormhole-loop":"entry-thumb-8ff492b9491a28f9.webp","bridge-nebulae":"entry-thumb-0bc2f44e770ee651.webp","solar-system-natural":"entry-thumb-b604a63053a79e8b.webp","alpha-centauri-tour":"entry-thumb-0ec9056e0774a1e4.webp","proxima-centauri":"entry-thumb-7a3462da43cb3b54.webp","alpha-centauri":"entry-thumb-81799e37c3f99a27.webp","thorne-zytkow":"entry-thumb-43813523d5f92d8c.webp","oneill-cylinder":"entry-thumb-73c27fa5f20da123.webp","ringworld":"entry-thumb-b227ebc99e46aae6.webp","dyson-swarm":"entry-thumb-d495a5d2e3617419.webp","toroid-swarm":"entry-thumb-b68088b8d4b59cc8.webp","dyson-garden":"entry-thumb-c2dcf99e89bc3284.webp","matrioshka-brain":"entry-thumb-b5b57f137c801e3e.webp","kardashev-1":"entry-thumb-f7686036868a9c66.webp","empty-space":"entry-thumb-e7025b3c1ff108b7.webp","shuttle-space":"entry-thumb-dd154cdf0fcdce84.webp","iss-earth-orbit":"entry-thumb-2ac5971d0209d961.webp","earth-mars-station-ferry":"entry-thumb-4bb672a597a6a2e5.webp","shuttle-earth-moon-loop":"entry-thumb-5d07187c6719f6ce.webp","shuttle-earth-mars-loop":"entry-thumb-6377ee87df35af19.webp","shuttle-proxima-direct":"entry-thumb-7ee90d6e27467344.webp","shuttle-sgra-direct":"entry-thumb-985dadc6c2dbe0ad.webp","orbital-expedition":"entry-thumb-fc15e075f547910c.webp","solar-system":"entry-thumb-7b4761e2f6fc2db6.webp","geometry":"entry-thumb-691e7bacbea3e078.webp","white-hole":"entry-thumb-7941147242e21c55.webp","geometry-orbit":"entry-thumb-05fd9e57706aae1e.webp","geometry-freefall":"entry-thumb-352b645ae389d1fd.webp","geometry-freefall-kerr":"entry-thumb-1687d46358d05810.webp","grid-kerr":"entry-thumb-a67936e578f042d9.webp","grid-binary":"entry-thumb-4f19e4b97d0e0409.webp","merger":"entry-thumb-5c50986201bca8b7.webp","mixed-pair-geometry":"entry-thumb-0e86e0848770f450.webp","mixed-merger":"entry-thumb-5612719a0875ad76.webp","bridge-blackhole":"entry-thumb-b16d541252be72a9.webp","bridge-whitehole":"entry-thumb-c9c94e4acd23a474.webp"};
 globalThis.__EVENT_HORIZON_SURFACE_BLOB = async function loadSurfaceBlob(url, signal) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const request = new AbortController();
@@ -52,7 +54,7 @@ globalThis.__EH_PREPARE_STUDIO=(function prepareStudio(filename){
    pending.then(resolve,reject).finally(()=>signal.removeEventListener('abort',stop));
   });
  };
-})("entry-studio-8dc97fc40d790f9c.js");
+})("entry-studio-7cec7b09ae6a934d.js");
 globalThis.__EH_LOAD_MATH_EXPERIMENTS=(function lazyGeometry(name){
  let pending;
  return ()=>{
@@ -66,9 +68,9 @@ globalThis.__EH_LOAD_MATH_EXPERIMENTS=(function lazyGeometry(name){
    document.head.append(tag);
   });return pending;
  };
-})("entry-geometry-b3445e2955622e61.js");
+})("entry-geometry-f31df2259ad25f59.js");
 __factories["app.js"]=function(__modules){
-const { observedGuide, renderHypotheses }=__modules["math-partitions.js"];
+const {loadNotebook}=__modules["notebook-loader.js"];
 const { studyHome, hypotheticalChapters }=__modules["math-curriculum.js"];
 const {warpStudyId}=__modules["warp-studies.js"];
 const {brainTier,brainTemperature,brainStructureNote}=__modules["matrioshka.js"];
@@ -89,9 +91,6 @@ const { installSceneFiles }=__modules["scene-file-ui.js"];
 const { createRenderHost }=__modules["render-host.js"];
 const { snapshotRenderer, restoreRenderer }=__modules["render-state.js"];
 const { installViewportUI, gridDisplayPatch }=__modules["viewport-ui.js"];
-const { renderMathGuide, renderWormholeGuide }=__modules["math.js"];
-const { renderRelativityGuide }=__modules["relativity-math.js"];
-const { renderWarpGuide }=__modules["warp-math.js"];
 const { DEFAULTS, SCENE_PRESETS, sceneCruiseWarp, makePreset, horizonRg, iscoRg, REFERENCE_MASS }=__modules["config.js"];
 const { hullType, OBJECT_TYPES }=__modules["objects.js"];
 const {isPlanetarySurface}=__modules["object-taxonomy.js"];
@@ -159,7 +158,7 @@ $('componentControls').innerHTML=[
  panel('planet','Planet','An editable orbiting world','●',range('planetMass','Mass',.1,318,.1,' M⊕',1)+range('planetRadius','Radius',.3,8,.1,' R⊕',1)+range('planetDistance','Orbital distance',8,60,.5,' r_g',1)+color('planetColor','Surface color')+'<div class="property-grid"><div><span>MEAN DENSITY</span><strong id="planetDensity">—</strong></div><div><span>SURFACE GRAVITY</span><strong id="planetGravity">—</strong></div></div><p class="control-note">The radius sets its actual dimensions. Mass and radius set these physical diagnostics; its gravity is negligible beside a million-solar-mass hole.</p>'),
  panel('tidalStar','Disrupting star','A star feeding the darkness','☀',range('starRadius','Stellar size',.25,3,.05,'×',2)+range('starDistance','Encounter radius',7,25,.5,' r_g',1)+range('disruptionStrength','Disruption strength',.1,2,.05,'×',2)+color('starColor','Star & debris color')+'<p class="control-note">A star at its physical reference size, with a repeating prescribed tidal stream. The strength slider changes how rapidly it unravels.</p>'),
  panel('binary','Second black hole','A coupled orbital system',icon('blackhole'),toggle('secondaryWhiteHole','White-hole companion · reverse flow')+select('binaryMotion','MOTION',[['orbit','Orbit'],['merger','Illustrative merger']])+range('mergerDuration','Merger duration',10,120,1,' s',0)+range('binaryRatio','Secondary / primary mass',.1,2,.05,'',2)+range('binarySeparation','Separation',12,60,.5,' r_g',1)+range('secondarySpin','Secondary spin a*',0,.998,.001,'',3)+'<span class="sub-label">SECONDARY SPIN ORIENTATION</span>'+range('secondaryTilt','Tilt from orbital axis',0,180,1,'°',0)+range('secondaryAzimuth','Axis direction',0,360,1,'°',0)+'<p class="control-note">Circular barycentric orbits use the mass ratio and separation. Each disc and jet follows its own spin axis. Close discs are tidally limited; this is an approximate binary spacetime.</p>'),
- panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="janusPod">NASA Janus</option><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
+ panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="janusPod">NASA Janus</option><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heritageShuttle">NASA Shuttle</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
  panel('jets','Polar jets','Outflows along each spin axis','↟',select('jetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('jetColor','Jet color')+range('jetSpread','Opening spread',.25,3,.05,'×',2)+range('jetLength','Length',.3,3,.1,'×',1)+range('jetIntensity','Brightness',.1,3,.1,'×',1)+'<p class="control-note">The two outflows follow the local spin axis. Jets are an illustrative plasma model, not matter escaping the horizon.</p>'),
  panel('secondaryDisk','Companion accretion disc','Material around the second black hole',icon('blackhole'),select('secondaryDiskStyle','APPEARANCE',[['aurora','Auroral curtains'],['thermal','Thermal plasma'],['hydrogen','Hydrogen-rich glow'],['helium','Helium-rich glow'],['dust','Cool dust'],['nebula','Nebulous gas'],['radiant','Radiant plasma'],['ribbons','Flowing ribbons']])+select('secondaryDiskPalette','COLOR MODEL',[['physical','Physical emission palette'],['artistic','Artistic · use chosen color'],['rainbow','Rainbow · artistic']])+color('secondaryDiskColor','Disc color')+range('secondaryDiskOuter','Outer radius',7,40,.5,' r_g',1)+range('secondaryDiskThickness','Thickness',.2,4,.1,'×',1)+range('secondaryDiskDensity','Optical density',.1,2,.05,'×',2)),
  panel('secondaryJets','Companion polar jets','Aligned with the companion spin',icon('arrow'),select('secondaryJetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('secondaryJetColor','Jet color')+range('secondaryJetSpread','Opening spread',.25,3,.05,'×',2)+range('secondaryJetLength','Length',.3,3,.1,'×',1)+range('secondaryJetIntensity','Brightness',.1,3,.1,'×',1))
@@ -499,8 +498,10 @@ function handleError(error){
 }
 async function initRenderer(cpu=false,initialScene=null,initialFile=null){
  ++mutationSerial;
- const pendingFile=initialFile||(!initialScene&&pendingScene?.phase==='paint'&&pendingScene.snapshot);
- const requestedScene=initialScene||pendingFile?.snapshot.sceneId||(pendingScene?.phase==='paint'&&pendingScene.id),generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
+ const queued=!initialScene&&pendingScene?.phase==='paint'?pendingScene:null;
+ const pendingFile=initialFile??queued?.snapshot;
+ const requestedScene=initialScene??pendingFile?.snapshot.sceneId??queued?.id;
+ const generation=++rendererGeneration;++sceneRequestSerial;pendingScene=null;latestSceneRevision=0;
  try{
   const previous=renderer,preserved=previous&&!initialScene&&!initialFile?snapshotRenderer(previous):null;previous?.dispose();$('scene').classList.add('scene-awaiting-frame');handleError(null);showGraphicsChoice(false);updateSceneLoadCopy({phase:'starting'});
   // Each backend needs its own canvas; a transferred OffscreenCanvas cannot be reused.
@@ -660,7 +661,7 @@ $('editBodyColor').addEventListener('change',()=>{const item=selectedObject();if
 $('editNestedPhase').addEventListener('input',()=>{const item=selectedObject();if(!item)return;renderer.updateObject(item.id,{phase:Number($('editNestedPhase').value)*Math.PI/180});$('editNestedPhaseValue').textContent=$('editNestedPhase').value+'°';rangeFill($('editNestedPhase'));markCustom();});
 $('editBodyStyle').addEventListener('change',()=>{const item=selectedObject(),value=$('editBodyStyle').value;if(!item)return;return stageMutation('Updating appearance…',()=>{renderer.updateObject(item.id,{[item.type==='star'?'starStyle':'planetStyle']:value});markCustom();renderObjectManager();});});
 $('editParent').addEventListener('change',()=>{const item=selectedObject(),parentId=$('editParent').value;if(!item)return;return stageMutation('Moving object…',()=>{if(!renderer.reparentObject?.(item.id,parentId))toast(renderer.lastTreeError||'This parent is not permitted.');syncRendererState();markCustom();renderObjectManager();});});
-$('freeDriveObject').addEventListener('click',()=>{const item=selectedObject();if(!item)return;if(renderer?.sceneId==='shuttle-space'){takeLineupHelm(item.id);return;}selectObject(item.id);pilotUI?.update();viewportUI?.close();$('pilotModeAuto')?.focus?.({preventScroll:true});});
+$('freeDriveObject').addEventListener('click',()=>{const item=selectedObject();if(!item)return;if(renderer?.sceneId==='shuttle-space'){takeLineupHelm(item.id);return;}if(renderer.focusId!==item.id){renderer.focusObject(item.id,'track');syncViewMode('orbit');}selectObject(item.id);pilotUI?.update();viewportUI?.close();$('pilotModeAuto')?.focus?.({preventScroll:true});});
 $('exactMass').addEventListener('change',()=>updateParameter('mass',Math.max(1,Math.min(1e11,Number($('exactMass').value)||1))/1e6));
 $('maxMass').addEventListener('change',()=>{$('maxMass').value=Math.max(2,Math.min(1e11,Number($('maxMass').value)||1e11));if(state.mass*1e6>Number($('maxMass').value))updateParameter('mass',Number($('maxMass').value)/1e6);updateMetrics();});
 $('annotationShortcut').addEventListener('click',()=>{updateParameter('annotations',!state.annotations);$('annotationShortcut').setAttribute('aria-pressed',String(!!state.annotations));});
@@ -683,11 +684,11 @@ function setupDialog(id,closeId){$(closeId).addEventListener('click',()=>$(id).c
 setupDialog('travelIntroDialog','closeTravelIntro');$('travelIntroDone').addEventListener('click',()=>$('travelIntroDialog').close());$('travelIntroMap').addEventListener('click',()=>{$('travelIntroDialog').close();const sun=renderer?.objects?.find(o=>o.type==='star'&&o.parentId==='space');viewportUI?.openMap(sun?.id);});
 document.querySelectorAll('[data-open-atlas]').forEach(button=>button.addEventListener('click',()=>openDialog('atlasDialog',button)));setupDialog('atlasDialog','closeAtlas');
 const mathBooks={
- hypotheses:{dialog:'hypothesesDialog',content:'hypothesesContent',close:'closeHypotheses',nav:'hypotheses',render:renderHypotheses},
- relativity:{dialog:'relativityDialog',content:'relativityContent',close:'closeRelativity',nav:'relativity',render:renderRelativityGuide},
- blackholes:{dialog:'mathDialog',content:'mathContent',close:'closeMath',nav:'math',render:renderMathGuide},
- bridge:{dialog:'bridgeDialog',content:'bridgeMathContent',close:'closeBridge',nav:'bridge',render:renderWormholeGuide},
- warp:{dialog:'warpDialog',content:'warpMathContent',close:'closeWarp',nav:'warp',render:renderWarpGuide}
+ hypotheses:{dialog:'hypothesesDialog',content:'hypothesesContent',close:'closeHypotheses',nav:'hypotheses'},
+ relativity:{dialog:'relativityDialog',content:'relativityContent',close:'closeRelativity',nav:'relativity'},
+ blackholes:{dialog:'mathDialog',content:'mathContent',close:'closeMath',nav:'math'},
+ bridge:{dialog:'bridgeDialog',content:'bridgeMathContent',close:'closeBridge',nav:'bridge'},
+ warp:{dialog:'warpDialog',content:'warpMathContent',close:'closeWarp',nav:'warp'}
 };
 let mathVisit=0;
 function setMathAddress(id){
@@ -709,20 +710,25 @@ function openMathBook(subject,button,section,id){
  const previous=document.querySelector('dialog[open]');
  if(previous&&previous!==dialog)previous.close();
  openDialog(guide.dialog,button);
- if(!guide.rendered){if(subject==='relativity'||subject==='blackholes')observedGuide(container,guide.render);else guide.render(container);guide.rendered=true;}
- if(section)readChapter(section);
  setMathAddress(id||section||subject);
- if(guide.suite){guide.suite.attach(container,subject,id,true);return;}
+ function show(suite){
+  if(!guide.suite)suite.renderGuide(container,subject);
+  suite.attach(container,subject,id,true);
+  guide.suite=suite;
+  if(section)readChapter(section);
+ }
+ if(guide.suite){show(guide.suite);return;}
  let status=container.querySelector('.math-load-status');
  if(!status){status=document.createElement('div');status.className='math-load-status';status.setAttribute('role','status');container.prepend(status);}
  function attach(){
-  status.textContent='Loading figures…';
-  Promise.resolve().then(()=>globalThis.__EH_LOAD_MATH_EXPERIMENTS()).then(suite=>{
+  status.textContent='Opening notebook…';
+  Promise.resolve().then(()=>loadNotebook()).then(suite=>{
    if(ticket!==mathVisit||!dialog.open)return;
-   suite.attach(container,subject,id,true);guide.suite=suite;status.remove();
+   show(suite);status.remove();
   }).catch(()=>{
    if(ticket!==mathVisit||!dialog.open)return;
-   status.textContent='Figures could not load. ';
+   if(!container.contains(status))container.prepend(status);
+   status.textContent='The notebook could not load. ';
    const retry=document.createElement('button');retry.textContent='Retry';retry.addEventListener('click',attach);status.append(retry);
   });
  }
@@ -840,30 +846,12 @@ window.addEventListener('pagehide',event=>{if(!event.persisted){clearInterval(st
 
 return {};
 };
-__factories["math-partitions.js"]=function(__modules){
-const { hypotheticalChapters }=__modules["math-curriculum.js"];
-const { renderMathGuide }=__modules["math.js"];
-const { renderRelativityGuide }=__modules["relativity-math.js"];
-function observedGuide(container,render){
- render(container);
- for(const id of hypotheticalChapters)container.querySelector('#'+id)?.remove();
- for(const item of container.querySelectorAll('.hypothesis-only,.hypothesis-reference'))item.remove();
-}
-function renderHypotheses(container){
- container.innerHTML='<article class="math-guide"><details class="math-section" id="hyp-predictions"><summary>Ideal limits and unconfirmed predictions</summary><div class="math-section-body"><p>Each example identifies the assumptions needed to realize the predicted effect.</p></div></details></article>';
- const article=container.querySelector('article'),refs=document.createElement('ul');
- for(const render of [renderMathGuide,renderRelativityGuide]){
-  const source=document.createElement('div');render(source);
-  for(const id of hypotheticalChapters){const section=source.querySelector('#'+id);if(section)article.append(section);}
-  for(const ref of source.querySelectorAll('.hypothesis-reference'))refs.append(ref);
- }
- const title=document.createElement('h3');title.textContent='References';article.append(title,refs);
-}
-
-return {observedGuide,renderHypotheses};
+__factories["notebook-loader.js"]=function(__modules){
+function loadNotebook(){return globalThis.__EH_LOAD_MATH_EXPERIMENTS();}
+return {loadNotebook};
 };
 __factories["math-curriculum.js"]=function(__modules){
-// One home for each complete lesson. Cross-references use the same stable ID.
+
 const STUDY_CHAPTERS=[
  ['relativity','rel-03',['rindler-horizon']],
  ['relativity','rel-04',['newton-einstein-apple']],
@@ -890,755 +878,8 @@ const partitionedChapters=STUDY_CHAPTERS.flatMap(([subject,anchor,ids])=>{
 
 return {STUDY_CHAPTERS,studyHome,hypotheticalChapters,partitionedChapters};
 };
-__factories["math.js"]=function(__modules){
-const {renderNotebookEquation}=__modules["math-typeset.js"];
-/* Semantic MathML with deterministic offline SVG typesetting and inline diagrams. */
-const v = (s) => `<mi>${s}</mi>`;
-const vec = (s) => `<mi mathvariant="bold">${s}</mi>`;
-const n = (s) => `<mn>${s}</mn>`;
-const o = (s) => `<mo>${s}</mo>`;
-const t = (s) => `<mtext>${s}</mtext>`;
-const r = (...s) => `<mrow>${s.join('')}</mrow>`;
-const sub = (a,b) => `<msub>${a}${b}</msub>`;
-const pow = (a,b) => `<msup>${a}${b}</msup>`;
-const frac = (a,b) => `<mfrac>${a}${b}</mfrac>`;
-const sqrt = (a) => `<msqrt><mrow>${a}</mrow></msqrt>`;
-const root = (a,index) => `<mroot><mrow>${a}</mrow>${n(index)}</mroot>`;
-const par = (a) => r('<mo stretchy="true">(</mo>',r(a),'<mo stretchy="true">)</mo>');
-const bracket = (a) => r('<mo stretchy="true">[</mo>',r(a),'<mo stretchy="true">]</mo>');
-const norm = (a) => r('<mo stretchy="true">∥</mo>',r(a),'<mo stretchy="true">∥</mo>');
-const fn = (name,arg) => r(`<mi mathvariant="normal">${name}</mi>`,o('&#x2061;'),par(arg));
-const trig2 = (name,arg) => r(pow(`<mi mathvariant="normal">${name}</mi>`,n(2)),o('&#x2061;'),par(arg));
-const rows = (...lines) => `<mtable columnalign="left" rowspacing="0.8em">${lines.map(line=>`<mtr><mtd>${line}</mtd></mtr>`).join('')}</mtable>`;
-const gap = '<mspace width="1.2em"/>';
-const eq=(source,label='')=>renderNotebookEquation(source,label);
-const M=v('M'), a=v('a'), R=v('r'), c=v('c'), G=v('G'), chi=v('χ'), theta=v('θ'), phi=v('φ'), Sigma=v('Σ'), Delta=v('Δ');
-const two=n(2), square=(x)=>pow(x,two), d=(x)=>r(v('d'),x), rg=sub(R,v('g')), rs=sub(R,v('s'));
-const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
-const section=(number,title,body,open=false)=>`<details class="math-section" id="${number === '03' ? 'math-spin' : number === '05' ? 'model-notes' : `math-section-${number}`}" data-section="${number === '03' ? 'math-spin' : number === '05' ? 'model-notes' : `math-section-${number}`}"${open?' open':''}><summary><span class="math-index">${number}</span><span>${title}</span><span class="math-chevron" aria-hidden="true">＋</span></summary><div class="math-section-body">${body}</div></details>`;
-
-// Each leader begins at the same analytic coordinate map used by its surface.
-// A dark under-stroke separates crossings of nested surfaces from the leader.
-function diagramLeader(point, control1, control2, end, color, key) {
-  const xy=([x,y])=>`${x.toFixed(3)} ${y.toFixed(3)}`;
-  const path=`M${xy(point)} C${xy(control1)}, ${xy(control2)}, ${xy(end)}`;
-  return `<g data-leader="${key}" fill="none" stroke-linecap="round"><path d="${path}" stroke="#020407" stroke-width="4"/><path d="${path}" stroke="${color}" stroke-width="1.15"/><circle cx="${point[0].toFixed(3)}" cy="${point[1].toFixed(3)}" r="2.6" fill="${color}" stroke="#020407" stroke-width="1"/></g>`;
-}
-function kerrDiagram(spin=.8) {
-  if(Number(spin)===0)return schwarzschildDiagram().replaceAll('schwarz-diagram','kerr-zero-diagram');
-  const ap=Math.max(0,Math.min(.998,Math.abs(spin))), rp=1+Math.sqrt(1-ap*ap), rm=1-Math.sqrt(1-ap*ap);
-  const sx=61,cx=164,cy=157;
-  const point=(radius,theta)=>[cx+sx*Math.sqrt(radius*radius+ap*ap)*Math.sin(theta),cy-sx*radius*Math.cos(theta)];
-  const ergoTheta=.85,ergoRadius=1+Math.sqrt(1-ap*ap*Math.cos(ergoTheta)**2);
-  const ergoPoint=point(ergoRadius,ergoTheta),outerPoint=point(rp,1.25),innerPoint=point(rm,Math.PI/2),ringPoint=[cx+ap*sx,cy];
-  const curve=(rad)=>Array.from({length:181},(_,i)=>{ const th=i*2*Math.PI/180; const rr=typeof rad==='function'?rad(th):rad; return `${i?'L':'M'}${(cx+sx*Math.sqrt(rr*rr+ap*ap)*Math.sin(th)).toFixed(2)},${(cy-sx*rr*Math.cos(th)).toFixed(2)}`; }).join(' ')+' Z';
-  return `<svg class="diagram" viewBox="0 0 640 330" role="img" aria-labelledby="kerr-diagram-title kerr-diagram-desc">
-  <title id="kerr-diagram-title">Kerr black hole horizons and ring singularity</title><desc id="kerr-diagram-desc">Meridional cross section in oblate spheroidal coordinates, for dimensionless spin ${ap.toFixed(2)}. The outer ergosurface meets the outer event horizon at the poles. The inner Cauchy horizon encloses the two intersections with the singular ring. A separate perspective inset shows the full ring.</desc>
-  <path d="M20 157H309 M164 15V302" stroke="#263441" stroke-dasharray="3 6" fill="none"/>
-  <text x="170" y="24" fill="#7a8d9e" font-size="12">spin axis z</text>
-  <path d="${curve(th=>1+Math.sqrt(1-ap*ap*Math.cos(th)**2))}" fill="#56bce71b" stroke="#64cdf5" stroke-width="1.7"/>
-  <path d="${curve(rp)}" fill="#03060be6" stroke="#eef6ff" stroke-width="1.7"/>
-  <path d="${curve(rm)}" fill="#6c94d518" stroke="#8899bb" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <circle cx="${cx-ap*sx}" cy="${cy}" r="3.5" fill="#e4ba81"/><circle cx="${cx+ap*sx}" cy="${cy}" r="3.5" fill="#e4ba81"/>
-  <text x="164" y="306" fill="#8395a8" font-size="12" text-anchor="middle">Meridional slice · χ = ${ap.toFixed(2)}</text>
-  ${diagramLeader(ergoPoint,[ergoPoint[0]+30,ergoPoint[1]-8],[305,51],[341,51],'#64cdf5','ergosurface')}
-  <text x="350" y="49" fill="#8cddfa" font-size="13">Outer ergosurface</text><text x="350" y="67" fill="#8b9bac" font-size="11">Static observers cannot remain inside</text>
-  ${diagramLeader(outerPoint,[outerPoint[0]+28,outerPoint[1]],[308,102],[341,102],'#dce9f7','event-horizon')}
-  <text x="350" y="101" fill="#edf5ff" font-size="13">Event horizon · r₊ = ${rp.toFixed(2)} M</text><text x="350" y="119" fill="#8b9bac" font-size="11">No future escape to distant observers</text>
-  ${diagramLeader(innerPoint,[innerPoint[0]+40,innerPoint[1]],[305,153],[341,153],'#8899bb','cauchy-horizon')}
-  <text x="350" y="152" fill="#acbad3" font-size="13">Cauchy horizon · r₋ = ${rm.toFixed(2)} M</text><text x="350" y="170" fill="#8b9bac" font-size="11">An unstable boundary in ideal Kerr</text>
-  ${diagramLeader(ringPoint,[ringPoint[0],cy+48],[293,222],[341,222],'#e4ba81','ring-singularity')}
-  <text x="350" y="220" fill="#e8c697" font-size="13">Ring singularity · Σ = 0</text><text x="350" y="238" fill="#8b9bac" font-size="11">Two gold points cut the same ring</text>
-  <ellipse cx="386" cy="286" rx="31" ry="10" fill="none" stroke="#e4ba81" stroke-width="1.5"/><path d="M386 263V309" stroke="#405366" stroke-dasharray="3 4"/><text x="433" y="284" fill="#8b9bac" font-size="11">Full ring, in perspective</text><text x="433" y="301" fill="#8b9bac" font-size="11">Coordinate radius |a|</text></svg>`;
-}
-function schwarzschildDiagram() {
-  const point=(radius,theta)=>[165+radius*Math.cos(theta),157+radius*Math.sin(theta)];
-  const iscoPoint=point(138,-.65),photonPoint=point(69,-.45),horizonPoint=point(46,0);
-  return `<svg class="diagram" viewBox="0 0 640 315" role="img" aria-labelledby="schwarz-diagram-title schwarz-diagram-desc"><title id="schwarz-diagram-title">Schwarzschild limit: the ring shrinks to a point</title><desc id="schwarz-diagram-desc">A radial cross-section shows the point singularity, horizon at two gravitational radii, photon sphere at three gravitational radii, and the innermost stable circular orbit at six gravitational radii. Radii are drawn to scale.</desc>
-  <path d="M15 157H315 M165 8V304" stroke="#233341" stroke-dasharray="3 6"/>
-  <circle cx="165" cy="157" r="138" fill="none" stroke="#4a7b8f" stroke-dasharray="4 5"/>
-  <circle cx="165" cy="157" r="69" fill="#64cdf509" stroke="#64cdf5" stroke-dasharray="2 4"/>
-  <circle cx="165" cy="157" r="46" fill="#030609" stroke="#e5f0ff" stroke-width="1.5"/>
-  <circle cx="165" cy="157" r="3.5" fill="#e4ba81"/>
-  ${diagramLeader(iscoPoint,[iscoPoint[0]+20,iscoPoint[1]-6],[313,73],[334,73],'#4a7b8f','isco')}<text x="348" y="72" fill="#c1d7e7" font-size="13">ISCO · r = 6 r<tspan baseline-shift="sub" font-size="9">g</tspan></text><text x="348" y="91" fill="#8295a8" font-size="11">Innermost stable circular massive orbit</text>
-  ${diagramLeader(photonPoint,[photonPoint[0]+31,photonPoint[1]],[307,121],[334,121],'#64cdf5','photon-sphere')}<text x="348" y="120" fill="#8cddfa" font-size="13">Photon sphere · r = 3 r<tspan baseline-shift="sub" font-size="9">g</tspan></text><text x="348" y="139" fill="#8295a8" font-size="11">Unstable circular light orbits</text>
-  ${diagramLeader(horizonPoint,[244,157],[298,169],[334,169],'#e5f0ff','event-horizon')}<text x="348" y="168" fill="#edf5ff" font-size="13">Event horizon · r = 2 r<tspan baseline-shift="sub" font-size="9">g</tspan></text><text x="348" y="187" fill="#8295a8" font-size="11">Ergosurface coincides with this horizon</text>
-  ${diagramLeader([165,157],[165,209],[286,222],[334,222],'#e4ba81','point-singularity')}<text x="348" y="220" fill="#e8c697" font-size="13">Point singularity · r = 0</text><text x="348" y="239" fill="#8295a8" font-size="11">a → 0: the ring has zero radius</text>
-  <text x="165" y="311" fill="#8295a8" font-size="11" text-anchor="middle">Coordinate radii to scale · χ = 0</text></svg>`;
-}
-
-function geodesicOrbitDiagram() {
- const helix=Array.from({length:101},(_,i)=>{const angle=i/100*Math.PI*4,x=352+55*Math.cos(angle),y=244-i*1.86+12*Math.sin(angle);return `${i?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`;}).join(' ');
- return `<svg class="diagram" viewBox="0 0 700 310" font-family="system-ui,sans-serif" role="img" aria-labelledby="geodesic-title geodesic-desc"><title id="geodesic-title">An orbital path and its spacetime worldline</title><desc id="geodesic-desc">Left: a circular orbit with differently directed tangent velocity arrows. Center: time runs upward and the same orbit traces a helix. Right: in a small freely falling frame, the local tangent is straight. These are coordinate sketches, not an embedding of four-dimensional spacetime.</desc>
- <defs><marker id="geo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a9d7f4"/></marker></defs>
- <text x="112" y="30" text-anchor="middle" fill="#ecf5ff" font-size="13">SPACE · fixed central frame</text>
- <circle cx="112" cy="151" r="64" fill="none" stroke="#47667e" stroke-width="1.5"/><circle cx="112" cy="151" r="10" fill="#e8bc79"/>
- <circle cx="176" cy="151" r="5" fill="#a9d7f4"/><path d="M176 151V108" fill="none" stroke="#a9d7f4" stroke-width="2.5" marker-end="url(#geo-arrow)"/>
- <circle cx="112" cy="87" r="5" fill="#a9d7f4"/><path d="M112 87H69" fill="none" stroke="#a9d7f4" stroke-width="2.5" marker-end="url(#geo-arrow)"/>
- <text x="112" y="248" text-anchor="middle" fill="#abc0d2" font-size="11">Circular speed can be constant.</text><text x="112" y="266" text-anchor="middle" fill="#abc0d2" font-size="11">Velocity direction changes.</text>
- <path d="M235 50V275 M468 50V275" fill="none" stroke="#263849"/>
- <text x="351" y="30" text-anchor="middle" fill="#ecf5ff" font-size="13">SPACETIME · time upward</text>
- <path d="M281 251V59" fill="none" stroke="#a9d7f4" stroke-width="1.5" marker-end="url(#geo-arrow)"/><text x="269" y="53" fill="#a9d7f4" font-size="12">t</text>
- <ellipse cx="352" cy="244" rx="55" ry="12" fill="none" stroke="#2b4154"/><ellipse cx="352" cy="151" rx="55" ry="12" fill="none" stroke="#2b4154"/><ellipse cx="352" cy="58" rx="55" ry="12" fill="none" stroke="#2b4154"/><path d="M352 253V50" stroke="#2b4154" stroke-dasharray="3 5"/><path d="${helix}" fill="none" stroke="#b9deef" stroke-width="2"/><path d="M296 253H410" fill="none" stroke="#47667e"/>
- <text x="351" y="280" text-anchor="middle" fill="#abc0d2" font-size="11">Coordinate worldline · not a spatial coil</text>
- <text x="585" y="30" text-anchor="middle" fill="#ecf5ff" font-size="13">LOCAL · freely falling frame</text>
- <rect x="514" y="80" width="142" height="142" rx="10" fill="#102336" stroke="#426982"/><path d="M530 197H640 M544 208V94" fill="none" stroke="#375269"/><path d="M548 194L622 102" fill="none" stroke="#a9d7f4" stroke-width="2.5" marker-end="url(#geo-arrow)"/>
- <circle cx="585" cy="148" r="5" fill="#e8bc79"/>
- <text x="585" y="248" text-anchor="middle" fill="#abc0d2" font-size="11">Zero proper acceleration.</text><text x="585" y="266" text-anchor="middle" fill="#abc0d2" font-size="11">Straight to first order, locally.</text>
- </svg>`;
-}
-function causalBridgeDiagram(prefix='causal-bridge') {
-  return `<svg class="diagram" font-family="system-ui, sans-serif" viewBox="0 0 700 325" role="img" aria-labelledby="causal-bridge-title causal-bridge-desc"><title id="causal-bridge-title">Black-hole and white-hole regions of extended Schwarzschild spacetime</title><desc id="causal-bridge-desc">A conformal causal schematic, with future upward. Null horizons cross at the center. The upper triangle is the black-hole region; the lower is the white-hole region. The left and right exterior regions have no future-directed route between them. The horizontal line joining them is a spatial slice, not a travel path.</desc>
-  <defs><marker id="${prefix}-infall-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#f5d08f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="${prefix}-time-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M2 2L10 6L2 10" fill="none" stroke="#c1d9ef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-  <path d="M35 35H285L160 160Z" fill="#28374b88"/><path d="M35 285H285L160 160Z" fill="#aecce51f"/>
-  <path d="M35 35L285 285 M35 285L285 35" stroke="#8fcef3" stroke-width="1.4"/>
-  <path d="M35 35H285 M35 285H285" stroke="#efc99c" stroke-width="3"/>
-  <path d="M35 160H285" stroke="#798fa8" stroke-dasharray="4 5"/>
-  <text x="160" y="70" text-anchor="middle" fill="#edf6ff" font-size="13">BLACK HOLE</text><text x="160" y="88" text-anchor="middle" fill="#9eafc1" font-size="11">future trapped region</text>
-  <text x="160" y="238" text-anchor="middle" fill="#edf6ff" font-size="13">WHITE HOLE</text><text x="160" y="255" text-anchor="middle" fill="#9eafc1" font-size="11">past trapped region</text>
-  <text x="51" y="146" fill="#a9c3d9" font-size="11">Exterior III</text><text x="185" y="184" fill="#a9c3d9" font-size="11">Exterior I</text>
-  <path data-path="future-timelike" d="M259 190 C251 159 220 124 209 43" fill="none" stroke="#f5d08f" stroke-width="2.5" stroke-linecap="round" marker-end="url(#${prefix}-infall-arrow)"/>
-  <path d="M307 260V56" fill="none" stroke="#c1d9ef" stroke-width="1.6" marker-end="url(#${prefix}-time-arrow)"/><text x="307" y="39" text-anchor="middle" fill="#c1d9ef" font-size="11">future</text>
-  <text x="350" y="66" fill="#efc99c" font-size="13">Singularities</text><text x="350" y="85" fill="#91a6bb" font-size="11">Future above; past below</text>
-  <text x="350" y="124" fill="#8fcef3" font-size="13">Null horizons · light at 45°</text><text x="350" y="143" fill="#91a6bb" font-size="11">Causal motion stays within the light cone</text>
-  <text x="350" y="182" fill="#f5d08f" font-size="13">Yellow: an infalling worldline</text><text x="350" y="201" fill="#91a6bb" font-size="11">Future path ends at the upper singularity</text>
-  <text x="350" y="240" fill="#a7bfd8" font-size="13">Dashed line: a spatial bridge</text><text x="350" y="259" fill="#91a6bb" font-size="11">A connected slice is not a traversable route</text>
-  <text x="160" y="312" text-anchor="middle" fill="#8295a8" font-size="11">Time runs upward · the yellow curve is a path, not a bridge</text></svg>`;
-}
-function ellisBridgeDiagram() {
-  const center=176,cy=155,scale=41,max=1.9;
-  const side=sign=>Array.from({length:81},(_,i)=>{const z=-max+2*max*i/80;return `${i?'L':'M'}${(center+sign*scale*Math.cosh(z)).toFixed(2)} ${(cy-z*scale*1.6).toFixed(2)}`;}).join(' ');
-  const rings=[-1.9,-1.4,-.9,-.45,0,.45,.9,1.4,1.9].map(z=>`<ellipse cx="${center}" cy="${(cy-z*scale*1.6).toFixed(2)}" rx="${(scale*Math.cosh(z)).toFixed(2)}" ry="${(8+Math.abs(z)*2).toFixed(2)}" fill="none" stroke="${z===0?'#eef7ff':'#5ea5d0'}" stroke-opacity="${z===0?1:.65}" stroke-width="${z===0?2:1}"/>`).join('');
-  return `<svg class="diagram" font-family="system-ui, sans-serif" viewBox="0 0 700 325" role="img" aria-labelledby="ellis-bridge-title ellis-bridge-desc"><title id="ellis-bridge-title">Ellis wormhole equatorial embedding</title><desc id="ellis-bridge-desc">A catenoid connects two asymptotic regions through a minimum circumference at the throat. The two sides have positive and negative proper radial distance ell. The vertical embedding coordinate is an auxiliary drawing dimension, not a physical direction of travel.</desc>
-  ${rings}<path d="${side(-1)} ${side(1)}" stroke="#a4d8f5" stroke-width="1.5" fill="none"/>
-  <path d="M217 155C252 155 291 158 331 158" fill="none" stroke="#eef7ff" stroke-width="1.2"/><circle cx="217" cy="155" r="2.5" fill="#eef7ff"/>
-  <text x="350" y="52" fill="#a4d8f5" font-size="13">One asymptotic region · ℓ &gt; 0</text><text x="350" y="71" fill="#91a6bb" font-size="11">Locally flat far from the throat</text>
-  <text x="350" y="155" fill="#eef7ff" font-size="13">Throat · ℓ = 0 · R = b</text><text x="350" y="174" fill="#91a6bb" font-size="11">Minimum circumference 2πb; no horizon</text>
-  <text x="350" y="259" fill="#a4d8f5" font-size="13">Other asymptotic region · ℓ &lt; 0</text><text x="350" y="278" fill="#91a6bb" font-size="11">A different sky marks the other side</text>
-  <text x="176" y="312" text-anchor="middle" fill="#8295a8" font-size="11">Equatorial embedding · z = b asinh(ℓ/b)</text></svg>`;
-}
-
-function renderMathGuide(container) {
-  const lambda=v('λ'), beta=v('β'), gamma=v('γ'), psi=v('ψ');
-  const Z1=sub(v('Z'),n(1)),Z2=sub(v('Z'),n(2)),p=vec('p'),vel=vec('v'),acc=vec('A'),q=vec('q');
-  const f=r(n(1),o('−'),frac(rs,R));
-  const half=frac(n(1),two),third=frac(n(1),n(3));
-  const idx=(x,i)=>sub(x,r(i));
-  const deriv=(x,by)=>frac(d(x),d(by));
-  const deriv2=(x,by)=>frac(r(square(v('d')),x),r(v('d'),square(by)));
-  const referenceRadius=sub(R,n(0)),maximumRadius=sub(R,t('max'));
-  const logNumerator=fn('ln',r(n(1),o('+'),frac(R,referenceRadius)));
-  const logDenominator=fn('ln',r(n(1),o('+'),frac(maximumRadius,referenceRadius)));
-  const logRadialMap=r(v('R'),o('='),v('L'),frac(logNumerator,logDenominator));
-  const axis='<mover><mi>s</mi><mo>^</mo></mover>';
-  const stellarRoot = sqrt(r(n(1),o('−'),square(sub(a,o('*')))));
-  const stellarHorizon = r(sub(R,o('+')),o('='),rg,par(r(n(1),o('+'),stellarRoot)));
-  const compactnessLine = r(sub(v('C'),t('compact')),o('='),frac(r(two,G,M),r(v('R'),square(c))),o(','),gap,rs,o('='),frac(r(two,G,M),square(c)));
-  const measuredFrequency = r(o('−'),sub(v('k'),v('μ')),pow(v('u'),v('μ')));
-  const frequencyRatio = frac(sub(par(measuredFrequency),t('obs')),sub(par(measuredFrequency),t('emit')));
-  const quadrupole = pow(sub(v('Q'),r(v('i'),v('j'))),t('TT'));
-  const quadrupoleD2 = frac(r(pow(v('d'),n(2)),quadrupole),r(v('d'),square(v('t'))));
-  const waveStrain = r(pow(sub(v('h'),r(v('i'),v('j'))),t('TT')),o('='),frac(r(two,G),r(pow(c,n(4)),v('D'))),quadrupoleD2,par(r(v('t'),o('−'),frac(v('D'),c))));
-  const wavePower = frac(r(n(32),pow(G,n(4)),square(v('μ')),pow(M,n(3))),r(n(5),pow(c,n(5)),pow(v('d'),n(5))));
-  const metricKerr=rows(
-    r(square(d(v('s'))),o('='),o('−'),par(r(n(1),o('−'),frac(r(two,M,R),Sigma))),square(d(v('t'))),o('−'),frac(r(n(4),M,a,R,trig2('sin',theta)),Sigma),d(v('t')),d(phi)),
-    r(o('+'),frac(Sigma,Delta),square(d(R)),o('+'),Sigma,square(d(theta))),
-    r(o('+'),par(r(square(R),o('+'),square(a),o('+'),frac(r(two,M,square(a),R,trig2('sin',theta)),Sigma))),trig2('sin',theta),square(d(phi)))
-  );
-  container.innerHTML=`<article class="math-guide black-hole-notebook">
-  <style>
-  .math-guide{color:#a7b5c4;font-size:13px;line-height:1.75}.math-guide *{box-sizing:border-box}.math-guide h3{font-size:16px;color:#edf6ff;font-weight:500;margin:25px 0 10px}.math-guide p{margin:12px 0}.math-guide strong{color:#e7f1fb;font-weight:500}.math-guide a{color:#a9d2ff;text-decoration:none}.math-guide a:hover{text-decoration:underline}.math-guide .math-intro{padding:0 0 23px;border-bottom:1px solid #243244}.math-guide .math-kicker{font-size:9px;letter-spacing:2px;color:#9dc5f2;text-transform:uppercase}.math-guide .math-section{border:1px solid #273342;border-radius:7px;margin:13px 0;background:#080b10}.math-guide .math-section>summary{display:flex;gap:13px;align-items:center;padding:19px!important;cursor:pointer;color:#edf5ff;list-style:none;font-size:14px;font-weight:500}.math-guide summary::-webkit-details-marker{display:none}.math-guide .math-section>summary:after{display:none}.math-guide .math-section>summary>span:nth-child(2){font-size:inherit;color:inherit;margin:0}.math-guide .math-index{font-size:10px;color:#7f9abb;letter-spacing:1px}.math-guide .math-chevron{margin-left:auto;color:#a9d2ff}.math-guide details[open] .math-chevron{transform:rotate(45deg)}.math-guide .math-section-body{padding:0 18px 20px;margin:0!important}.math-guide .equation{color:#fff;background:#000;border:1px solid #202c39;border-radius:6px;padding:20px 15px;margin:17px 0;overflow-x:auto;overflow-y:hidden}.math-guide .equation math{font-size:18px;min-width:max-content;color:#fff;font-family:"STIX Two Math","Cambria Math",math;line-height:1.8}.math-guide .math-note{background:#111d2b;border-left:2px solid #8db5df;padding:13px 15px;font-size:12px;margin:18px 0;color:#afc4db}.math-guide .diagram{display:block;width:100%;height:auto;min-width:460px;background:#020407;border:1px solid #233142;border-radius:7px;font-family:system-ui,sans-serif}.math-guide .diagram-scroll{overflow-x:auto;margin:18px 0 9px}.math-guide figcaption{font-size:11px;color:#8da0b7;line-height:1.65}.math-guide figure{margin:18px 0}.math-guide .math-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.math-guide .math-cell{padding:14px;background:#101923;border:1px solid #243345;border-radius:6px}.math-guide .math-cell b{display:block;color:#e2edf7;font-weight:500;margin-bottom:4px}.math-guide .math-cell span{font-size:11px}.math-guide .source-list{padding-left:19px;display:grid;gap:7px;font-size:12px}.math-guide .math-small{font-size:11px;color:#8da2bb}.math-guide .diagram-control{display:flex;gap:12px;align-items:center;font-size:12px}.math-guide .diagram-control input{flex:1;accent-color:#a9d2ff;min-width:60px}.math-guide .diagram-control output{color:#eaf6ff;font-variant-numeric:tabular-nums;min-width:38px}.math-guide table{width:100%;border-collapse:collapse;font-size:11px}.math-guide th,.math-guide td{text-align:left;padding:10px 8px;border:1px solid #293747}.math-guide th{color:#d7e7f5;font-weight:500}.math-guide summary:focus-visible{outline:2px solid #a9d2ff;outline-offset:4px}@media(max-width:600px){.math-guide .math-section-body{padding:0 12px 16px}.math-guide .math-grid{grid-template-columns:1fr}.math-guide .equation math{font-size:16px}.math-guide .math-section>summary{font-size:13px;padding:16px 12px!important;gap:9px}.math-guide .equation{padding:18px 11px}.math-guide .math-note{font-size:11px}.math-guide .diagram-control{font-size:11px}}
-  .black-hole-notebook .math-index{display:none}.black-hole-notebook .lesson-group{font-size:1.2rem;margin:1.7rem 0 .45rem;color:#cbe1f1}
-  </style>
-  <div class="math-intro"><span class="math-kicker">A field guide to curved spacetime</span><p>Start with a question an observer can answer: how much mass is present, and how could we tell? Use that mass to predict clocks, orbits and the paths of light. Compare those predictions with telescope images and gravitational-wave measurements.</p></div>
-  <h3 class="lesson-group">From mass measurements to a spacetime geometry</h3>
-  ${section('01','Mass, spin, and what the controls change',`
-  <p>Time a star on a nearly circular orbit far from a compact object. Its centripetal acceleration is 4π²r/P². Equating this to GM/r² gives M ≈ 4π²r³/(GP²). An orbit can therefore reveal an unseen mass. In relativity that same mass defines a length and a time: r<sub>g</sub> = GM/c² and t<sub>g</sub> = r<sub>g</sub>/c. For a nonrotating hole of ten solar masses, the horizon radius is 2r<sub>g</sub> ≈ 29.5 km.</p>
-  <p>An isolated, stationary black hole with negligible charge is described by its <strong>mass M</strong> and <strong>angular momentum J</strong>. The spin slider controls dimensionless angular momentum χ, also written a*. It is not an angular speed in radians per second.</p>
-  ${eq(r(rg,o('='),frac(r(G,M),square(c)),o(','),gap,chi,o('='),sub(a,o('*')),o('='),frac(r(c,v('J')),r(G,square(M)))),'Gravitational radius and dimensionless spin')}
-  ${eq(r(a,o('='),frac(v('J'),r(M,c)),o('='),chi,rg,o(','),gap,sub(v('t'),v('g')),o('='),frac(r(G,M),pow(c,n(3)))),'Kerr spin length and gravitational time unit')}
-  <div class="math-grid"><div class="math-cell"><b>Mass changes size</b><span>The camera keeps its physical distance when M changes. The gravitational radius grows in proportion to M, so the hole occupies more of the view. Distance in current r<sub>g</sub> changes accordingly.</span></div><div class="math-cell"><b>Spin changes geometry</b><span>At fixed M, greater |χ| reduces the Boyer–Lindquist horizon radius, shifts stable orbits, and adds frame dragging. It does not simply turn a visible solid sphere.</span></div></div>
-  <p>One solar mass corresponds to r<sub>g</sub> ≈ 1.477 km and t<sub>g</sub> ≈ 4.926 μs. The renderer uses a fixed reference length based on 4.3 million solar masses. The mass slider changes the primary hole’s mass relative to that fixed world scale.</p>
-  <p>Astrophysical black holes generally rotate because formation, accretion, and mergers bring angular momentum. Low spin is possible; exactly zero is a useful idealization. The explorer uses nonnegative spin magnitudes and separate axis orientation controls.</p>
-  <p class="math-small">Conventions: metric signature (−,+,+,+). Except where c or G is written explicitly, equations use G = c = 1, so M is the gravitational length and a = χM.</p>`,true)}
-  ${section('weak','Stars, planets, and weak spacetime curvature',`
-  <p>An orbit under gravity alone is a geodesic in four-dimensional spacetime, not a straight line on a moving rubber sheet. For slowly moving bodies in a weak, nearly static field, Newtonian gravity is the leading approximation. Both the spatial and temporal parts of the metric matter; a picture of spatial curvature alone does not explain the entire orbit.</p>
-  ${eq(rows(r(pow(v('U'),v('μ')),o('≡'),frac(d(pow(v('x'),v('μ'))),d(v('τ')))),r(frac(r(v('D'),pow(v('U'),v('μ'))),d(v('τ'))),o('='),frac(d(pow(v('U'),v('μ'))),d(v('τ'))),o('+'),sub(pow(v('Γ'),v('μ')),r(v('α'),v('β'))),pow(v('U'),v('α')),pow(v('U'),v('β')),o('='),n(0))),'A freely falling four-velocity is parallel transported along its worldline')}
-  ${eq(r(sub(v('g'),r(v('μ'),v('ν'))),pow(v('U'),v('μ')),pow(v('U'),v('ν')),o('='),o('−'),square(c),o(','),gap,n(0),o('≤'),sub(v('v'),t('local')),o('&lt;'),c),'Timelike four-velocity normalization and local subluminal speed')}
-  <p>A massive traveler does <strong>not</strong> move through space at c. Its four-velocity has invariant timelike norm −c² in this signature; that fact is not a claim about a spatial speed. Light instead follows null paths with zero spacetime interval. There is no single global velocity direction that stays fixed around a curved spacetime.</p>
-  <p>Here U is four-velocity and τ is proper time. Its <em>covariant</em> derivative vanishes: a freely falling accelerometer reads zero. Its coordinate components need not be constant. Even when the speed of a circular orbit is constant, its spatial velocity vector turns. A local inertial frame makes the path straight to first order near an event; it cannot flatten the whole curved spacetime at once.</p>
-  <figure><div class="diagram-scroll">${geodesicOrbitDiagram()}</div><figcaption>The helix is the circular orbit drawn with time upward in a coordinate chart. It is a timelike geodesic in the appropriate spacetime metric, despite looking curved on the page. The local panel represents a small neighborhood, not one global inertial frame around the orbit.</figcaption></figure>
-  ${eq(rows(r(square(d(v('s'))),o('≈'),o('−'),par(r(n(1),o('+'),frac(r(two,v('Φ')),square(c)))),square(c),square(d(v('t'))),o('+'),par(r(n(1),o('−'),frac(r(two,v('Φ')),square(c)))),d(vec('x')),o('·'),d(vec('x'))),r(v('Φ'),o('='),o('−'),frac(r(G,M),R),o(','),gap,frac(r(pow(v('d'),n(2)),vec('x')),r(v('d'),square(v('t')))),o('≈'),o('−'),vec('∇'),v('Φ'))),'Weak-field metric and Newtonian acceleration limit')}
-  ${eq(rows(r(square(sub(v('v'),t('circ'))),o('≈'),frac(r(G,M),R),o(','),gap,v('Ω'),o('≈'),sqrt(frac(r(G,M),pow(R,n(3))))),r(frac(r(pow(v('d'),n(2)),vec('ξ')),r(v('d'),square(v('t')))),o('≈'),o('−'),par(r(vec('ξ'),o('·'),vec('∇'))),vec('∇'),v('Φ'),o(','),gap,sub(v('K'),t('Schwarzschild')),o('='),frac(r(n(48),square(G),square(M)),r(pow(c,n(4)),pow(R,n(6)))))),'Circular speed and orbital frequency; relative free-fall acceleration and Schwarzschild curvature invariant')}
-  <h3>Matching the moving grid to the orbital clock</h3>
-  ${eq(rows(r(sub(v('v'),t('infall')),o('='),o('−'),sqrt(frac(r(two,G,M),R))),r(sub(v('v'),t('circ')),o('≈'),sqrt(frac(r(G,M),R)),o(','),gap,frac(norm(sub(v('v'),t('infall'))),sub(v('v'),t('circ'))),o('≈'),sqrt(two))),'Radial free-fall coordinate speed compared with circular orbital speed')}
-  <p>Read the same orbit two ways. Relative to the star, the traveler moves tangentially at a fixed radius. Relative to a nearby grid mark that is already falling inward, the traveler moves both outward and sideways. The arrow shows that second velocity. Its <em>length</em> stays constant around the circle; its direction changes continuously. As the traveler passes from one grid mark to the next it is comparing itself with different falling observers. A changing arrow therefore does not tell you whether an engine is firing. The 20-second default orbit and the inward-moving marks share one playback clock.</p>
-  <p>In the two free-fall studies the tracer starts <em>moving with</em> the grid. Its speed relative to that local grid is zero even as its distance to the center decreases. At the stellar surface or the black-hole horizon, the demonstration starts a new drop. Nothing rebounds or climbs back out.</p>
-  <p>These are coordinate illustrations. The nonrotating exterior uses the radial rain speed shown above, corresponding to fall from rest at infinity. The spinning example follows an equatorial Kerr geodesic released from rest at infinity with zero angular momentum. The clock is Doran time, the radius is the Kerr radial coordinate, and the angle is the polar angle in ingoing Kerr–Schild Cartesian coordinates. This choice keeps the chart regular at the horizon. For visibility the scene draws six times the physical angular displacement for both grid and tracer; the modeled radial motion, times and physical readings are unchanged. The visible spiral depends on the coordinates and that amplification; the onboard accelerometer reads zero in every frame. ${link('https://doi.org/10.1103/PhysRevD.61.067503','Doran describes the freely falling clock.')} ${link('https://arxiv.org/abs/gr-qc/0411060','Hamilton & Lisle explain the distinction in the river model.')}</p>
-  <p>Nearby freely falling paths can converge or separate. Their relative acceleration depends on second spatial derivatives of Φ, of order GM/r³; this tidal variation reflects spacetime curvature. K is the Schwarzschild exterior curvature invariant. Potential depth alone is not curvature. Earth’s orbit is explained by spacetime geometry, but an exaggerated spatial dent is only a teaching aid.</p>
-  <p>The compactness ε = GM/(Rc²) indicates the strength of relativistic corrections at radius R. At the solar surface it is about 2.1 × 10⁻⁶; at Earth’s surface, about 7.0 × 10⁻¹⁰. A true-scale spatial grid around these bodies therefore appears almost flat. A magnified guide is an educational annotation, never a change to physical dimensions or an exact spacetime embedding.</p>
-  <h3>Reading Orbit map</h3><p>Orbit map is a separate schematic around the selected parent. Radial distance and body symbols have independent logarithmic mappings; neither is a physical camera zoom. With distance compression enabled, a physical radius r is displayed at R:</p>
-  ${eq(logRadialMap,'Logarithmic radial map, distinct from physical distance')}
-  <p>L is the map’s display radius, r₀ its reference scale, and r<sub>max</sub> its outer extent. The transformed coordinate grid and enlarged symbols improve legibility; they are not a visualization of an exact spatial metric. The inset amplifies the weak-field potential/clock deficit GM/(rc²). Its gain does not alter the simulation’s masses, physical dimensions, or trajectories. For a slowly moving static clock, dτ/dt ≈ 1 − GM/(rc²). This approximation is restricted to weak fields.</p>
-  <p>The object tree describes parent-relative demonstration orbits. A child inherits its parent’s motion and adds its own local orbit. Type-based placement restrictions are an interface rule, not a universal astrophysical mass ordering: some stars outweigh some black holes. Prescribed two-body Kepler paths, paired bodies, and spacecraft steering do not solve general many-body dynamics, stability, collisions, or full relativistic geodesics. Deleting a tree parent removes its descendants by editing convention, not by physical destruction.</p>
-  <p>${link('https://www.einstein-online.info/en/spotlight/geometry_force/','Max Planck Institute · Geodesics and curvature')} and ${link('https://einstein.stanford.edu/SPACETIME/spacetime2.html','Stanford Gravity Probe B · Space and time')} explain the geometric interpretation.</p>`)}
-  ${section('02','Schwarzschild · horizon, shadow, and clocks',`
-  <p>Assume spherical symmetry and vacuum outside an isolated mass. Define r by the area of a sphere, 4πr². The Schwarzschild metric then tells us what a clock or ruler measures for a specified displacement. The factor f = 1 − 2GM/(rc²) also enters the equations for light.</p>
-  ${eq(r(square(d(v('s'))),o('='),o('−'),par(f),square(c),square(d(v('t'))),o('+'),frac(square(d(R)),f),o('+'),square(R),par(r(square(d(theta)),o('+'),trig2('sin',theta),square(d(phi))))),'Schwarzschild metric with explicit light speed')}
-  ${eq(r(rs,o('='),two,rg,o(','),gap,sub(R,t('photon')),o('='),n(3),rg,o(','),gap,sub(R,t('ISCO')),o('='),n(6),rg))}
-  <p>The horizon is a causal boundary, not a material surface. The dark region in an image is the <strong>shadow</strong>: directions whose light is captured. For a distant Schwarzschild observer, its critical impact radius is larger than the horizon radius:</p>
-  ${eq(r(sub(v('b'),v('c')),o('='),n(3),sqrt(n(3)),rg,o('≈'),n('5.196'),rg),'Schwarzschild shadow critical impact radius')}
-  <p>For a light ray in geometric units, the radial turning-point condition is 1/b² = (1 − 2M/r)/r², where b is angular momentum divided by energy. The right-hand side peaks at r = 3M. A ray at this peak can circle on an unstable orbit. Substituting r = 3M gives b = 3√3 M. This explains why the apparent shadow and the horizon have different sizes.</p>
-  <p><strong>What has been measured.</strong> Millimeter interferometry resolves a bright emission ring and central brightness depression in M87*. The angular scale agrees with black-hole shadow models. Plasma emission, its motion, and telescope resolution also shape the observed ring. ${link('https://eventhorizontelescope.org/M87-one-year-later-proof-of-a-persistent-black-hole-shadow','Event Horizon Telescope · Repeat observations of M87*')}</p>
-  <figure><div class="diagram-scroll">${schwarzschildDiagram()}</div><figcaption>Coordinate radii are drawn to scale. A photon sphere is a location in the spacetime; a shadow is an apparent image. The exterior observatory traces the lensed capture silhouette, not this coordinate-radius diagram. The inner and outer horizon curves appear only in the separate Interior geometry cutaway.</figcaption></figure>
-  <h3>A stationary clock outside the horizon</h3>
-  <p>Hold r, θ and φ fixed. Only the time term survives in the metric. For a clock ds² = −c²dτ², so taking the square root gives the ratio below. At r = 4r<sub>g</sub>, one second at infinity corresponds to about 0.707 seconds on that supported clock.</p>
-  ${eq(r(frac(d(v('τ')),d(v('t'))),o('='),sqrt(f)),'Stationary Schwarzschild time dilation')}
-  ${eq(r(sub(v('ν'),v('∞')),o('='),sub(v('ν'),t('emit')),sqrt(r(n(1),o('−'),frac(rs,sub(R,t('emit')))))),'Gravitational redshift to infinity')}
-  <p>These formulas compare a stationary emitter or clock outside a Schwarzschild horizon with an observer at infinity. They do not describe a freely falling clock or a general Kerr observer. The horizon’s coordinate singularity can be removed; the curvature singularity at r = 0 cannot.</p>`)}
-  ${section('03','Kerr · horizons, frame dragging, and the ring',`
-  <p>In Boyer–Lindquist coordinates (t, r, θ, φ), the Kerr line element is:</p>
-  ${eq(metricKerr,'Kerr metric with signature minus plus plus plus')}
-  ${eq(rows(r(Sigma,o('='),square(R),o('+'),square(a),trig2('cos',theta)),r(Delta,o('='),square(R),o('−'),two,M,R,o('+'),square(a))))}
-  <p>The mixed dt dφ term couples time and azimuth. The two roots of Δ identify the ideal outer event horizon and inner Cauchy horizon:</p>
-  ${eq(r(sub(R,o('±')),o('='),M,o('±'),sqrt(r(square(M),o('−'),square(a)))),'Kerr horizon radii')}
-  ${eq(r(frac(sub(R,o('+')),rg),o('='),n(1),o('+'),sqrt(r(n(1),o('−'),square(chi)))),'Dimensionless outer horizon radius')}
-  <p>Thus r<sub>+</sub>/r<sub>g</sub> decreases from 2 at χ = 0 toward 1 at |χ| = 1. The <strong>shadow’s apparent size need not change by the same factor</strong>. The changing gap beside the bright disc is mainly its inner edge moving with the ISCO, not a direct photograph of the horizon.</p>
-  ${eq(r(sub(R,t('ergo')),par(theta),o('='),M,o('+'),sqrt(r(square(M),o('−'),square(a),trig2('cos',theta)))),'Outer ergosurface')}
-  ${eq(rows(r(sub(v('Ω'),v('H')),o('='),frac(a,r(two,M,sub(R,o('+'))))),r(v('ω'),o('='),frac(r(two,M,a,R),r(square(par(r(square(R),o('+'),square(a)))),o('−'),square(a),Delta,trig2('sin',theta))))),'Horizon angular velocity and frame dragging angular velocity')}
-  <p>Ω<sub>H</sub> is the horizon’s angular velocity. ω is the coordinate angular velocity of locally nonrotating observers. Static observers cannot remain inside the outer ergosurface. Neither quantity makes spacetime a physical rotating fluid.</p>
-  <label class="diagram-control">Diagram spin χ <input id="math-diagram-spin" type="range" min="0" max="0.998" step="0.001" value="0.8" aria-label="Kerr diagram spin"><output id="math-diagram-spin-value">0.80</output></label>
-  <figure><div id="math-kerr-diagram" class="diagram-scroll">${kerrDiagram()}</div><figcaption>This is an oblate-coordinate map of surfaces, not their proper distances. At exactly zero spin the diagram switches to the Schwarzschild limit, with one point singularity and no separate regular inner horizon.</figcaption></figure>
-  ${eq(r(v('x'),o('='),sqrt(r(square(R),o('+'),square(a))),fn('sin',theta),o(','),gap,v('z'),o('='),R,fn('cos',theta)),'Coordinate map used by the Kerr diagram')}
-  <p>The Kerr ring is where Σ = 0: r = 0 and θ = π/2. As a → 0 it shrinks to a point, r<sub>+</sub> → 2M, and the ergosurface coincides with the horizon. The ideal inner Cauchy horizon is unstable to perturbations; the diagram is not a prediction of a traversable interior.</p>`)}
-  <h3 class="lesson-group">What light, matter and gravitational waves reveal</h3>
-  ${section('04','Discs, planets, and binary orbits',`
-  <p>Start with a nonrotating hole in units G = c = 1. For a massive test particle with conserved angular momentum per unit mass L, the radial effective potential is V = (1 − 2M/r)(1 + L²/r²). A circular orbit requires V′ = 0. This gives L² = Mr²/(r − 3M). On a circular orbit V″ has the sign of r − 6M: a small displacement oscillates near a minimum, and grows near a maximum. Adding spin splits this single stability boundary into two.</p>
-  <p>The innermost stable circular orbit (ISCO) bounds stable equatorial circular test-particle motion. Let χ be the nonnegative spin magnitude and s = +1 for a prograde orbit or −1 for a retrograde orbit:</p>
-  ${eq(rows(
-    r(frac(sub(R,t('ISCO')),M),o('='),n(3),o('+'),Z2,o('−'),v('s'),sqrt(r(par(r(n(3),o('−'),Z1)),par(r(n(3),o('+'),Z1,o('+'),two,Z2))))),
-    r(Z1,o('='),n(1),o('+'),root(r(n(1),o('−'),square(chi)),3),bracket(r(root(r(n(1),o('+'),chi),3),o('+'),root(r(n(1),o('−'),chi),3)))),
-    r(Z2,o('='),sqrt(r(n(3),square(chi),o('+'),square(Z1))))
-  ),'Kerr ISCO with fully grouped square and cube roots')}
-  <p>Both branches give 6M at zero spin. At extreme spin the prograde limit is M and the retrograde limit is 9M. The live disc uses the prograde inner edge around each hole; tilting a hole also tilts its disc and jets.</p>
-  ${eq(rows(r(sub(v('Ω'),o('±')),o('='),frac(r(o('±'),sqrt(M)),r(pow(R,frac(n(3),two)),o('±'),a,sqrt(M)))),r(sub(v('Ω'),t('Newton')),o('='),sqrt(frac(r(G,M),pow(R,n(3)))))),'Kerr circular orbital frequency and the Newtonian limit')}
-  <h3>Why planet mass hardly changes its orbit</h3>
-  ${eq(r(sub(v('m'),v('p')),vec('a'),o('='),o('−'),frac(r(G,M,sub(v('m'),v('p'))),pow(R,n(3))),vec('r'),o('⇒'),vec('a'),o('='),o('−'),frac(r(G,M),pow(R,n(3))),vec('r')),'Test planet mass cancels from its orbital acceleration')}
-  <p>The planet is negligible beside a supermassive black hole, so its mass has almost no effect on the black hole or its test orbit. The mass and physical radius controls instead determine meaningful density and surface-gravity readouts. Every body uses physical dimensions; small spacecraft remain selectable through coordinate markers. Tracking moves the camera closer without enlarging the object.</p>
-  ${eq(r(sub(v('ρ'),v('p')),o('='),frac(r(n(3),sub(v('M'),v('p'))),r(n(4),v('π'),pow(sub(v('R'),v('p')),n(3)))),o(','),gap,sub(v('g'),t('surface')),o('='),frac(r(G,sub(v('M'),v('p'))),square(sub(v('R'),v('p'))))),'Planet density and surface gravity')}
-  <h3>Ocean tides on a rocky planet</h3>
-  <p>In <strong>The tide</strong>, the black hole pulls the whole planet into free fall. The difference in that pull across its diameter raises tides on both the near and far sides. Let M and m be the hole and planet masses, d their separation, R the planet radius, g its surface gravity and ψ the angle from the direction to the hole. The leading equilibrium forcing expressed as a height is:</p>
-  ${eq(rows(r(frac(sub(v('U'),two),v('g')),o('='),R,frac(M,v('m')),pow(par(frac(R,v('d'))),n(3)),sub(v('P'),two),par(fn('cos',v('ψ')))),r(sub(v('P'),two),par(v('u')),o('='),frac(r(n(3),square(v('u')),o('−'),n(1)),two))),'Quadrupole tidal forcing and its angular dependence')}
-  <p>With assumed Earth-like Love numbers h₂ = 0.60 and k₂ = 0.30, the rock rises by h₂U₂/g and the sea equipotential by (1 + k₂)U₂/g. Water level relative to the moving ground changes by their <em>difference</em>. At the default separation of 65 GM/c² the high-to-low equilibrium sea-level range is 35.2 km relative to the rock. The rock itself has a 30.2 km tidal range. The water inventory sets a common sea level, so raising water on opposite sides drains it from shallower regions. Only the tops of offshore crests are enlarged for viewing: water more than 7 km above the model’s reference datum gains up to 65× vertical relief. The mapped shorelines and the depths and tide ranges in the instruments use physical values. This is a linear equilibrium estimate outside the disruption limit: it does not simulate waves, coastal currents, climate or a relativistic tidal tensor. For the two highs, see ${link('https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html','NOAA: the two tidal bulges')}; for the Earth response, see ${link('https://iers-conventions.obspm.fr/content/tn36.pdf','IERS Conventions, chapters 6–7')}.</p>
-  <h3>Two holes: one barycenter, two spin axes</h3>
-  ${eq(rows(r(v('d'),o('='),sub(R,n(1)),o('+'),sub(R,n(2)),o(','),gap,sub(v('M'),n(1)),sub(R,n(1)),o('='),sub(v('M'),n(2)),sub(R,n(2))),r(sub(R,n(1)),o('='),frac(r(v('d'),sub(v('M'),n(2))),r(sub(v('M'),n(1)),o('+'),sub(v('M'),n(2)))),o(','),gap,sub(R,n(2)),o('='),frac(r(v('d'),sub(v('M'),n(1))),r(sub(v('M'),n(1)),o('+'),sub(v('M'),n(2))))),r(square(v('Ω')),o('='),frac(r(G,par(r(sub(v('M'),n(1)),o('+'),sub(v('M'),n(2))))),pow(v('d'),n(3))))),'Barycenter and circular binary angular frequency')}
-  <p>The binary uses these Newtonian circular-orbit relations with accelerated visual time. Each disc and jet pair follows its own hole’s spin axis. Ordinary pairs use prescribed circular motion. Merger scenes add an illustrative inward path and optional amplified wave guide; neither solves the binary Einstein equations, spin precession, radiation reaction, or a merger waveform.</p>
-  ${eq(r(frac(sub(v('R'),v('L')),v('d')),o('≈'),frac(r(n('.49'),pow(v('Q'),frac(two,n(3)))),r(n('.6'),pow(v('Q'),frac(two,n(3))),o('+'),fn('ln',r(n(1),o('+'),root(v('Q'),3)))))),'Eggleton equivalent-volume Roche radius')}
-  <p>For each hole, Q is its mass divided by its companion’s. The visible minidisc is capped at 0.65 R<sub>L</sub> to reduce overlap. If that cap leaves no room outside the ISCO, its disc disappears. This uses an approximate Newtonian Roche radius as a visual truncation rule; it is not a relativistic disc calculation.</p>`)}
-  ${section('05','Light, the grid, and looking in any direction',`
-  <p>Light follows null geodesics. Γ represents the connection coefficients of the metric; λ is an affine parameter, and repeated Greek indices are summed.</p>
-  ${eq(r(deriv2(pow(v('x'),v('μ')),lambda),o('+'),`<msubsup><mi>Γ</mi>${r(v('α'),v('β'))}${v('μ')}</msubsup>`,deriv(pow(v('x'),v('α')),lambda),deriv(pow(v('x'),v('β')),lambda),o('='),n(0)),'Geodesic equation')}
-  ${eq(r(sub(v('g'),r(v('μ'),v('ν'))),deriv(pow(v('x'),v('μ')),lambda),deriv(pow(v('x'),v('ν')),lambda),o('='),n(0)),'Null condition for a light ray')}
-  <p>In a Schwarzschild orbital plane, with u = 1/r, the exact orbit equation is:</p>
-  ${eq(r(deriv2(v('u'),phi),o('+'),v('u'),o('='),n(3),M,square(v('u')),o(','),gap,sub(v('α'),t('weak')),o('≈'),frac(r(n(4),G,M),r(v('b'),square(c)))),'Schwarzschild light orbit and weak deflection')}
-  <p>The weak deflection formula applies only when impact parameter b is much larger than r<sub>g</sub>. Near a hole, light from the far side of a disc can bend into view above and below its shadow.</p>
-  <h3>Brightness and color shifts</h3>
-  ${eq(r(v('D'),o('='),frac(n(1),r(gamma,par(r(n(1),o('−'),beta,fn('cos',psi))))),o(','),gap,gamma,o('='),frac(n(1),sqrt(r(n(1),o('−'),square(beta))))),'Relativistic Doppler factor')}
-  ${eq(r(sub(v('I'),r(v('ν'),o(','),t('obs'))),par(sub(v('ν'),t('obs'))),o('='),pow(v('g'),n(3)),sub(v('I'),r(v('ν'),o(','),t('emit'))),par(frac(sub(v('ν'),t('obs')),v('g')))),'Specific intensity transformation')}
-  ${eq(r(v('g'),o('='),frac(sub(v('ν'),t('obs')),sub(v('ν'),t('emit')))))}
-  <p>Here β = v/c, ψ is the local angle between the emitter’s velocity and photon direction, and g includes gravitational and Doppler shifts. The live palette and beaming are stylized; the invariant I<sub>ν</sub>/ν³ describes the exact radiative relation.</p>
-  <div id="renderer-math-detail"><h3>The implemented ray model</h3><p>The GPU traces each pixel with position <b>p</b>, tangent <b>v</b>, displacement <b>q</b> from a hole, dimensionless hole mass m, and its spin-axis unit vector ŝ. The reference length is the gravitational radius of 4.3 million solar masses.</p>
-  ${eq(r(deriv(p,lambda),o('='),vel,o(','),gap,deriv(vel,lambda),o('='),acc,par(r(p,o(','),vel))))}
-  ${eq(r(acc,o('='),o('−'),frac(r(n(3),v('m'),square(norm(r(q,o('×'),vel))),q),pow(R,n(5))),o('+'),frac(r(n('.23'),chi,square(v('m')),par(r(axis,o('×'),vel))),pow(R,n(3)))),'Approximate curved-ray acceleration for one hole')}
-  <p>Small numerical floors keep the denominator finite. The first term is Schwarzschild-inspired; the spin term is phenomenological. Binary fields are combined approximately. Kerr horizon and ISCO radii do not make this a full Kerr geodesic solver.</p>
-  ${eq(rows(r(idx(p,r(v('n'),o('+'),half)),o('='),idx(p,v('n')),o('+'),half,v('h'),idx(vel,v('n'))),r(idx(vel,r(v('n'),o('+'),half)),o('='),idx(vel,v('n')),o('+'),half,v('h'),idx(acc,v('n'))),r(idx(p,r(v('n'),o('+'),n(1))),o('='),idx(p,v('n')),o('+'),v('h'),idx(vel,r(v('n'),o('+'),half))),r(idx(vel,r(v('n'),o('+'),n(1))),o('='),idx(vel,v('n')),o('+'),v('h'),acc,par(r(idx(p,r(v('n'),o('+'),half)),o(','),idx(vel,r(v('n'),o('+'),half)))))), 'Explicit midpoint ray integrator')}
-  <p>Step h shrinks near a horizon and at higher quality. Rays are absorbed at the modeled capture surface. Metrics places a diagnostic latitude/longitude mesh on spherical bodies and shows their velocity and spin directions. Exterior black-hole contours trace the lensed capture silhouette; coordinate horizon curves are reserved for the Interior geometry cutaway. A radius value remains in the readout, without an extra radius arrow.</p></div>
-  <h3>What a lensed grid means</h3>
-  <p>A coordinate grid is a choice of labels, not a glowing material. The live guide treats those labels as a <strong>virtual luminous reference sheet</strong>, or an optional volumetric lattice. Each pixel intersects the sheet along its already-bent ray path, so its lines can be deflected, magnified, occulted, or seen as multiple images just like a visible reference object. This uses the explorer’s approximate ray model, not exact general-relativistic ray tracing.</p>
-  <p>In the Schwarzschild and Kerr grid studies, several rectangular cells can be squeezed into a single pixel near the shadow. The renderer refines the bent ray’s crossing of the reference sheet and averages the lines over the pixel’s footprint. Extremely compressed images then fade into a fine band rather than a scattering of detached dots. The underlying coordinates and grid spacing stay the same.</p>
-  <div id="grid-math-detail">
-  <h3>A flat spatial slice can still have curved spacetime</h3>
-  <p>For Schwarzschild spacetime, ingoing Painlevé–Gullstrand coordinates provide a useful infall picture. With T in seconds and r in metres, the exact metric and its constant-T spatial slice are:</p>
-  ${eq(rows(r(square(d(v('s'))),o('='),o('−'),square(c),square(d(v('T'))),o('+'),square(bracket(r(d(R),o('+'),sqrt(frac(r(two,G,M),R)),d(v('T'))))),o('+'),square(R),square(d(v('Ω')))),r(square(d(v('ℓ'))),o('='),square(d(R)),o('+'),square(R),square(d(v('Ω')))),r(frac(d(R),d(v('T'))),o('='),o('−'),sqrt(frac(r(two,G,M),R)),t('  (radial free fall from rest at infinity)'))),'Painlevé–Gullstrand Schwarzschild metric, flat spatial slice, and radial infall')}
-  <p>Here dΩ² = dθ² + sin²θ dφ². The flat spatial metric does not remove spacetime curvature: the radial shift still varies with position. The familiar Flamm funnel belongs to a different, constant-Schwarzschild-time slice; it is an embedding diagram, not the surface an observer would literally see.</p>
-  <h3>The implemented coordinate guide</h3>
-  <p>The single-hole sheet passes through the hole’s center in its equatorial plane. A binary uses one orbital reference plane containing both modeled centers. No arbitrary embedding height separates a grid center from its hole. Animated marks illustrate infall; their speed and the optical distortion decrease with distance.</p>
-  ${eq(rows(r(v('ρ'),o('='),frac(norm(r(vec('x'),o('−'),vec('h'))),v('m')),o(','),gap,v('s'),o('='),n(2)),r(v('L'),o('='),pow(par(r(pow(v('ρ'),frac(n(3),two)),o('+'),frac(n(3),two),sqrt(two),v('s'),v('t'))),frac(two,n(3)))),r(sub(v('θ'),t('map')),o('='),frac(r(o('−'),two,chi,v('t')),r(n(1),o('+'),pow(v('ρ'),n(3))))),r(frac(d(v('ρ')),d(v('t'))),o('='),o('−'),v('s'),sqrt(frac(two,v('ρ'))),o('→'),n(0),t('  for a fixed radial marker'))),'Implemented dimensionless radial label, spin cue, and single-hole marker infall speed')}
-  <p>In the live map, h is a hole’s position and m its mass in fixed reference-world units; ρ is distance in that hole’s gravitational radii. L is the outward label evaluated at the current point: holding a label fixed makes a mark travel inward. The factor s = 2 sets an accelerated display speed, not seconds on an astrophysical clock.</p>
-  ${eq(rows(r(sub(vec('q'),v('k')),o('='),frac(r(vec('x'),o('−'),sub(vec('h'),v('k'))),sub(v('m'),v('k')))),r(sub(vec('F'),v('k')),o('='),frac(sub(v('L'),v('k')),sub(v('ρ'),v('k'))),fn('Rot',r(sub(axis,v('k')),o(','),sub(v('θ'),v('k')))),sub(vec('q'),v('k'))),r(vec('u'),o('='),vec('x'),o('+'),'<munder><mo>∑</mo><mi>k</mi></munder>',sub(v('m'),v('k')),par(r(sub(vec('F'),v('k')),o('−'),sub(vec('q'),v('k')))))),'Continuous world-coordinate map combining each hole’s marker displacement')}
-  <p>Rot rotates a vector about the stated unit spin axis; θ<sub>k</sub> is the map angle above. The sheet’s two in-plane components of u, divided by the primary mass in reference units, determine the grid marks. Numerical floors protect the capture region, and line spacing blends between powers of two as the view widens. The sum combines two display maps; it is not a superposition rule for exact spacetime metrics.</p>
-  <p class="math-small">Animation uses accelerated display time. Zero spin removes the angular marker motion exactly; the radial flow remains. In this general-purpose grid, spin swirl and the combined binary guide are schematic cues. The dedicated free-fall tracer studies instead follow the geodesics described under orbital motion. They are not an exact Kerr river velocity, a Kerr spatial embedding, or a solution of the two-body spacetime. Locator names are readable screen annotations linked to verified apparent image positions. Diagnostic body meshes and Metrics are sampled through the approximate optical model; they do not turn a horizon into a luminous surface. The Geometry studies start with labels on so their tracers are easy to identify.</p>
-  </div>
-  <h3>Observer position and viewing direction</h3>
-  <p>Orbit and zoom choose where the observer sits. Look 360° rotates the viewing direction while holding that position. Middle-drag activates this on desktop; touch users select Look mode. In <strong>Free roam</strong>, dragging chooses a heading and the wheel or pinch moves forward or backward along it. Orbit-mode zoom recenters the gaze. Reset scene view returns to the scene’s initial viewpoint without resetting its settings or clock.</p>
-  <p>The near-horizon astronaut view remains just outside the modeled capture boundary; Interior geometry is a separate diagnostic cutaway. Looking outward shows escaping sky directions; looking inward can fill the image with shadow. At thousands of gravitational radii, the curvature becomes small and the scene approaches its flat-space appearance. These are camera explorations, not calculations of a freely falling observer’s tetrad, acceleration, or experience inside a horizon. Interior mode exposes otherwise hidden geometric guides rather than predicting a physical photograph.</p>
-  <h3>The astronaut in free fall</h3>
-  <p>For a single Kerr black hole, equatorial free fall starts at rest relative to a locally nonrotating observer. The astronaut has zero angular momentum but still changes azimuth because the black hole drags local frames around it. With no engine or support, the suit accelerometer reads zero. The HUD reports speed in the distant reference chart. Local speed relative to the freely rotating observer is a different measurement and enters the clock calculation below. Tidal stress across the body is a different quantity; the accelerometer does not measure it.</p>
-  <p>Let α be the Kerr lapse and γ the Lorentz factor of that local speed. The clock comparison is dt/dτ = γ/α. For this geodesic the energy per unit rest energy is conserved: E = αγ = α at release. The distant and onboard clocks therefore separate as the astronaut falls, even though no one feels thrust.</p>
-  <p>In <strong>Falling into blue fire</strong> the emitting disc is tilted 26° to the hole’s equator. The astronaut falls above the gas, looking down onto the blue disc, and reaches the central opening without crossing the emitting layer. The fall is still equatorial in the black hole’s spin frame. At the default settings, 50 seconds of playback at 1× cover the geodesic from 180 gravitational radii to a radial coordinate gap of 15 m at the default suit size. Playback gives more screen time to changes in the shadow and to the final turn. The astronaut’s proper time comes from the geodesic, not the animation. At the cutoff the camera circles a frozen instant: position, velocity, accelerometer, clocks and warnings retain their final values. This is not a powered hover. Disc heating and tidal injury are not modeled.</p>
-`)}
-  ${section('07','Spectral views, composition, and GPU quality',`
-  <p>A line emitted at 550 nm provides a simple wavelength ruler. If its observed frequency is 1.10 times its emitted frequency, its wavelength is 550/1.10 = 500 nm. Measure such line shifts to infer motion or gravitational redshift; mapping an energy band to a display color is a separate operation.</p>
-  <p><strong>Visible, infrared, X-ray, radio / millimeter, and gamma-ray are illustrative emission views.</strong> Each changes which components contribute most, as well as the display palette. Infrared emphasizes cooler material and dusty nebulae; X-ray emphasizes hot plasma. Radio highlights magnetized outflows and the surrounding emitting gas; gamma-ray highlights energetic jets and the inner flow. Human eyes see only the visible band, so the other views use false color.</p>
-  ${eq(r(v('E'),o('='),v('h'),v('ν'),o(','),gap,c,o('='),v('λ'),v('ν')),'Photon energy and wavelength: higher frequency means greater energy and shorter wavelength')}
-  <p>Microwaves occupy the high-frequency part of the radio spectrum. One broad Radio / millimeter view covers that family here; the Event Horizon Telescope observes at about a millimeter. A black hole itself does not emit this light: the observable radiation comes from matter around it. These controls are qualitative visual studies, not narrow-band instruments or calibrated telescope images.</p>
-  <p>Thermal, hydrogen, helium, dusty, nebulous, radiant, and ribbon disc options are procedural emissivity and appearance presets. Radiant emphasizes brilliant blue-white plasma; Ribbons separates the flow into luminous blue strands. Both accumulate emission along the same bent light paths as the other discs. They do not solve chemical abundances, ionization, absorption lines, magnetohydrodynamics, or a calibrated spectrum. Custom colors are intentional artistic controls. Scenes are editable combinations of these independent components.</p>
-  <h3>Geometry is a diagnostic display, not a spectral band</h3>
-  <p>Geometry hides ordinary surface colors, the starfield, emitting discs and jets. Solid bodies retain neutral opaque surfaces so that tracers and their occlusion remain legible. The coordinate grid, labels and velocity arrows can be shown independently. These marks describe a chosen chart; they are not emitted light. Orbit map’s weak-field amplification is labeled separately.</p>
-  <h3>A probe’s logarithmic brightness</h3>
-  ${eq(r(frac(v('L'),sub(v('L'),n(0))),o('='),pow(n(10),v('b')),o(','),gap,n(0),o('≤'),v('b'),o('≤'),n(8)),'Relative probe luminosity grows tenfold per slider decade')}
-  <p>Each unit of the probe luminosity slider multiplies its emission by ten, up to one hundred million times the reference brightness. Its physical size stays fixed. The surrounding glow is an illustrative optical rendering effect; the control is not a calibrated wattage or a simulation of radiation heating nearby objects.</p>
-  <table><thead><tr><th>Component</th><th>Infrared</th><th>X-ray</th></tr></thead><tbody><tr><td>Disc & jets</td><td>Cooler outer material and warm dust; outflows use a separate band response.</td><td>Hot inner plasma and energetic jets dominate.</td></tr><tr><td>Nebula & starfield</td><td>Dust structure and cool stars become more prominent.</td><td>Diffuse hot gas and a sparse population of active sources; most ordinary stars fade.</td></tr><tr><td>Planets & spacecraft</td><td>Warm surfaces receive a thermal false-color appearance.</td><td>Cool surfaces become very faint; they remain opaque silhouettes and selectable in Elements.</td></tr></tbody></table>
-  <table><thead><tr><th>Component</th><th>Radio / millimeter</th><th>Gamma-ray</th></tr></thead><tbody><tr><td>Disc & jets</td><td>Magnetized plasma and extended synchrotron-emitting outflows stand out.</td><td>Energetic jets and the hot inner region dominate; cool outer material fades.</td></tr><tr><td>Nebula & starfield</td><td>Diffuse emitting gas gains prominence; ordinary stars are subdued.</td><td>Most ordinary stars and cool nebulae become very faint.</td></tr><tr><td>Planets & spacecraft</td><td>Passive surfaces are faint and opaque; no radio transmitter is assumed.</td><td>Cool bodies are dark silhouettes rather than glowing gamma-ray sources.</td></tr></tbody></table>
-  <p>These are qualitative component responses, not temperatures inferred from NASA paint or a medical-style view through spacecraft. The luminous probe is an artificial broad-spectrum beacon. Diagnostic grids and horizon outlines are annotations and retain their readable colors in every band. Elements remain selectable even when their physical emission is faint.</p>
-  <h3>Why thermal emission shifts with temperature</h3>
-  ${eq(r(sub(v('B'),v('ν')),par(v('T')),o('='),frac(r(two,v('h'),pow(v('ν'),n(3))),square(c)),frac(n(1),r(fn('exp',frac(r(v('h'),v('ν')),r(sub(v('k'),v('B')),v('T')))),o('−'),n(1)))),'Planck spectral radiance as physical background, not the live spectral solver')}
-  <p>This is Planck’s law, a physical reference for thermal radiation. The live bands use qualitative weighting; they do not integrate this law through a relativistic plasma or an instrument response.</p>
-  <h3>Computation stays on this device</h3>
-  <table><thead><tr><th>Quality</th><th>Rendering budget</th></tr></thead><tbody><tr><td>Adaptive</td><td>Selects Low, Medium, or High to target 15–30 completed FPS. At Low, it can reduce pixel resolution further before restoring detail as headroom returns. Ultra is never selected automatically.</td></tr><tr><td>Low / Medium / High</td><td>64 / 112 / 192 ray-step ceilings and 0.12 / 0.45 / 1.3 million pixel budgets. Manual selection keeps that preset.</td></tr><tr><td>Ultra</td><td>768 ray steps, supersampling, richer disc structure and nebula detail, bounded by a 16-megapixel target and device limits. Manually selectable even when the resulting frame rate is low.</td></tr></tbody></table>
-  ${eq(r(t('GPU work'),o('≈'),t('rendered pixels'),o('×'),t('ray steps'),o('×'),t('work per step')))}
-  <p>Doubling each image dimension roughly quadruples fragment work. Adaptive evaluates completed-frame cadence, moving down when rendering stays below 15 FPS and testing higher presets after sustained headroom above 30 FPS. Failed upward trials introduce a cooldown before another attempt. At the Low tier, emergency pixel reductions preserve the same scene geometry and object-slot limit; resolution recovers before another tier is tested. Ultra stays a manual choice for the most detailed live view or a saved image.</p><p>The renderer keeps at most one fenced GPU frame outstanding in WebGL2 and checks its completion without blocking. A fence’s age includes browser scheduling and is not a precise GPU execution time. Hidden pages and modal guides suspend rendering. Empty-space skipping and scene-specific shaders reduce unused work. Parallel shader-compilation readiness is polled when supported; some drivers can still pause during compilation. Save image waits for a fresh frame at the selected quality. On supported browsers, a local render worker performs the graphics work while the main thread handles controls; CPU mode can also send worker-generated drawing commands to a bounded main-thread presenter without OffscreenCanvas. If Workers are unavailable, CPU tasks yield cooperatively. GPU fallback and WebXR use the main-window renderer. Browser and driver scheduling still prevent an absolute no-stall guarantee. These safeguards cannot promise a particular frame rate on every device. No server computes the scene.</p>
-  <h3>Picture studio: more detail in one moment</h3>
-  <p>Picture mode freezes one instant. Quick saves the current frame. Studio targets up to 4K with 8 samples per pixel and 1,536 ray steps; Exhibition targets up to 5K with 32 samples and 3,072 steps. Both render in tiles, adapting resolution and samples to the device and time budget. Plasma structure, nebula detail and a separate photographic lens pass affect the still only.</p>
-  <p>Samples accumulate in linear light after the shader’s tone mapping and 8-bit readback, so the PNG is not raw HDR. Scattering, glare and halos are photographic approximations; more samples cannot turn the ray model into an exact metric solution. Cancel returns to the live view.</p>
-  <p>If WebGL cannot start, the site offers an explicit opt-in CPU preview. It projects simple shapes, glows, and coordinate marks into Canvas 2D, with independent Low through Ultra pixel ceilings from 224 × 148 to 720 × 472 pixels and a measured-cost drawing budget targeting 15–30 Hz. Adaptive Low can fall further to 112 × 74 pixels without reducing its body-slot limit. Its schematic geometry density adapts separately from the GPU quality presets. It is not the ray-based optical model described above. A slow GPU never triggers this switch, and unavailable WebGL does not prove that the device physically lacks a GPU.</p>
-  <h3>VR and 360° are different cameras</h3>
-  <p>Onboard 360° works on the ordinary screen. Immersive VR requires a supported WebXR browser and headset, a secure context, and the user’s session permission. It uses tracked head poses and separate eye projections. These are visual cameras in the modeled geometry, not relativistic observer tetrads. All scene rendering stays on this device; the browser’s XR runtime controls headset presentation.</p>`)}
-  ${section('06','A disrupted star, debris, and jets',`
-  <p>Estimate the difference in gravity from the center of a star to its nearer surface by differentiating GM/r² across one stellar radius R★. Disruption becomes possible when this differential pull rivals the star’s own surface gravity GM★/R★². Equating the two scales gives the cube-root mass dependence below.</p>
-  <p>The near side of a star is pulled more strongly than its far side. A Newtonian differential-acceleration estimate and a characteristic tidal radius are:</p>
-  ${eq(r(Delta,a,o('≈'),frac(r(two,G,M,sub(v('R'),o('★'))),pow(R,n(3))),o(','),gap,sub(R,v('t')),o('≈'),sub(v('R'),o('★')),root(frac(M,sub(M,o('★'))),3)),'Tidal acceleration and disruption radius')}
-  <p>Stellar structure, orbit, rotation, and relativistic effects shift this order-unity threshold. A sufficiently massive black hole can swallow a star before a visible disruption. The live star uses its selected physical reference size. Its size, color, and disruption strength control a repeating visual encounter and connected debris stream.</p>
-  <p>Some debris escapes. Bound material can return, shock, and build an accretion flow. A simple full-disruption model with approximately flat debris-energy distribution gives the late fallback relation:</p>
-  ${eq(r(sub('<mover><mi>M</mi><mo>˙</mo></mover>',t('fallback')),o('∝'),pow(v('t'),r(o('−'),frac(n(5),n(3))))),'Late-time fallback power law')}
-  <p>This is not a universal luminosity law, and the animation does not numerically solve it. Its stream, stellar shrinkage, and color are visual controls, not stellar hydrodynamics.</p>
-  <p><strong>Jets arise from magnetized plasma outside the horizon.</strong> They do not carry material out of the interior. This explorer aligns each jet pair with its hole’s spin axis and lets you change color, opening angle, brightness, and length. Jet emission is accumulated along the same bent light rays as the disc, so foreground gravity can bend or occult it. The plasma itself is not a screen-space overlay. This does not solve the magnetic launching mechanism, gas pressure, disc warps, or jet precession.</p>`)}
-  ${section('stellar','Stars, angular velocity, and collapse',`
-  <p>Stars can rotate, accrete, and launch jets before becoming black holes. Protostellar discs and magnetized outflows are observed; white dwarfs and neutron stars can also accrete. A disc or jet therefore belongs to a suitable central body, not only to an event horizon. A selected stellar class changes the reference appearance; it does not supply an equation of state or a stellar-evolution calculation.</p>
-  ${eq(rows(r(v('J'),o('≈'),v('I'),v('Ω'),o(','),gap,v('I'),o('='),v('k'),M,square(v('R'))),r(sub(a,o('*')),o('='),frac(r(c,v('J')),r(G,square(M))),o('≈'),frac(r(c,v('k'),square(v('R')),v('Ω')),r(G,M)))),'Stellar angular velocity, moment of inertia, and derived dimensionless angular momentum')}
-  <p>The stellar spin control uses angular velocity Ω in radians per second. The dimensionless inertia coefficient k is a model estimate. A star can have a* greater than one without being a naked Kerr singularity: the vacuum Kerr black-hole bound does not constrain an extended star in the same way. Stellar breakup, internal rotation, and angular-momentum loss are not integrated. Changing radius while holding Ω fixed does not conserve angular momentum; the independent sliders edit the model rather than integrate a torque history.</p>
-  ${eq(rows(compactnessLine,stellarHorizon),'Spherical compactness and stationary Kerr reference horizon')}
-  <p>For spherical nonrotating collapse, R = 2GM/c² is a useful horizon scale. The control marker uses a compactness-based model threshold and, when applicable, a stationary Kerr reference. It is not a universal stellar stability limit. Pressure, equation of state, rotation, mass loss, and the complete spacetime determine real collapse; an event horizon is a global causal boundary. The radius slider and mass slider show the same model threshold from opposite directions.</p>
-  <h3>Why the surface fades instead of becoming a growing black spot</h3>
-  <p>For a stationary spherical surface outside r<sub>s</sub>, observed from far away, the Schwarzschild frequency ratio is g. Conservation of I<sub>ν</sub>/ν³ gives the bolometric intensity factor g⁴:</p>
-  ${eq(rows(r(v('g'),o('='),frac(sub(v('ν'),t('obs')),sub(v('ν'),t('emit'))),o('='),sqrt(r(n(1),o('−'),frac(rs,v('R'))))),r(sub(v('I'),t('obs')),o('='),pow(v('g'),n(4)),sub(v('I'),t('emit')),o(','),gap,v('R'),o('>'),rs)),'Quasi-static spherical surface redshift and bolometric intensity')}
-  <p>The whole visible emitting surface loses brightness and shifts to lower frequencies. An expanding black patch at its image center is not a universal collapse signature. Lensing also separates physical radius R from apparent impact radius b. For an opaque spherical surface seen from infinity, the limiting image radius is:</p>
-  ${eq(r(sub(v('b'),t('edge')),o('='),'<mo stretchy="true">{</mo>',rows(r(frac(v('R'),sqrt(r(n(1),o('−'),frac(rs,v('R'))))),gap,t('for '),v('R'),o('≥'),n(3),rg),r(n(3),sqrt(n(3)),rg,gap,t('for '),two,rg,o('<'),v('R'),o('≤'),n(3),rg))),'Apparent edge of a spherical emitting surface outside a Schwarzschild horizon')}
-  <p>The lower branch is the escape-cone limit at the photon sphere. The apparent radius therefore approaches the black-hole shadow radius, rather than the smaller geometric horizon radius. These are static spherical reference equations; moving collapse adds Doppler shifts and ray travel-time delays.</p>
-  <div class="math-note"><strong>The point of no return</strong> presents compactness snapshots of a nonrotating core, with a continuous spherical redshift fade. It does not integrate collapse or retarded arrival times. Playback resets after collapse.</div>
-  <p>${link('https://jila.colorado.edu/~ajsh/bh/schwp.html','Hamilton · Schwarzschild redshift')} and ${link('https://arxiv.org/abs/2105.07101','Perlick &amp; Tsupko · Shadow and escape-cone geometry')} give the reference limits. ${link('https://arxiv.org/abs/1012.4043','Hamilton &amp; Polhemus · Seeing in curved spacetime')} discusses the dimming collapse image.</p>
-  <p>Primary references: ${link('https://journals.aps.org/pr/abstract/10.1103/PhysRev.56.455','Oppenheimer & Snyder · Continued gravitational contraction')}; ${link('https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-star-formation-discoveries/','NASA Webb · Protostellar discs and jets')}; ${link('https://chandra.si.edu/xray_sources/neutron_stars.html','Chandra · Neutron stars')}.</p>`)}
-  ${section('waves','Gravitational waves and a changing binary',`
-  <p><strong>Measured strain.</strong> In GW150914 two detectors recorded a signal that increased in frequency and amplitude before decaying. Detectors measure tiny differences in light travel time between their arms. The component masses and remnant properties are inferred by comparing the signal with relativistic waveforms. ${link('https://www.ligo.caltech.edu/page/press-release-gw150914','LIGO · The first binary black-hole detection')}</p>
-  <p>Accelerating nonspherical mass distributions can radiate gravitational waves. For a widely separated, slowly moving circular binary, the leading quadrupole approximation predicts a wave frequency twice the orbital frequency. Radiation removes orbital energy, producing an inspiral and rising frequency; the final merger requires strong-field general relativity.</p>
-  ${eq(rows(waveStrain,r(sub(v('f'),t('GW')),o('≈'),two,sub(v('f'),t('orbit')),o(','),gap,sub(v('P'),t('GW')),o('='),wavePower)),'Leading transverse-traceless quadrupole strain and circular binary power')}
-  <p>Q is the trace-free mass quadrupole, TT its transverse-traceless projection, D the far-observer distance, d the binary separation, M = m₁ + m₂, and μ = m₁m₂/M. These weak-field formulas are a reference, not the scene’s strong-field solver.</p>
-  <p>For a circular orbit the Newtonian binding energy is E = −GμM/(2d). Radiating positive power P removes energy, dE/dt = −P, so d must shrink. Kepler’s law then raises the orbital frequency. The changing quadrupole repeats twice per orbit, giving the observed rising pitch called a chirp.</p>
-  <p>The wave option applies an amplified, outgoing quadrupolar cue to the coordinate grid. It shows alternating stretches, not glowing gravitational radiation, a material water wave, or a calibrated detector strain. Its display amplitude and frequency are adjustable. The sandbox prescribes the binary’s inward path. The detector study uses a published waveform template sampled across the merger.</p>
-  <p>Primary reference: ${link('https://dcc.ligo.org/public/0126/P1600161/013/BBHBasicsANDPFullAuth.pdf','LIGO & Virgo · The basic physics of the binary black-hole merger GW150914')}.</p>`)}
-  <h3 class="lesson-group hypothesis-only">Interiors and mathematical extensions</h3>
-  ${section('interior','Inside a horizon: light and causal direction',`
-  <p>An infaller can still receive light from outside after crossing a future event horizon. The restriction is that future-directed signals from inside cannot escape to the exterior. In a Schwarzschild interior, decreasing areal radius is as unavoidable for future timelike motion as increasing time is outside. A stationary observer cannot hover at or inside the horizon.</p>
-  ${eq(rows(r(sub(v('ω'),t('measured')),o('='),measuredFrequency),r(v('g'),o('='),frac(sub(v('ν'),t('obs')),sub(v('ν'),t('emit'))),o('='),frequencyRatio)),'Observed photon frequency from the wave-vector and observer four-velocity')}
-  <p>Here k is the photon wave-vector and u the observer’s four-velocity, with consistent units and normalization. Redshift or blueshift depends on the ray, emitter, and observer motion. Crossing a horizon does not universally freeze the outside universe or reveal all of its future. The stationary exterior redshift formula cannot simply be continued into the interior.</p>
-  <p><strong>Interior geometry</strong> is a diagnostic cutaway. It exposes the ideal outer horizon, inner Cauchy horizon, and Kerr ring-singularity annotation. A singularity is a failure of the classical spacetime description, not a visible material ring. The inner horizon of ideal Kerr is unstable to perturbations; the diagram is not a prediction that a traveler survives there or can inspect another universe.</p>
-  <p>${link('https://www.einstein-online.info/en/spotlight/changing_places/','Max Planck Institute · Inside a black hole')} and ${link('https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.3931','Cunningham · Frequency shifts in matter falling into a black hole')} provide causal and optical context. ${link('https://doi.org/10.1103/PhysRevLett.63.1663','Poisson & Israel · Inner-horizon instability')} explains why ideal inner-horizon diagrams are not a reliable interior survival model.</p>`)}
-  ${section('08','White holes · reverse the causal flow',`
-  <p><strong>Speculative encounter.</strong> A white hole can have positive mass. Changing which way signals cross a horizon does not reverse its gravitational mass. The black-hole–white-hole example approaches a finite separation with both objects present. Its prescribed trajectory leaves the outcome of a physical interaction open. ${link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S6.html','Tong · Black holes and time reversal')}</p>
-  <p>A <strong>white hole</strong> is the time-reversed counterpart of a black hole in the ideal extended solution. Its interior is past trapped: future-directed signals can emerge, but outside travelers cannot enter through its past horizon. It is a hypothetical spacetime region, not a verified class of astronomical objects.</p>
-  <h3>Outgoing Painlevé–Gullstrand coordinates</h3>
-  <p><strong>Physical condition.</strong> A classical white hole requires special data in the past, such as the time reverse of a collapse history. Reversing a vacuum solution supplies a mathematical example. It supplies no ordinary formation process. Incoming matter can strongly destabilize proposed white holes; the subsequent evolution depends on that matter and the initial data. The metric sets no universal explosion time. ${link('https://doi.org/10.1103/PhysRevLett.33.442','Eardley · Instability of a proposed cosmological white hole')}</p>
-  <p>For the nonrotating solution, reversing the radial shift of the ingoing coordinates gives:</p>
-  ${eq(rows(r(square(d(v('s'))),o('='),o('−'),square(c),square(d(v('T'))),o('+'),square(bracket(r(d(R),o('−'),sqrt(frac(r(two,G,M),R)),d(v('T'))))),o('+'),square(R),square(d(v('Ω')))),r(frac(d(R),d(v('T'))),o('='),sqrt(frac(r(two,G,M),R)),o('±'),c,t('  (radial light rays)'))),'Outgoing Painlevé–Gullstrand metric and its radial null directions')}
-  <p>Inside r = 2GM/c², both future radial light directions have increasing r in this chart. The constant-T spatial slice is still flat. Thus outward-flowing reference marks are a useful coordinate picture; they are not a physical fabric being pumped out.</p>
-  <p>The live white-hole preset reverses the radial grid flow and starts with zero spin. The exterior retains <strong>positive-mass light bending</strong>; a white hole is not a negative-mass repeller. Its pale emission is an illustrative source boundary. “White” describes the time-reversed causal role, not a required color, surface, or thermal spectrum. Spin and added plasma remain schematic visual controls.</p>
-  <figure><div class="diagram-scroll">${causalBridgeDiagram()}</div><figcaption>The maximally extended Schwarzschild solution includes a future black-hole region, a past white-hole region, and two exterior regions. Future points upward; radial light follows 45° lines. A star collapsing in our universe does not generate this entire eternal extension.</figcaption></figure>`)}
-  ${section('09','Einstein–Rosen bridge & the traversable study',`
-  <p>The <strong>Einstein–Rosen bridge is not traversable</strong> from one exterior to the other. A connected spatial slice does not supply a future-directed path through spacetime. The causal diagram above shows why an entering traveler cannot exit into the other exterior.</p>
-  <p>To let a traveler cross a throat, the live <strong>traversal study uses an Ellis wormhole</strong> instead. This is a different ideal metric with no event horizon. In classical general relativity the Ellis throat requires stress-energy with T<sub>μν</sub>k<sup>μ</sup>k<sup>ν</sup> &lt; 0 for some null direction k. A macroscopic, stable source with this property has never been demonstrated. The animation demonstrates that geometry; it does not turn the Schwarzschild bridge into a transport route.</p>
-  <h3>Proper radial distance and the throat</h3>
-  ${eq(rows(r(square(d(v('s'))),o('='),o('−'),square(c),square(d(v('t'))),o('+'),square(d(v('ℓ'))),o('+'),par(r(square(v('ℓ')),o('+'),square(v('b')))),square(d(v('Ω')))),r(v('R'),par(v('ℓ')),o('='),sqrt(r(square(v('ℓ')),o('+'),square(v('b')))),o(','),gap,o('−'),v('∞'),o('<'),v('ℓ'),o('<'),v('∞'))),'Ellis ultrastatic wormhole metric and areal radius')}
-  <p>Here b &gt; 0 is the throat’s areal radius. The two signs of ℓ identify the two ends. R has its minimum b at ℓ = 0; the throat circumference is 2πb. The time coefficient is constant, so this ideal geometry has no gravitational redshift between stationary clocks even though it bends light.</p>
-  <figure><div class="diagram-scroll">${ellisBridgeDiagram()}</div><figcaption>This catenoid embeds an equatorial constant-time slice in an extra drawing dimension. Its vertical coordinate z is not an extra physical direction. A real traveler passes through a spherical throat in three-dimensional space.</figcaption></figure>
-  <h3>The chart used by the renderer</h3>
-  <p>For stable local ray integration, the live scene uses an isotropic Cartesian chart x with radius ρ = ∥x∥. Transforming the proper radial coordinate gives:</p>
-  ${eq(rows(r(v('ρ'),o('='),frac(r(v('ℓ'),o('+'),sqrt(r(square(v('ℓ')),o('+'),square(v('b'))))),two)),r(v('ℓ'),o('='),v('ρ'),o('−'),frac(square(v('b')),r(n(4),v('ρ'))),o(','),gap,v('R'),o('='),v('ρ'),o('+'),frac(square(v('b')),r(n(4),v('ρ')))),r(v('F'),par(v('ρ')),o('='),n(1),o('+'),frac(square(v('b')),r(n(4),square(v('ρ')))),o(','),gap,square(d(v('s'))),o('='),o('−'),square(c),square(d(v('t'))),o('+'),square(v('F')),d(vec('x')),o('·'),d(vec('x')))),'Isotropic-coordinate form derived from the Ellis metric')}
-  <p>The throat lies at ρ = b/2. The limits ρ → ∞ and ρ → 0 approach different asymptotically flat ends. Each end has its own nebula color, shape, scale, and orientation, so the lensed opening reveals a visibly different region of space. These backgrounds are illustrative emission choices. A local proper length is F times its coordinate length. The traveler uses F at its center: a local rigid-body approximation, not a calculation of internal relativistic stresses. The tracking readout is a local chart offset, not a finite geodesic distance.</p>
-  <h3>Light follows the optical metric</h3>
-  <p>In this ultrastatic chart the effective refractive index is n = F. With Euclidean ray arclength s and unit direction u, Fermat’s equation becomes:</p>
-  ${eq(rows(r(frac(d(vec('x')),d(v('s'))),o('='),vec('u')),r(frac(d(vec('u')),d(v('s'))),o('='),vec('∇'),fn('ln',v('F')),o('−'),vec('u'),par(r(vec('u'),o('·'),vec('∇'),fn('ln',v('F'))))),r(vec('∇'),fn('ln',v('F')),o('='),o('−'),frac(r(two,square(v('b')),vec('x')),r(square(v('ρ')),par(r(n(4),square(v('ρ')),o('+'),square(v('b')))))))),'Optical-ray equation for the Ellis conformal spatial metric')}
-  <p>These equations follow from the chosen metric, while the numerical image uses finite steps and finite distant boundaries. Near-critical light can wind around the throat; higher-quality integration resolves more of this structure. The connected grid is a lensed coordinate annotation, not material forming the tunnel.</p>
-  <p>The selected traveler follows a prescribed visual route, ℓ(t) = 6b cos(0.12t), through both sides and back. The throat slider measures b in traveler model-radius units, so replacing or resizing the traveler changes the physical throat size. This route is not a solved spacecraft geodesic or a claim about propulsion. Its reference physical dimensions are retained. Tracking and onboard cameras let you inspect the changing sky during the crossing.</p>`)}
-  <h3 class="lesson-group hypothesis-only">Applications to observers, vehicles and habitats</h3>
-  ${section('flight','Onboard clocks, acceleration and guided flight',`
-  <p><strong>Proper time</strong> (τ) is elapsed time on the tracked astronaut, vehicle or station clock. The station clock follows its hub. <strong>Clock lag</strong> (t − τ) compares it to the distant reference clock over the same part of the journey. <strong>Clock loss rate</strong> is how much the distant clock gains <em>per onboard second</em>: q − 1, where q = dt/dτ. A loss rate of 2 s/s means three distant seconds pass in one onboard second. These are elapsed readings, not a countdown or a received light signal.</p>
-  ${eq(rows(r(v('q'),o('='),frac(d(v('t')),d(v('τ')))),r(v('t'),par(v('τ')),o('='),'<mo>∫</mo>',v('q'),par(v('τ')),d(v('τ'))),r(v('Δt'),o('='),v('t'),o('−'),v('τ'),o('='),'<mo>∫</mo>',par(r(v('q'),o('−'),n(1))),d(v('τ')))),'Clock-rate ratio and accumulated clock difference integrated over onboard time')}
-  <p>For local speed v measured by a locally nonrotating observer, γ = 1/√(1 − v²/c²). With lapse α, q = γ/α. The HUD separates the comparison into two steps, using one onboard second as the denominator for both:</p>
-  ${eq(r(v('q'),o('−'),n(1),o('='),par(r(v('γ'),o('−'),n(1))),o('+'),v('γ'),par(r(frac(n(1),v('α')),o('−'),n(1)))),'Clock loss rate: motion plus gravity per onboard second')}
-  <p>Motion is γ − 1; gravity is γ(1/α − 1). These add before display rounding. The alternative 1 − α/γ uses a <em>distant</em> second as denominator and is not the HUD number. Acceleration can change the path and future rate; it is not an extra clock multiplier. The speed readout v/c ≈ 10<sup>n</sup> uses n = log₁₀(v/c) at positive distant-frame speed. This is a chart speed, not a measurement made by a stationary observer beside the ship. Do not substitute that distant speed for local v near a black hole.</p>
-  <p>Playback has its own clock. If s is screen time, dτ/ds = (dτ/dt)(dt/ds): changing the pace changes which event is shown, not how much the traveler aged between two specified events. An accelerated tour can show days in seconds. On a tangent approach, viewing time increases with the change in angle to the planet: the final parking radius gets several seconds even on an interstellar trip. This same time map drives the position and the onboard clock. Pausing freezes the sampled event; moving the camera does not age the subject. The fictional warp center uses τ = t throughout its flight, even where an ordinary crew clock would lag.</p>
-  <h3>1 · A stationary clock near a spherical mass</h3>
-  ${eq(rows(r(sub(v('q'),t('gravity')),o('='),frac(d(v('t')),d(v('τ'))),o('='),frac(n(1),sqrt(r(n(1),o('−'),frac(r(two,G,M),r(R,square(c))))))),r(rs,o('='),frac(r(two,G,M),square(c))),r(R,o('>'),rs)),'Exterior Schwarzschild gravitational time dilation for a stationary clock')}
-  <p>This equation is exact for a stationary clock outside one spherical nonrotating source, with t normalized to a stationary clock at infinity. The ratio grows without bound as r approaches rₛ, but holding a stationary observer there requires unbounded acceleration. A freely falling observer crosses a real horizon in finite proper time; their own clock does not stop. The astronaut’s scripted approach includes motion relative to a local observer carried around by frame dragging. A clock at rest in that frame still has a large gravitational redshift near the horizon. A parked crew orbit also includes its modeled orbital speed.</p>
-  <h3>2 · A straight burn with constant proper acceleration</h3>
-  ${eq(rows(r(sub(v('q'),t('thrust')),o('='),fn('cosh',frac(r(v('α'),v('τ')),c))),r(v('t'),par(v('τ')),o('='),frac(c,v('α')),fn('sinh',frac(r(v('α'),v('τ')),c))),r(v('v'),par(v('τ')),o('='),c,fn('tanh',frac(r(v('α'),v('τ')),c)))),'Constant proper acceleration from rest: rate, elapsed reference time, and subluminal velocity')}
-  <p>α is proper acceleration, measured by an onboard accelerometer; the straight-burn equations assume initial rest and fixed direction. The α → 0 limit is t = τ. For a varying collinear burn the clock retains rapidity η, with dη/dτ = α/c and q<sub>thrust</sub> = cosh η. Cutting thrust does not erase the speed-related factor. Heading changes use a bounded vector-rapidity approximation, not an exact sequence of noncollinear Lorentz boosts. On a circular orbit the comparison instead uses orbital motion: the locally measured speed for a spherical orbit is the coordinate tangential speed divided by the Schwarzschild lapse. The resulting rate already includes orbital motion; multiplying by a second orbital Lorentz factor would count it twice.</p>
-  <h3>Guided transfers between objects</h3>
-  <p>Select a vehicle in Auto and put destinations in its playlist. A body is a circular orbit; a stationary waypoint is a stop at fixed coordinates in the scene’s origin frame. For the Shuttle, the timing estimate uses the departure and parking speeds. In the special case of rest at both ends, the model applies constant proper acceleration α = 1g over the first half of a distance L and a reversed burn over the second half. Define u = αL/(2c²):</p>
-  ${eq(rows(r(v('u'),o('='),frac(r(v('α'),v('L')),r(two,square(c)))),r(sub(v('τ'),t('trip')),o('='),frac(r(two,c),v('α')),fn('acosh',r(n(1),o('+'),v('u')))),r(sub(v('t'),t('trip')),o('='),frac(r(two,c),v('α')),sqrt(r(v('u'),par(r(two,o('+'),v('u'))))))),'Ideal rest-to-rest transfer: onboard and inertial-reference elapsed times')}
-  <p>The difference t<sub>trip</sub> − τ<sub>trip</sub> is the special-relativistic clock offset. A coarse sampled gravitational comparison adds the local mass contribution along the route. The displayed trip estimate uses the sampled route length; moving targets, curved steering, orbit insertion and nearby gravity make it approximate. It is not a fuel-limited mission plan or a solved relativistic rendezvous.</p>
-  <h3>Taking the long way</h3>
-  <p>The two direct interstellar tours use measured system separations. At 1g, a one-way trip of 4.25 light-years to Proxima takes about 5.9 years in the departure frame and 3.5 years onboard. For the roughly 27,000 light-years to Sagittarius A*, the same calculation gives about 27,000 years in the departure frame and 20 years onboard. The difference is accumulated time dilation: it is not a change in the length of a year.</p>
-  <p>These are idealized flights at sustained thrust, with the systems held at their measured separation. The camera compresses playback time; the trip clocks use the full physical distance. The separate wormhole scene measures the much shorter path through its throat.</p>
-  <p>Guided playback gives each arc, turn and transfer time on screen even when their physical durations differ by orders of magnitude. ETA is remaining onboard journey time. In <strong>Warping around the solar system</strong>, every interplanetary transfer takes five modeled onboard minutes. The autopilot fits a smooth speed ramp to the leg, so peak warp varies with distance; orbital arcs are timed separately. The three interstellar warp playlists instead specify a cruise speed, capped at warp 4 (about 102c on this fictional scale). Their speed ramps up smoothly, holds steady, then drops to match the destination orbit. The elapsed time follows the integral of that speed over the route: changing the destination or the cruise setting changes the ETA. The protected onboard and reference clocks agree.</p>
-  <h3>Why the two transfer legs do not cross</h3>
-  <p>Seen from above the scene plane, both parking orbits turn counterclockwise. Their centers therefore both lie to the left of the shuttle on a straight transfer. Reversing the trip selects the other external tangent. Equal parking radii give two semicircles; unequal radii generally give a shorter arc on one body and a longer arc on the other.</p>
-  <svg class="diagram" viewBox="0 0 560 170" role="img" aria-label="Two circular parking arcs joined by parallel tangents. The lower leg runs from A to B and the upper leg returns from B to A."><g fill="none"><g stroke="#536c80" stroke-dasharray="3 5"><circle cx="115" cy="85" r="48"/><circle cx="445" cy="85" r="48"/></g><path d="M115 37a48 48 0 0 0 0 96M445 133a48 48 0 0 0 0-96" stroke="#eab97c" stroke-width="3"/><path d="M115 37H445M115 133H445" stroke="#91d9f2" stroke-width="3"/></g><g fill="#91d9f2"><path d="m275 37 12-6v12z M287 133l-12-6v12z"/></g><g fill="#ecf3fa" font-size="16" text-anchor="middle"><text x="115" y="91">A</text><text x="445" y="91">B</text><text x="280" y="91">1g flip and burn</text></g></svg>
-  ${eq(rows(r(v('L'),o('='),sqrt(r(square(v('D')),o('−'),square(par(r(sub(R,v('A')),o('−'),sub(R,v('B')))))))),r(sub(v('a'),t('orbit')),o('='),frac(square(v('v')),R),o('='),frac(r(G,M),square(R)))),'Straight tangent length and inward acceleration; D is the center separation')}
-  <p>A stationary waypoint has radius zero <em>only for the tangent construction</em>; the circular-speed and orbital-acceleration equations do not apply there. With one endpoint a waypoint, the straight leg meets the other endpoint’s circle tangentially. With two waypoints, the leg is their direct separation and the Shuttle starts and ends at rest. On a loop, a return between two waypoints retraces the same line. With Loop off, the terminal state persists: circular motion at a body, zero velocity at a waypoint. A bridge gate traversed en route can instead be a fly-through point; designating it as a stop brings the craft to rest.</p>
-  <h3>Changing radius around the same body</h3>
-  <p>Add the same body twice in Playlist and give the stops different radii, measured from its center. For a new crew orbit the default stays outside both the surface and the one-g radius. You can choose a closer orbit while retaining hull and horizon clearance. These prescribed circles are not all stable geodesics.</p>
-  ${eq(rows(r(sub(R,t('1g')),o('='),sqrt(frac(r(G,M),sub(v('g'),n(0))))),r(R,o('='),frac(r(G,M),square(v('v'))))),'Newtonian one-g field radius and the free circular radius for a given speed')}
-  <p>On a circle, all of the velocity is tangential. During a transfer there is also a radial velocity. The shuttle takes angular momentum out of the orbit to descend and adds it to climb. Its tangential speed can increase on the way down even while the engine thrusts retrograde. The trajectory joins each circle with zero radial speed.</p>
-  ${eq(rows(r(square(v('v')),o('='),square(sub(v('v'),v('r'))),o('+'),square(sub(v('v'),theta))),r(sub(v('a'),v('r')),o('='),frac(d(sub(v('v'),v('r'))),d(v('t'))),o('−'),frac(square(sub(v('v'),theta)),R)),r(sub(v('a'),theta),o('='),frac(d(sub(v('v'),theta)),d(v('t'))),o('+'),frac(r(sub(v('v'),v('r')),sub(v('v'),theta)),R))),'Planar speed and the radial and tangential components of trajectory acceleration')}
-  <p>For a Newtonian transfer, gravity supplies the inward acceleration GM/r²; the engine supplies the remainder of the acceleration vector. The burn duration is chosen to fit the 1g engine budget. A few seconds on screen can represent a much longer onboard maneuver. This model describes a guided spiral; near the horizon it is a comparison path, not a solution for a feasible 1g spacecraft.</p>
-  <p><strong>Shuttle at the edge</strong> compares four circles: the 1g gravitational field, the 1g direct-return benchmark, the outer edge of the accretion disc and a final orbit just outside the prograde innermost stable circular orbit (ISCO). The ISCO is the stability boundary for unpowered circular motion; it lies outside the event horizon. The four stops have one, two, three and four laps respectively. On these arcs the shuttle coasts on prograde equatorial geodesics with zero felt acceleration. The tilted disc lets you see the orbital plane cross the emitting material without requiring the ship to hover above the equator. The powered transfers use a different worldline and allow physical time for the maneuver; playback compresses that time. When looping, playback jumps from the end of the final lap to the start. The disc is rendered, but its drag, heat and radiation are not part of the flight model. The return benchmark divides the difference in circular-orbit energy per kilogram by the length of the straight tangent to the outer circle. It applies to that reference path. There is no universal radius at which a 1g engine loses the ability to escape.</p>
-  <h3>Meeting a moving docking port</h3>
-  <p>The Earth–Neptune ferry uses 1g acceleration and braking on its interplanetary leg, with a main-engine cutoff for the flip. Shorter, lower-thrust maneuvers connect that leg to the planetary orbits. It joins a circular orbit behind the station, at its radius and orbital speed. Matching that orbit keeps the angular separation nearly fixed; coasting by itself cannot close the last gap. The rim jets guide the shuttle from the matched orbit to the hub. Opposing jets can form a couple: their forces cancel while their torques add to turn the hull. At capture the relative speed is zero even though both vehicles retain their orbital speed. During compressed flight the animation limits the wheel to real-time rotation or slower, so its spokes and the port remain readable. The station clock still counts the entire flight, and the rim acceleration uses the physical spin rate. The docking faces sit flush at the poles of a nonspinning spherical hub. Each coupling can turn on a bearing so the shuttle meets a stationary face. After release, its spin gradually matches the station again. At fixed radius in a rotating spoke, the support needed to keep a passenger turning grows as ω²r. Enclosed lifts carry passengers to the walking deck rather than opening above it.</p>
-  <p>The transfer is a prescribed finite-thrust trajectory between moving orbits, rather than a numerical integration of every body’s gravity. During proximity flight the rim-jet demand includes the difference in planetary gravity between the shuttle and station. The simulator uses an ideal latch. It does not model contact loads, seal pressure or the dynamics of a real capture mechanism. See ${link('https://ntrs.nasa.gov/citations/20180004167','NASA Docking System: soft capture and hard mate')} for the hardware distinction.</p>
-  <h3>What the crew would feel</h3>
-  <p>Imagine releasing a small test mass beside the pilot. If it remains beside the cabin without either one being pushed, the cabin is in free fall and its accelerometer reads zero. If a rocket engine pushes the cabin, the test mass drifts toward the back. The instrument measures this departure from local free fall. It does not measure how much the journey bends on the map.</p>
-  <table><thead><tr><th>Motion</th><th>Relative to the central body</th><th>Onboard accelerometer</th></tr></thead><tbody><tr><td>Radial free fall</td><td>The falling object can gain speed.</td><td>Zero. No support or thrust.</td></tr><tr><td>Unpowered circular orbit</td><td>The speed is constant and the velocity turns inward. In Newtonian gravity, v²/R = GM/R².</td><td>Zero. Gravity supplies the entire required turn.</td></tr><tr><td>Hover at fixed position above a nonrotating mass</td><td>The velocity and its rate of change are both zero.</td><td>Nonzero: the rockets push outward. In the weak field this is approximately GM/R².</td></tr></tbody></table>
-  <p>In the Newtonian limit, subtract the local gravity <em>vector</em> from the trajectory acceleration to find the support or thrust. Near a black hole use proper acceleration along the worldline instead. The Garden Station’s freely orbiting hub reads zero. Its rotating floor exerts an inward force on a standing occupant: a = ω²R. At the default floor radius of 1,000 m, ω = √(g₀/R) ≈ 0.0990 rad/s, or 0.946 rpm. A floating occupant is not pressed by the floor. Gravity can stretch an extended object through tides even when one accelerometer aboard it reads zero.</p>
-  <p>The red crew advisories use 1.5g and seven days as scenario thresholds and show “Lethal acceleration” immediately above 5g. They are not medical survival limits: duration, the direction of acceleration through the body, posture and conditioning matter. Tidal forces across the body, radiation and collisions with disc material are separate hazards. No stop here is a certified safe approach.</p>
-  <p>For a circular geodesic in the equatorial plane outside a nonrotating spherical mass, the distant-to-onboard clock rate is:</p>
-  ${eq(r(frac(d(v('t')),d(v('τ'))),o('='),frac(n(1),sqrt(r(n(1),o('−'),frac(r(n(3),G,M),r(R,square(c))))))),'Schwarzschild circular-orbit clock rate, for R greater than 3GM/c²')}
-  <p>On a long powered spiral the physical trajectory can wind around its parent thousands of times. The “representative turns” view omits whole revolutions from the drawn spiral so the ship’s turn remains visible. The ship meets both real contact points; its elapsed time, local speed and thrust still follow the full trajectory. The turn count reports the physical winding, not the number drawn.</p>
-  <p>For a stop with N full laps, the total sweep Δφ is 2πN plus the counterclockwise arc to the departure tangent. For an arc sweeping Δφ radians, divide that angle by the coordinate angular speed dφ/dt to obtain the distant duration. Divide again by the clock rate to obtain the onboard duration. Around a spinning hole the angular speed includes frame dragging. The simulator advances through that proper time as the shuttle traverses the arc. Tilted, elevated, rotating-hole and guided transfer paths are approximations. An authored circle requiring a local speed at or above light speed cannot represent a massive traveler.</p>
-  <h3>The live comparison and finite horizon clearance</h3>
-  ${eq(rows(r(v('q'),o('='),frac(v('γ'),v('α'))),r(v('α'),o('='),sqrt(frac(r(v('Σ'),v('Δ')),v('A')))),r(v('Δ'),o('='),par(r(v('r'),o('−'),sub(v('r'),o('+')))),par(r(v('r'),o('−'),sub(v('r'),o('−')))))),'Kerr clock rate relative to infinity, using speed in the locally nonrotating frame')}
-  <p>For one rotating hole, α is the lapse of a locally nonrotating observer: the observer follows frame dragging even at zero local speed. Here Σ = r² + a² cos²θ and A = (r² + a²)² − a²Δ sin²θ; a is the spin length. Motion relative to that observer contributes the Lorentz factor γ. When spin and local speed are zero this reduces to the stationary Schwarzschild equation above.</p>
-  <p><strong>Horizon gap</strong> is the clock’s radial coordinate minus the outer horizon radius, not the camera distance or the distance measured with a ruler. The exterior rate grows without bound in the limit of zero gap. At a finite gap and sublight speed it is finite. The edge shuttle’s final coast is just outside the ISCO. A stable free circular orbit cannot be extended arbitrarily close to the horizon. Multiple-source comparisons are approximate.</p>
-  <p>At q = 1,800, ten onboard seconds add 18,000 s to t and 17,990 s to clock lag. Near a horizon, shrinking the clearance increases both the reported ratio and the rate at which this total grows. The NASA Warp Explorer is exempt by the fictional navigation convention, including its automatic crossings. An ultrastatic Ellis wormhole adds no gravitational factor by itself.</p>
-  <p>The Shuttle has up to 1g of forward proper thrust (g₀ = 9.80665 m/s²). Its throttle changes in 0.1g steps. In the straight-flight approximation, cutting thrust preserves inertial velocity; on a gravitational orbit the unpowered velocity turns. Turning the nose changes the direction of the next burn. The NASA Warp Explorer uses its separate fictional warp model.</p>
-  <p>References: ${link('https://academic.oup.com/mnras/article/477/3/3927/4963751','Mahlmann et al. · Kerr lapse and locally nonrotating frames')}; ${link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S1.html','Tong · Proper time and constant proper acceleration')}; ${link('https://jila.colorado.edu/~ajsh/bh/schwp.html','Hamilton · Schwarzschild clock comparison')}; ${link('https://www.nasa.gov/wp-content/uploads/2023/07/acceleration-technical-brief-ochmo.pdf','NASA · Occupant protection and acceleration')}.</p>`)}
-  ${section('cylinder','O’Neill cylinder: a rotating floor in deep space',`
-  <p><strong>Proposed engineering.</strong> A passenger travels 2πR per turn, so v = 2πR/T. Turning that velocity inward requires v²/R = 4π²R/T². The floor supplies this acceleration through contact. A released tool has no such support and drifts relative to the floor.</p>
-  <p>The closed habitat is 4,320 km long. At a floor radius of 720 km, one turn in 28.4 minutes gives a supported resident one Earth gravity (ω²R = g₀). The apparent gravity decreases toward the central axis. No planet or star supplies the floor acceleration.</p>
-  <p>Five transparent pressure partitions divide the length into six independent atmospheres. A shielded axial fusion corridor feeds the luminous ceiling strips, with a parallel maintenance tube and heat rejection at the outer hull. This is a speculative scale study; neither material strength nor reactor power is solved.</p>`)}
-  ${section('power','Kardashev scale: from a planet to a star',`
-  <p>This is a classification convention. In the continuous interpolation K = (log₁₀(P/1 W) − 6)/10, multiplying power by ten increases K by 0.1. A factor of ten billion raises K by one. No growth law or technological timescale follows from this equation.</p>
-  <p>The Kardashev scale classifies a civilization by the power it can use. In the common logarithmic extension, Type I corresponds to about 10<sup>16</sup> W and Type II to about 10<sup>26</sup> W. The distinction is the scale of the energy supply, not the presence of any particular structure. Type I Earth illustrates planetary infrastructure; the simulation does not calculate its delivered power.</p>
-  <p><strong>Type I · Earth.</strong> An equatorial elevator rotates once per sidereal day with its ground terminal. At the synchronous radius, r³ = GM/ω²: the co-rotating port is about 42,164 km from Earth’s center, or 35,786 km above the equator. The tether extends beyond this point to a counterweight that helps keep it in tension. The lower orbital rail rings are actively supported. They do not orbit freely at the rate the surface rotates. Stations and tether widths are enlarged for visibility. The model does not solve material strength or stability.</p>
-  <p>References: ${link('https://doi.org/10.3847/1538-3881/ab792b','The Extended Kardashev Scale')} · ${link('https://ntrs.nasa.gov/citations/19910012849','Pearson · Space elevator concepts, NASA Technical Reports Server')}.</p>`)}
-  ${section('habitat','Dyson sphere: spin, gravity and starlight',`
-  <p><strong>Engineering hypothesis.</strong> A shell and a swarm are different load-bearing systems. Independent collectors can follow free orbits. A connected shell must sustain mechanical stresses and keep its star centered. The force and energy balances below describe design requirements; feasibility would also require adequate materials, stabilization and heat rejection.</p>
-  <p>The habitat is an ideal concentric shell. Its initial radius receives Earth-equivalent bolometric flux from the central star; radius remains independently editable.</p>
-  ${eq(rows(r(sub(v('R'),t('habitat')),o('≈'),n(1),t(' AU'),sqrt(frac(v('L'),sub(v('L'),o('☉'))))),r(v('F'),o('='),frac(v('L'),r(n(4),v('π'),square(R))))),'Earth-equivalent flux radius and inverse-square stellar illumination')}
-  <p>On the inside equator, your feet point away from the star. To keep circling with the floor, you need an inward acceleration of ω²r. The star already supplies GM/r²; the floor supplies the rest. The model chooses the angular speed ω so that someone standing there feels one Earth gravity, g₀ = 9.80665 m/s².</p>
-  ${eq(rows(r(sub(v('g'),n(0)),o('='),square(v('ω')),R,o('−'),frac(r(G,M),square(R))),r(v('T'),o('='),frac(r(n(2),v('π')),v('ω')))),'Net equatorial floor gravity and rotation period')}
-  <p>At one AU from a Sun-like star, one turn takes about 9.0 days. Away from the equator the distance to the spin axis decreases. At latitude λ the outward component perpendicular to the wall is ω²r cos²λ; there is also a component along the wall toward the equator. At a pole rotation provides no support, and the star still pulls a released object away from the wall. Solar wind cannot hold people against it.</p>
-  <p>The sealed equatorial tube contains the garden, water and air. Its cross section is enlarged for visibility. The other latitudes are unpressurized collector and industrial surfaces. This hypothetical rigid shell assumes active stabilization and material strength beyond known engineering. The spin law is Newtonian; it is not a structural or relativistic solution. ${link('https://ntrs.nasa.gov/citations/19910016773','Rotating shells and latitude-dependent stress · NASA NTRS')}</p>
-  <p><strong>Ringworld</strong> keeps only the rotating equatorial belt and its glass arch. The star illuminates the garden through the canopy, while the rest of the sky stays open. The floor has the same 1g spin condition as the shell. Lakes, tributaries and ponds are illustrative geography, not a fluid simulation.</p>
-  <p>One proposed application of photon momentum is the <strong>Shkadov thruster</strong>, a hypothetical stellar engine. Its spherical mirror returns part of Helios’s light to the star. More photon momentum escapes through the open side, so the pair accelerates toward the mirror. At a cap half-angle of 66°, the mirror covers 29.7% of the stellar sky. For an ideal reflecting cap in thermal equilibrium the thrust is F = L(1 − cos θ)/(2c). Dividing by the mass of Helios gives an acceleration of about 1.9 × 10⁻¹³ m/s².</p>
-  <p>Why does the mirror stay with the star? Starlight pushes the sail outward while gravity pulls it inward. The sail’s mass per square metre and its attitude determine the small force left over. Keeping the gap constant requires matching the star’s acceleration. To leading order both forces vary as 1/r², so simply moving the mirror farther out does little to correct a mismatch. A working mirror would require station-keeping to correct disturbances. Sail materials, thermal control and feedback are engineering assumptions. ${link('https://arxiv.org/abs/1306.1672','Forgan, spherical stellar engines')} · ${link('https://doi.org/10.1016/j.actaastro.2019.08.027','Caplan, stellar engine designs')}</p>
-  <p>The separate <strong>Dyson swarm</strong> has no rigid shell. Its 180 inhabited power stations orbit in six inclined circular lanes. Each station has a shielded garden atrium and solar wings; Aster can be tracked individually. Their modeled angular speed is √(GM/r³), so doubling the orbital radius lengthens a lap by a factor of √8. The arrays face the star; their footprints are enlarged to make their orientation and the gaps visible. Mutual gravity, eclipses and power output are not calculated.</p>
-  <p>In the <strong>Toroid swarm</strong>, ten circular lanes at different radii and inclinations give the belt its thickness. Their planes pass through Helios. Even where two lanes appear to cross, the radial gap alone keeps the 40 km collectors more than 8.22 million km apart. Within a lane, evenly spaced collectors share its orbital period. Periods run from 114 to 341 days for the solar-mass star. This calculation treats the collectors as test masses and neglects drag, radiation pressure and perturbations from other bodies. Track Helios to see the star at its physical size. ${link('https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/','NASA, planetary orbits')}</p>
-  <p>The <strong>Matrioshka brain</strong> is an alternative use of stellar power: concentric collectors, computing fabric, memory and outer radiators. Each tier passes lower-temperature radiation outward. For a complete shell radiating luminosity L outward, its effective temperature is T = [L/(4πσr²)]<sup>1/4</sup>. The inspector uses one solar luminosity and the physical radius of each tier. In a swarm interpretation, gaps between individual collectors permit some starlight to escape interception. The overview enlarges the visible photosphere up to 5.8× and returns to its physical size on approach. Throughput, structural support and local operating temperatures are not simulated. Nesting does not multiply the available power or guarantee more computation. ${link('https://arxiv.org/abs/2309.06564','Thermodynamics of Dyson spheres')}</p>
-  <p>The luminosity estimate uses a main-sequence mass–luminosity relation or, for evolved stars, an approximate temperature and editable radius. A collapsed central body removes the modeled starlight. The scene does not predict climate, heat disposal or life support.</p>`)}
-  <h3 class="lesson-group">Catalog assumptions and references</h3>
-  ${section('catalog','Named systems: data versus illustration',`
-  <p><strong>Sagittarius A*</strong> uses a rounded reference mass of 4.3 million Suns. <strong>TON 618</strong> uses NASA’s educational estimate of 66 billion Suns, an uncertain mass inferred indirectly. Neither scene claims a measured spin, resolved plasma structure, or a reconstruction of an actual telescope image.</p>
-  <p>The <strong>Solar System</strong> contains 518 selectable entries, including three illustrative spacecraft: the Sun, eight planets, 461 planetary satellites compiled from the included JPL/NASA snapshot, selected dwarf/minor bodies and their additional moons, rings, and statistical belts. Pluto’s five moons, Ceres, and Sedna are included. Measured dimensions are used where available; 232 tiny moons without a published radius in the included tables have explicitly labeled one-kilometer display proxies. The catalog is not every asteroid or comet. Mean orbital elements, simplified reference planes, and arbitrary starting phases form an editable scale model, not a current ephemeris. Unknown masses are treated as negligible rather than invented measurements.</p>
-  <p><strong>Proxima Centauri b</strong> uses a reference orbital distance near 0.0485 AU and an illustrative radius near 1.02 Earth radii. Its surface is unknown; its colors are artistic. This scene intentionally focuses on b, rather than claiming to contain every proposed or confirmed member of the Proxima system. <strong>Alpha Centauri A and B</strong> form a prescribed circular pair with approximate 23.4-AU separation; their real binary orbit is eccentric. No speculative planets are added to A or B.</p>
-  <p>References: ${link('https://nssdc.gsfc.nasa.gov/planetary/factsheet/','NASA · Planetary masses and orbital distances')}; ${link('https://ssd.jpl.nasa.gov/sats/elem/','JPL · Satellite mean orbital elements')}; ${link('https://ssd.jpl.nasa.gov/sats/phys_par/','JPL · Satellite physical parameters')}; ${link('https://science.nasa.gov/resource/solar-system-sizes/','NASA · Mean planetary sizes')}; ${link('https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/','NASA · Black-hole reference masses')}; ${link('https://science.nasa.gov/universe/black-holes/','NASA · TON 618')}; ${link('https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/','NASA · Proxima Centauri b')}; ${link('https://doi.org/10.1051/0004-6361/201629930','Kervella et al. · Proxima reference parameters')}; ${link('https://doi.org/10.1051/0004-6361/201629505','Kervella et al. · Alpha Centauri reference parameters')}.</p>`)}
-  ${section('10','Sources & inspiration',`
-  <p class="math-small">Physics references</p><ul class="source-list">
-  <li>${link('https://arxiv.org/abs/gr-qc/0205127','R. Meinel · A physical route to the Kerr metric')} — metric, horizons, orbital frequencies, and ISCO.</li>
-  <li>${link('https://pages.astro.umd.edu/~miller/teaching/Brazil/lecture02.pdf','M. Coleman Miller · Black holes, University of Maryland')} — Schwarzschild and Kerr foundations.</li>
-  <li>${link('https://arxiv.org/abs/2105.07101','Perlick & Tsupko · Calculating black hole shadows')} — shadows, photon orbits, and observer dependence.</li>
-  <li>${link('https://arxiv.org/abs/gr-qc/0411060','Hamilton & Lisle · The river model of black holes')} — Schwarzschild infall coordinates; Kerr requires more than a swirling velocity field.</li>
-  <li>${link('https://arxiv.org/abs/2210.11057','Visser & Liberati · Painlevé–Gullstrand coordinates versus Kerr spacetime geometry')} — why a flat-slice Schwarzschild picture cannot simply be assumed for Kerr.</li>
-  <li class="hypothesis-reference">${link('https://jila.colorado.edu/~ajsh/bh/schww.html','Andrew Hamilton · White holes and wormholes, JILA')} — causal regions of the extended Schwarzschild solution and the impossibility of crossing its bridge.</li>
-  <li class="hypothesis-reference">${link('https://doi.org/10.1103/PhysRev.48.73','Einstein & Rosen · The particle problem in the general theory of relativity (1935)')} — the original bridge construction.</li>
-  <li class="hypothesis-reference">${link('https://doi.org/10.1063/1.1666161','H. G. Ellis · Ether flow through a drainhole (1973)')} — the original drainhole solution; its massless case is used for the traversal study.</li>
-  <li class="hypothesis-reference">${link('https://arxiv.org/abs/1607.07022','N. Tsukamoto · Strong deflection limit analysis and gravitational lensing of an Ellis wormhole')} — the ultrastatic metric, throat light sphere, and lensing.</li>
-  <li>${link('https://science.nasa.gov/universe/black-holes/anatomy/','NASA · Anatomy of a black hole')} — photon sphere, accretion, and beaming.</li>
-  <li>${link('https://www.nasa.gov/image-article/accretion-disk-of-black-hole-glows-new-simulation/','NASA · Hot inner accretion flow')} — X-ray emission near a black hole.</li>
-  <li>${link('https://science.nasa.gov/photojournal/echo-mapping-in-a-black-hole-accretion-disk-and-torus-animation/','NASA · Accretion disc and dusty torus')} — cooler dust and infrared emission.</li>
-  <li>${link('https://science.nasa.gov/asset/hubble/the-cigar-galaxy-m82-visible-infrared-and-x-ray-views/','NASA · A galaxy across visible, infrared, and X-ray bands')} — different components dominate different wavelengths.</li>
-  <li>${link('https://www.nasa.gov/universe/what-are-black-holes/','NASA · What are black holes?')} — radio, X-ray, and gamma-ray emission from surrounding matter and jets.</li>
-  <li>${link('https://eventhorizontelescope.org/faq','Event Horizon Telescope · Frequently asked questions')} — millimeter radio observations of gas around black holes.</li>
-  <li>${link('https://science.nasa.gov/ems/06_microwaves/','NASA · Microwaves')} — the relationship between microwave and radio bands.</li>
-  <li>${link('https://imagine.gsfc.nasa.gov/features/yba/CygX1_mass/binary/equation_derive.html','NASA · Kepler’s formula for a binary')} — separation, barycenter, and circular motion.</li>
-  <li>${link('https://articles.adsabs.harvard.edu/pdf/1983ApJ...268..368E','P. Eggleton · Approximations to the radii of Roche lobes')} — equivalent-volume Roche-radius approximation.</li>
-  <li>${link('https://link.springer.com/article/10.1007/s11214-021-00818-7','Rossi et al. · The process of stellar tidal disruption')} — tidal radius and debris fallback.</li>
-  <li>${link('https://arxiv.org/abs/2104.14580','S. Gezari · Tidal disruption events')} — observations and model limits.</li>
-  <li>${link('https://svs.gsfc.nasa.gov/13805/','NASA Goddard · A star-destroying black hole')} — streams and possible jets.</li></ul>
-  <p class="math-small">Rendering API references</p><ul class="source-list">
-  <li>${link('https://registry.khronos.org/webgl/extensions/KHR_parallel_shader_compile/','Khronos · Parallel shader compilation extension')} — nonblocking program-readiness queries.</li>
-  <li>${link('https://registry.khronos.org/webgl/specs/2.0/','Khronos · WebGL 2 specification')} — GPU fences and zero-timeout completion polling.</li>
-  <li>${link('https://www.w3.org/TR/webxr/','W3C · WebXR Device API')} — immersive session support, user consent, secure contexts, tracked poses, and per-eye projection matrices.</li></ul>
-  <p class="math-small">Project and visual references supplied for this explorer</p><ul class="source-list">
-  <li>${link('https://github.com/kavan010/black_hole','kavan010 / black_hole')} — GPU ray-tracing inspiration. This site uses an independent browser implementation.</li>
-  <li>${link('https://github.com/Luke-A-Wendt/orbital-atlas','Luke-A-Wendt / orbital-atlas')} — dark observatory palette and interface inspiration.</li>
-  <li>Video references: ${link('https://www.youtube.com/watch?v=N6EiguPY3WQ','01')} · ${link('https://www.youtube.com/watch?v=8-B6ryuBkCM','02')} · ${link('https://www.youtube.com/watch?v=17tEg_uTF_A','03')} · ${link('https://www.youtube.com/watch?v=WESb6MDXqkQ','04')}</li></ul>`)}
-  </article>`;
-  const input=container.querySelector('#math-diagram-spin');
-  input.addEventListener('input',()=>{
-    const value=Number(input.value);
-    container.querySelector('#math-diagram-spin-value').textContent=value.toFixed(2);
-    container.querySelector('#math-kerr-diagram').innerHTML=kerrDiagram(value);
-  });
-}
-
-function renderWormholeGuide(container) {
- const ell=v('ℓ'),b=v('b'),rho=v('ρ'),F=v('F');
- container.innerHTML=`<article class="math-guide"><p class="math-intro">Can a connection on a map carry a signal? Start with the light cones of an eternal black hole, then change the metric and trace a ray through an Ellis throat. Both geometries are theoretical. No wormhole has been detected.</p>
- ${section('wh-01','Einstein–Rosen bridge · why it cannot be crossed',`<p>Extend the vacuum Schwarzschild solution through its horizons in both time directions. On the symmetric spatial slice two exterior regions meet at a sphere of radius 2GM/c². A journey also takes time. In the diagram, aim a light signal from the right exterior toward the left. After crossing the future horizon, both edges of its future light cone lead deeper inside. A traveler inside that cone reaches the singularity before reaching the other exterior.</p><p><strong>Idealized vacuum extension.</strong> The second exterior belongs to the eternal solution. A black hole formed by stellar collapse has different initial conditions, and its existence provides no evidence for that second exterior.</p><figure><div class="diagram-scroll">${causalBridgeDiagram('wormhole-guide')}</div><figcaption>Future points upward. The dashed spatial connection does not fit inside a future-directed light cone.</figcaption></figure>`,true)}
- ${section('wh-02','Ellis throat · geometry and matter',`
- ${eq(r(square(d(v('s'))),o('='),o('−'),square(c),square(d(v('t'))),o('+'),square(d(ell)),o('+'),par(r(square(ell),o('+'),square(b))),square(d(v('Ω')))),'Ellis wormhole spacetime metric')}
- ${eq(r(R,par(ell),o('='),sqrt(r(square(ell),o('+'),square(b))),o(','),gap,square(d(v('Ω'))),o('='),square(d(theta)),o('+'),trig2('sin',theta),square(d(phi))),'Areal radius and spherical angular line element')}
- <p>Measure outward with a radial ruler. Its signed reading ℓ runs continuously from negative to positive values. At the equator the angular term gives a circumference C = 2πR. Differentiate R to find dR/dℓ = ℓ/R. It vanishes at ℓ = 0, where C reaches 2πb. This is what the waist in the drawing measures.</p>
- <p>Can light cross? Set ds² = dΩ² = 0. The result dℓ/dt = ±c holds even at ℓ = 0. A radial flash sent from ℓ = −b reaches ℓ = +b after 2b/c. Stationary observers all measure dτ = dt in this ultrastatic metric.</p>
- <p><strong>Speculative matter requirement.</strong> Holding this throat open in classical Einstein gravity requires negative null energy, T<sub>μν</sub>k<sup>μ</sup>k<sup>ν</sup> &lt; 0 for a radial lightlike vector k. Ellis’s solution uses a scalar field with a reversed kinetic sign. No such supporting field has been identified in nature. Simulations of this field model also find that small spherical disturbances can drive collapse or expansion. ${link('https://arxiv.org/abs/gr-qc/0205041','Shinkai & Hayward · stability of the Ellis throat')}.</p><figure><div class="diagram-scroll">${ellisBridgeDiagram()}</div><figcaption>An equatorial slice drawn as a catenoid. The vertical drawing dimension is auxiliary; the real throat is spherical.</figcaption></figure>`,true)}
- ${section('wh-03','The coordinates and light paths used on screen',`
- ${eq(rows(r(rho,o('='),frac(r(ell,o('+'),sqrt(r(square(ell),o('+'),square(b)))),two)),r(ell,o('='),rho,o('−'),frac(square(b),r(n(4),rho)),o(','),gap,F,o('='),n(1),o('+'),frac(square(b),r(n(4),square(rho))))),'Isotropic radial coordinate and conformal factor')}
- ${eq(r(square(d(v('s'))),o('='),o('−'),square(c),square(d(v('t'))),o('+'),square(F),d(vec('x')),o('·'),d(vec('x'))),'Isotropic Cartesian form of the Ellis metric')}
- <p>The throat is at ρ = b/2. Large ρ approaches one sky; ρ → 0 approaches the other. The ultrastatic optical refractive index is n = F. For Euclidean ray arclength s and unit tangent u, the renderer integrates:</p>
- ${eq(rows(r(frac(d(vec('x')),d(v('s'))),o('='),vec('u')),r(frac(d(vec('u')),d(v('s'))),o('='),vec('∇'),fn('ln',F),o('−'),vec('u'),par(r(vec('u'),o('·'),vec('∇'),fn('ln',F))))),'Optical ray integration in the wormhole chart')}
- <p>To predict which sky supplies the light, label a ray by its impact parameter B, measured far away. Spherical symmetry conserves B = R sin ψ, where ψ is the local angle to the radial direction. A turning point has ψ = 90°, so it needs R = B. For B &gt; b the ray turns in the first exterior. For B &lt; b there is no turning point on the way through the throat. At B = b an incoming ray approaches a circular light orbit asymptotically. Try 0.99 and 1.01 on the slider. Large deflections near the threshold are especially sensitive to numerical step size.</p>`)}
- ${section('wh-04','A traveler’s clock on a prescribed path',`<p>Take radial motion in the Ellis metric. Substitute dΩ = 0 and ds² = −c²dτ² to obtain dτ/dt = √(1 − (dℓ/dt)²/c²). The radial ruler already measures proper distance, so |dℓ/dt| is the speed seen by local stationary observers. A massive traveler needs |dℓ/dt| &lt; c at every point.</p><p>As an example, prescribe ℓ(t) = 6b cos(ωt), with ω = 0.12 s⁻¹. Differentiation gives dℓ/dt = −6bω sin(ωt). At the outer turning points the traveler is momentarily at rest. At the throat its speed is greatest, 6bω, and its clock accumulates the least proper time per coordinate second. This itinerary describes a possible timelike path only when 6bω &lt; c. It assumes control forces that turn the traveler around.</p><p>${link('https://doi.org/10.1103/PhysRev.48.73','Einstein & Rosen · vacuum bridge')} · ${link('https://doi.org/10.1063/1.1666161','Ellis · drainhole solution')} · ${link('https://arxiv.org/abs/1607.07022','Tsukamoto · Ellis light deflection')}.</p>`)}
- ${section('wh-janus','Application · the Janus gate itinerary',`<p><strong>Fictional gate technology.</strong> Each gate shares its planet’s orbital motion. In the station frame the Janus shuttle starts at rest 84 m from the mouth. The opening and the link between those stations are assumptions of the scene. No mechanism for opening a throat is known.</p><p>The local flight can be checked with ordinary mechanics. Choose L = 84 m and T = 10 s. During approach, prescribe the distance from the starting point as x(t) = L[t/T − sin(πt/T)/π]. Differentiating gives v(t) = (L/T)[1 − cos(πt/T)] and a(t) = (πL/T²) sin(πt/T). The peak acceleration is 2.64 m/s², below the pod’s 0.3g limit. It passes the mouth at 16.8 m/s with zero acceleration. Reverse the acceleration profile to bring it to rest 84 m beyond the exit after another ten seconds. The gap between the two drawn charts represents their identification. It contributes no extra local flight distance.</p>`)}
- ${section('wh-composite','Application · two optical charts',`<p><strong>Illustrative construction.</strong> Crossroads places two Ellis charts at right angles. Follow the endpoint names to recover the two allowed routes.</p><table><thead><tr><th scope="col">Optical chart</th><th scope="col">Paired mouths</th></tr></thead><tbody><tr><td>Horizontal</td><td>A₁ ↔ A₂</td></tr><tr><td>Vertical</td><td>B₁ ↔ B₂</td></tr></tbody></table><p>The crossing on the screen creates no junction between A and B. The display is not an exact spacetime with two intersecting wormholes. To predict whether two throats could coexist or merge, one would need a common spacetime and matter distribution satisfying the field equations and their evolution.</p><p>The black-hole and white-hole travelers act as test markers. Their assigned mass does not back-react on the throat. Transporting a gravitating compact object would also require showing that the coupled system remains open and stable during passage.</p>`)}
- </article>`;
-}
-
-return {renderMathGuide,renderWormholeGuide};
-};
-__factories["math-typeset.js"]=function(__modules){
-/* Small, deterministic offline typesetter for this notebook's MathML subset.
- * Explicit SVG rules/fences do not depend on a mobile browser's MathML support
- * or MATH font tables. Semantic MathML remains available to assistive readers.
- * Layout runs once when a notebook opens, never in the simulation frame loop. */
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const num=n=>Number(n.toFixed(4));
-const decode=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#([0-9]+);/g,(_,n)=>String.fromCodePoint(Number(n))).replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').replaceAll('&nbsp;',' ');
-const box=(w,a,d,svg='')=>({w,a,d,svg});
-const place=(b,x,y,scale=1)=>`<g transform="translate(${num(x)} ${num(y)})${scale===1?'':` scale(${num(scale)})`}">${b.svg}</g>`;
-const scale=(b,s)=>box(b.w*s,b.a*s,b.d*s,place(b,0,0,s));
-const path=(d,width=.055)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-// Input is generated by trusted notebook helpers, not user-authored markup.
-function parseNotebookMath(source){
- const root={tag:'mrow',attrs:{},children:[]},stack=[root];let at=0;
- for(const m of source.matchAll(/<\/?([a-z][a-z0-9]*)\b([^>]*)>/gi)){
-  if(m.index>at){const text=decode(source.slice(at,m.index));if(text.trim())stack.at(-1).children.push({tag:'#text',text});}
-  if(m[0][1]==='/'){if(stack.length===1||stack.at(-1).tag!==m[1])throw new Error('Unbalanced notebook MathML: '+m[1]);stack.pop();}
-  else{const node={tag:m[1],attrs:Object.fromEntries([...m[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(a=>[a[1],decode(a[2])])),children:[]};stack.at(-1).children.push(node);if(!m[0].endsWith('/>'))stack.push(node);}
-  at=m.index+m[0].length;
- }
- if(at<source.length&&source.slice(at).trim())stack.at(-1).children.push({tag:'#text',text:decode(source.slice(at))});
- if(stack.length!==1)throw new Error('Unclosed notebook MathML');
- return root;
-}
-const textOf=n=>n.text??(n.children||[]).map(textOf).join('');
-const widthOf=c=>/\s/.test(c)?.28:/[iljtI1.,′]/.test(c)?.3:/[mwMW∑∫]/.test(c)?.82:/[=+−±×≈≤≥→⇒∝]/.test(c)?.76:/[()\[\]{}|]/.test(c)?.36:/[A-ZΑ-Ω]/.test(c)?.68:.55;
-function token(n){
- const s=textOf(n);if(s==='\u2061')return box(.08,0,0);
- // An integral has narrow side bearings and long hooks. A forced token
- // width stretches font fallback glyphs horizontally on some browsers.
- if(n.tag==='mo'&&s==='∫')return box(.70,1.12,.62,
-  '<path fill="currentColor" d="M.66 -1.01C.62 -1.16 .42 -1.13 .35 -.99C.26 -.81 .28 -.47 .25 -.14L.20 .34C.19 .49 .15 .58 .10 .56C.12 .50 .06 .46 .025 .50C-.015 .55 .04 .62 .11 .62C.26 .62 .32 .46 .35 .25L.43 -.55C.45 -.83 .46 -1.04 .54 -1.06C.55 -.97 .63 -.94 .66 -1.01Z"/>');
- const operator=n.tag==='mo',padding=operator&&/[=+−±×≈≤≥→⇒∝]/.test(s)?.15:operator&&/[,;]/.test(s)?.1:0;
- const big=operator&&/[∫∑]/.test(s),size=big?1.35:1,w=[...s].reduce((a,c)=>a+widthOf(c),0)*size;
- const italic=n.tag==='mi'&&n.attrs?.mathvariant!=='normal'&&[...s].length===1,bold=n.attrs?.mathvariant==='bold';
- return box(w+padding*2,.78*size,.23*size,`<text x="${padding}" y="0" font-size="${size}" font-style="${italic?'italic':'normal'}"${bold?' font-weight="bold"':''}${w>0?` textLength="${num(w)}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(s)}</text>`);
-}
-function fence(symbol,a,d){
- const h=a+d,w=symbol==='∥'?.27:symbol==='|'?.14:.36+Math.min(.12,h*.02),top=-a,bottom=d,mid=(top+bottom)/2;
- let p;
- if(symbol==='(')p=`M${w-.04} ${top}C.02 ${top+h*.13} .02 ${bottom-h*.13} ${w-.04} ${bottom}`;
- else if(symbol===')')p=`M.04 ${top}C${w-.02} ${top+h*.13} ${w-.02} ${bottom-h*.13} .04 ${bottom}`;
- else if(symbol==='[')p=`M${w-.03} ${top}H.09V${bottom}H${w-.03}`;
- else if(symbol===']')p=`M.03 ${top}H${w-.09}V${bottom}H.03`;
- else if(symbol==='{'||symbol==='}'){
- const flip=symbol==='}',x=v=>flip?w-v:v;
- p=`M${x(w-.03)} ${top}C${x(.12)} ${top} ${x(.24)} ${mid-.13} ${x(.04)} ${mid}C${x(.24)} ${mid+.13} ${x(.12)} ${bottom} ${x(w-.03)} ${bottom}`;
- }else p=`M.07 ${top}V${bottom}`+(symbol==='∥'?`M.22 ${top}V${bottom}`:'');
- return box(w+.06,a,d,path(p));
-}
-function row(nodes){
- if(!nodes.length)return box(0,0,0);
- let parts=nodes.map(layout),a=Math.max(.75,...parts.map(b=>b.a)),d=Math.max(.22,...parts.map(b=>b.d));
- // Fences use the content height of their own mrow, including nested fractions.
- parts=parts.map((b,i)=>nodes[i].tag==='mo'&&/^[()\[\]{}|∥]$/.test(textOf(nodes[i]))?fence(textOf(nodes[i]),a+.04,d+.04):b);
- let x=0,svg='';for(const b of parts){svg+=place(b,x,0);x+=b.w+.035;}
- return box(Math.max(0,x-.035),Math.max(...parts.map(b=>b.a)),Math.max(...parts.map(b=>b.d)),svg);
-}
-function layout(n){
- const kids=n.children||[];
- if(['mi','mn','mo','mtext','#text'].includes(n.tag))return token(n);
- if(n.tag==='mspace')return box(parseFloat(n.attrs.width)||.4,0,0);
- if(['mrow','math','mtd','mtr'].includes(n.tag))return row(kids);
- if(n.tag==='mfrac'){
-  const top=scale(layout(kids[0]),.88),bottom=scale(layout(kids[1]),.88),w=Math.max(top.w,bottom.w)+.32,axis=-.25,yt=axis-.18-top.d,yb=axis+.18+bottom.a;
-  return box(w,-yt+top.a,yb+bottom.d,place(top,(w-top.w)/2,yt)+path(`M.04 ${axis}H${num(w-.04)}`,.045)+place(bottom,(w-bottom.w)/2,yb));
- }
- if(n.tag==='msqrt'||n.tag==='mroot'){
-  const b=n.tag==='msqrt'?row(kids):layout(kids[0]),index=n.tag==='mroot'?scale(layout(kids[1]),.52):null,lead=index?Math.max(.65,index.w+.32):.65,x=lead,top=-b.a-.16,bottom=b.d+.03,w=x+b.w+.14;
-  const radical=`M${num(lead-.62)} ${num(-.06)}l.16 -.1L${num(lead-.28)} ${num(bottom)}L${num(lead-.06)} ${num(top)}H${num(w)}`;
-  return box(w+.03,Math.max(b.a+.23,index?index.a-top-.27:0),b.d+.06,path(radical,.06)+place(b,x,0)+(index?place(index,0,top+.27):''));
- }
- if(['msub','msup','msubsup'].includes(n.tag)){
-  const base=layout(kids[0]),lower=n.tag==='msub'||n.tag==='msubsup'?scale(layout(kids[1]),.66):null,upper=n.tag==='msup'?scale(layout(kids[1]),.66):n.tag==='msubsup'?scale(layout(kids[2]),.66):null;
-  const x=base.w+.035,uy=-Math.max(.5,base.a-.26),ly=Math.max(.28,base.d+.08)+.15;
-  return box(x+Math.max(lower?.w||0,upper?.w||0),Math.max(base.a,upper?upper.a-uy:0),Math.max(base.d,lower?ly+lower.d:0),base.svg+(upper?place(upper,x,uy):'')+(lower?place(lower,x,ly):''));
- }
- if(n.tag==='mover'||n.tag==='munder'){
-  const base=layout(kids[0]),accent=scale(layout(kids[1]),.65),w=Math.max(base.w,accent.w),above=n.tag==='mover',y=above?-base.a-.09-accent.d:base.d+.12+accent.a;
-  return box(w,above?-y+accent.a:base.a,above?base.d:y+accent.d,place(base,(w-base.w)/2,0)+place(accent,(w-accent.w)/2,y));
- }
- if(n.tag==='mtable'){
-  const lines=kids.map(layout),w=Math.max(...lines.map(b=>b.w),0);let y=0,svg='';
-  for(const b of lines){y+=b.a;svg+=place(b,n.attrs.columnalign==='center'?(w-b.w)/2:0,y);y+=b.d+.55;}
-  const h=Math.max(0,y-.55),baseline=h/2+.25;
-  return box(w,baseline,h-baseline,`<g transform="translate(0 ${num(-baseline)})">${svg}</g>`);
- }
- throw new Error('Unsupported notebook MathML: '+n.tag);
-}
-function notebookMathLayout(source){return layout(parseNotebookMath(source));}
-function renderNotebookEquation(source,label='',className='equation'){
- const b=notebookMathLayout(source),pad=.15,w=b.w+pad*2,h=b.a+b.d+pad*2;
- const svg=`<svg class="math-typeset" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="${num(w)}em" height="${num(h)}em" viewBox="0 0 ${num(w)} ${num(h)}" fill="currentColor"><g transform="translate(${pad} ${num(b.a+pad)})">${b.svg}</g></svg>`;
- return `<div class="${className} math-formula"${label?` aria-label="${esc(label)}"`:''}>${svg}<span class="math-semantic"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">${source}</math></span></div>`;
-}
-
-return {parseNotebookMath,notebookMathLayout,renderNotebookEquation};
-};
-__factories["relativity-math.js"]=function(__modules){
-const {renderNotebookEquation}=__modules["math-typeset.js"];
-/* A self-contained route from local inertial physics to the scene metrics.
- * MathML and SVG only; generated lazily when the notebook is opened. */
-const I=s=>'<mi>'+s+'</mi>',N=s=>'<mn>'+s+'</mn>',O=s=>'<mo>'+s+'</mo>',T=s=>'<mtext>'+s+'</mtext>';
-const R=(...x)=>'<mrow>'+x.join('')+'</mrow>',S=(a,b)=>'<msub>'+a+b+'</msub>',P=(a,b)=>'<msup>'+a+b+'</msup>',F=(a,b)=>'<mfrac>'+a+b+'</mfrac>';
-const Q=a=>'<msqrt><mrow>'+a+'</mrow></msqrt>',B=a=>R(O('('),R(a),O(')')),V=s=>'<mi mathvariant="bold">'+s+'</mi>',sq=a=>P(a,N(2));
-const trig2=(name,arg)=>R(P('<mi mathvariant="normal">'+name+'</mi>',N(2)),arg);
-const D=a=>R(I('d'),a);
-const row=(...lines)=>'<mtable columnalign="left" rowspacing="0.7em">'+lines.map(x=>'<mtr><mtd>'+x+'</mtd></mtr>').join('')+'</mtable>';
-const eq=(source,label='')=>renderNotebookEquation(source,label);
-const part=(id,title,body,open=false)=>'<details class="math-section" id="rel-'+id+'"'+(open?' open':'')+'><summary><span class="math-index">'+id+'</span><span>'+title+'</span><span class="math-chevron" aria-hidden="true">＋</span></summary><div class="math-section-body">'+body+'</div></details>';
-const link=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
-const c=I('c'),t=I('t'),tau=I('τ'),x=I('x'),r=I('r'),G=I('G'),M=I('M'),a=I('a'),v=I('v'),gamma=I('γ'),beta=I('β'),phi=I('Φ'),theta=I('θ'),az=I('φ'),rg=S(r,I('g')),rs=S(r,I('s'));
-const X=i=>P(x,I(i)),U=i=>P(I('u'),I(i)),g=(i,j)=>S(I('g'),R(I(i),I(j))),ginv=(i,j)=>P(I('g'),R(I(i),I(j))),C=(i,j,k)=>'<msubsup>'+I('Γ')+R(I(j),I(k))+I(i)+'</msubsup>',Rm=(i,j,k,l)=>'<msubsup>'+I('R')+R(I(j),I(k),I(l))+I(i)+'</msubsup>';
-const fig=(svg,caption)=>'<figure class="relativity-figure">'+svg+'<figcaption>'+caption+'</figcaption></figure>';
-const svg=(id,title,desc,body)=>'<svg class="relativity-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-labelledby="'+id+'-title '+id+'-desc"><title id="'+id+'-title">'+title+'</title><desc id="'+id+'-desc">'+desc+'</desc><rect width="720" height="310" rx="8" fill="#03080e"/><g font-family="DejaVu Sans,sans-serif" font-size="13" fill="#c2d8e8">'+body+'</g></svg>';
-
-function coneDiagram(){return svg('rel-cone','One light cone, two inertial frames','Time runs upward and space rightward. Light is at forty-five degrees. A moving frame has a tilted time axis and a differently tilted simultaneity axis; both retain the same light cone.',
- '<defs><marker id="rel-cone-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8ab9d9"/></marker></defs>'+
- '<path d="M180 245L20 85H340Z" fill="#5fc5f213"/><path d="M20 85L180 245L340 85" fill="none" stroke="#7fd8fa" stroke-width="2"/>'+
- '<path d="M28 245H362 M180 272V22" fill="none" stroke="#63849f" stroke-width="1.6" marker-end="url(#rel-cone-arrow)"/><text x="367" y="250">x</text><text x="187" y="28">ct</text>'+
- '<path d="M180 245L273 59 M180 245L355 157" fill="none" stroke="#e1b977" stroke-width="2"/><text x="278" y="58" fill="#edc98e">ct′</text><text x="350" y="145" fill="#edc98e">x′</text>'+
- '<circle cx="180" cy="245" r="4" fill="#edf7ff"/><text x="164" y="265">O</text><text x="64" y="75" fill="#7fd8fa">light</text><text x="184" y="97" fill="#89bad3">future</text>'+
- '<path d="M390 36V274" stroke="#243c50"/><text x="414" y="57" fill="#edf7ff" font-size="17">The cone is invariant.</text><text x="414" y="90">A boost changes the coordinate axes,</text><text x="414" y="111">not which signals can reach an event.</text>'+
- '<text x="414" y="151" fill="#edc98e">ct′ axis: the moving origin</text><text x="414" y="174">x′ axis: events simultaneous in S′</text><text x="414" y="216">Shown: v = 0.5c.</text><text x="414" y="239">A Lorentz boost is not an ordinary</text><text x="414" y="260">Euclidean rotation of the diagram.</text>');}
-function clockDiagram(){return svg('rel-clocks','Rate and integrated distant time','At a fixed rate ratio of eighteen hundred, ten seconds onboard correspond to eighteen thousand seconds on the distant reference clock. The two columns pair the same events using separate time scales.',
- '<text x="155" y="38" text-anchor="middle" fill="#edf7ff" font-size="16">Distant reference · t</text><text x="395" y="38" text-anchor="middle" fill="#edf7ff" font-size="16">Onboard clock · τ</text>'+
- '<path d="M155 228V88 M395 228V88" stroke="#8ccdf1" stroke-width="3"/><path d="M115 88H435 M115 228H435" stroke="#36546c" stroke-dasharray="4 6"/><circle cx="155" cy="88" r="5" fill="#b9e6ff"/><circle cx="395" cy="88" r="5" fill="#e7c17d"/>'+
- '<text x="155" y="72" text-anchor="middle" fill="#b9e6ff">1.8 × 10⁴ s</text><text x="395" y="72" text-anchor="middle" fill="#e7c17d">1.0 × 10¹ s</text><text x="155" y="252" text-anchor="middle">0 s</text><text x="395" y="252" text-anchor="middle">0 s</text>'+
- '<path d="M171 159H375" stroke="#547c9c"/><text x="275" y="145" text-anchor="middle" fill="#d9edfb">dt / dτ = 1,800</text>'+
- '<path d="M476 46V262" stroke="#243c50"/><text x="498" y="88" fill="#edf7ff" font-size="16">Onboard-time input</text><text x="498" y="123" fill="#e7c17d" font-size="23">10 s → 5 h</text><text x="498" y="161">One onboard second</text><text x="498" y="182">corresponds to 30 min</text><text x="498" y="203">on the distant clock.</text>'+
- '<text x="360" y="292" text-anchor="middle" fill="#7e9cb4" font-size="11">Paired events; the two columns use separate time scales.</text>');}
-function tidesDiagram(){return svg('rel-tides','Curvature changes the separation of neighboring free-fall paths','Two neighboring geodesics separate as time advances. A small highlighted region is locally inertial, but that local choice cannot remove the relative acceleration of neighboring trajectories.',
- '<defs><marker id="rel-tides-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8ab9d9"/></marker></defs>'+
- '<path d="M62 260V42" stroke="#63849f" stroke-width="1.5" marker-end="url(#rel-tides-arrow)"/><text x="47" y="32">ct</text>'+
- '<path d="M151 255C151 197 140 117 113 53 M216 255C216 197 227 117 254 53" fill="none" stroke="#a9dcf9" stroke-width="2.7"/>'+
- '<path d="M151 239H216 M119 68H248" stroke="#e2ba79" stroke-width="1.6"/><text x="181" y="227" text-anchor="middle" fill="#e2ba79">ξ₀</text><text x="181" y="58" text-anchor="middle" fill="#e2ba79">ξ(τ)</text>'+
- '<rect x="122" y="153" width="58" height="56" rx="9" fill="#72cdf31a" stroke="#72cdf3"/><path d="M144 153L153 209" stroke="#edf7ff" stroke-dasharray="4 4"/>'+
- '<path d="M180 178C253 174 296 156 352 156" fill="none" stroke="#72cdf3" stroke-width="1.3"/><circle cx="180" cy="178" r="2.5" fill="#72cdf3"/>'+
- '<text x="376" y="66" fill="#edf7ff" font-size="17">Local straightness</text><text x="376" y="96">Free fall follows a geodesic.</text><text x="376" y="117">A freely falling frame removes Γ</text><text x="376" y="138">at an event, not the tidal curvature.</text>'+
- '<text x="376" y="188" fill="#e2ba79">Curvature is a relative effect.</text><text x="376" y="215">The Riemann tensor determines</text><text x="376" y="236">how neighboring free-fall paths</text><text x="376" y="257">converge, stretch, or shear.</text>');}
-
-function renderRelativityGuide(container){
- const minus=O('−'),plus=O('+'),equal=O('='),mu=I('μ'),nu=I('ν'),alpha=I('α'),lambda=I('λ'),E=I('E'),mass=I('m'),p=V('p'),vel=V('v'),f=R(N(1),minus,F(rs,r)),Sigma=I('Σ'),Delta=I('Δ');
- const interval=R(sq(D(I('s'))),equal,minus,sq(c),sq(D(t)),plus,sq(D(x)),plus,sq(D(I('y'))),plus,sq(D(I('z'))));
- const deriv2=(q,by)=>F(R(P(I('d'),N(2)),q),R(I('d'),sq(by)));
- const geom=R(g('μ','ν'),D(X('μ')),D(X('ν')));
- const kerr=row(
-  R(sq(D(I('s'))),equal,minus,B(R(N(1),minus,F(R(N(2),rg,r),Sigma))),sq(c),sq(D(t)),minus,F(R(N(4),rg,a,r,trig2('sin',theta)),Sigma),c,D(t),D(az)),
-  R(plus,F(Sigma,Delta),sq(D(r)),plus,Sigma,sq(D(theta)),plus,B(R(sq(r),plus,sq(a),plus,F(R(N(2),rg,sq(a),r,trig2('sin',theta)),Sigma))),trig2('sin',theta),sq(D(az)))
- );
- const shape=R(I('f'),B(S(r,I('s'))),equal,F(R(I('tanh'),B(R(I('σ'),B(R(S(r,I('s')),plus,I('R'))))),minus,I('tanh'),B(R(I('σ'),B(R(S(r,I('s')),minus,I('R')))))),R(N(2),I('tanh'),B(R(I('σ'),I('R'))))));
- container.innerHTML='<div class="math-guide relativity-guide"><p class="relativity-lead">How much time passes between two events? Begin with a clock and a light signal in a laboratory. Then release the clock, compare neighboring falling paths, and use the same measurements to read a curved metric.</p>'+
- '<nav class="relativity-roadmap" aria-label="Relativity learning path">'+[['01','Events & light'],['02','Clocks & frames'],['04','Local gravity'],['06','Curvature'],['07','Field equations'],['09','Scene metrics']].map(([id,label])=>'<button data-relativity-section="rel-'+id+'"><span>'+id+'</span>'+label+'</button>').join('')+'</nav>'+
- '<div class="math-note"><strong>Conventions.</strong> Metric signature (−,+,+,+); x⁰ = ct; Greek indices run 0–3 and Latin spatial indices 1–3. Repeated upper/lower indices are summed. c is the local vacuum light speed, G the gravitational constant, τ proper time, and t a chosen coordinate time. SI units are retained unless explicitly stated.</div>'+
- '<h3 class="experiment-group">Special relativity · Flat spacetime</h3><p>First specify who measures position and time. In this part gravity is absent. Observers may coast or accelerate in the same flat geometry.</p>'+
- part('01','Events, light cones, and Lorentz transformations',
- '<p>An event is a location and a time. In an inertial laboratory, a freely moving body has constant velocity. Special relativity combines the equivalence of inertial frames with the experimentally supported fact that all such observers measure the same local vacuum light speed c. Space and time therefore transform together.</p>'+eq(interval,'Minkowski interval with minus-plus-plus-plus signature')+
- '<p>The invariant interval classifies separations: timelike (ds² &lt; 0), null (ds² = 0), or spacelike (ds² &gt; 0). Massive observers trace timelike worldlines; light follows null paths. Timelike or null future-directed paths remain inside or on the light cone. A spacelike-separated event cannot be reached by a local signal at or below c.</p>'+fig(coneDiagram(),'Equal plotting scales for x and ct make light rays 45°. The primed axes show a boost, not a physical deformation of spacetime.')+
- '<p>Homogeneity makes the transformation between inertial coordinates linear. Requiring the light cone and interval to agree, and demanding the identity at v = 0, fixes a boost along x:</p>'+eq(row(R(P(x,O('′')),equal,gamma,B(R(x,minus,v,t))),R(P(t,O('′')),equal,gamma,B(R(t,minus,F(R(v,x),sq(c))))),R(gamma,equal,F(N(1),Q(R(N(1),minus,sq(beta)))),O(','),T('  β = v/c;   y′ = y;   z′ = z'))),'Lorentz boost and Lorentz factor')+
- '<p>The inverse replaces v by −v. In matrix form ΛᵀηΛ = η, with η = diag(−1,1,1,1). For v much smaller than c, γ approaches 1. At fixed laboratory separations the time correction vx/c² becomes small and x′ approaches the familiar x − vt. As a check, substitute a light pulse x = ct into both transformation equations. The two observers still obtain x′ = ct′.</p>',true)+
- part('02','What a clock measures',
- '<p>Proper time is the time recorded by a clock traveling along its own timelike worldline. Substituting its spatial velocity into the interval gives:</p>'+eq(row(R(D(tau),equal,Q(R(N(1),minus,F(sq(v),sq(c)))),D(t),equal,F(D(t),gamma)),R(tau,equal,R(O('∫'),Q(R(N(1),minus,F(sq(v),sq(c)))),D(t)))),'Proper time along a timelike path in an inertial frame')+
- '<p>Set ds² = −c²dτ² along the moving clock and use dx² + dy² + dz² = v²dt². At a steady 0.8c, each laboratory second corresponds to 0.6 s on that clock. If two clocks leave and reunite, integrate along each worldline between those shared events. In flat spacetime the inertial path between them gives the largest elapsed proper time.</p>'+eq(row(R(S(I('L'),T('moving')),equal,F(S(I('L'),N(0)),gamma)),R(P(I('u'),O('′')),equal,F(R(I('u'),minus,v),R(N(1),minus,F(R(I('u'),v),sq(c)))))),'Length contraction and one-dimensional velocity transformation')+
- '<p>Length contraction compares endpoint positions simultaneous in the measuring frame; L₀ is the object’s rest length. Relativity of simultaneity follows from the vx/c² term in t′. These are distinct measurement procedures, not physical compression caused by looking at an object. Velocity addition keeps any local sublight motion below c.</p>'+
- '<h4>From a rate to a clock reading</h4>'+eq(row(R(I('q'),equal,F(D(t),D(tau))),R(t,B(tau),equal,O('∫'),I('q'),B(tau),D(tau)),R(I('Δ'),t,equal,t,minus,tau,equal,O('∫'),B(R(I('q'),minus,N(1))),D(tau))), 'Clock-rate ratio, distant time, and accumulated clock difference')+
- '<p>At fixed q = 1,800, ten onboard seconds correspond to 18,000 distant seconds, or five hours. The HUD reports proper time τ, clock lag t − τ, and clock loss rate q − 1 per onboard second. In this example the lag grows by 17,990 s. In this flat laboratory q = γ. The Schwarzschild chapter returns to this calculation when observers at different heights also have different clock rates. Laboratory optical clocks detect both motion-induced and height-induced shifts.</p>'+fig(clockDiagram(),'The same pair of events compared with an onboard clock and a distant reference. These clocks are telemetry; they do not control scene dynamics.'))+
- part('03','Four-vectors, energy, and momentum',
- '<p>A four-vector transforms with the Lorentz matrix. For a massive particle, differentiate the spacetime position with respect to proper time:</p>'+eq(row(R(U('μ'),equal,F(D(X('μ')),D(tau)),equal,gamma,B(R(c,O(','),vel))),R(S(I('u'),mu),U('μ'),equal,minus,sq(c)),R(P(I('p'),mu),equal,mass,U('μ'),equal,B(R(F(E,c),O(','),p))),R(sq(E),equal,sq(p),sq(c),plus,sq(mass),P(c,N(4)))),'Four-velocity, four-momentum, and mass-shell relation')+
- '<p>Multiply four-velocity by invariant mass and take its spacetime inner product with itself. This gives −E²/c² + |p|² = −m²c², the last relation above. Here p² means the squared magnitude of the spatial momentum. E = γmc² and p = γmv. At rest E₀ = mc²; at low speeds E − mc² ≈ mv²/2. A photon has zero invariant mass and E = c|p|, but has energy and momentum and responds to gravity.</p>'+
- '<p>Proper acceleration is what an accelerometer carried by the traveler reads. In inertial Cartesian coordinates its four-vector is a<sup>μ</sup> = du<sup>μ</sup>/dτ and u·a = 0. For a straight burn, proper acceleration α and coordinate acceleration satisfy α = γ³ dv/dt. For constant α from rest:</p>'+eq(row(R(F(D(t),D(tau)),equal,gamma,equal,I('cosh'),B(F(R(I('α'),tau),c))),R(t,B(tau),equal,F(c,I('α')),I('sinh'),B(F(R(I('α'),tau),c))),R(v,B(tau),equal,c,I('tanh'),B(F(R(I('α'),tau),c)))),'Constant proper acceleration from rest, parameterized by onboard time')+
- '<p>The α → 0 limit is t = τ. For a changing collinear burn, rapidity obeys dη/dτ = α/c and γ = cosh η; after a burn ends, the accumulated rapidity remains. Finite sustained α approaches c asymptotically, rather than passing through it. Energy-momentum is locally conserved in interactions.</p>')+
- '<h3 class="experiment-group">General relativity · From free fall to curvature</h3><p>A falling laboratory supplies a local inertial frame. Comparing measurements between neighboring laboratories reveals what one local frame cannot measure by itself.</p>'+
- part('04','From free fall to a spacetime metric',
- '<p>Hold an apple above the floor. Your hand accelerates it upward relative to a freely falling laboratory. Release it and that support force disappears. An ideal accelerometer attached to the apple now reads zero while its height above the floor decreases. A falling observer close to the apple can use special relativity for a small enough region and time. MICROSCOPE tested this universality of free fall by comparing test masses of different composition.</p>'+eq(row(R(sq(D(I('s'))),equal,geom),R(D(tau),equal,F(Q(R(minus,geom)),c))),'General metric interval and proper time')+
- '<p>The symmetric metric g<sub>μν</sub>(x) determines clock readings, spatial measurements, and light cones. At any regular event, coordinates can be chosen so g = η and the first derivatives of g vanish there. That does not make the second derivatives, and hence curvature, vanish. Coordinate values and visible grid lines are not themselves invariant physical measurements.</p>'+
- '<p>A metric is a field on spacetime, not a surface sitting in an extra physical direction. The simulator’s raised sheets are illustrative coordinate diagrams. Curvature can exist even when a selected constant-time spatial slice is flat.</p>')+
- part('05','Parallel transport and the geodesic equation',
- '<p>A straight track across a polar map has a changing radial component and a changing angular component. Their change partly comes from the turning coordinate basis. A connection accounts for that basis change when comparing vectors at neighboring events. Requiring zero torsion and compatibility with the metric uniquely gives the Levi-Civita connection:</p>'+eq(R(C('μ','α','β'),equal,F(N(1),N(2)),ginv('μ','ν'),B(R(S(O('∂'),alpha),g('ν','β'),plus,S(O('∂'),I('β')),g('ν','α'),minus,S(O('∂'),nu),g('α','β')))),'Levi-Civita connection from the metric')+
- '<p>The covariant derivative adds the change of the coordinate basis to the ordinary derivative: ∇<sub>α</sub>V<sup>μ</sup> = ∂<sub>α</sub>V<sup>μ</sup> + Γ<sup>μ</sup><sub>αν</sub>V<sup>ν</sup>. Free motion transports its own tangent parallel to itself. Equivalently, vary the proper-time action −mc²∫dτ:</p>'+eq(R(deriv2(X('μ'),lambda),plus,C('μ','α','β'),F(D(X('α')),D(lambda)),F(D(X('β')),D(lambda)),equal,N(0)),'Affinely parameterized geodesic equation')+
- '<p>For massive free fall, λ may be proper time. For light, proper time is zero, so use another affine parameter and impose g<sub>μν</sub>k<sup>μ</sup>k<sup>ν</sup> = 0. Apparent bending depends on coordinates, but measured arrival directions and lensing between observers are physical. A geodesic’s spatial projection may be an orbit: its four-dimensional tangent is parallel-transported, not a fixed arrow in a global Euclidean plane.</p>')+
- part('06','Curvature and tides',
- '<p>A connection can be made zero at an event. Curvature measures what cannot be removed this way: transporting a vector around an infinitesimal closed loop need not return the same vector. We use the convention:</p>'+eq(row(R(Rm('ρ','σ','μ','ν'),equal,S(O('∂'),mu),C('ρ','ν','σ'),minus,S(O('∂'),nu),C('ρ','μ','σ')),R(plus,C('ρ','μ','λ'),C('λ','ν','σ'),minus,C('ρ','ν','λ'),C('λ','μ','σ'))),'Riemann curvature tensor convention')+
- '<p>Contracting indices gives R<sub>μν</sub> = R<sup>ρ</sup><sub>μρν</sub> and scalar curvature R = g<sup>μν</sup>R<sub>μν</sub>. R is a scalar here, not the bubble radius used later. The change in separation ξ between neighboring geodesics is:</p>'+eq(R(F(R(P(I('D'),N(2)),P(I('ξ'),mu)),R(I('d'),sq(tau))),equal,minus,Rm('μ','α','ν','β'),U('α'),P(I('ξ'),nu),U('β')),'Geodesic deviation with the stated Riemann convention')+
- fig(tidesDiagram(),'A coordinate sketch of tidal separation, not an embedding of four-dimensional spacetime. The small highlighted patch admits a locally inertial frame.')+
- '<p>Outside an isolated spherical mass with zero cosmological constant, the Ricci tensor vanishes. Two freely falling beads separated radially by a small distance ξ still accelerate apart by approximately 2GMξ/r³ in their local falling frame. Measuring that relative acceleration probes spacetime curvature.</p>')+
- part('07','What determines the metric?',
- '<p>Free fall tells us how a clock moves once we know the metric. What selects the metric itself? The field equation below relates a particular combination of curvature to the local distribution of energy and momentum. It follows by varying the total action with respect to the metric.</p>'+eq(row(R(I('S'),equal,F(P(c,N(3)),R(N(16),I('π'),G)),O('∫'),B(R(I('R'),minus,N(2),I('Λ'))),Q(R(minus,I('g'))),P(I('d'),N(4)),x,plus,S(I('S'),T('matter'))),R(S(I('R'),R(mu,nu)),minus,F(N(1),N(2)),I('R'),g('μ','ν'),plus,I('Λ'),g('μ','ν'),equal,F(R(N(8),I('π'),G),P(c,N(4))),S(I('T'),R(mu,nu)))),'Einstein-Hilbert action and Einstein field equations')+
- '<p>Here g is the determinant of g<sub>μν</sub>; d⁴x uses x⁰ = ct. Λ is the cosmological constant. T<sub>μν</sub> contains energy density, momentum density, flux, and stress—including pressure, not just rest mass. Boundary terms must be handled when varying the action.</p>'+
- '<p>The contracted Bianchi identity gives ∇<sub>μ</sub>G<sup>μν</sup> = 0, consistent with local conservation ∇<sub>μ</sub>T<sup>μν</sup> = 0. This is not a guarantee of one globally conserved energy in every time-dependent spacetime. Given matter, initial data, and boundary conditions, solve these nonlinear equations for a metric; then solve geodesics in that geometry. For a worked example, impose homogeneity, isotropy, flat spatial slices and zero Λ. For pressureless matter the expansion equation becomes H² = 8πGρ/3, with H = (da/dt)/a and mass density ρ. A fixed comoving volume grows as a³, so ρ decreases as a⁻³. Substitution gives da/dt proportional to a⁻¹ᐟ². Integrating yields a proportional to t²ᐟ³ with the cosmic time origin at the big bang. This is a matter-dominated model of expansion with explicit assumptions.</p>')+
- part('08','Recovering Newtonian gravity',
- '<p>For a nearly static weak field with slowly moving matter and negligible anisotropic stress, write the metric to first order in |Φ|/c²:</p>'+eq(row(R(sq(D(I('s'))),O('≈'),minus,B(R(N(1),plus,F(R(N(2),phi),sq(c)))),sq(c),sq(D(t)),plus,B(R(N(1),minus,F(R(N(2),phi),sq(c)))),sq(D(V('x')))),R(P(O('∇'),N(2)),phi,equal,N(4),I('π'),G,I('ρ'),O(','),T('   '),F(R(P(I('d'),N(2)),V('x')),R(I('d'),sq(t))),O('≈'),minus,O('∇'),phi)),'Weak-field metric, Poisson equation, and Newtonian motion')+
- '<p>In the slow-motion geodesic equation, Γ<sup>i</sup><sub>00</sub> ≈ ∂<sub>i</sub>Φ/c² gives d²x/dt² ≈ −∇Φ. The field equations reduce to Poisson’s equation for mass density ρ. Outside a spherical mass, integrating Poisson’s equation over a sphere gives 4πr² dΦ/dr = 4πGM. Taking Φ to approach zero far away gives Φ = −GM/r. A slow freely falling test particle therefore has inward acceleration GM/r². This derivation requires both |Φ|/c² and v²/c² to be small.</p>'+
- '<p>Clock shifts first appear as dτ/dt ≈ 1 + Φ/c² − v²/(2c²). Light requires the spatial metric as well as the time coefficient: in the weak isolated-mass limit its total deflection is 4GM/(bc²), with b the impact parameter. The time coefficient alone gives half of that leading deflection in this coordinate calculation.</p>')+
- '<h3 class="experiment-group">Applications · Black hole exteriors</h3><p>Begin with a spherical vacuum exterior, then allow the source to rotate. Orbital motion, light and gravitational waves test these exterior models. Interior extensions are mathematical predictions.</p>'+
- part('09','Schwarzschild: clocks, horizons, and orbits',
- '<p>Outside a spherical source, impose vacuum and spherical symmetry. With r defined by sphere area 4πr², the static ansatz is ds² = −A(r)c²dt² + B(r)dr² + r²dΩ². The vacuum equations and asymptotic flatness give B = 1/A and A = 1 − r<sub>s</sub>/r:</p>'+eq(row(R(sq(D(I('s'))),equal,minus,B(f),sq(c),sq(D(t)),plus,F(sq(D(r)),f),plus,sq(r),B(R(sq(D(theta)),plus,trig2('sin',theta),sq(D(az))))),R(rs,equal,F(R(N(2),G,M),sq(c)),equal,N(2),rg)),'Schwarzschild exterior metric')+
- '<p>A stationary clock outside the horizon has dτ/dt = √(1 − r<sub>s</sub>/r), with t normalized to a stationary clock at infinity. For local speed v measured by a stationary observer at that radius, gravity and the local Lorentz factor combine:</p>'+eq(R(F(D(tau),D(t)),equal,Q(R(N(1),minus,F(rs,r))),Q(R(N(1),minus,F(sq(S(v,T('local'))),sq(c))))),'Exterior Schwarzschild clock comparison')+
- '<p>The ratio dt/dτ diverges as a stationary clock approaches r<sub>s</sub>, but hovering requires unbounded proper acceleration. No stationary observer exists at the horizon. For radial fall from rest at infinity, dτ/dt = 1 − r<sub>s</sub>/r outside: the infaller crosses in finite proper time, while Schwarzschild coordinate time diverges. The apparent freeze is a distant-coordinate and received-signal effect, not the stopping of the infaller’s own clock.</p>'+
- '<p>Circular timelike geodesics require r &gt; 3r<sub>g</sub>, and are stable for r &gt; 6r<sub>g</sub>, with marginal stability at equality. They obey Ω² = GM/r³ and dτ/dt = √(1 − 3r<sub>g</sub>/r). Moving an orbit slider arbitrarily close to the horizon therefore describes a prescribed visual path, not a stable relativistic orbit. The distant black-hole shadow has critical impact parameter 3√3 r<sub>g</sub>; its visible rim is not the event-horizon surface at 2r<sub>g</sub>.</p><button class="outline-button" data-relativity-target="blackholes">Continue to black holes ↗</button>')+
- part('10','Kerr: allow the source to rotate',
- '<p>For an isolated, stationary, uncharged rotating black hole, axial symmetry replaces spherical symmetry. The Kerr solution contains mass M and angular momentum J. Define a = J/(Mc), χ = a/r<sub>g</sub>, Σ = r² + a²cos²θ, and Δ = r² − 2r<sub>g</sub>r + a². In Boyer–Lindquist coordinates:</p>'+eq(kerr,'Kerr metric in SI units with radial spin length a')+
- eq(R(S(r,O('±')),equal,rg,O('±'),Q(R(sq(rg),minus,sq(a))),equal,rg,B(R(N(1),O('±'),Q(R(N(1),minus,sq(I('χ'))))))),'Kerr coordinate horizon radii')+
- '<p>Setting Δ = 0 gives a quadratic in r. Its two roots are the radii above. Setting a = 0 in the outer root recovers 2GM/c². The dt dφ term couples azimuth and time in these coordinates, producing frame dragging. The outer event horizon is r₊; r₋ is the ideal inner Cauchy horizon. The ergosurface, where stationary observers cease to be possible, is distinct from r₊ away from the axis. The ring singularity has Σ = 0. Setting a = 0 returns Schwarzschild. These formulas apply to the ideal subextremal solution |χ| &lt; 1; the app’s spin control remains below extremality.</p>'+
- '<p>Clock comparisons near a rotating hole depend on latitude and the observer’s angular motion. The clock uses the Kerr lapse at the traveler’s radius and latitude, with a Lorentz factor for motion relative to the locally nonrotating frame. In Shuttle at the edge, the ship coasts on equatorial circular geodesics and feels no thrust during those laps; its powered transfers between radii are a different worldline. A circle below the ISCO is not a stable parking orbit.</p>')+
- '<h3 class="experiment-group hypothesis-only">Hypothetical geometries · Warp bubbles and wormholes</h3><p class="hypothesis-only">Here the calculation runs in reverse. Choose a geometry, insert it into the field equations, and ask what matter could sustain it.</p>'+
- part('11','Alcubierre: prescribe a moving shift',
- '<p>A 3+1 split describes spatial geometry γ<sub>ij</sub>, lapse α, and dimensionless shift β<sup>i</sup>. It is a way to write a metric, not a new gravity law:</p>'+eq(R(sq(D(I('s'))),equal,minus,sq(I('α')),sq(c),sq(D(t)),plus,S(I('γ'),R(I('i'),I('j'))),B(R(D(X('i')),plus,P(beta,I('i')),c,D(t))),B(R(D(X('j')),plus,P(beta,I('j')),c,D(t)))),'ADM metric with dimensionless shift and x-zero equals ct')+
- '<p>Alcubierre chooses α = 1, γ<sub>ij</sub> = δ<sub>ij</sub>, and β = −v<sub>s</sub>(t)f(r<sub>s</sub>)/c around a prescribed center x<sub>s</sub>(t):</p>'+eq(row(R(sq(D(I('s'))),equal,minus,sq(c),sq(D(t)),plus,sq(B(R(D(V('x')),minus,I('f'),B(S(r,I('s'))),S(V('v'),I('s')),D(t))))),R(S(r,I('s')),equal,O('|'),V('x'),minus,S(V('x'),I('s')),B(t),O('|'),O(','),T('   '),S(V('v'),I('s')),equal,F(D(S(V('x'),I('s'))),D(t))),shape),'Alcubierre vector-shift metric and smooth finite wall profile')+
- '<p>The squared vector bracket denotes its Euclidean squared norm. Here r<sub>s</sub> means distance from the ship center, not the Schwarzschild radius. R is bubble radius and σ has inverse-length units. At the center f = 1 and dx = v<sub>s</sub>dt, so dτ = dt. Spatial slices are intrinsically flat, yet spacetime curvature can be nonzero because the shift varies. This does not prove a realizable propulsion mechanism: in the original nontrivial Alcubierre bubble some local observers measure negative energy density in the wall. No known material supports the required macroscopic distribution, and generating or controlling a superluminal bubble raises additional causal difficulties.</p>'+
- '<p>To read the picture, set ds² = dy = dz = 0 on the axis and take the square root. The two coordinate light velocities are dx/dt = v<sub>s</sub>f ± c. Both directions shift together across the bubble wall. A local inertial observer still measures vacuum light speed c.</p><button class="outline-button" data-relativity-target="warp">Continue to warp metrics ↗</button>')+
- part('12','Ellis: a different spatial topology',
- '<p>The traversable comparison uses proper radial coordinate ℓ, ranging from one asymptotic end to the other, and minimum areal radius b &gt; 0:</p>'+eq(R(sq(D(I('s'))),equal,minus,sq(c),sq(D(t)),plus,sq(D(I('ℓ'))),plus,B(R(sq(I('ℓ')),plus,sq(I('b')))),B(R(sq(D(theta)),plus,trig2('sin',theta),sq(D(az))))),'Ultrastatic Ellis wormhole metric')+
- '<p>The throat is at ℓ = 0 with area 4πb². Because g<sub>tt</sub> = −c² everywhere, stationary clocks have no gravitational time difference between the ends; local motion still adds special-relativistic dilation. Spatial curvature can lens light even though this time coefficient is constant. In classical general relativity this throat requires stress-energy that violates the null energy condition, T<sub>μν</sub>k<sup>μ</sup>k<sup>ν</sup> ≥ 0 for every null vector k. The original supporting field has a reversed kinetic-energy sign. Perturbations can destabilize its static solution. Neither a traversable throat nor a material capable of maintaining one at this scale has been observed.</p>'+
- '<p>The historical Einstein–Rosen bridge in the maximal Schwarzschild extension is not a traversable shortcut. It must not be identified with the Ellis throat used for the crossings here. Opening a portal, inserting planets, or carrying another black hole through it is a visual composition rather than a solved dynamical spacetime.</p><button class="outline-button" data-relativity-target="wormholes">Continue to wormholes ↗</button>')+
- '<section class="relativity-reading"><h3>Measurements and further reading</h3><ul class="sources"><li>'+link('https://www.nist.gov/publications/relativity-and-optical-clocks','Chou and colleagues · Relativity and Optical Clocks')+' reports measured kinematic and gravitational frequency shifts.</li><li>'+link('https://doi.org/10.1103/PhysRevLett.129.121102','MICROSCOPE · Final test of the equivalence principle')+' compares the free fall of platinum and titanium alloys.</li><li class="hypothesis-reference">'+link('https://doi.org/10.1103/PhysRevD.66.044005','Shinkai and Hayward · Stability of the Ellis wormhole')+' evolves perturbations of a throat supported by a ghost scalar field.</li><li>'+link('https://www.damtp.cam.ac.uk/user/tong/relativity/seven.pdf','David Tong: Special Relativity')+' — transformations, clocks, and relativistic dynamics.</li><li>'+link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S1.html','Tong: Geodesics in Spacetime')+'; '+link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S3.html','Riemannian Geometry')+'; '+link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html','The Einstein Equations')+'; '+link('https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S6.html','Black Holes')+'.</li><li class="hypothesis-reference">'+link('https://arxiv.org/abs/gr-qc/0009013','Alcubierre (1994): The warp drive')+' — the original metric construction.</li><li class="hypothesis-reference">'+link('https://arxiv.org/abs/1607.07022','Tsukamoto (2016): Gravitational lensing of an Ellis wormhole')+' — the ultrastatic comparison and lensing.</li></ul><p class="math-note">All equations and diagrams are included locally. Reference links are optional and require internet access only when opened.</p></section></div>';
-}
-
-return {renderRelativityGuide};
-};
 __factories["warp-studies.js"]=function(__modules){
-// Older shared links and saved studies use the original route.
+
 function warpStudyId(id){
  if(id==='enterprise-warp-orbit')return 'warp-orbit';
  if(id==='enterprise-warp-excursion')return 'warp-excursion';
@@ -2824,7 +2065,7 @@ const SOLAR_MOONS=SAT_DATA.map(row=>{
  return {...p,type:'moon',orbitBarycenter:p.parentKey==='pluto'&&p.name!=='Charon',axialTilt:p.name==='Charon'?119.5:p.parentKey==='uranus'&&p.tidallyLocked?97.77:0,rotationPeriodSeconds:p.tidallyLocked?p.orbitalPeriodSeconds:43200,radiusProxyMeters:p.physicalRadiusKnown?0:1000,barycentric:p.name==='Charon',sourceKey:p.catalogId==='s2009-s1'?'cassini-iauc9091':'jpl-satellite-elements+nasa-facts',dataNote:p.catalogId==='s2009-s1'?'Cassini inferred about 300 m height/diameter from its ring shadow; width is uncertain. Measured orbital distance 117000 km; circular coplanar orbit and starting phase are schematic. Unknown mass is neglected.':`JPL mean orbit; simplified ${p.orbitReferenceFrame} orientation, not an ephemeris. ${radiusNote}${p.parentKey==='pluto'&&p.name!=='Charon'?' Approximate circumbinary orbit about the Pluto–Charon barycenter.':''}${p.massSolar===0?' Unknown mass is neglected.':''}`};
 });
 const SOLAR_MINOR_MOONS=[{"key":"minor-moon-dysnomia","catalogId":"dysnomia","type":"moon","name":"Dysnomia","parentKey":"eris","radiusMeters":350000,"massSolar":0.0,"orbitMeters":37300000,"eccentricity":0,"orbitInclination":1,"orbitNode":0,"phase":0.2,"rotationPeriodSeconds":1363901.76,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-hi-iaka","catalogId":"hi-iaka","type":"moon","name":"Hiʻiaka","parentKey":"haumea","radiusMeters":155000,"massSolar":8.046387423496457e-12,"orbitMeters":49880000,"eccentricity":0.05,"orbitInclination":2,"orbitNode":0,"phase":0.97,"rotationPeriodSeconds":4273516.800000001,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-namaka","catalogId":"namaka","type":"moon","name":"Namaka","parentKey":"haumea","radiusMeters":75000,"massSolar":9.001895930036662e-13,"orbitMeters":25657000,"eccentricity":0.25,"orbitInclination":13,"orbitNode":0,"phase":1.74,"rotationPeriodSeconds":1579245.12,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-s-2015-136472-1-mk-2","catalogId":"s-2015-136472-1-mk-2","type":"moon","name":"S/2015 (136472) 1 · MK 2","parentKey":"makemake","radiusMeters":80000,"massSolar":0.0,"orbitMeters":20900000,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":2.5100000000000002,"rotationPeriodSeconds":1036800,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Projected separation is used as a schematic orbit; a complete orbit is not measured. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-weywot","catalogId":"weywot","type":"moon","name":"Weywot","parentKey":"quaoar","radiusMeters":85000,"massSolar":0.0,"orbitMeters":13289000,"eccentricity":0.14,"orbitInclination":15,"orbitNode":0,"phase":3.2800000000000002,"rotationPeriodSeconds":1074816.0,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-vanth","catalogId":"vanth","type":"moon","name":"Vanth","parentKey":"orcus","radiusMeters":237500.0,"massSolar":0.0,"orbitMeters":8980000,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":4.05,"rotationPeriodSeconds":824169.6,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-xiangliu","catalogId":"xiangliu","type":"moon","name":"Xiangliu","parentKey":"gonggong","radiusMeters":100000,"massSolar":0.0,"orbitMeters":24021000,"eccentricity":0.29,"orbitInclination":0,"orbitNode":0,"phase":4.82,"rotationPeriodSeconds":2179068.48,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-actaea","catalogId":"actaea","type":"moon","name":"Actaea","parentKey":"salacia","radiusMeters":151500.0,"massSolar":0.0,"orbitMeters":5619000,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":5.590000000000001,"rotationPeriodSeconds":474595.2,"surfaceId":23,"planetStyle":"ice","color":"#b9b5aa","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-dactyl","catalogId":"dactyl","type":"moon","name":"Dactyl","parentKey":"ida","radiusMeters":700.0,"massSolar":0.0,"orbitMeters":90000,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":6.36,"rotationPeriodSeconds":133056.0,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-dimorphos","catalogId":"dimorphos","type":"moon","name":"Dimorphos","parentKey":"didymos","radiusMeters":75.0,"massSolar":0.0,"orbitMeters":1180.0,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":7.13,"rotationPeriodSeconds":40988.159999999996,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Rounded post-DART orbit, not an impact reconstruction. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-romulus","catalogId":"romulus","type":"moon","name":"Romulus","parentKey":"sylvia","radiusMeters":10800.0,"massSolar":0.0,"orbitMeters":1357000,"eccentricity":0.006,"orbitInclination":8.293,"orbitNode":92.6,"phase":7.9,"rotationPeriodSeconds":315705.6,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-remus","catalogId":"remus","type":"moon","name":"Remus","parentKey":"sylvia","radiusMeters":7500.0,"massSolar":0.0,"orbitMeters":706000,"eccentricity":0.027,"orbitInclination":7.824,"orbitNode":94.8,"phase":8.67,"rotationPeriodSeconds":118627.2,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-linus","catalogId":"linus","type":"moon","name":"Linus","parentKey":"kalliope","radiusMeters":14000,"massSolar":0.0,"orbitMeters":1063000,"eccentricity":0,"orbitInclination":93.4,"orbitNode":286.2,"phase":9.44,"rotationPeriodSeconds":310665.60000000003,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative. Unknown mass is neglected.","sourceKey":"nasa+published-minor-moon-studies"},{"key":"minor-moon-menoetius","catalogId":"menoetius","type":"moon","name":"Menoetius","parentKey":"patroclus","radiusMeters":52000,"massSolar":3.3694247335891415e-13,"orbitMeters":680000,"eccentricity":0,"orbitInclination":0,"orbitNode":0,"phase":10.209999999999999,"rotationPeriodSeconds":370051.2,"surfaceId":22,"planetStyle":"rocky","color":"#8c857b","shapeAxes":[1,1,1],"physicalRadiusKnown":true,"radiusEstimated":true,"massEstimated":true,"dataNote":"Rounded size/orbit estimates from observations and published studies; uncertain orientation and unresolved terrain are illustrative.","sourceKey":"nasa+published-minor-moon-studies"}];
-const SOLAR_RINGS=[{"key":"jupiter-rings","type":"ring","name":"Jupiter · faint dust rings","parentKey":"jupiter","radiusMeters":129000000,"innerRadiusRatio":0.7131782945736435,"thicknessRatio":0.004,"material":"rocky","color":"#8f7661","axialTilt":3.13,"opacity":0.08},{"key":"saturn-rings","type":"ring","name":"Saturn · icy rings","parentKey":"saturn","radiusMeters":140220000,"innerRadiusRatio":0.4771074026529739,"thicknessRatio":0.001,"material":"icy","color":"#d4c8ab","axialTilt":26.73,"opacity":0.95},{"key":"uranus-rings","type":"ring","name":"Uranus · dark rings","parentKey":"uranus","radiusMeters":51149000,"innerRadiusRatio":0.7429275254648184,"thicknessRatio":0.001,"material":"rocky","color":"#777b7b","axialTilt":97.77,"opacity":0.25},{"key":"neptune-rings","type":"ring","name":"Neptune · dusty rings","parentKey":"neptune","radiusMeters":62930000,"innerRadiusRatio":0.6658191641506436,"thicknessRatio":0.002,"material":"rocky","color":"#82776e","axialTilt":28.32,"opacity":0.16},{"key":"haumea-ring","type":"ring","name":"Haumea · narrow ring","parentKey":"haumea","radiusMeters":2322000,"innerRadiusRatio":0.9698535745047373,"thicknessRatio":0.002,"material":"icy","color":"#b8b7b0","axialTilt":0,"opacity":0.5,"dataNote":"Observed ring approximately coplanar with Haumea equator; absolute pole orientation is illustrative."}];
+const SOLAR_RINGS=[{"key":"jupiter-rings","type":"ring","name":"Jupiter · faint dust rings","parentKey":"jupiter","radiusMeters":129000000,"innerRadiusRatio":0.7131782945736435,"thicknessRatio":0.004,"material":"rocky","color":"#8f7661","axialTilt":3.13,"opacity":0.000006,"dataNote":"Jupiter’s optically thin dusty main ring is extremely faint in ordinary visible light."},{"key":"saturn-rings","type":"ring","name":"Saturn · icy rings","parentKey":"saturn","radiusMeters":140220000,"innerRadiusRatio":0.4771074026529739,"thicknessRatio":0.001,"material":"icy","color":"#d4c8ab","axialTilt":26.73,"opacity":0.95},{"key":"uranus-rings","type":"ring","name":"Uranus · dark rings","parentKey":"uranus","radiusMeters":51149000,"innerRadiusRatio":0.7429275254648184,"thicknessRatio":0.001,"material":"rocky","color":"#777b7b","axialTilt":97.77,"opacity":0.25},{"key":"neptune-rings","type":"ring","name":"Neptune · dusty rings","parentKey":"neptune","radiusMeters":62930000,"innerRadiusRatio":0.6658191641506436,"thicknessRatio":0.002,"material":"rocky","color":"#82776e","axialTilt":28.32,"opacity":0.16},{"key":"haumea-ring","type":"ring","name":"Haumea · narrow ring","parentKey":"haumea","radiusMeters":2322000,"innerRadiusRatio":0.9698535745047373,"thicknessRatio":0.002,"material":"icy","color":"#b8b7b0","axialTilt":0,"opacity":0.5,"dataNote":"Observed ring approximately coplanar with Haumea equator; absolute pole orientation is illustrative."}];
 const SOLAR_CATALOG_COUNTS=Object.freeze({planets:SOLAR_PLANETS.length,minorBodies:SOLAR_MINOR_BODIES.length,planetaryMoons:SOLAR_MOONS.length,minorMoons:SOLAR_MINOR_MOONS.length,rings:SOLAR_RINGS.length,unknownRadiusProxies:SOLAR_MOONS.filter(o=>!o.physicalRadiusKnown).length});
 function solarBodies(aroundBlackHole=false){
  const sun={key:'sun',catalogId:'sun',type:'star',name:'Sun',parentId:aroundBlackHole?'primary':'space',radius:10000000,phase:.85,height:0,radiusMeters:SOLAR_RADIUS_METERS,massSolar:1,starStyle:'main',color:'#fff1bc',spots:.25,corona:.3,rotationPeriodSeconds:25.38*86400,axialTilt:7.25,dataNote:'Reference solar dimensions; procedural granulation and corona.'};
@@ -2836,7 +2077,7 @@ function solarBodies(aroundBlackHole=false){
 return {AU_METERS,SOLAR_RADIUS_METERS,SOLAR_MASS_KG,SOLAR_CATALOG_DATE,SOLAR_PLANETS,SOLAR_MINOR_BODIES,SOLAR_MOONS,SOLAR_MINOR_MOONS,SOLAR_RINGS,SOLAR_CATALOG_COUNTS,solarBodies};
 };
 __factories["kardashev-views.js"]=function(__modules){
-// Use live object IDs so tracking remains valid after edits or a saved scene reload.
+
 function installEngineeringViews(container,select,track){
  let signature='',targets=[];
  function update(sceneId,bodies,focusId){
@@ -2864,14 +2105,13 @@ return {installEngineeringViews};
 };
 __factories["scene-picking.js"]=function(__modules){
 const {isDriveCraft}=__modules["objects.js"];
-// The flight-line override is intentionally resolved against the live scene:
 // a delayed tap from another scene cannot acquire an unrelated vehicle.
 function lineupPicking(getRenderer,inspect,helm){
  const eligible=id=>{const r=getRenderer();return r?.sceneId==='shuttle-space'&&isDriveCraft(r.objects?.find(o=>o.id===id));};
  return {onObjectTap(id){if(!eligible(id))return false;inspect(id);return true;},
   onObjectDoubleTap(id){if(!eligible(id))return false;helm(id);return true;}};
 }
-// Both pointer types share one delayed single/double arbiter, so opening a
+
 // properties panel cannot swallow the second press of a helm gesture.
 function installScenePicking(scene,pick,{onSelect=()=>{},onTrack=()=>{},onObjectTap=()=>false,onObjectDoubleTap=()=>false,onLabelTap=()=>false,onLabelDoubleTap=()=>false,getFocusId=()=>null,getInteractionRevision=()=>null,setTimer=globalThis.setTimeout,clearTimer=globalThis.clearTimeout}={}){
  const pointers=new Map(),listeners=[],now=e=>Number.isFinite(e.timeStamp)?e.timeStamp:performance.now(),doubleDelay=340;let lastTap=null,lastDouble=-Infinity,lastRejected=-Infinity,lastUp=-Infinity,pending=null;
@@ -2886,7 +2126,7 @@ function installScenePicking(scene,pick,{onSelect=()=>{},onTrack=()=>{},onObject
   cancel();if(double){activateDouble(hit,at);}else{lastTap={id:hit.id,x:e.clientX,y:e.clientY,time:at,revision:p.revision};pending={hit,timer:setTimer(()=>{pending=null;lastTap=null;if(p.revision!==getInteractionRevision())return;if(!onObjectTap(hit.id,hit)&&hit.hit==='label')onLabelTap(hit.id,hit);},doubleDelay)};}
  });
  for(const name of ['pointercancel','lostpointercapture'])listen(name,e=>{if(pointers.delete(e.pointerId)){lastRejected=now(e);cancel();}});
- // Browsers also emit dblclick after the two pointer taps. Suppress that
+
  // duplicate for both outcomes, including when tracking changes immediately.
  listen('dblclick',e=>{if(!allowed(e)||now(e)-lastDouble<400||now(e)-lastRejected<400||now(e)-lastUp<400)return;const hit=pick(e.clientX,e.clientY);if(hit)activateDouble(hit,now(e));});
  return {cancel(){cancel();pointers.clear();},dispose(){cancel();for(const remove of listeners)remove();pointers.clear();}};
@@ -2895,14 +2135,14 @@ function installScenePicking(scene,pick,{onSelect=()=>{},onTrack=()=>{},onObject
 return {lineupPicking,installScenePicking};
 };
 __factories["objects.js"]=function(__modules){
-// Local placements are uncompressed SI metres; allow galactic as well as stellar routes.
+
 const MAX_WORLD_METERS=1e21;
-// The serialized 'enterprise' type and shader slot are stable across the model change.
+
 const SHUTTLE_NAME='NASA Meridian';
 const WARP_SHIP_NAME='NASA Warp Explorer';
 const formerWarpShipNames=new Set(['Starship Enterprise','USS Enterprise','Enterprise']);
-// Guidance uses the drive type; the selected hull controls its dimensions and appearance.
-// The serialized drive type specifies the flight model. Variants keep that
+
+
 // same helm and clock while using their own physical dimensions and hull.
 const DRIVABLE_HULLS=Object.freeze([
  {type:'shuttle',model:'shuttle',name:SHUTTLE_NAME},
@@ -2912,6 +2152,15 @@ const DRIVABLE_HULLS=Object.freeze([
  {type:'enterprise',model:'janusPod',name:'NASA Janus'},
 ].map(h=>Object.freeze(h)));
 const helmTypes=new Set(DRIVABLE_HULLS.map(h=>h.type)),driveVariants=new Map(DRIVABLE_HULLS.filter(h=>h.model!==h.type).map(h=>[h.model,h.type]));
+
+driveVariants.set('heighliner','shuttle');
+const driveTypeForHull=model=>driveVariants.get(model)||model;
+function vehicleHullProperties(model){
+ const type=driveTypeForHull(model);
+ if(type===model)return {type};
+ const name=DRIVABLE_HULLS.find(h=>h.model===model)?.name||'Guild Heighliner';
+ return {type,hullModel:model,name,...(model==='janusPod'?{podPropulsion:'impulse'}:{})};
+}
 const isDriveCraft=object=>helmTypes.has(object?.type);
 const acceptsHull=(type,model)=>driveVariants.has(model)&&driveVariants.get(model)===type;
 function hullType(object){return acceptsHull(object?.type,object?.hullModel)?object.hullModel:object?.type;}
@@ -2919,7 +2168,7 @@ const isJanusPod=object=>object?.type==='enterprise'&&object.hullModel==='janusP
 const usesWarpHelm=object=>object?.type==='enterprise'&&!isJanusPod(object);
 const JANUS_THRUST_MAX_G=.3;
 function importedObjectName(type,name,hullModel){if(acceptsHull(type,hullModel))return name;return type==='shuttle'&&name==='NASA Shuttle'?SHUTTLE_NAME:type==='enterprise'&&formerWarpShipNames.has(name)?WARP_SHIP_NAME:name;}
-// Procedural catalog. Every model uses its reference physical dimensions.
+
 const OBJECT_TYPES = [
  {id:'cylinder',label:'O’Neill cylinder',description:'An enclosed rotating habitat with six atmosphere districts around a fusion-lit axis.'},
  {id:'anomaly',label:'Gravity anomaly',description:'A fictional, smooth region of turbulent lensing with no body or singularity.'},
@@ -2948,11 +2197,11 @@ const OBJECT_TYPES = [
  {id:'ring',label:'Planetary rings',description:'An annular population of icy, rocky, or metallic material.'},
  {id:'belt',label:'Asteroid belt',description:'A procedural annulus of small bodies around a star or planet.'}
 ];
-// Stable shader IDs retain the original planet/probe/star encoding.
+
 const OBJECT_KIND = {gate:19,janusPod:18,cylinder:17,waypoint:-1,anomaly:13,habitat:14,classicEnterprise:15,heritageShuttle:16,planet:0,moon:0,planetoid:0,asteroid:0,probe:1,star:2,iss:3,shuttle:4,astronaut:5,enterprise:6,ring:7,belt:8,disk:9,jets:10,dyson:11,heighliner:12,blackhole:2,whitehole:2};
 const OBJECT_CLASS = {gate:1,janusPod:2,cylinder:2,waypoint:0,anomaly:0,space:6,blackhole:5,whitehole:5,hole:5,star:4,planet:3,planetoid:2.8,asteroid:2.6,moon:2.5,probe:2,habitat:2,classicEnterprise:2,heritageShuttle:2,iss:2,shuttle:2,enterprise:2,heighliner:2,astronaut:1,disk:0,jets:0,ring:0,belt:0,dyson:0};
 
-// SI dimensions are independent of the visualization's black-hole mass.
+
 // normalizedExtent is the longest dimension of the procedural model.
 const REFERENCE_RG_METERS = 1.47662504e3 * 4.3e6;
 const OBJECT_DIMENSIONS = {
@@ -2985,15 +2234,15 @@ const OBJECT_DIMENSIONS = {
 };
 function objectRadiusMeters(type,scale=1){const d=OBJECT_DIMENSIONS[type]||OBJECT_DIMENSIONS.planet;return d.lengthMeters/d.normalizedExtent*scale;}
 
-// Prescribed compact hierarchies neglect recoil for satellites at or below
+
 // one tenth of their host mass; comparable compact bodies remain pairs.
 function isCompactType(type){return type==='blackhole'||type==='whitehole';}
 function compactSatellite(childType,childMass,parentType,parentMass){return isCompactType(childType)&&isCompactType(parentType)&&Number.isFinite(childMass)&&childMass>0&&Number.isFinite(parentMass)&&parentMass>0&&childMass<=parentMass*.1;}
 
-return {MAX_WORLD_METERS,SHUTTLE_NAME,WARP_SHIP_NAME,DRIVABLE_HULLS,isDriveCraft,acceptsHull,hullType,isJanusPod,usesWarpHelm,JANUS_THRUST_MAX_G,importedObjectName,OBJECT_TYPES,OBJECT_KIND,OBJECT_CLASS,REFERENCE_RG_METERS,OBJECT_DIMENSIONS,objectRadiusMeters,isCompactType,compactSatellite};
+return {MAX_WORLD_METERS,SHUTTLE_NAME,WARP_SHIP_NAME,DRIVABLE_HULLS,driveTypeForHull,vehicleHullProperties,isDriveCraft,acceptsHull,hullType,isJanusPod,usesWarpHelm,JANUS_THRUST_MAX_G,importedObjectName,OBJECT_TYPES,OBJECT_KIND,OBJECT_CLASS,REFERENCE_RG_METERS,OBJECT_DIMENSIONS,objectRadiusMeters,isCompactType,compactSatellite};
 };
 __factories["study-replay.js"]=function(__modules){
-// Mask the authored rewind only. These are seconds on the current orbital
+
 // arc's playback clock; pausing or taking over cannot leave a CSS timer running.
 function studyReplayOpacity(r){
  if(r?.sceneId!=='nasa-shuttle')return 0;
@@ -3001,7 +2250,7 @@ function studyReplayOpacity(r){
  const w=q?.orbitWait;
  if(!w?.replayAfterLap&&!w?.replayOpening)return 0;
  const distance=w.replayAfterLap?w.wallSeconds-w.elapsed:w.elapsed;
- // One second of eased darkness on either side of a 0.4-second blackout.
+
  const u=Math.max(0,Math.min(1,1.2-distance));
  return u*u*(3-2*u);
 }
@@ -3014,7 +2263,7 @@ function displayStudyReplay(layer,opacity=0){
 return {studyReplayOpacity,displayStudyReplay};
 };
 __factories["metric-units.js"]=function(__modules){
-// All inputs are SI. Choose the unit from the rounded magnitude so that a
+
 // display crossing a boundary says "1 km", not "1,000 m".
 const AU=149597870700,LY=9460730472580800;
 const powers='⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -3043,9 +2292,9 @@ function metricSpeed(v,digits=3){return quantity(v,speeds,digits,'m/s');}
 return {metricNumber,metricDistance,metricSpeed};
 };
 __factories["scene-thumbnails.js"]=function(__modules){
-// Decode only nearby scene cards, with two requests in flight. In particular,
+
 // do not depend on native lazy loading noticing a formerly hidden dialog.
-// The builder resolves each ID to a hashed WebP in the hosted gallery or an
+
 // embedded picture in the portable HTML. Closed galleries request nothing.
 const thumbnailUrl=id=>(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/'+__thumbnails[id];
 function installSceneThumbnails(grid,dialog,clock=globalThis){
@@ -3108,7 +2357,7 @@ function installSceneThumbnails(grid,dialog,clock=globalThis){
   observer=new clock.IntersectionObserver(changes=>{for(const change of changes)if(change.isIntersecting){const entry=byArt.get(change.target);if(entry)enqueue(entry);}pump();},{root:dialog,rootMargin:'400px'});
   for(const entry of entries)observer.observe(entry.art);
  }
- // Capturing scroll also catches the dialog's nested scrolling content. This
+
  // geometry fallback works even when IntersectionObserver is unavailable.
  dialog.addEventListener('scroll',schedule,true);dialog.addEventListener('close',closed);clock.addEventListener?.('resize',schedule);refresh();
  return {refresh,dispose(){if(disposed)return;disposed=true;observer?.disconnect();clock.clearTimeout(scheduled);dialog.removeEventListener('scroll',schedule,true);dialog.removeEventListener('close',closed);clock.removeEventListener?.('resize',schedule);for(const entry of entries)entry.cleanup?.();queue.length=0;}};
@@ -3117,20 +2366,21 @@ function installSceneThumbnails(grid,dialog,clock=globalThis){
 return {installSceneThumbnails};
 };
 __factories["scene-gallery.js"]=function(__modules){
-// Each line is a row in the two-column gallery and stays consecutive on mobile.
+
 const galleryRows=[
  ['disk','horizon-watch'],
  ['nasa-shuttle','warp-lab'],
  ['warp-orbit','warp-excursion'],
  ['warp-cruise','gravity-anomaly'],
  ['bridge-planets','earth-vulcan'],
- ['bridge','bridge-nebulae'],
+ ['bridge','janus-solar-tour'],
  ['earth-proxima-gates','earth-andromeda-bridge'],
- ['janus-solar-tour','solar-system-natural'],
+ ['nearby-wormhole-loop','bridge-nebulae'],
  ['solar-system','enterprise-solar-tour'],
  ['shuttle-earth-moon-loop','shuttle-earth-mars-loop'],
  ['shuttle-proxima-direct','warp-proxima-direct'],
  ['shuttle-sgra-direct','warp-sgra-direct'],
+ ['solar-system-natural','alpha-centauri-tour'],
  ['proxima-centauri','alpha-centauri'],
  ['iss-earth-orbit','earth-mars-station-ferry'],
  ['empty-space','shuttle-space'],
@@ -3180,7 +2430,7 @@ function installAnomalyControls({container,renderer,changed}){
 return {installAnomalyControls};
 };
 __factories["pilot-ui.js"]=function(__modules){
-const {isJanusPod,JANUS_THRUST_MAX_G}=__modules["objects.js"];
+const {isDriveCraft,isJanusPod,JANUS_THRUST_MAX_G,REFERENCE_RG_METERS}=__modules["objects.js"];
 const {sceneCruiseWarp}=__modules["config.js"];
 const {installDockingPanel}=__modules["docking-ui.js"];
 const {observedBodyMeasurements}=__modules["body-measurements.js"];
@@ -3226,7 +2476,9 @@ function enterpriseMotionReading(r,object,flight,orbitalSpeed){
  const owns=r.warpObjectId===object.id||(!r.warpObjectId&&object.warpEnabled===true);
  const powered=!!r.state?.warp&&owns,moving=flight?.id===object.id;
  const warp=powered?(moving?flight.warpFactor??0:r.state.warpFactor??0):0;
- const speed=moving?flight.speedMetersPerSecond:powered&&warp>0?speedForWarp(warp):object.waypointHoldId?0:orbitalSpeed;
+ const scriptedCoast=r.sceneId==='nearby-wormhole-loop'&&r.state.bridge&&object.id===r.bridgeObjectId&&!moving;
+ const coastSpeed=scriptedCoast&&r.state.bridgeTravel?r.bridgeTravelerPath().properSpeed*REFERENCE_RG_METERS:0;
+ const speed=moving?flight.speedMetersPerSecond:powered&&warp>0?speedForWarp(warp):scriptedCoast?coastSpeed:object.waypointHoldId?0:orbitalSpeed;
  return {speed:Math.abs(speed??0),warp,effectiveWarp:powered&&warp>0};
 }
 function installPilotControls(api){
@@ -3280,7 +2532,10 @@ function installPilotControls(api){
  const labelButton=document.getElementById('annotationShortcut');let travelScene=null,travelPreview=null,travelSelection=null,tripWarp=1,tripHeading=null,hintShown=false;
  const optionalHeading=value=>String(value).trim()===''||!Number.isFinite(Number(value))?null:Math.max(-180,Math.min(180,Number(value)));
  const navigation=id=>api.renderer()?.getNavigationState?.(id)||{mode:api.renderer()?.driveId===id?'manual':'auto'};
- const selectedCraft=()=>{const r=api.renderer();if(r?.sceneId==='shuttle-space'&&!r.selectedId&&!r.focusId)return null;if(r?.objects?.some(o=>o.id===r.focusId&&['astronaut','iss','habitat','classicEnterprise','heritageShuttle'].includes(o.type)))return null;if(r?.driveId&&r.focusId===r.driveId&&navigation(r.driveId).mode==='manual')return r.objects.find(o=>o.id===r.driveId);return [r?.focusId,r?.selectedId,r?.driveId].map(id=>r?.objects?.find(o=>o.id===id&&['enterprise','shuttle'].includes(o.type))).find(Boolean)||null;};
+ const selectedCraft=()=>{
+  const r=api.renderer(),id=r?.focusId||r?.selectedId;
+  return id?r.objects?.find(o=>o.id===id&&isDriveCraft(o)):null;
+ };
  const telemetry=document.createElement('section');telemetry.setAttribute('aria-label','Clocks');telemetry.id='pilotTelemetry';telemetry.className='pilot-telemetry';telemetry.hidden=true;
  telemetry.innerHTML='<div id="pilotSpeedRow"><span>Speed</span><output id="pilotSpeed" aria-label="Speed">0 m/s</output></div><div id="pilotTurnRow"><span>Angular velocity</span><output id="pilotK" aria-label="Angular velocity">0 rad/s</output></div><div id="pilotOnboardRow" hidden><span id="pilotProperLabel">Proper time</span><output id="pilotOnboard" aria-live="off" aria-label="Elapsed onboard time"><span id="clockCalendar" hidden></span><span id="clockFace">00:00:00.0</span></output></div><div id="pilotDilationRow" hidden><span id="pilotDilationLabel">Clock lag</span><output id="pilotDilation" aria-label="Time difference between distant and onboard clocks since creation">0 s</output></div><div id="pilotDilationRateRow" hidden><span>Clock loss rate</span><output id="pilotDilationRate" aria-label="Time lost per onboard second">0 s/s</output><small id="pilotGravityFactor" class="clock-factor" title="Gravity’s contribution to clock loss, in distant seconds gained per onboard second. In a rotating black-hole scene the local reference follows frame dragging."></small><small id="pilotMotionFactor" class="clock-factor" title="Motion’s contribution to clock loss per onboard second, from the subject’s speed relative to the local reference."></small></div>';
  const distancePanel=scene?.querySelector('.scene-bottom');
@@ -3334,7 +2589,7 @@ function installPilotControls(api){
  stack.before(instrumentBody.querySelector('.docking-instruments'));
  const $=id=>mount.querySelector('#'+id)||telemetry.querySelector('#'+id)||travelCard.querySelector('#'+id)||tripGroup.querySelector('#'+id)||motion.querySelector('#'+id)||hint.querySelector('#'+id),keyboardHeld=new Set(),listeners=[];let currentId=null,disposed=false,lastInput='',lastType=null,holdTimer=null,holdButton=null;const thrustStepTimes=new Map();
  const listen=(node,event,fn,options)=>{node.addEventListener(event,fn,options);listeners.push(()=>node.removeEventListener(event,fn,options));};
- const blocked=()=>disposed||!currentId||!!api.renderer()?.getDockingState?.(currentId)||!!api.renderer()?.getJanusBridge?.(currentId)?.active||navigation(currentId).mode!=='manual'||!!api.renderer()?.getTravelState?.()?.active||!!api.renderer()?.autopilot?.enabled||document.hidden||!!api.state().paused||!!document.querySelector('dialog[open]');
+ const blocked=()=>disposed||!currentId||!!api.renderer()?.getDockingState?.(currentId)||!!api.renderer()?.getJanusBridge?.(currentId)?.active||navigation(currentId).mode!=='manual'||!!api.renderer()?.getTravelState?.()?.active||api.renderer()?.autopilot?.enabled&&api.renderer().autopilot.craftId===currentId||document.hidden||!!api.state().paused||!!document.querySelector('dialog[open]');
  const editable=target=>/^(INPUT|SELECT|TEXTAREA)$/.test(target?.tagName||'')||target?.isContentEditable||target?.closest?.('[contenteditable="true"]');
  const isShuttle=()=>{const f=api.renderer()?.getFlightState?.();return f?.type==='shuttle'||f?.flightMode==='impulse';};
  function send(force=false){
@@ -3538,7 +2793,7 @@ function installPilotControls(api){
  }
 
  function update(){
-  const r=api.renderer(),flight=r?.getFlightState?.(),trip=r?.getTravelState?.(),auto=r?.autopilot,craft=selectedCraft(),nav=navigation(craft?.id),id=craft?.id||trip?.craftId||(r?.sceneId==='shuttle-space'?null:r?.driveId)||null;
+  const r=api.renderer(),flight=r?.getFlightState?.(),trip=r?.getTravelState?.(),auto=r?.autopilot,craft=selectedCraft(),nav=navigation(craft?.id),id=craft?.id||null;
   // The object inspector and helm can select a vehicle without moving the camera.
   // Only the camera's subject owns the readings; an unfocused orbit may still have a central body.
   const focusId=r?.focusId,focus=focusId?r?.objects?.find(o=>o.id===focusId):null;
@@ -3758,8 +3013,8 @@ SCENE_PRESETS.push(KARDASHEV_EARTH_SCENE,JANUS_SCENE,JANUS_SOLAR_TOUR);
 SCENE_PRESETS.push({
  id:PROXIMA_GATE_SCENE_ID,title:'Earth to Proxima by gate',subtitle:'Two orbital gates, one round trip',category:'Wormholes',className:'mini-bridge',
  tags:['NASA Janus','Dodecahedral gates','Orbital stations'],
- description:'Janus waits beside a gate orbiting Earth opposite the Moon. A short pass through its frame takes the pod to its twin above Proxima Centauri.',
- explore:'Press Play to follow the pod through each gate, then watch it turn for the return. The Earth gate follows a circular orbit 384,400 km from Earth’s center. The other circles Proxima Centauri at 3.2 million km. Each view moves with one of the two fixed gate stations in this optical chart. The craft and hardware are enlarged for visibility. The passage uses the observatory’s fictional traversable wormhole.',
+ description:'Janus waits beside a gate in close Earth orbit. A short pass through its frame takes the pod to its twin above Proxima Centauri.',
+ explore:'Press Play to follow the pod through each gate, then watch it turn for the return. The gates orbit at three Earth radii and three Proxima radii, respectively. Janus approaches each gate with its host world behind the aperture. Each view moves with one of the two fixed gate stations in this optical chart. The craft and hardware are enlarged for visibility. The passage uses the observatory’s fictional traversable wormhole.',
  patch:{blackHole:false,bridge:true,bridgeSurfaces:true,bridgeWorlds:'earth-proxima-star',bridgeRadius:8,bridgeTravel:true,bridgeTravelerType:'enterprise',disk:false,secondaryDisk:false,nebula:false,bridgeOtherNebula:false,stars:true,grid:false,annotations:true},
  objects:[{type:'enterprise',key:'janus',hullModel:'janusPod',podPropulsion:'impulse',name:'NASA Janus',radius:12,phase:0,scale:1,height:0}],
  camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}
@@ -3855,8 +3110,8 @@ for(const scene of SCENE_PRESETS){
 const SCENE_PROGRESSIONS = Object.freeze({
  'Black holes':['disk','nebula','prism-disc','rainbow-disc','polar','braided-jets','radio-observatory','gamma-engine','radiant-descent','horizon-watch','sagittarius-a','ton-618','binary','xray-binary','lens-alignment','horizon-hierarchy','disruption','planet','collapse-cycle','extreme-kerr','dust-cathedral'],
  'Warp drive':['warp-lab','enterprise-solar-tour','warp-orbit','warp-excursion','warp-cruise','gravity-anomaly','warp-proxima-direct','warp-sgra-direct','earth-vulcan'],
- 'Wormholes':['bridge','bridge-nebulae',PROXIMA_GATE_SCENE_ID,'earth-andromeda-bridge','janus-solar-tour','bridge-planets'],
- 'Solar systems':['solar-system-natural','thorne-zytkow','proxima-centauri','alpha-centauri'],
+ 'Wormholes':['bridge-planets','bridge','janus-solar-tour',PROXIMA_GATE_SCENE_ID,'earth-andromeda-bridge','nearby-wormhole-loop','bridge-nebulae'],
+ 'Solar systems':['solar-system-natural','alpha-centauri-tour','proxima-centauri','alpha-centauri','thorne-zytkow'],
  'Megastructures':['oneill-cylinder','ringworld','dyson-swarm','toroid-swarm','dyson-garden','matrioshka-brain','kardashev-1'],
  'Spacecraft':['empty-space','shuttle-space','iss-earth-orbit','earth-mars-station-ferry','shuttle-earth-moon-loop','shuttle-earth-mars-loop','shuttle-proxima-direct','shuttle-sgra-direct','nasa-shuttle','orbital-expedition','solar-system'],
  'Geometry':['geometry','white-hole','geometry-orbit','geometry-freefall','geometry-freefall-kerr','grid-kerr','grid-binary','merger','mixed-pair-geometry','mixed-merger','bridge-blackhole','bridge-whitehole']
@@ -3908,7 +3163,7 @@ function holeDisplayName(state,index=0,preset){
 return {REFERENCE_MASS,GRID_DENSITY_RANGE,DEFAULTS,SCENE_PRESETS,SCENE_PROGRESSIONS,sceneCruiseWarp,makePreset,horizonRg,iscoRg,SCENE_CATEGORIES,sceneComplexity,holeDisplayName};
 };
 __factories["proxima-gate-layout.js"]=function(__modules){
-// Each chart co-rotates with its gate around the local primary. The gate is
+
 // the origin and +Z points toward the primary. World and satellite angular
 // sizes follow their physical radii and separations. The gate and spacecraft
 // are drawn at the bridge experiment's magnified scale in each chart.
@@ -3918,10 +3173,11 @@ function worldLayout(orbitMeters,radiusMeters,massSolar){
  const orbitalRate=Math.sqrt(1.32712440018e20*massSolar/orbitMeters**3);
  return Object.freeze({orbitMeters,radiusMeters,massSolar,orbitalRate,distance:localDistance,radius:localDistance*radiusMeters/orbitMeters});
 }
-const earth=worldLayout(384400e3,6371e3,3.00349e-6);
-const proxima=worldLayout(3.2e9,.1542*696340000,.1221);
+const earthRadius=6371e3,proximaRadius=.1542*696340000;
+const earth=worldLayout(3*earthRadius,earthRadius,3.00349e-6);
+const proxima=worldLayout(3*proximaRadius,proximaRadius,.1221);
 const PROXIMA_GATE_MOON=Object.freeze({
- distance:2*earth.distance,radius:earth.radius*1737400/earth.radiusMeters,radiusMeters:1737400
+ distance:earth.distance*(1+384400e3/earth.orbitMeters),radius:earth.radius*1737400/earth.radiusMeters,radiusMeters:1737400
 });
 const legacyWorlds=[false,true].map(far=>Object.freeze({
  distance:15,radius:3,radiusMeters:6371000,orbitMeters:31855000,massSolar:(far?1.02:1)*3.00349e-6
@@ -3930,7 +3186,7 @@ function bridgeWorldLayout(far,sceneId){
  return sceneId===PROXIMA_GATE_SCENE_ID?(far?proxima:earth):legacyWorlds[far?1:0];
 }
 
-// In the station frame the host always lies at +Z. Stars at infinity instead
+
 // rotate once per Keplerian orbit of the local gate.
 function gateOrbitPhase(far,seconds){
  return ((far?proxima:earth).orbitalRate*seconds)%(2*Math.PI);
@@ -3941,7 +3197,6 @@ return {PROXIMA_GATE_SCENE_ID,PROXIMA_GATE_MOON,bridgeWorldLayout,gateOrbitPhase
 __factories["janus-scene.js"]=function(__modules){
 const {gateTender,orbitingGate}=__modules["janus-gate-stations.js"];
 const {AU_METERS,SOLAR_RADIUS_METERS,solarBodies}=__modules["solar-catalog.js"];
-// Chart origins are separate from the local SI orbits: adding a cabin radius
 // to a 2.5-million-light-year coordinate would discard the entire cabin.
 const asterRadius=4.6e7;
 const home=solarBodies().filter(o=>['sun','earth','moon-301'].includes(o.key)).map(o=>o.key==='earth'?{...o,phase:1.05,eccentricity:0,orbitInclination:0,orbitNode:0,argumentPeriapsis:0}:o);
@@ -3954,7 +3209,7 @@ const worlds=[
  {key:'cinder',catalogId:'cinder',type:'moon',name:'Cinder',parentKey:'aster-vale',planetStyle:'rocky',surfaceId:24,surfaceTint:'#d49b61',color:'#cb986c',radiusMeters:1.93e6,massSolar:4.4e-8,orbitReferenceFrame:'ecliptic',orbitInclination:27,orbitMeters:asterRadius*5.7,phase:-.52,tidallyLocked:true,height:0,dataNote:'An invented amber moon outside Aster Vale’s rings.'}
 ];
 const gates=[orbitingGate(worlds.find(o=>o.key==='earth'),worlds),
- {...orbitingGate(worlds.find(o=>o.key==='aster-vale'),worlds),phase:1.2}];
+ orbitingGate(worlds.find(o=>o.key==='aster-vale'),worlds,1)];
 const objects=[...worlds,...gates,gateTender(gates[0])];
 const JANUS_SCENE={
  id:'earth-andromeda-bridge',title:'Earth to Andromeda',heading:'Earth to Andromeda',subtitle:'Orbital gates across two galaxies',category:'Wormholes',className:'mini-bridge',
@@ -3970,15 +3225,13 @@ return {JANUS_SCENE};
 };
 __factories["janus-gate-stations.js"]=function(__modules){
 const {JANUS_GATE_STANDOFF}=__modules["janus-gate-lane.js"];
-// Each gate follows its host in the local SI chart, including the M31 system.
-// Use catalog IDs to resolve moons/minor planets whose preset keys differ.
-function orbitingGate(host,bodies){
+function orbitingGate(host,bodies,stopIndex=0){
  const key='gate-'+host.key;
  const ringClearances=bodies.filter(o=>o.type==='ring'&&o.parentKey===host.key).map(o=>1.3*o.radiusMeters);
  const orbitMeters=Math.max(2.35*host.radiusMeters,...ringClearances);
  return {key,catalogId:key,type:'gate',name:host.name+' gate',parentKey:host.key,
   orbitMeters,orbitReferenceFrame:'ecliptic',eccentricity:0,
-  phase:-2.15,radiusMeters:48,massSolar:0,height:0};
+  phase:(stopIndex%2?.5:-.5)*Math.PI-.15,radiusMeters:48,massSolar:0,height:0};
 }
 
 function gateTender(gate){
@@ -3990,7 +3243,7 @@ function gateTender(gate){
 return {orbitingGate,gateTender};
 };
 __factories["janus-gate-lane.js"]=function(__modules){
-// One clock drives both sides of the throat. Position, speed and acceleration
+
 // are continuous at the chart change and both ends meet a stationary berth.
 const JANUS_GATE_PASS_SECONDS=10;
 const JANUS_GATE_STANDOFF=84;
@@ -4009,11 +3262,11 @@ function janusGateTurn(elapsed){
  return smooth(clamp((elapsed-JANUS_GATE_PASS_SECONDS-2)/(JANUS_GATE_PASS_SECONDS-2)));
 }
 
-// Bring the exterior camera onto the flight plane as its observer changes
+
 // charts, then retrace the transition to the user's original camera boom.
 function gatePassCameraWeight(route){
  if(route?.stage!=='gateApproach'&&route?.stage!=='gateDeparture')return 0;
- // Widen the departing view in time to see the receiving station close.
+
  const openingApproach=route.stage==='gateApproach'?route.elapsed/JANUS_GATE_PASS_SECONDS:1-route.elapsed/(.55*JANUS_GATE_PASS_SECONDS);
  return smooth(clamp(openingApproach));
 }
@@ -4346,10 +3599,9 @@ return {EARTH_RADIUS,EARTH_DAY,EARTH_MU,GEO_RADIUS,NETWORK_RADIUS,ELEVATOR_PORTS
 __factories["janus-solar-tour.js"]=function(__modules){
 const {gateTender,orbitingGate}=__modules["janus-gate-stations.js"];
 const {solarBodies}=__modules["solar-catalog.js"];
-// Keep each gate attached to its real host in the complete solar-system hierarchy.
 const natural=solarBodies().filter(o=>['star','planet','moon','planetoid','asteroid','ring'].includes(o.type));
 const worldIds=['earth','301','sun','mercury','venus','mars','1','jupiter','saturn','uranus','neptune','134340'];
-const gates=worldIds.map(id=>orbitingGate(natural.find(o=>o.catalogId===id||o.key===id),natural));
+const gates=worldIds.map((id,index)=>orbitingGate(natural.find(o=>o.catalogId===id||o.key===id),natural,index));
 const bodies=[...natural.map(o=>o.key==='earth'?{...o,phase:1.05}:o),...gates,gateTender(gates[0])];
 const JANUS_SOLAR_TOUR={
  id:'janus-solar-tour',title:'Wormhole tour of the solar system',subtitle:'Twelve worlds linked by gates',category:'Wormholes',className:'mini-bridge',
@@ -4364,9 +3616,9 @@ const JANUS_SOLAR_TOUR={
 return {JANUS_SOLAR_TOUR};
 };
 __factories["bridge-math.js"]=function(__modules){
-// Ellis ultrastatic wormhole in one isotropic chart. This is a traversable
+
 // comparison model, not the nontraversable Einstein–Rosen bridge of vacuum GR.
-// World lengths use the renderer's fixed reference gravitational radius.
+
 function bridgeIsotropicRadius(properRadius, throatRadius) {
  const b=Math.max(Number.MIN_VALUE,Math.abs(throatRadius)),l=Number(properRadius)||0;
  const root=Math.hypot(l,b);
@@ -4380,7 +3632,7 @@ function bridgeConformal(radius, throatRadius) {
  const r=Math.max(Number.MIN_VALUE,Math.abs(radius)),b=Math.abs(throatRadius);
  return 1+b*b/(4*r*r);
 }
-// Proper length along a straight isotropic-chart ray integrates
+
 // (1 + b²/(4r²)) ds. Invert monotonically without stepping through the
 // far-side coordinate pole, even when the stopping distance is very large.
 function bridgeRayIntegral(start,direction,b){
@@ -4406,7 +3658,7 @@ function bridgeGradient(position, throatRadius) {
  const scale=-2*b2/(radius2*(4*radius2+b2));
  return position.map(x=>x*scale);
 }
-// Proper acceleration magnitude for a trajectory with known local speed and
+
 // direction in the ultrastatic Ellis metric -c²dt² + (scale F)² dx².
 // k is the Euclidean curvature vector dT/ds of the drawn track; a geodesic
 // obeys k = grad_perp ln F. Only their difference needs lateral thrust.
@@ -4422,19 +3674,78 @@ function bridgePath(time, throatRadius, travel=true) {
  return {l,r:bridgeIsotropicRadius(l,throatRadius),inward:Math.sin(phase)>=0,properSpeed:travel?-6*throatRadius*.12*Math.sin(phase):0,properAcceleration:travel?-(.12**2)*l:0};
 }
 
-// Cinematic gate construction, not a time-dependent Einstein-equation solution.
-// The throat is fully open throughout the crossing, and closes only after the
+
+// common axial plane when identifying their surfaces, so a radial traveler
+// emerging from one is already pointed toward the other. Each local exterior
+// uses the Ellis scale of the nearer mouth. This is an illustrative gluing.
+const NEARBY_MOUTH_SEPARATION=18;
+const nearbyMidpoint=NEARBY_MOUTH_SEPARATION/2;
+const nearbyHalfLength=bridgeProperRadius(nearbyMidpoint,1);
+const nearbyLap=2*nearbyHalfLength,nearbyStart=nearbyLap*.30;
+function nearbyBridgeJourney(time,b){
+
+
+ // gives the same measured speed and heading on every lap, even at the seam.
+ const along=((Math.max(0,time)+nearbyStart)%nearbyLap);
+ const afterExit=along<nearbyHalfLength;
+ const r=bridgeIsotropicRadius(afterExit?along:nearbyLap-along,1);
+ return {r:b*(afterExit?r:NEARBY_MOUTH_SEPARATION-r),l:b*along,
+  properSpeed:b,properAcceleration:0,inward:false,open:1,far:false,phase:'Coasting between mouths'};
+}
+function nearbyBridgeTime(axialPosition,b){
+ const x=Math.max(.5,Math.min(NEARBY_MOUTH_SEPARATION-.5,axialPosition/b));
+ const s=x<=nearbyMidpoint?bridgeProperRadius(x,1):nearbyLap-bridgeProperRadius(NEARBY_MOUTH_SEPARATION-x,1);
+ return (s-nearbyStart+nearbyLap)%nearbyLap;
+}
+function nearbyBridgeScale(position,axis,b){
+ return bridgeConformal(Math.min(Math.hypot(...position),Math.hypot(...position.map((p,i)=>p-NEARBY_MOUTH_SEPARATION*b*axis[i]))),b);
+}
+function nearbyBridgeOffset(start,offset,axis,b,basis){
+ let position=start,remaining=Math.hypot(...offset),frame=basis;
+ if(!remaining||!(b>0))return {position,basis:frame};
+ let direction=offset.map(x=>x/remaining);
+ const dot=(a,c)=>a.reduce((v,x,i)=>v+x*c[i],0);
+ const reflect=(v,n)=>{const twice=2*dot(v,n);return v.map((x,i)=>x-twice*n[i]);};
+ const radius=b/2,separation=b*NEARBY_MOUTH_SEPARATION;
+
+
+ for(let crossings=0;crossings<16&&remaining>0;crossings++){
+  let hit=null,distance=remaining;
+  for(const center of [0,separation]){
+   const q=position.map((p,i)=>p-center*axis[i]),h=dot(q,direction);
+   if(h>=0)continue;
+   const c=dot(q,q)-radius*radius,disc=h*h-c;
+   if(disc<=0)continue;
+   const t=Math.max(0,c/(-h+Math.sqrt(disc)));
+   if(t>distance)continue;
+   distance=t;
+   hit={center,normal:q.map((v,i)=>(v+t*direction[i])/radius)};
+  }
+  if(!hit)break;
+  const n=hit.normal,len=Math.hypot(...n),normal=n.map(x=>x/len);
+  const mapped=reflect(normal,axis);
+  position=axis.map((a,i)=>a*(separation-hit.center)+mapped[i]*radius);
+  const transport=v=>reflect(reflect(v,normal),axis);
+  direction=transport(direction);
+  if(frame)frame=frame.map(transport);
+  remaining-=distance;
+ }
+ return {position:position.map((x,i)=>x+remaining*direction[i]),basis:frame};
+}
+
+
+
 // traveler has crossed to the other mouth. The closing gate restores a flat
 // local chart; the cinematic transfer deliberately uses little translation. Existing round trips retain
 // their original path. No additional mutable timer is needed for scene saves.
-// Hull model: radius .305R, half-length .9R. The gate diameter is twice
+
 // the hull width; ±1.3R clears the full hull and the standard orbit eye.
 const HEIGHLINER_PASSAGE=Object.freeze({hullRadius:.305,halfLength:.9,throatRadius:.61,endpoint:1.3});
 function bridgeJourney(time,throatRadius,lifecycle='steady'){
  const t=Math.max(0,Number(time)||0),smooth=x=>{const q=Math.max(0,Math.min(1,x));return q*q*(3-2*q);};
  if(lifecycle!=='open-transit-close')return {...bridgePath(t,throatRadius),open:1,phase:'Open bridge',far:false};
  const departure=7,arrival=departure+Math.PI/.12,closed=arrival+5,legDuration=closed+5;
- // The existing outward passage is repeated in reverse. Turn only after the
+
  // gate is fully closed; use a smooth in-place half-turn, with no position jump.
  const leg=Math.floor(t/legDuration),local=t-leg*legDuration,returning=leg%2===1,direction=returning?-1:1;
  const phaseTime=Math.max(0,Math.min(Math.PI/.12,local-departure)),l=direction*(HEIGHLINER_PASSAGE.endpoint/HEIGHLINER_PASSAGE.throatRadius)*throatRadius*Math.cos(phaseTime*.12),path={l,r:bridgeIsotropicRadius(l,throatRadius)};
@@ -4443,26 +3754,27 @@ function bridgeJourney(time,throatRadius,lifecycle='steady'){
  return {...path,properSpeed:moving?-direction*(HEIGHLINER_PASSAGE.endpoint/HEIGHLINER_PASSAGE.throatRadius)*throatRadius*.12*Math.sin(.12*phaseTime):0,properAcceleration:moving?-(.12**2)*l:0,inward:!returning,headingAngle,open:local<departure?smooth((local-2)/5):local<arrival?1:1-smooth((local-arrival)/5),far:l<0,phase:local<2?'Preparing passage':local<departure?'Opening bridge':local<arrival?'Crossing to '+destination:local<closed?'Closing bridge':turn<1?'Turning for the return':'Arrived at '+destination};
 }
 
-// Standard eye for other ship bridge presets.
-// It occupies the standard chase-6 position, but looks at the vehicle center
+
+
 // and retains normal drag-to-orbit controls.
 const BRIDGE_VEHICLE_CAMERA=Object.freeze({mode:'track',lookYaw:0,lookPitch:0,yaw:Math.PI,pitch:Math.atan2(1.44,4.32),focusDistance:Math.hypot(1.44,4.32)});
 
-// The radial crossing keeps the Einstein–Rosen mouth on the ship's axis on
+
 // either side. At rest the hull supplies a continuous frame for the turn,
 // when a tangent inferred from velocity would be undefined.
 const BRIDGE_HULL_CAMERAS=Object.freeze({
  'bridge':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
  'earth-proxima-gates':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
- 'bridge-nebulae':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:-Math.PI/2,pitch:0,focusDistance:5})
+ 'bridge-nebulae':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:Math.PI-.18,pitch:.22,focusDistance:5}),
+ 'nearby-wormhole-loop':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:Math.PI-.48,pitch:.27,lookYaw:-.22,lookPitch:.115,focusDistance:6.3})
 });
 
-// Geometric throat radius during gate construction. On the departure chart
+
 // it grows from zero. After transit, its reciprocal gives the same shrinking
 // throat in the inverted arrival chart without moving the nearby traveler.
 function bridgeMetricScale(open,far=false){const radius=Math.max(1e-4,Math.min(1,Number(open)||0));return far?1/radius:radius;}
 
-// A proximity-operated research gate. It is entirely open before the craft
+
 // reaches the throat and closes only after it clears the opening on either
 // side. Its phase is derived from the live pose, so pause/save/manual flight
 // and render-worker snapshots cannot desynchronize an extra gate timer.
@@ -4470,12 +3782,12 @@ function bridgeResearchGateStage(position,throatRadius,velocity,hardware=false,s
  const b=Math.max(1e-30,throatRadius),r=Math.max(1e-30,Math.hypot(...(position||[0,0,6*b]))),l=bridgeProperRadius(r,b),distance=Math.abs(l)/b;
  const ramp=standoff?(Math.abs(l)/standoff-.38)/.52:(distance-1.25)/2.25;
  const t=Math.max(0,Math.min(1,ramp)),open=1-t*t*(3-2*t);
- // The sign of d|l|/dt reverses at the throat and on the return leg.
+
  const outward=velocity&&position?Math.sign(l)*position.reduce((sum,x,i)=>sum+x*velocity[i],0):0;
  return {r,l,open,far:l<0,phase:open<=0?'Gate on standby':open>=1?'Gate open':outward<0?'Opening gate':outward>0?'Closing gate':'Gate partially open'};
 }
 
-// A robust Gaussian line integral used by the jet sampler. This independent
+
 // numerical counterpart makes subpixel, oblique jet crossings testable.
 function gaussianSegmentIntegral(start, end, width) {
  const d=start.map((x,i)=>end[i]-x),d2=d.reduce((s,x)=>s+x*x,0),w=Math.max(1e-12,width);
@@ -4486,7 +3798,7 @@ function gaussianSegmentIntegral(start, end, width) {
  return Math.exp(exponent)*Math.sqrt(Math.PI)/(2*scale)*(erf(scale*(1-center))-erf(-scale*center));
 }
 
-return {bridgeIsotropicRadius,bridgeProperRadius,bridgeConformal,bridgeRayDistance,bridgeRayStep,bridgeGradient,bridgeTrackLoadG,bridgePath,HEIGHLINER_PASSAGE,bridgeJourney,BRIDGE_VEHICLE_CAMERA,BRIDGE_HULL_CAMERAS,bridgeMetricScale,bridgeResearchGateStage,gaussianSegmentIntegral};
+return {bridgeIsotropicRadius,bridgeProperRadius,bridgeConformal,bridgeRayDistance,bridgeRayStep,bridgeGradient,bridgeTrackLoadG,bridgePath,NEARBY_MOUTH_SEPARATION,nearbyBridgeJourney,nearbyBridgeTime,nearbyBridgeScale,nearbyBridgeOffset,HEIGHLINER_PASSAGE,bridgeJourney,BRIDGE_VEHICLE_CAMERA,BRIDGE_HULL_CAMERAS,bridgeMetricScale,bridgeResearchGateStage,gaussianSegmentIntegral};
 };
 __factories["scene-catalog.js"]=function(__modules){
 const { BRIDGE_VEHICLE_CAMERA, HEIGHLINER_PASSAGE }=__modules["bridge-math.js"];
@@ -4494,10 +3806,8 @@ const {objectRadiusMeters,DRIVABLE_HULLS,OBJECT_DIMENSIONS}=__modules["objects.j
 const {warpForSpeed}=__modules["flight-dynamics.js"];
 const {diskParkingHeight}=__modules["orbit-clearance.js"];
 const {SOLAR_RG_METERS}=__modules["stellar-physics.js"];
-// Physical reference scenes. See solar-catalog.js and SOLAR_SYSTEM_DATA.md.
 const {AU_METERS,SOLAR_RADIUS_METERS,SOLAR_MASS_KG,SOLAR_PLANETS,solarBodies}=__modules["solar-catalog.js"];
 
-// Named bodies remain in the catalog; two statistical belt layers are optional.
 const solarSystemBodies=solarBodies().filter(o=>!['belt','habitat','iss','enterprise','astronaut'].includes(o.type));
 const solarShuttleIndex=solarSystemBodies.findIndex(o=>o.key==='nasa-shuttle');
 const solarTourStops=Object.freeze(['sun','mercury','venus','earth','moon','mars','ceres','jupiter','saturn','uranus','neptune','pluto']);
@@ -4509,6 +3819,13 @@ function solarTourBodies(enterprise=false){
  });
 }
 const naturalSolarSystemBodies=solarSystemBodies.filter(o=>!['iss','habitat','shuttle','enterprise'].includes(o.type));
+
+// so its real solar illumination reveals Saturn's polar jet and central eye.
+const saturnIndex=naturalSolarSystemBodies.findIndex(o=>o.key==='saturn');
+naturalSolarSystemBodies[saturnIndex]={...naturalSolarSystemBodies[saturnIndex],phase:.42};
+
+const jupiterIndex=naturalSolarSystemBodies.findIndex(o=>o.key==='jupiter');
+naturalSolarSystemBodies[jupiterIndex]={...naturalSolarSystemBodies[jupiterIndex],surfaceRotationPhase:4.67};
 const naturalEarthIndex=naturalSolarSystemBodies.findIndex(o=>o.key==='earth');
 const issWorlds=solarSystemBodies.filter(o=>['sun','earth','moon-301'].includes(o.key));
 const issOrbitBodies=[...issWorlds,{
@@ -4518,13 +3835,13 @@ const issOrbitBodies=[...issWorlds,{
  reference:'https://esrs.jsc.nasa.gov/Tools/orbitTutorial.htm',
  dataNote:'The ISS is shown in a representative circular orbit 400 km above Earth, inclined 51.6° to the equator. Its altitude varies in flight; the orbital phase and attitude here are illustrative.'
 }];
-// Lightweight flight studies retain only the bodies visible along the route.
+
 function shuttleLoopBodies(destination){
  const keys=new Set(['sun','earth','nasa-shuttle',destination==='mars'?'mars':'moon-301']);
  return solarSystemBodies.filter(o=>keys.has(o.key)).map(o=>({...o,...(o.key==='nasa-shuttle'?{hullModel:'heritageShuttle',name:'NASA Shuttle',dataNote:'The winged OV-101 test orbiter, imagined here with propulsion for a continuous 1g transfer.',orbitInclination:0,orbitNode:0,orbitMeters:1.04*6371000+2*objectRadiusMeters('heritageShuttle')}:{} )}));
 }
 const earthMarsLoop=shuttleLoopBodies('mars'),earthMoonLoop=shuttleLoopBodies('moon');
-// Actual planet-centered orbits, with the north and south docking collars on each station’s hub.
+
 const ferryWorlds=solarSystemBodies.filter(o=>['sun','earth','neptune'].includes(o.key));
 const ferryStations=['earth','neptune'].map((planet,i)=>{
  const primary=ferryWorlds.find(o=>o.key===planet),altitude=i?3000000:400000;
@@ -4536,18 +3853,18 @@ const stationFerryBodies=[...ferryWorlds,...ferryStations,
  {...solarSystemBodies.find(o=>o.key==='nasa-shuttle'),key:'ferry-shuttle',orbitMeters:ferryStations[0].orbitMeters,
   orbitInclination:ferryStations[0].orbitInclination,orbitNode:ferryStations[0].orbitNode,phase:ferryStations[0].phase,dataNote:'Crewed station ferry. A telescoping nose collar mates with either axial hub port.'}];
 const CENTAURI_REFERENCE='https://exoplanetarchive.ipac.caltech.edu/overview/proxima%20centauri';
-// Frozen 30 October 2026 archive status. Candidate labels are part of each
+
 // object's name so they remain explicit in the tree, map, and 3D labels.
 function proximaBodies(offsetMeters=0){return [
  {key:'proxima',catalogId:'proxima-cen',type:'star',name:'Proxima Centauri',parentId:'space',placement:'local',x:offsetMeters,y:0,z:0,radiusMeters:.1542*SOLAR_RADIUS_METERS,massSolar:.1221,starStyle:'dwarf',color:'#ff7852',spots:.7,corona:1.1,rotationPeriodSeconds:83*86400,reference:CENTAURI_REFERENCE,dataNote:offsetMeters?'Third member of Alpha Centauri. Fixed illustrative separation of 12,947 AU from the A/B subsystem; this display does not solve the roughly 550,000-year three-star orbit.':'Measured red dwarf; rounded reference radius/mass. Stellar surface and flare placement are illustrative.'},
- {key:'proxima-b',catalogId:'proxima-cen-b',type:'planet',name:'Proxima Centauri b',parentKey:'proxima',radiusMeters:1.02*6371000,radiusEstimated:true,massSolar:1.055*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:.04848*AU_METERS,orbitalPeriodSeconds:11.18465*86400,phase:1.1,planetStyle:'rocky',color:'#9f8172',reference:CENTAURI_REFERENCE,dataNote:'Confirmed planet. 2025 minimum mass 1.055 Earth masses, period 11.18465 days. Radius, surface, atmosphere, and orbit orientation are unmeasured; the 1.02 Earth-radius rocky depiction is illustrative.'},
- {key:'proxima-d',catalogId:'proxima-cen-d',type:'planet',name:'Proxima Centauri d',parentKey:'proxima',radiusMeters:.72*6371000,radiusEstimated:true,massSolar:.260*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:.02881*AU_METERS,orbitalPeriodSeconds:5.12338*86400,phase:3.6,planetStyle:'rocky',color:'#a19b8c',reference:CENTAURI_REFERENCE,dataNote:'Confirmed in 2025. Minimum mass 0.260 Earth masses, period 5.12338 days. The 0.72 Earth-radius size, gray terrain, and orientation are illustrative, not observed.'},
- {key:'proxima-c',catalogId:'proxima-cen-c',type:'planet',name:'Proxima Centauri c · candidate',parentKey:'proxima',radiusMeters:2*6371000,radiusEstimated:true,massSolar:5.8*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:1.48*AU_METERS,orbitalPeriodSeconds:1900*86400,phase:5.2,planetStyle:'ice',color:'#93aabc',reference:CENTAURI_REFERENCE,dataNote:'Unconfirmed candidate; the 2025 NIRPS study finds inconclusive evidence for its 1900-day signal. Hypothetical minimum mass 5.8 Earth masses and 1.48 AU orbit from the 2020 candidate solution. Size, color, terrain, and orientation are illustrative.'}
+ {key:'proxima-b',catalogId:'proxima-cen-b',type:'planet',surfaceId:27,name:'Proxima Centauri b',parentKey:'proxima',radiusMeters:1.02*6371000,radiusEstimated:true,massSolar:1.055*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:.04848*AU_METERS,orbitalPeriodSeconds:11.18465*86400,phase:1.1,planetStyle:'rocky',color:'#9f8172',reference:CENTAURI_REFERENCE,dataNote:'Confirmed planet. 2025 minimum mass 1.055 Earth masses, period 11.18465 days. The 1.02 Earth-radius size is illustrative. The rust-colored highlands, dark volcanic plains and thin haze are one possible landscape. Surface, atmosphere and orientation remain unknown.'},
+ {key:'proxima-d',catalogId:'proxima-cen-d',type:'planet',surfaceId:28,name:'Proxima Centauri d',parentKey:'proxima',radiusMeters:.72*6371000,radiusEstimated:true,massSolar:.260*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:.02881*AU_METERS,orbitalPeriodSeconds:5.12338*86400,phase:3.6,planetStyle:'rocky',color:'#a19b8c',reference:CENTAURI_REFERENCE,dataNote:'Confirmed in 2025. Minimum mass 0.260 Earth masses, period 5.12338 days. The 0.72 Earth-radius size, basaltic impact basins and orientation are illustrative.'},
+ {key:'proxima-c',catalogId:'proxima-cen-c',type:'planet',surfaceId:29,name:'Proxima Centauri c · candidate',parentKey:'proxima',radiusMeters:2*6371000,radiusEstimated:true,massSolar:5.8*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:1.48*AU_METERS,orbitalPeriodSeconds:1900*86400,phase:5.2,planetStyle:'ice',color:'#93aabc',reference:CENTAURI_REFERENCE,dataNote:'Unconfirmed candidate; the 2025 NIRPS study finds inconclusive evidence for its 1900-day signal. Hypothetical minimum mass 5.8 Earth masses and 1.48 AU orbit from the 2020 candidate solution. The cold, fractured ice and the size and orientation are illustrative.'}
 ];}
 const alphaCentauriBodies=[
  {key:'alpha-a',catalogId:'alf-cen-a',type:'star',name:'Alpha Centauri A',parentId:'space',radiusMeters:1.2234*SOLAR_RADIUS_METERS,massSolar:1.1055,starStyle:'main',color:'#fff0c8',spots:.15,corona:.3,reference:CENTAURI_REFERENCE,dataNote:'Measured G-type star. Reference mass/radius; illustrative surface and initial orbital phase.'},
  {key:'alpha-b',catalogId:'alf-cen-b',type:'star',name:'Alpha Centauri B',parentKey:'alpha-a',radiusMeters:.8632*SOLAR_RADIUS_METERS,massSolar:.9373,orbitMeters:23.4*AU_METERS,eccentricity:.524,orbitalPeriodSeconds:79.91*365.25*86400,phase:2.2,starStyle:'main',color:'#ffd299',spots:.4,corona:.55,reference:CENTAURI_REFERENCE,dataNote:'Measured K-type companion in an approximate eccentric 79.91-year A/B binary. The former Alpha Centauri B b signal was refuted and is omitted.'},
- {key:'alpha-a-b-candidate',catalogId:'alf-cen-a-b',type:'planet',name:'Alpha Centauri A b · candidate',parentKey:'alpha-a',radiusMeters:7*6371000,radiusEstimated:true,massSolar:95*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:1.9*AU_METERS,phase:.7,planetStyle:'gas',color:'#ceb68b',reference:CENTAURI_REFERENCE,dataNote:'Unconfirmed imaging candidate (2021; additional Webb evidence in 2025). The 1.9 AU orbit is one possible solution; 95 Earth masses, 7 Earth radii, clouds, phase, and circular trajectory are illustrative, not measurements.'},
+ {key:'alpha-a-b-candidate',catalogId:'alf-cen-a-b',type:'planet',surfaceId:30,name:'Alpha Centauri A b · candidate',parentKey:'alpha-a',radiusMeters:7*6371000,radiusEstimated:true,massSolar:95*5.9722e24/SOLAR_MASS_KG,massEstimated:true,orbitMeters:1.9*AU_METERS,phase:.7,planetStyle:'gas',color:'#ceb68b',reference:CENTAURI_REFERENCE,dataNote:'Unconfirmed imaging candidate (2021; additional Webb evidence in 2025). The 1.9 AU orbit is one possible solution; 95 Earth masses, 7 Earth radii, clouds, phase, and circular trajectory are illustrative, not measurements.'},
  ...proximaBodies(12947*AU_METERS)
 ];
 const noHole={blackHole:false,disk:false,jets:false,nebula:false,planet:false,tidalStar:false};
@@ -4556,7 +3873,7 @@ const rainCore=()=>({key:'compact-star',type:'star',name:'Compact stellar core',
 const rainTracer=(name,orbitMeters)=>({catalogId:'geometry-rain-tracer',type:'probe',name,radiusMeters:150,...(orbitMeters?{parentKey:'compact-star',orbitMeters}:{parentId:'primary',radius:8}),height:0,phase:0,color:'#ffe2a8',dataNote:'Test particle. Its marker is enlarged at overview scale; the position and velocity refer to its center.'});
 const sun={key:'sun',type:'star',name:'Sun',parentId:'space',radiusMeters:SOLAR_RADIUS_METERS,massSolar:1,starStyle:'main',color:'#fff1bc',spots:.25,corona:.3};
 const earth={key:'earth',type:'planet',name:'Earth',parentId:'space',radiusMeters:6371000,massSolar:5.97e24/SOLAR_MASS_KG,planetStyle:'ocean',color:'#3981bc',surfaceId:1,axialTilt:23.439,rotationPeriodSeconds:86164,shapeAxes:[1.00112,.99776,1.00112]};
-// Nineteen comparable horizons arranged as nine legal binary pairs plus a
+
 // central reference. Binary centers are prescribed, not an N-body solution.
 const hierarchyRg=1476.62504,clusterOrbitUnit=hierarchyRg*30e6;
 function horizonHierarchy(){
@@ -4575,7 +3892,7 @@ function horizonHierarchy(){
  }
  return bodies;
 }
-// Fixed star separations in metres; planetary phases illustrate a coplanar tour,
+
  // not a date-specific ephemeris. Stay a full AU off the star-to-star axis
  // at Earth so a tangent leg to the next system does not fly through the Sun.
 const LIGHT_YEAR=299792458*365.25*86400,PARSEC=AU_METERS*648000/Math.PI;
@@ -4584,8 +3901,8 @@ const interstellarHome=solarSystemBodies.filter(o=>['sun','earth','nasa-shuttle'
  return {...o,orbitReferenceFrame:'ecliptic',orbitInclination:0,orbitNode:0,argumentPeriapsis:0,eccentricity:0,
   ...(o.key==='earth'?{phase:Math.PI/2,orbitMeters:AU_METERS}:{orbitMeters:6371000*1.1})};
 });
-// The original Enterprise visits fictional, moonless Vulcan ("The Man Trap").
-// Roddenberry placed it at the real 40 Eridani A, 16.5 light-years from the Sun.
+
+
 const vulcanTour=[
  ...interstellarHome.map(o=>o.key==='nasa-shuttle'?{...o,key:'ncc-1701',type:'enterprise',hullModel:'classicEnterprise',name:'USS Enterprise',massSolar:undefined,dataNote:'Constitution-class starship NCC-1701.'}:o),
  solarSystemBodies.find(o=>o.key==='moon-301'),
@@ -4593,9 +3910,9 @@ const vulcanTour=[
  {key:'vulcan',catalogId:'vulcan',type:'planet',name:'Vulcan',parentKey:'keid',planetStyle:'rocky',surfaceId:25,rotationPeriodSeconds:86400,color:'#bd7753',radiusMeters:7.3e6,massSolar:4.8e-6,orbitMeters:.56*AU_METERS,phase:Math.PI/2,orbitReferenceFrame:'ecliptic',height:0,dataNote:'Fictional desert planet. Size, mass, orbit and terrain are illustrative. Vulcan has no moon in the original series.'}
 ];
 const proximaTour=[...interstellarHome,...proximaBodies().filter(o=>o.key!=='proxima-c').map(o=>o.key==='proxima'?{...o,x:4.2465*LIGHT_YEAR,dataNote:'Proxima is fixed 4.2465 light-years from the Sun in this tour. Chart orientation and planetary phases are illustrative.'}:{...o,orbitReferenceFrame:'ecliptic'})];
-// The physical source is shared; the radio observatory and optical flight camera use different bands.
+
 const sagittariusA={blackHole:true,disk:true,mass:4.297,spin:.5,diskStyle:'nebula',diskColor:'#ffb95d',diskOuter:9,diskThickness:2.1,diskDensity:.75,nebula:false,jets:false};
-// Place the conventional itinerary in the equator. Even its inner stop
+
 // is well outside the emitting disc, so the parking orbits need no lift.
 const galacticTour=interstellarHome.map(o=>o.key==='sun'?{...o,x:8277*PARSEC,y:0}:o);
 const directTourCamera={focusIndex:interstellarHome.findIndex(o=>o.key==='nasa-shuttle'),mode:'track',focusDistance:5.4,yaw:-.75,pitch:1.0};
@@ -4603,18 +3920,28 @@ const directTourCamera={focusIndex:interstellarHome.findIndex(o=>o.key==='nasa-s
 const explorerBody=o=>o.key==='nasa-shuttle'?{...o,key:'nasa-explorer',type:'enterprise',name:'NASA Warp Explorer',massSolar:undefined,dataNote:'Fictional interstellar survey ship with a protected warp bubble.'}:o;
 const explorerProxima=proximaTour.map(explorerBody);
 const explorerGalactic=galacticTour.map(o=>o.key==='sun'?{...o,y:diskParkingHeight(sagittariusA.diskThickness,sagittariusA.mass*1e6*SOLAR_RG_METERS,objectRadiusMeters('enterprise'))}:explorerBody(o));
+
+// retains precision. Translate the wide A/B subsystem by the same distance.
+const surveyShip={type:'enterprise',key:'centauri-explorer',name:'NASA Warp Explorer',parentKey:'proxima-b',
+ orbitReferenceFrame:'ecliptic',orbitInclination:0,phase:4.12,orbitMeters:2.6*1.02*6371000,height:0};
+const centauriSurvey=alphaCentauriBodies.map(body=>{
+ if(body.key==='alpha-a')return {...body,placement:'local',x:-12947*AU_METERS,y:0,z:0};
+ if(body.key==='proxima')return {...body,x:0};
+ return {...body,orbitReferenceFrame:'ecliptic'};
+});
+const surveyStops=['proxima-cen-b','proxima-cen-d','proxima-cen','alf-cen-b','alf-cen-a'];
 const interstellarWarp={warp:true,warpScenario:'orbit',warpFactor:0,warpField:true,warpGridOnly:true,warpGrid:false,grid:false,stars:true};
 const warpItinerary=destinations=>({kind:'orbital',destinations,legacyRadii:false,cruiseWarpLimit:4});
 
-// The station ferry uses the unscaled Meridian. Calibrate this comparison
+
 // against that same hull and keep the catalog sizes of other scenes intact.
 const meridianLength=OBJECT_DIMENSIONS.shuttle.lengthMeters;
 const shuttleLength=.4*meridianLength;
 const fleetLengths={
  shuttle:meridianLength, heritageShuttle:shuttleLength, enterprise:.65*meridianLength,
- // The heritage cockpit's side walls sit at ±.132 in hull units.
+
  janusPod:shuttleLength/OBJECT_DIMENSIONS.heritageShuttle.normalizedExtent*.264,
- // Match the upper Enterprise bridge (radius .045) to the Meridian's
+
  // command dome under the docking lift (radius .112 in the mesh shader).
  classicEnterprise:objectRadiusMeters('shuttle')*.112/.045*OBJECT_DIMENSIONS.classicEnterprise.normalizedExtent
 };
@@ -4627,15 +3954,15 @@ let parkingEdge=-fleetWidth/2;
 const parking=new Map(fleetBySize.map(({model,length},index)=>{
  const x=parkingEdge+length/2;
  parkingEdge+=length+parkingGap;
- // A shallow diagonal keeps depth order visible without equalizing angular size.
+
  const z=((fleetBySize.length-1)/2-index)*.36*meridianLength;
  return [model,{x,y:0,z,scale:length/OBJECT_DIMENSIONS[model].lengthMeters}];
 }));
-// Keep creation order stable for object IDs, saved helms and scene controls.
+
 const flightLine=lineupHulls.map(({type,model,name})=>({
  type,...(model!==type?{hullModel:model}:{}),catalogId:'flight-line-'+model,name,
  parentId:'space',...parking.get(model),motion:'fixed',
- // Angle the two middle berths outward to clear the larger hull alongside.
+
  phase:model==='shuttle'?2.62:model==='enterprise'?2.24:1.88
 }));
 const ADDITIONAL_SCENES = [
@@ -4665,7 +3992,13 @@ const ADDITIONAL_SCENES = [
  {id:'shuttle-earth-mars-loop',title:'Earth to Mars',subtitle:'A round trip under 1g thrust',heading:'Earth to Mars',category:'Spacecraft',tags:['Autopilot','1g burns','Timed orbit entry'],description:'The heritage shuttle accelerates away from Earth, turns with its engines off, and brakes into Mars orbit before making the return trip.',explore:'Press Play. Drag or pinch to inspect the shuttle and path throughout the flight. The locked flight panel shows guidance commands: one-g burns and an engine-off turn with corrective jets. This is a smooth educational trajectory, not a fuel-limited mission solution.',className:'mini-planet',autopilot:{kind:'orbital',destinations:['earth','mars']},patch:{...noHole,stars:true,starDensity:1.1},objects:earthMarsLoop,camera:{focusIndex:earthMarsLoop.findIndex(o=>o.type==='shuttle'),mode:'track',focusDistance:5.4,yaw:-.75,pitch:1.0}},
  {id:'shuttle-earth-moon-loop',title:'Earth to the Moon',subtitle:'A flip and burn between orbits',heading:'Earth to Moon',category:'Spacecraft',tags:['Autopilot','1g burns','Timed orbit entry'],description:'The heritage shuttle leaves Earth orbit, flips to brake on the way to the Moon, and joins a lunar parking orbit before returning.',explore:'Press Play, then orbit the camera freely around the shuttle. The flight panel is telemetry-only while autopilot is engaged. Playback slows near each world so you can follow the shuttle onto the circle.',className:'mini-planet',autopilot:{kind:'orbital',destinations:['earth','301']},patch:{...noHole,stars:true,starDensity:1.1},objects:earthMoonLoop,camera:{focusIndex:earthMoonLoop.findIndex(o=>o.type==='shuttle'),mode:'track',focusDistance:5.4,yaw:-.75,pitch:1.0}},
  {id:'iss-earth-orbit',title:'The ISS in Earth orbit',subtitle:'A crewed laboratory above Earth',category:'Spacecraft',tags:['International Space Station','Low Earth orbit','Earth and Moon'],description:'Follow the International Space Station above Earth’s limb as it circles between daylight and night, with the Moon orbiting farther out.',explore:'Press Play to follow a roughly 92-minute orbit. Use Map to find the Moon and Sun, or orbit the station to inspect its truss, modules and solar arrays. The view represents a typical orbit, not a live position.',className:'mini-planet',simulationTimeScale:.12,patch:{...noHole,stars:true},objects:issOrbitBodies,camera:{focusIndex:issOrbitBodies.length-1,mode:'track',focusDistance:3.3,yaw:-.61,pitch:.44}},
- {id:'solar-system-natural',number:'32a',title:'Our solar system',subtitle:'The Sun, planets and their moons',heading:'Our Solar System',category:'Solar systems',tags:['513 natural objects','475 moons','No spacecraft'],description:'Starting at Earth, this catalog spans the Sun, all eight planets, hundreds of moons, and smaller worlds such as Ceres and Pluto.',explore:'Use Map to move through the Solar System hierarchy, or double-click a label to track another world. Open Objects for radii, periods, surfaces, and data notes. This is a teaching catalog, not a date-specific ephemeris or an exhaustive asteroid census.',className:'mini-planet',patch:{...noHole,stars:true,starDensity:1.1,annotations:true},objects:naturalSolarSystemBodies,camera:{focusIndex:naturalEarthIndex,mode:'track',focusDistance:5.2,yaw:.5,pitch:.35}},
+ {id:'solar-system-natural',number:'32a',title:'Our solar system',subtitle:'The Sun, planets and their moons',heading:'Our Solar System',category:'Solar systems',tags:['513 natural objects','475 moons','No spacecraft'],description:'Starting at Earth, this catalog spans the Sun, all eight planets, hundreds of moons, and smaller worlds such as Ceres and Pluto.',explore:'Use Map to move through the Solar System hierarchy, or double-click a label to track another world. Track Jupiter to see the Great Red Spot. On Saturn, drag the view over its north pole and zoom in to see the hexagonal jet and its central storm. Open Objects for radii, periods and surface data. Orbital phases are illustrative.',className:'mini-planet',patch:{...noHole,stars:true,starDensity:1.1,annotations:true},objects:naturalSolarSystemBodies,camera:{focusIndex:naturalEarthIndex,mode:'track',focusDistance:5.2,yaw:.5,pitch:.35}},
+ {id:'alpha-centauri-tour',title:'Tour of Alpha Centauri',subtitle:'Three stars and two confirmed planets',category:'Solar systems',
+  tags:['5 orbital stops','Warp Explorer','Illustrated surfaces'],
+  description:'Fly from Proxima b and d to the red dwarf, then cross to Alpha Centauri B and A. The planetary landscapes are hypothetical.',
+  explore:'Press Play to begin in orbit around Proxima b. The Map also includes two unconfirmed planets, Proxima c and the imaging candidate around Alpha Centauri A. Select a world to inspect its surface and measurements.',
+  className:'mini-planet',autopilot:warpItinerary(surveyStops),patch:{...noHole,...interstellarWarp,warpGridOnly:false,annotations:true,destinationOnlyLabels:true,starDensity:1.1},
+  objects:[...centauriSurvey,surveyShip],camera:{focusIndex:centauriSurvey.length,mode:'track',focusDistance:3.45,yaw:1.16,pitch:-.40}},
  {id:'proxima-centauri',number:'34',title:'Proxima Centauri',subtitle:'Worlds around the nearest star',heading:'Our nearest planetary neighbors',category:'Solar systems',tags:['Confirmed b + d','Candidate c','Illustrative surfaces'],description:'Two confirmed planets orbit the red dwarf Proxima Centauri alongside a labeled candidate whose existence remains uncertain in this catalog.',explore:'Begin at Proxima b, then use the labels or Map to inspect d and candidate c. Each object carries its source and uncertainty notes. The wider A/B subsystem is included in the Alpha Centauri scene.',className:'mini-planet',patch:{...noHole,stars:true,starDensity:1.2,annotations:true},objects:proximaBodies(),camera:{focusIndex:1,mode:'track',focusDistance:5.2,yaw:1.3,pitch:.3}},
  {id:'alpha-centauri',number:'35',title:'Alpha Centauri',subtitle:'Three stars in one neighborhood',heading:'Three suns in one family',category:'Solar systems',tags:['A + B + Proxima','Two confirmed planets','Labeled candidates'],description:'Alpha Centauri A and B form a close pair, while Proxima and its planetary system lie far beyond their orbit.',explore:'Use Map to reach Proxima and its worlds at roughly 12,947 AU. Its very slow three-body orbit is omitted; the subsystem is fixed in space. Candidate sizes and surfaces are illustrative. The refuted Alpha Centauri B b signal is excluded.',className:'mini-binary',patch:{...noHole,stars:true,annotations:true},objects:alphaCentauriBodies,camera:{focusIndex:0,mode:'track',focusDistance:6,yaw:-1.1,pitch:.3}},
  {id:'grid-kerr',number:'36',title:'Kerr grid',subtitle:'Angular flow around a rotating hole',heading:'Watch the frames turn',category:'Geometry',tags:['Grid only','a* = 0.998','Frame dragging'],description:'Coordinate marks sweep inward and around a rapidly spinning black hole, illustrating the direction of frame dragging near its horizon.',explore:'Press Play, then lower spin to zero. The angular flow is a schematic coordinate cue, not a physical fabric or an exact Kerr embedding.',className:'mini-binary',patch:{...gridOnly,spin:.998},camera:{yaw:.4,pitch:.65,distanceRg:20}},
@@ -4683,7 +4016,12 @@ const ADDITIONAL_SCENES = [
  {id:'bridge-blackhole',number:'49',title:'A shadow through the throat',subtitle:'A compact traveler in a wormhole',heading:'Carry the dark between skies',category:'Geometry',tags:['Black-hole traveler','Ellis proxy','Speculative composite'],description:'A black-hole marker crosses an Ellis throat on a prescribed path, a comparison between geometries and not a self-consistent solution.',explore:'Press Play to follow the shadow. Select Space to edit both skies. The marker’s mass does not back-react on or stabilize the throat.',className:'mini-bridge',patch:{...noHole,bridge:true,bridgeTravelerType:'blackhole',bridgeRadius:9,bridgeTravel:true,grid:true,spectrum:'geometry',metrics:false,stars:false,nebula:false,bridgeOtherNebula:false,bridgeOtherColor:'#4b82ac',bridgeOtherShape:'shell',bridgeOtherIntensity:1.8},objects:[{type:'blackhole',name:'Traveling black hole',parentId:'space',massSolar:10,radiusMeters:29532.5008}],camera:{focusTarget:'bridge',mode:'track',focusDistance:24,yaw:.3,pitch:.2}},
  {id:'bridge-whitehole',number:'50',title:'An outward passage',subtitle:'A white-hole traveler comparison',heading:'A hypothetical light in transit',category:'Wormholes',tags:['White-hole traveler','Ellis proxy','Speculative composite'],description:'A hypothetical white-hole marker traverses an ideal Ellis bridge between a cool shell and a warm filament sky. Its outward cue is illustrative; this is not a constructed Einstein-equation solution.',explore:'Press Play, then compare the black-hole traveler scene. Neither the marker nor the chosen skies establish what a real white hole would look like.',className:'mini-bridge',patch:{...noHole,bridge:true,bridgeTravelerType:'whitehole',bridgeRadius:9,bridgeTravel:true,grid:true,metrics:true,stars:true,nebula:true,nebulaShape:'shell',nebulaColor:'#305c90',nebulaIntensity:.8,bridgeOtherColor:'#bf593d',bridgeOtherShape:'filaments',bridgeOtherIntensity:1.7},objects:[{type:'whitehole',name:'Traveling white hole',parentId:'space',massSolar:10,radiusMeters:29532.5008}],camera:{focusTarget:'bridge',mode:'track',focusDistance:24,yaw:.3,pitch:.2}},
  {id:'crossed-bridges',number:'51',title:'Crossroads of two skies',subtitle:'Perpendicular throat charts',heading:'An imagined junction',category:'Wormholes',tags:['Crossed throats','Perpendicular charts','Illustrative geometry'],description:'Two perpendicular bridge charts form a deliberately imagined junction. The crossed presentation is a composed optical model, not a derived spacetime containing two intersecting stable wormholes.',explore:'Rotate around the crossing, then ride with the NASA Warp Explorer. Edit the two sky environments to make the chart transition more apparent.',className:'mini-bridge',patch:{...noHole,bridge:true,bridgeMode:'crossed',bridgeRadius:10,bridgeTravel:true,grid:true,stars:true,nebula:true,nebulaColor:'#366c87',nebulaShape:'shell',nebulaIntensity:1.3,bridgeOtherColor:'#9c4f85',bridgeOtherShape:'filaments',bridgeOtherIntensity:1.8},objects:[{type:'enterprise',name:'NASA Warp Explorer',parentId:'space'}],camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}},
- {id:'bridge-nebulae',number:'53',title:'Between fire and ice',subtitle:'Red clouds on one side, blue on the other',heading:'The color of another place',category:'Wormholes',tags:['Ember-red plumes','Ice-blue clouds','Volumetric nebulae'],description:'The NASA Warp Explorer flies from ember-red clouds into ice-blue mist through a natural wormhole that stays open for the return trip.',explore:'Press Play to follow the Warp Explorer out and back. The opening stays visible from either side, framing the sky at the far end. Space properties control both skies.',className:'mini-bridge',patch:{...noHole,bridge:true,bridgeTravel:true,bridgeLifecycle:'steady',bridgeRadius:9,grid:false,stars:true,starDensity:1.6,nebula:true,nebulaColor:'#ff3025',nebulaShape:'filaments',nebulaScale:1.3,nebulaIntensity:1.85,bridgeOtherColor:'#236bff',bridgeOtherShape:'cloud',bridgeOtherIntensity:1.9,bridgeOtherStarDensity:.7,bridgeOtherRotation:80},objects:[{type:'enterprise',name:'NASA Warp Explorer',parentId:'space'}],camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}},
+ {id:'nearby-wormhole-loop',title:'Open wormhole with nearby mouths',subtitle:'A constant-speed loop through two mouths in one starfield',category:'Wormholes',tags:['Hypothetical','Permanent throat','Constant speed'],
+  description:'Two mouths share one starfield. The Warp Explorer coasts straight into one mouth and emerges from the other, still pointing toward its next crossing.',
+  explore:'Press Play and watch the stars bend around the approaching mouth on each pass. Both mouths stay open. This illustrative loop assumes a traversable throat supported by exotic stress-energy.',
+  className:'mini-bridge',patch:{...noHole,bridge:true,bridgeRadius:8,bridgeLifecycle:'steady',bridgeTravel:true,stars:true,starDensity:1.8,starBrightness:1.4,bridgeOtherStars:true,bridgeOtherStarDensity:1.8,bridgeOtherStarBrightness:1.4,bridgeOtherNebula:false,bridgeOtherRotation:0,warp:false,grid:false},
+  objects:[{type:'enterprise',name:'NASA Warp Explorer',parentId:'space'}],camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}},
+ {id:'bridge-nebulae',number:'53',title:'Open wormhole between nebulae',subtitle:'A red sky at one mouth and a blue sky at the other',heading:'Open wormhole between nebulae',category:'Wormholes',tags:['Hypothetical','Permanent throat','Two nebulae'],description:'Seen from the red nebula, the distant mouth frames a patch of blue sky. The view expands as the Warp Explorer approaches and crosses the throat.',explore:'Press Play to cross into the blue nebula, turn, and see the red clouds through the same opening. This hypothetical traversable throat is held open by the exotic stress-energy of the Ellis model.',className:'mini-bridge',patch:{...noHole,bridge:true,bridgeTravel:true,bridgeLifecycle:'steady',bridgeRadius:9,grid:false,stars:true,starDensity:1.6,nebula:true,nebulaColor:'#ff3025',nebulaShape:'filaments',nebulaScale:1.3,nebulaIntensity:1.85,bridgeOtherColor:'#236bff',bridgeOtherShape:'cloud',bridgeOtherIntensity:1.9,bridgeOtherStarDensity:.7,bridgeOtherRotation:80},objects:[{type:'enterprise',name:'NASA Warp Explorer',parentId:'space'}],camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}},
  {id:'interior-geometry',number:'54',title:'Inside the coordinate horizon',subtitle:'A geometric cutaway, not a photograph',heading:'A future that points inward',category:'Geometry',tags:['Interior cutaway','Kerr horizons','Singularity annotation'],description:'A diagnostic camera begins between a Kerr hole’s outer and inner coordinate horizons. Bold geometric guides reveal the ideal model. This is not a prediction of a surviving observer’s view or a photograph of a singularity.',explore:'Inspect the labeled horizons and ideal ring singularity. Incoming light can cross a future horizon, but no signal from inside can escape. Frequency shifts depend on observer and ray direction.',className:'mini-binary',patch:{...gridOnly,spin:.8,interiorView:true,annotations:true},camera:{yaw:.4,pitch:.24,distanceRg:1.2}},
  {id:'prism-disc',number:'55',title:'An aurora of falling light',subtitle:'Teal ribbons against magenta filaments',heading:'Color the currents',category:'Black holes',tags:['Artistic palette','Ribbon disc','High spin'],description:'Teal plasma ribbons curve around a spinning black hole against magenta filaments, with color chosen for contrast rather than temperature.',explore:'Drag to look along the disc; scroll or pinch to move through space. Choose the disc in Objects and change its palette, color, thickness, and extent. Compare physical and artistic coloring without changing the orbital geometry.',className:'mini-disc',patch:{spin:.96,diskStyle:'ribbons',diskPalette:'artistic',diskColor:'#46e5ca',diskOuter:28,diskThickness:.7,diskDensity:.9,nebula:true,nebulaShape:'filaments',nebulaColor:'#953668',nebulaIntensity:.65,starDensity:.8,exposure:1},camera:{yaw:.3,pitch:.06,distanceRg:5.99,mode:'free',lookYaw:1.05,lookPitch:.015}},
  {id:'braided-jets',number:'56',title:'A violet double helix',subtitle:'Helical outflows above a cool disc',heading:'An engine with structure',category:'Black holes',tags:['Helical jet guide','Artistic plasma','Tilted spin'],description:'Violet strands wind around the jet axes above a cool accretion disc, illustrating one possible pattern of plasma emission.',explore:'Select the jets to compare steady, knotted, and helical structure, then adjust spread, length, color, and intensity. Rays from the jets bend with the scene.',className:'mini-tidal',patch:{spin:.985,primaryTilt:24,primaryAzimuth:35,diskStyle:'nebula',diskPalette:'artistic',diskColor:'#6bc5e8',diskOuter:10,diskThickness:1.6,diskDensity:.7,jets:true,jetStructure:'helix',jetColor:'#bc8dff',jetSpread:.65,jetLength:1.6,jetIntensity:1.6,nebula:true,nebulaShape:'shell',nebulaColor:'#98603e',nebulaIntensity:.55,starDensity:.6},camera:{yaw:.2,pitch:.3,distanceRg:48}},
@@ -4885,6 +4223,35 @@ function integratePlanar(flight,dt,input={},options={}){
  return advanceWarpOptics(flight,dt);
 }
 
+// Two opposed pairs of Janus side ports form a pure yaw couple. Plan a
+// bounded spin-up, coast and counterburn from the current angular velocity.
+// The same impulses which turn the hull set the displayed nozzle duty.
+const JANUS_YAW_ACCELERATION=.8; // rad/s² for a full couple
+function turnJanus(f,dt,input){
+ const a=JANUS_YAW_ACCELERATION,heading=f.headingAngle||0,initial=f.angularVelocity||0;
+ let target=f.headingTarget??heading;
+ if(input.curvature){target+=input.curvature*.60*dt;f.brakeTurn=false;}
+ const stoppingAngle=initial*Math.abs(initial)/(2*a);
+ const error=f.brakeTurn?stoppingAngle:Math.atan2(Math.sin(target-heading),Math.cos(target-heading));
+ // A new target can lie inside the stopping distance. The first burn then
+ // brakes through zero, taking the craft back toward the desired heading.
+ const direction=Math.sign(error-stoppingAngle)||Math.sign(initial)||1;
+ const start=direction*initial,distance=direction*error;
+ const peak=Math.min(.65,Math.sqrt(Math.max(0,a*distance+start*start/2)));
+ const spinTime=Math.max(0,(peak-start)/a),brakeTime=peak/a;
+ const coastTime=peak>0?Math.max(0,(distance-(2*peak*peak-start*start)/(2*a))/peak):0;
+ const spin=Math.min(dt,spinTime),coast=Math.min(dt-spin,coastTime);
+ const brake=Math.min(Math.max(0,dt-spin-coast),brakeTime);
+ const finished=dt>=spinTime+coastTime+brakeTime;
+ const angle=finished?error:direction*(spin*(start+.5*a*spin)+coast*peak+brake*(peak-.5*a*brake));
+ f.angularVelocity=finished?0:initial+direction*a*(spin-brake);
+ f.headingAngle=heading+angle;f.headingTarget=heading+error;
+ if(finished)f.brakeTurn=false;
+ const duty=(f.angularVelocity-initial)/(a*dt);
+ f.visualJet=Math.abs(duty)>1e-7?clamp(duty,-1,1):0;
+ return angle/dt;
+}
+
 // Inertial translation and body attitude are independent: turning rotates the
 // next proper thrust, not the existing velocity. Analytic rotating-thrust
 // integrals retain the low-speed trajectory. Their relativistic boost is
@@ -4895,8 +4262,8 @@ function integrateShuttlePlanar(flight,dt,input={},options={}){
  if(input.curvature)flight.brakeTurn=false;
  if(flight.brakeSpeed){flight.thrust=Math.max(0,clamp(flight.thrust||0,0,options.maxThrustG??SHUTTLE_THRUST_MAX_G)-clamp(flight.brakeInitialSpeed||flight.thrust||.1,.1,options.maxThrustG??SHUTTLE_THRUST_MAX_G)*dt/1.2);if(flight.thrust===0)flight.brakeSpeed=false;}
  else flight.thrust=impulseThrustSetting(flight.thrust,options.maxThrustG);
- planarTurn(flight,dt,input,options.controlled===true);
- const [N,B,T]=orthonormalFrame(flight.basis),w=flight.angularVelocity,x=w*dt,x2=x*x;
+ const w=options.janus?turnJanus(flight,dt,input):planarTurn(flight,dt,input,options.controlled===true);
+ const [N,B,T]=orthonormalFrame(flight.basis),x=w*dt,x2=x*x;
  const velocity=finiteVelocity(flight,T),u0=properVelocity(velocity),acceleration=flight.thrust*FLIGHT_STANDARD_GRAVITY;
  const small=Math.abs(x)<1e-3,sinc=small?1-x2/6+x2*x2/120:Math.sin(x)/x,cosc=small?x*(.5-x2/24+x2*x2/720):2*Math.sin(x*.5)**2/x;
  const along=small?.5-x2/24+x2*x2/720:2*Math.sin(x*.5)**2/x2,side=small?x*(1/6-x2/120+x2*x2/5040):(x-Math.sin(x))/x2;
@@ -4915,7 +4282,7 @@ function integrateShuttlePlanar(flight,dt,input={},options={}){
  flight.basis=[rotate(N,B,x),B,rotate(T,B,x)];flight.travelCompression=1;return flight;
 }
 
-return {FLIGHT_LIGHT_SPEED,FLIGHT_WARP_MAX,FLIGHT_WARP_RATE,FLIGHT_STANDARD_GRAVITY,SHUTTLE_THRUST_MAX_G,ENTERPRISE_THRUST_MAX_G,SHUTTLE_THRUST_STEP_G,shuttleThrustSetting,impulseThrustSetting,speedForWarp,warpForSpeed,WARP_STAR_MILESTONES,warpStarVisuals,warpStarRate,advanceWarpOptics,flightControlRates,orthonormalFrame,integrateFrenet,predictedFlightPath,shuttleRelativity,resetFlightClocks,setPlanarHeading,WARP_LOCAL_CRUISE_MPS,warpCruiseSplit,warpYawCommand,warpVelocity,integratePlanar,integrateShuttlePlanar};
+return {FLIGHT_LIGHT_SPEED,FLIGHT_WARP_MAX,FLIGHT_WARP_RATE,FLIGHT_STANDARD_GRAVITY,SHUTTLE_THRUST_MAX_G,ENTERPRISE_THRUST_MAX_G,SHUTTLE_THRUST_STEP_G,shuttleThrustSetting,impulseThrustSetting,speedForWarp,warpForSpeed,WARP_STAR_MILESTONES,warpStarVisuals,warpStarRate,advanceWarpOptics,flightControlRates,orthonormalFrame,integrateFrenet,predictedFlightPath,shuttleRelativity,resetFlightClocks,setPlanarHeading,WARP_LOCAL_CRUISE_MPS,warpCruiseSplit,warpYawCommand,warpVelocity,integratePlanar,JANUS_YAW_ACCELERATION,integrateShuttlePlanar};
 };
 __factories["orbit-clearance.js"]=function(__modules){
 const {edgeKerrMetric}=__modules["kerr-transfer.js"];
@@ -4924,25 +4291,25 @@ const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const RG=REFERENCE_RG_METERS;
 const limitedCrew=type=>type==='shuttle'||type==='astronaut';
 const oneGravityRadius=(type,massSolar)=>limitedCrew(type)?Math.sqrt(1.32712440018e20*Math.max(0,massSolar||0)/9.80665):0;
-// Bridge worlds use the same Earth-radius calibration as the trip clock.
+
 const bridgeMassSolar=far=>(far?1.02:1)*3.00349e-6;
 const bridgeRadiusFloor=(type,far,chartSurface)=>oneGravityRadius(type,bridgeMassSolar(far))*chartSurface/6371000;
-// Both lengths use the same units (metres in presets, reference r_g at runtime).
+
 const parkingHeight=(surface,hullRadius)=>surface+Math.max(4*hullRadius,.15*surface);
 function diskParkingHeight(diskThickness,holeRg,hullRadius){
  return parkingHeight(2*Math.max(.1,Number(diskThickness)||.5)*holeRg,hullRadius);
 }
-// Elevated cinematic parking circles; not unpowered Keplerian orbits.
+
 function orbitClearance(r,craft,parentId){
  if(!['enterprise','shuttle','iss','classicEnterprise','heritageShuttle','astronaut'].includes(craft?.type)||r.state.bridge)return 0;
- // The edge itinerary is defined in the Kerr equator through the hole.
- // The tilted luminous disc is an emitter, not a supporting surface.
+
+
  if(edgeKerrMetric(r,craft,parentId))return 0;
  let height=0;const hull=r.objectRadius(craft);
  if(r.state.blackHole&&r.state.disk&&['primary','secondary'].includes(parentId)){
-  // Both Sagittarius A* parking circles are far outside the emitting disc.
-  // Use a central free orbit there rather than hovering above the disc plane.
-  // A user-added stop inside the disc still needs the elevated route.
+
+
+
   const galactic=r.sceneId==='shuttle-sgra-direct'&&parentId==='primary';
   const extent=(r.configCache?.diskOuter?.[0]||0)+hull;
   const visits=galactic?r.flightSequences?.[craft.id]?.nodes:[];
@@ -4958,9 +4325,9 @@ function orbitClearance(r,craft,parentId){
  return height;
 }
 
-// Playlist radii describe circles in the flight plane. Collision clearance
+
 // is measured from the centre of the hole, including the plane's elevation.
-// This preset samples a clock worldline; its drawn hull is not the radial ruler.
+
 const clockHullMeters=(r,craft,meters)=>r.sceneId==='nasa-shuttle'&&craft.type==='shuttle'?Math.min(.49,meters):meters;
 function compactCircleMinimum(horizon,craftRadius,height=0){
  const exterior=compactExteriorRadius(horizon,craftRadius),h=Math.abs(height);
@@ -4972,7 +4339,7 @@ function stopMinimumMeters(r,craft,target,heightMeters){
  if(metric)return 1.01*r.configCache.isco[0]*metric.rg;
  if(!f?.collapsed)return Math.max(1,bodyRadius+craftRadius);
  const height=heightMeters??Math.max(orbitClearance(r,craft,target)*RG,craft.parentId===target?craft.routeParkingHeightMeters||0:0);
- // Round *up* to a millimetre so the km input and a saved itinerary can
+
  // round-trip the exterior limit without falling a floating-point ulp short.
  return Math.max(1,Math.ceil(compactCircleMinimum((f.horizonRadius||f.radius)*RG,clockHullMeters(r,craft,craftRadius),height)*1000)/1000);
 }
@@ -4980,8 +4347,8 @@ function stopMinimumMeters(r,craft,target,heightMeters){
 return {limitedCrew,oneGravityRadius,bridgeMassSolar,bridgeRadiusFloor,diskParkingHeight,orbitClearance,clockHullMeters,compactCircleMinimum,stopMinimumMeters};
 };
 __factories["kerr-transfer.js"]=function(__modules){
-// Equatorial test-particle worldlines in Boyer–Lindquist coordinates.
-// Metric formulas use G=M=c=1 internally; rg and the public API are SI.
+
+
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const c=299792458,g=9.80665,BINS=128;
 function edgeKerrMetric(r,craft,parentId){
@@ -4998,7 +4365,7 @@ function kerrCircularState(m,r){
  const z=geometry(r/m.rg,m.spin),gamma=1/Math.sqrt(1-z.vphi*z.vphi);
  return {speed:c*z.vphi,omega:c*z.omega/m.rg,rate:gamma/z.lapse};
 }
-// Return the same worldline to the animation and the clocks. The radius in
+
 // the playlist is cylindrical; the Kerr coordinates of its centerline are
 // r=hypot(rho,z), cos(theta)=z/r. Positive omega is prograde in scene axes.
 function crewParkingCircle(rg,spin,rho,height,isco){
@@ -5010,7 +4377,7 @@ function crewParkingCircle(rg,spin,rho,height,isco){
  if(!(delta>0))return null;
  const area=(1+a*a)*sigma+2*a*a*sin*sin/x,alpha=Math.sqrt(sigma*delta/area);
  const hPhi=r*Math.sqrt(area/sigma)*sin,drag=2*spin*c/(rg*x*x*x*area);
- // Supported diagnostic circles inherit the equatorial orbital speed at
+
  // the same radius (at the ISCO for all smaller radii). Project it onto
  // the parallel of latitude. This continuous, explicitly prescribed local
  // speed is timelike and vanishes on the axis, unlike Ω∝rho^(-3/2).
@@ -5028,13 +4395,13 @@ function at(p,u){
  if(!(F>0))return null;
  const U=1/Math.sqrt(F),gamma=U*lapse,ell=-2*a/x+H*omega,Hp=2*x-2*a*a/(x*x);
  const Gp=G*(2/x-(2*x-2)/D);
- // Circular omega solves g_tt,r + 2 Omega g_tphi,r + Omega² g_phiphi,r=0.
- // This cancellation leaves only radial drift and changing angular momentum.
+
+
  const Fdot=-2*ell*omegaX*s-Gp*s*s*s-2*G*s*sdot,Udot=-.5*U*Fdot/F;
  const ellDot=s*(2*a/(x*x)+Hp*omega+H*omegaX);
  const Ar=U*(Udot*G*s+U*(G*sdot+.5*Gp*s*s))/Math.sqrt(G);
  const Ap=U*(Udot*ell+U*ellDot)/Math.sqrt(H);
- // Spatial four-acceleration in the ZAMO tetrad -> ship rest frame by
+
  // inverse boost, preserving the radial and azimuthal engine components.
  const conv=c*c/m.rg,par=(vr*Ar+vphi*Ap)*gamma/(gamma+1);
  const fr=(Ar-vr*par)*conv,fp=(Ap-vphi*par)*conv,speed=c*Math.sqrt(beta2);
@@ -5050,7 +4417,7 @@ function kerrRadiusPlan(ra,rb,m){
  const rad=ra<rb?ra:rb,x=rad/m.rg;
  if(!(x>1&&1-6/x+8*m.spin/x**1.5-3*(m.spin/x)**2>0))return {error:'This radius is inside the stable circular-orbit limit.'};
  const p={type:'shuttle',radiusTransfer:true,kerr:m,ra,rb,height:0,mu:c*c*m.rg,logRatio:Math.log(rb/ra),initialSpeed:kerrCircularState(m,ra).speed,finalSpeed:kerrCircularState(m,rb).speed,outward:rb>ra,warpFactor:0,nominallyFeasible:true,accelerationMetersPerSecondSquared:g,coordinateSeconds:Math.max(1,Math.sqrt(Math.abs(rb-ra)/g),Math.abs(kerrCircularState(m,ra).speed-kerrCircularState(m,rb).speed)/g)};
- // Increase physical flight time, not thrust. Dense sampling of the smooth
+
  // polynomial profile, with a 2% operating margin to cover intermediate peaks.
  for(let trial=0;trial<32;trial++){
   let peak=0;for(let i=0;i<=BINS*4;i++){const b=at(p,i/(BINS*4));peak=Math.max(peak,b?.load??Infinity);}
@@ -5077,8 +4444,6 @@ return {edgeKerrMetric,kerrCircularState,crewParkingCircle,kerrRadiusPlan,sample
 __factories["object-clocks.js"]=function(__modules){
 const {metricNumber}=__modules["metric-units.js"];
 const {accumulateCrewExposure}=__modules["crew-load.js"];
-// Clock telemetry is integrated over the subject’s modeled journey, independent of camera time.
-// The clock reference is at infinity. Use the Kerr lapse for an observer
 // rotating with the local inertial frame; independent sources multiply as
 // an approximation. A prescribed spacecraft velocity is relative to that frame.
 const CLOCK_LIGHT_SPEED=299792458;
@@ -5089,7 +4454,7 @@ const MAX_RAPIDITY=300,MAX_RATE=1e150;
 const compactExteriorRadius=(horizon,bodyRadius=0)=>horizon*(1+CLOCK_HORIZON_EPSILON)+2*Math.max(0,bodyRadius);
 const CLOCK_TYPES=Object.freeze(['astronaut','shuttle','iss','habitat']);
 const supportsObjectClock=type=>CLOCK_TYPES.includes(type);
-// Extra crewed models carry timepieces without inheriting Shuttle collision or guidance rules.
+
 const hasOnboardClock=type=>supportsObjectClock(type)||['enterprise','classicEnterprise','heritageShuttle','heighliner'].includes(type);
 const PROTECTED_CLOCK_RATE=Object.freeze({protectedClock:true,rateFactor:1,gravityFactor:1,kinematicFactor:1,properRate:1,lossRate:0,gravityExcess:0,kinematicExcess:0,gravityLossRate:0,kinematicLossRate:0,crewLoadG:0});
 const finiteVector=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
@@ -5097,8 +4462,8 @@ const boundedRate=v=>Math.max(1,Math.min(MAX_RATE,Number.isFinite(v)?v:MAX_RATE)
 const rapidity=clock=>finiteVector(clock?.rapidityVector)?clock.rapidityVector:[0,0,0];
 const gamma=eta=>Math.cosh(Math.min(MAX_RAPIDITY,Math.hypot(...eta)));
 const gammaExcess=eta=>2*Math.sinh(Math.min(MAX_RAPIDITY,Math.hypot(...eta))*.5)**2;
-// Display a Newtonian field-plus-command estimate in the scene's Cartesian axes.
-// It is not an accelerometer reading: the crew in an unpowered orbit is weightless.
+
+
 function crewAccelerationG(position,sources,thrust=[0,0,0],self=null){
  const net=thrust.slice();
  for(const source of sources){
@@ -5109,8 +4474,8 @@ function crewAccelerationG(position,sources,thrust=[0,0,0],self=null){
  }
  return Math.hypot(...net);
 }
-// For circular motion, v_coordinate=r*dphi/dt and v_local=v_coordinate/lapse.
-// Where the authored angular speed is not timelike, use it instead as a local
+
+
 // prescribed speed. Such near-horizon tracks are not circular geodesics.
 function circularClockRate(rate,coordinateSpeed,useLocalSpeed=false){
  const b=Math.abs(coordinateSpeed)/CLOCK_LIGHT_SPEED,local=b*rate.gravityFactor;
@@ -5119,10 +4484,10 @@ function circularClockRate(rate,coordinateSpeed,useLocalSpeed=false){
  const rateFactor=boundedRate(rate.gravityFactor*kinematicFactor),properRate=1/rateFactor;
  return {...rate,localSpeedMetersPerSecond:beta*CLOCK_LIGHT_SPEED,rateFactor,properRate,lossRate:1-properRate,kinematicFactor,kinematicExcess:excess,kinematicLossRate:1-1/kinematicFactor,orbitalClock:true,prescribedSpeedFallback:!useLocalSpeed&&prescribed,localSpeedPrescribed:useLocalSpeed};
 }
-// Outside the Schwarzschild ISCO, r*dphi/dt=sqrt(GM/r) describes a
+
 // geodesic. Between 6M and 4M blend to the authored local speed before
 // reaching the photon orbit. Kerr parking paths use a prescribed ZAMO speed.
-// Their coordinate angular rate includes both lapse and frame dragging.
+
 function compactCircularClockRate(rate,speed,source,position){
  const d=position.map((v,i)=>v-source.positionMeters[i]),r=Math.max(source.horizonMeters,Math.hypot(...d));
  const spin=Math.min(1,Math.abs(source.spinParameter||0)),rg=source.horizonMeters/(1+Math.sqrt((1-spin)*(1+spin))),x=r/rg,m=1/x,a=spin*m;
@@ -5144,8 +4509,8 @@ function tickAtClockRate(clock,seconds,rate){
  accumulate(clock,'coordinateSeconds','coordinateCompensation',seconds*rate.rateFactor);
  accumulate(clock,'lagSeconds','lagCompensation',seconds*excess);
 }
-// Integrate the exact elapsed intervals from two samples of the same geodesic.
-// Lag comes from its own integral rather than subtracting near-equal clock totals.
+
+
 function tickFreefallInterval(clock,before,after){
  if(!clock||!before||!after)return;
  const proper=after.properSeconds-before.properSeconds,coordinate=after.coordinateSeconds-before.coordinateSeconds,lag=after.lagSeconds-before.lagSeconds;
@@ -5155,7 +4520,7 @@ function tickFreefallInterval(clock,before,after){
  accumulate(clock,'lagSeconds','lagCompensation',Math.max(0,lag));
  accumulateCrewExposure(clock,proper,0);
 }
-// Manual motion advances in the local inertial frame. Use the same interval
+
 // and velocity quadrature as the position integrator; add the gravitational
 // lapse separately. Never subtract two lifetime totals to recover a tiny lag.
 function tickDriveClock(clock,step,rate){
@@ -5175,7 +4540,7 @@ function clockRate({id=null,positionMeters=[0,0,0],bodyRadiusMeters=0,rapidityVe
   const rs=2*CLOCK_SOLAR_GM*source.massSolar/(CLOCK_LIGHT_SPEED*CLOCK_LIGHT_SPEED);
   let potential;
   if(compact){
-   // Kerr ZAMO: alpha²=Sigma*Delta/A. Use 1/alpha² - 1 directly so
+
    // sub-nanosecond lags in the weak field survive. Factor Delta into
    // (r-r+)(r-r-) to retain precision one representable step outside r+.
    const h=source.horizonMeters,spin=Math.min(1,Math.abs(source.spinParameter||0)),q=Math.sqrt((1-spin)*(1+spin));
@@ -5203,7 +4568,7 @@ function accumulate(clock,key,compensationKey,increment){
  if(!Number.isFinite(next)||next>=CLOCK_MAX_SECONDS){clock[key]=CLOCK_MAX_SECONDS;clock[compensationKey]=0;return;}
  clock[compensationKey]=(next-previous)-y;clock[key]=next;
 }
-// Straight constant proper acceleration integrates analytically. A turn uses
+
 // a bounded three-point quadrature of the vector-rapidity approximation.
 function advanceObjectClock(clock,seconds,rate={},accelerationVector=[0,0,0]){
  if(!clock||!Number.isFinite(seconds)||seconds<=0)return clock;
@@ -5219,7 +4584,7 @@ function advanceObjectClock(clock,seconds,rate={},accelerationVector=[0,0,0]){
  accumulate(clock,'properSeconds','properCompensation',seconds);
  accumulate(clock,'coordinateSeconds','coordinateCompensation',seconds*averageRate);
  clock.rapidityVector=next;
- // Integrate the excess directly: subtracting two nearly equal lifetime clocks
+
  // would erase nanosecond differences during ordinary shuttle burns.
  accumulate(clock,'lagSeconds','lagCompensation',seconds*averageExcess);
  return clock;
@@ -5243,7 +4608,7 @@ function formatClockRate(factor){
  for(const [scale,suffix] of [[1e12,'T'],[1e9,'B'],[1e6,'M']])if(factor>=scale)return metricNumber(factor/scale,3)+suffix+'×';
  return readableMagnitude(factor)+'×';
 }
-// A stopwatch, not a rounded duration: preserve a visible tick even on multi-day trips.
+
 function formatProperClock(seconds){
  if(!Number.isFinite(seconds)||seconds<0)return '—';
  const whole=Math.floor(seconds),days=Math.floor(whole/86400);
@@ -5263,7 +4628,7 @@ function formatClockDuration(seconds){
 return {CLOCK_LIGHT_SPEED,CLOCK_SOLAR_GM,CLOCK_HORIZON_EPSILON,CLOCK_MAX_SECONDS,compactExteriorRadius,CLOCK_TYPES,supportsObjectClock,hasOnboardClock,PROTECTED_CLOCK_RATE,crewAccelerationG,circularClockRate,compactCircularClockRate,tickAtClockRate,tickFreefallInterval,tickDriveClock,createObjectClock,clockRate,advanceObjectClock,objectClockReading,formatClockRate,formatProperClock,formatClockDuration};
 };
 __factories["crew-load.js"]=function(__modules){
-// Required proper acceleration in a locally nonrotating (ZAMO) frame of
+
 // one Kerr source. An exact result for the specified stationary circular
 // worldline; a local polar-velocity model, not an integrated GR trajectory,
 // for the cinematic transfer. The radial coordinate is Boyer–Lindquist r.
@@ -5278,7 +4643,7 @@ function compactTrackLoadG(source,position,vPhi,motion=null){
  const L=x*x+a*a,A=L*F+2*x*a*a*S*S,w=2*a*x/A,alpha=Math.sqrt(F*D/A),h3=Math.sqrt(A/F)*S;
  const invH1=Math.sqrt(D/F),invH2=1/Math.sqrt(F),Ax=(2*x*F+2*x*L+2*a*a*S*S)/A,At=-2*a*a*D*S*C/A;
  const Fx=2*x/F,Ft=-2*a*a*S*C/F,Dx=2*(gap+q)/D;
- // Directional derivatives in the spatial orthonormal basis. For fixed
+
  // local azimuthal speed beta the radial/polar part reduces to gamma²
  // (grad ln(alpha) - beta² grad ln(h_phi) + beta h_phi/alpha grad omega).
  const gradAlpha=[.5*invH1*(Fx+Dx-Ax),.5*invH2*(Ft-At)];
@@ -5305,12 +4670,12 @@ function compactTrackLoadG(source,position,vPhi,motion=null){
  const dv=[dRho*S+vRho*C*thetaDot,dRho*C-vRho*S*thetaDot,dPhi];
  const dGamma=gamma**3*dot(v,dv)/(c*c);
  const spatial=K.slice(1).map((z,i)=>z*fac+(gamma*dGamma*v[i]+gamma*gamma*dv[i])/g0);
- // Transform spatial four-acceleration to the instantaneous rest frame.
+
  const nh=beta?v.map(s=>s/(beta*c)):[0,0,0],parallel=dot(spatial,nh);
  return Math.hypot(...spatial.map((s,i)=>s-parallel*nh[i]),parallel/gamma);
 }
 
-// A marker fixed in a nonrotating Kerr chart has Ω=0, which is not zero
+
 // local speed in a rotating spacetime. A static worldline does not exist
 // inside the stationary limit. Return no reading for that configuration.
 function chartFixedLocalSpeed(source,position){
@@ -5323,8 +4688,8 @@ function chartFixedLocalSpeed(source,position){
  return -2*k*m*sin*c/(sigma*Math.sqrt(delta));
 }
 
-// Account each proper-time interval once, never a wall-time or display tick.
-// A constant-load lap can represent days of onboard time. For changing load,
+
+
 // interpolate threshold crossings between adjacent samples in that interval.
 function accumulateCrewExposure(clock,seconds,start,end=start){
  if(!clock||!(seconds>0)||!Number.isFinite(seconds))return;
@@ -5336,10 +4701,10 @@ function accumulateCrewExposure(clock,seconds,start,end=start){
  }
 }
 
-// A prescribed meridional Kerr track: its azimuth comoves with the locally
+
 // dragged frame (L_z=0). The inputs are the plotted cylindrical coordinates
 // and their first and second derivatives in **onboard proper seconds**.
-// The two spatial scales convert coordinate rates into physical components
+
 // of 4-velocity, so even a rapidly compressed display implies timelike speed.
 function meridionalClockMotion(source,R,Z,dR=0,dZ=0,ddR=0,ddZ=0){
  const a=source.spinParameter||0,q=Math.sqrt((1-a)*(1+a)),rg=source.horizonMeters/(1+q),r=Math.hypot(R,Z);
@@ -5352,18 +4717,18 @@ function meridionalClockMotion(source,R,Z,dR=0,dZ=0,ddR=0,ddZ=0){
  const ur=hR*u,ut=hT*v,k=Math.hypot(ur,ut),gamma=Math.hypot(1,k),speed=c*(k/gamma);
  const dlogHR=.5*((Fx-Dx)*u+Ft*v),dlogHT=.5*(Fx*u+Ft*v);
  const dur=hR*du+ur*dlogHR,dut=hT*dv+ut*dlogHT;
- // Spatial four-acceleration u^ν∇νu^μ for the reduced diagonal metric
+
  // (-alpha², F/D, F). The azimuthal covector vanishes because L_z=0.
  const ar=hR*(du+.5*(Fx-Dx)*u*u+Ft*u*v-.5*Fx*D*v*v)+gamma*gamma*gradX/hR;
  const at=hT*(dv+.5*Ft*v*v+Fx*u*v-.5*Ft/D*u*u)+gamma*gamma*gradT/hT;
  const parallel=k?(ar*ur+at*ut)/k:0,perp=k?(ar*ut-at*ur)/k:Math.hypot(ar,at),unit=c*c/(rg*g0);
  const load=unit*Math.hypot(perp,parallel/gamma);
- // The separate trajectory readout is d²(R,Z)/dt² in the plotted meridian
+
  // for distant clock t, distinct from the accelerated observer's proper load.
  const dt=gamma/alpha,dlogDt=(ur*dur+ut*dut)/(gamma*gamma)-gradX*u-gradT*v;
  const aR=(ddR-dR*dlogDt*c/rg)/(dt*dt*g0),aZ=(ddZ-dZ*dlogDt*c/rg)/(dt*dt*g0);
  const chartV=Math.hypot(dR,dZ);
- // At rest a velocity-aligned pair is undefined, even when a support force exists.
+
  return {feltParallel:k?parallel*unit/gamma:null,feltPerp:k?Math.abs(perp)*unit:null,
   pathParallel:chartV?(aR*dR+aZ*dZ)/chartV:null,pathPerp:chartV?Math.abs(aR*dZ-aZ*dR)/chartV:null,
   speedMetersPerSecond:speed,kinematicFactor:gamma,kinematicExcess:k*(k/(1+gamma)),crewLoadG:load,requiredSupportG:load,
@@ -5422,7 +4787,7 @@ function stellarPatch(object,patch={}){
 return {SOLAR_RG_METERS,LIGHT_SPEED,STELLAR_CLASSES,STELLAR_STYLE_IDS,TZO_INTERIOR,stellarInfo,stellarPatch};
 };
 __factories["docking-ui.js"]=function(__modules){
-// The docking panel belongs to the observed Meridian. Keep the controls together
+
 // so the crew can pick a station and either axial port without changing camera.
 const {hullType}=__modules["objects.js"];
 const {metricDistance,metricSpeed}=__modules["metric-units.js"];
@@ -5459,7 +4824,7 @@ function installDockingPanel(body,api){
  }
  function update(r,subject,state){
   const observedStation=subject?.type==='habitat'?subject:null,shuttles=observedStation?(r.objects||[]).filter(o=>hullType(o)==='shuttle'):[];
-  // Don't choose arbitrarily between two shuttles. Each has its own docking desk.
+
   const craft=hullType(subject)==='shuttle'?subject:shuttles.length===1?shuttles[0]:shuttles.find(o=>o.id===r.driveId||o.id===r.selectedId);
   const id=craft?.id||null;
   stations=id&&typeof r?.startDocking==='function'&&r.hasHabitat!==false?(r.objects||[]).filter(o=>o.type==='habitat'):[];
@@ -5528,7 +4893,7 @@ const nameOf=(r,id,frame)=>r.objectById?.get(id)?.name||r.objects?.find(o=>o.id=
 const rate=w=>metricNumber(w)+' rad/s';
 const objectType=(frame)=>frame.collapsed&&['hole','star','blackhole','whitehole'].includes(frame.type)?(frame.whiteHole||frame.type==='whitehole'?'whitehole':'blackhole'):frame.type;
 
-// The radial intercept of the same ellipsoid (or displaced ocean cap) as the
+
 // renderer. Contact binaries/rubble are illustrative: their result is a reference ellipsoid.
 function radialSurface(r,frame,dir){
  if(!dir)return frame.radius;
@@ -5544,7 +4909,7 @@ function radialSurface(r,frame,dir){
  return frame.radius/Math.hypot(...basis.map((axis,i)=>dot(axis,dir)*max/axes[i]));
 }
 
-// The renderer stores velocities in chart units per animation second. This
+
 // conversion uses the model clock, independent of the user's playback speed.
 function orbitalMotion(r,id,frame,raw,add){
  const binary=(id==='secondary'||id==='primary')&&r.state?.binary;
@@ -5563,7 +4928,7 @@ function orbitalMotion(r,id,frame,raw,add){
  add('orbitRate','Orbital Ω',rate(transverse/(distance*RG)),reference+' Angular speed of the center-to-center separation vector.');
 }
 
-// An unfocused orbit camera revolves around the chart origin. Identify a
+
 // subject only when a single physical body's center actually coincides with it;
 // multiple concentric bodies, a binary barycenter and a free camera are overviews.
 function defaultObservedId(r){
@@ -5640,7 +5005,7 @@ function observedBodyMeasurements(r){
  const hole=type==='blackhole'||type==='whitehole',star=type==='star',solid=natural.includes(type),known=raw?.physicalRadiusKnown!==false;
  const radius=frame.physicalRadius??frame.radius;
  if(hole){
-  // The angular velocity is referred to asymptotic time, not a surface
+
   // rotating through local space. A Kerr r+ difference is a coordinate gap.
   const rh=frame.stellar?.horizonMeters??(frame.horizonRadius*RG);
   const spin=frame.spinParameter;
@@ -5772,7 +5137,7 @@ function observedBodyMeasurements(r){
 return {observedBodyMeasurements};
 };
 __factories["oneill-cylinder.js"]=function(__modules){
-// The geometry uses a bounding radius of 2,300 km. The deck is 720 km
+
 // from the spin axis; the six independently sealed reaches are 720 km long.
 const CYLINDER_BOUND=2300000;
 const CYLINDER_DECK=720/2300;
@@ -5791,7 +5156,7 @@ function noise(x,y,z){
  for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)sum+=(i?u:1-u)*(j?v:1-v)*(k?w:1-w)*hash(a+i,b+j,c+k);
  return sum;
 }
-// Small bounded Canvas fallback. All surfaces and openings occupy the same
+
 // positions as the GPU geometry, including the two sides of the closed wall.
 function cylinderPixel(ro,rd,phase,cut=0){
  let t=Infinity,mat=0,p,side=0,glass=Infinity,k=0;
@@ -5830,13 +5195,13 @@ function cylinderPixel(ro,rd,phase,cut=0){
 return {CYLINDER_BOUND,CYLINDER_DECK,CYLINDER_HALF,CYLINDER_BAYS,CYLINDER_OMEGA,CYLINDER_EYE,CYLINDER_AIM,CYLINDER_DECK_FOCUS,cylinderPixel};
 };
 __factories["dyson.js"]=function(__modules){
-// A fictional rigid habitat shell. The radius is physical; the habitable-zone
+
 // estimate is an Earth-equivalent bolometric flux, not a climate prediction.
 const ASTRONOMICAL_UNIT=149597870700;
 function stellarLuminositySolar(star){
  if(!star||star.type!=='star'||star.collapsed||star.stellar?.collapsed)return 0;
  const mass=Math.max(.000001,Number(star.massSolar)||1);
- // Low-cost main-sequence mass/luminosity relation; evolved classes use a
+
  // clearly approximate temperature and the editable photospheric radius.
  if(!star.starStyle||star.starStyle==='main')return mass<.43?.23*mass**2.3:mass<2?mass**4:mass<55?1.4*mass**3.5:32000*mass;
  const temperature={redgiant:3500,dwarf:3000,neutron:600000,protostar:4000,supergiant:20000,whitedwarf:15000,tzo:3500}[star.starStyle]||5772;
@@ -5846,8 +5211,8 @@ function stellarLuminositySolar(star){
 function dysonHabitableRadius(star){return ASTRONOMICAL_UNIT*Math.sqrt(Math.max(.0001,stellarLuminositySolar(star)||1));}
 function dysonIllumination(star,radiusMeters){return Math.min(4,Math.pow(Math.max(0,stellarLuminositySolar(star))/(Math.max(1,radiusMeters)/ASTRONOMICAL_UNIT)**2,.25));}
 
-// Reference intersection used by the Canvas preview and geometric checks.
-// Service hoops, meridians and diagonal braces span the rotating frame.
+
+
 function frameMember(p,phase){
  const lon=(Math.atan2(p[2],p[0])+phase)*12/(2*Math.PI);
  const lat=Math.acos(Math.max(-1,Math.min(1,p[1])))*8/Math.PI;
@@ -5869,7 +5234,7 @@ function dysonShellHit(origin,direction,cutaway=0,maximum=Infinity,bandOnly=fals
 
 
 
-// Weak-field Newtonian model at the walking deck. The star pulls toward
+
 // the centre, so the floor supplies only the rest of the centripetal force.
 function dysonSpin(radiusMeters,massSolar){
  if(!(radiusMeters>0)||!Number.isFinite(radiusMeters)||!Number.isFinite(massSolar)||massSolar<0)return null;
@@ -5970,11 +5335,10 @@ return {SHKADOV_HALF_ANGLE,SHKADOV_COVERAGE,SHKADOV_AXIS,shkadovHit,shkadovPrevi
 };
 __factories["pelagia-tide.js"]=function(__modules){
 const {pelagiaBedMeters}=__modules["pelagia-geography.js"];
-// Lengths in metres. The reference planet already has a relaxed rotational
 // figure; a slowly moving tide loads its elastic rock and free sea surface.
-// W2/g = R (M/m)(R/d)^3 P2(cos ψ). Bed and geoid responses are different.
-// Only the two crests above all possible bed elevations are enlarged for display.
-// Ease the display lift in over a broad shoulder. The coast and every
+
+
+
 // physical depth remain unchanged.
 const CREST_DATUM_METERS=7000;
 const CREST_GAIN=65;
@@ -5998,7 +5362,7 @@ function bedSamples(){
  }
  return samples={x,z,bed,columns:new Float64Array(N),inventory};
 }
-// Match the undeformed inventory on wet cells, including cells that flood or
+
 // drain. Equal-area thin columns, consistent to first order in height/radius.
 function seaDatum(amplitude,phase,guess){
  if(amplitude===0)return 0;
@@ -6019,11 +5383,11 @@ function pelagiaTide({radiusMeters:R,planetSolar,holeSolar,separationMeters:d,sp
  const issue=!orbitOK?'Requires a circular equatorial orbit':!(g>0&&d>0&&R>0)?'Undefined gravity':d<=rocheMeters?'Inside fluid Roche estimate':q>.015||spinRatio>.03||d<40*1476.62504*holeSolar?'Outside linear tide model':'';
  const potential=issue?0:R*q,rockMeters=H2*potential,seaMeters=(1+K2)*potential,relativeMeters=seaMeters-rockMeters;
  const levelMeters=seaDatum(relativeMeters,rockPhase,lastLevel);
- // Rotational flattening is common to the reference ocean and bed (permanent
+
  // figure); it does not masquerade as an extra change in ocean depth.
  const rot=Number.isFinite(spinRatio)&&spinRatio<.03?FLUID_H2*R*spinRatio/3:0;
  const seaAxesMeters=[R+levelMeters+seaMeters+rot*.5,R+levelMeters-seaMeters*.5-rot,R+levelMeters-seaMeters*.5+rot*.5];
- // The bed function is bounded: 2400*sum(weights) + 3000 < 7000 m.
+
  const baseBoundMeters=Math.max(...seaAxesMeters)+7000+.5*relativeMeters+Math.abs(levelMeters);
  const crestMeters=crestLift(levelMeters+relativeMeters),boundMeters=baseBoundMeters+crestMeters;
  return {radiusMeters:R,separationMeters:d,rocheMeters,issue,rockMeters,relativeMeters,seaMeters,levelMeters,rockPhase,seaAxesMeters,baseBoundMeters,boundMeters,crestMeters};
@@ -6036,7 +5400,7 @@ function pelagiaSurface(t,n){
  return {bed,depth,surfaceMeters,drawMeters:surfaceMeters+crestLift(head)};
 }
 
-// First obstruction on a finite ray, in units of the bounding radius. The
+
 // same body-fixed relief is used by picking, label occlusion and the range HUD.
 function pelagiaRayDistance(t,origin,dir,maxT){
  const mid=-origin.reduce((a,v,i)=>a+v*dir[i],0),foot=origin.map((v,i)=>v+mid*dir[i]),impact2=foot.reduce((a,v)=>a+v*v,0);
@@ -6048,7 +5412,7 @@ function pelagiaRayDistance(t,origin,dir,maxT){
   return r>1e-12?r-pelagiaSurface(t,p.map(v=>v/r)).drawMeters/t.boundMeters:-1;
  };
  if(gap(lo)<=0)return lo;
- // The reference sea ellipsoid is wholly inside land or water. Include its
+
  // entry in the bracket to avoid skipping a narrow intercept on a long ray.
  const axes=t.seaAxesMeters.map(v=>v/t.boundMeters),o=origin.map((v,i)=>v/axes[i]),d=dir.map((v,i)=>v/axes[i]),dd=d.reduce((a,v)=>a+v*v,0),u=-o.reduce((a,v,i)=>a+v*d[i],0)/dd;
  const inner=1-o.reduce((a,v,i)=>a+(v+u*d[i])**2,0),sea=inner>=0?u-Math.sqrt(inner/dd):Infinity,end=sea>=lo&&sea<=hi?sea:hi;
@@ -6103,7 +5467,7 @@ return {pelagiaBedMeters,PELAGIA_BED_GLSL};
 __factories["planet-surface-basis.js"]=function(__modules){
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const plus=(a,b)=>a.map((v,i)=>v+b[i]),scale=(a,s)=>a.map(v=>v*s),TAU=2*Math.PI;
-// Body-fixed surface axes shared by the renderer and observer instruments.
+
 function surfaceBasis(body,primaryBasis,time=0){
  if(body.tidalBasis)return body.tidalBasis;
  const tilt=(body.axialTilt||0)*Math.PI/180,c=Math.cos(tilt),s=Math.sin(tilt),x=primaryBasis[0],y=plus(scale(primaryBasis[1],c),scale(primaryBasis[2],s)),z=plus(scale(primaryBasis[2],c),scale(primaryBasis[1],-s));
@@ -6122,7 +5486,6 @@ const {playlistRouteModel}=__modules["playlist-route-model.js"];
 const {stopMinimumMeters}=__modules["orbit-clearance.js"];
 const {edgeOrbitName}=__modules["proximity-orbits.js"];
 
-// Keep editing independent of playback. All entry points read the current queue
 // when the user acts, including previews opened before the current leg changed.
 const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parkingDisplayScale(r,targetId){
@@ -6142,7 +5505,7 @@ function applyPlaylist(r,craftId,nodes,loop){
  }
  return result;
 }
-// Preserve links when reordering an existing circuit of gate visits. Sequences
+
 // of independently specified passages keep their explicitly selected entries.
 function linkedGateCircuit(nodes){
  return nodes.length>1&&nodes.every((node,i)=>node.exitGateId&&node.targetId===node.exitGateId&&node.entryGateId===nodes[(i+nodes.length-1)%nodes.length].exitGateId);
@@ -6232,7 +5595,7 @@ function installPlaylistEditor(mount,api){
   const replay=q.loop&&q.restartOnLoop;
   const snapshotKey=JSON.stringify([key,!!q.loop,!!replay,r.sceneRevision,r.geometryRevision,ready]);
   if(snapshotKey!==viewKey){
-   // Recalculate once per edit or dialog opening, never on each playback tick.
+
    const order=JSON.stringify(q.nodes.map(n=>n.targetId));if(order!==visitOrder)open='';visitOrder=order;
    const model=ready&&q.nodes.length?playlistRouteModel(r,craft,q):{
     stops:q.nodes.map(n=>({name:names.get(n.targetId)||n.targetId,kind:n.kind,port:n.port,orbitRadiusMeters:n.radiusMeters})),
@@ -6351,7 +5714,7 @@ function installPlaylistEditor(mount,api){
 return {appendPlaylistStop,installPlaylistEditor,edgeOrbitName};
 };
 __factories["playlist-route-view.js"]=function(__modules){
-// Schematic only: every node is a playlist visit, including repeat visits to
+
 // the same body at different radii. Inspections never change the flight plan.
 const {formatClockDuration}=__modules["object-clocks.js"];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6387,8 +5750,8 @@ const describeStop=(s,n)=>{
  if(n.extraLaps!=null&&s.kind==='orbit')fields+=pair('Full laps',String(n.extraLaps));
  return '<h4>'+esc(s.name)+'</h4>'+(fields?'<dl>'+fields+'</dl>':'')+(n.entryGateId?'<p>Janus flies through the entry gate and emerges at this exit.</p>':s.flyThrough?'<p>Fly through the throat on the way to the next stop.</p>':s.kind==='dock'?'<p>Match the station’s orbit, then approach the nonrotating hub on rim jets.</p>':s.kind==='waypoint'?'<p>Stationary waypoint · come to rest here.</p>':'');
 };
-// A single visit row contains the editable stop and its outbound connection.
-// The closing connection belongs to the last visit only when Loop is on.
+
+
 function disclosureAttrs(id,expanded){
  return 'data-route-detail="'+id+'" aria-controls="flight-route-'+id+'" aria-expanded="'+expanded+'"';
 }
@@ -6408,7 +5771,7 @@ function transferRow(model,leg,open){
 return {disclosureAttrs,stopDetails,transferRow};
 };
 __factories["playlist-route-model.js"]=function(__modules){
-// Planned stop-to-stop transfers in a snapshot of the scene. These do not
+
 // preview from the live ship or start, stop, or otherwise edit its itinerary.
 const {sceneCruiseWarp}=__modules["config.js"];
 const {estimateTransfer}=__modules["travel-math.js"];
@@ -6427,8 +5790,8 @@ const positive=x=>Number.isFinite(x)&&x>0?x:null;
 const chartBodies=new Set(['planet','moon','planetoid','asteroid','star','blackhole','whitehole']);
 const empty={properSeconds:null,coordinateSeconds:null,dilationSeconds:null,distanceMeters:null,peakSpeed:null};
 
-// Snapshot in chart units. In particular subtract the source system's anchor
-// BEFORE converting to metres or placing the ship on its departure circle.
+
+
 function snapshot(r,craft,targets){
  const up=r.configCache.primaryBasis[1],parent=r.getFocusFrame(craft.parentId);
  const chartY=parent?dot(parent.position,up):0;
@@ -6446,7 +5809,7 @@ function snapshot(r,craft,targets){
  for(const id of new Set([...targets.map(t=>t.id),'primary','secondary',craft.id]))put(r.getFocusFrame(id));
  const sources=r.clockSources(),items=targets;
  const chartFrames=r.objectFrames.map(f=>frames.get(f.id)).filter(Boolean);
- // Only mass sources are sampled by the transfer clocks; ring and vehicle
+
  // meshes are not obstacles. Avoid copying the full scene's render state.
  const obstacles=chartFrames.filter(f=>f.massSolar>0);
  return {frames,up,sources,obstacles,items};
@@ -6477,7 +5840,7 @@ function ordinaryLeg(r,craft,nodes,chart,from,to,radial){
   getFocusFrame:frame,objectRadius:lens,objectFrames:chart.obstacles.map(f=>frame(f.id)),
   fillHoles(){},fillObjects(){},clockSources:()=>sourceFrames,
   travelTargetCache:{key:[craft.id,r.geometryRevision,objects.length].join(':'),items:chart.items}};
- // Start with a neutral altitude for sequencePlaneHeight, not the ship's live
+
  // position (it may be several light-years from this visit).
  local.set(craft.id,{...ship,position:point?[0,0,0]:scaled(radial,start.radiusMeters/RG)});
  const height=sequencePlaneHeight(simulation,simCraft,nodes.map(n=>n.targetId));
@@ -6487,7 +5850,7 @@ function ordinaryLeg(r,craft,nodes,chart,from,to,radial){
   orbitRadii:{[dest.targetId]:dest.radiusMeters},warpFactor:dest.warpFactor??sceneCruiseWarp(r.sceneId)??1,transferProperSeconds:dest.transferProperSeconds});
 }
 
-// A future station intercept depends on orbital phase at departure. Use the
+
 // separation now only as an explicitly labelled cruise scale; never mistake
 // a station's hub or its host planet's center for a parking orbit.
 function dockingLeg(r,from,to){
@@ -6553,11 +5916,7 @@ return {playlistRouteModel};
 __factories["travel-math.js"]=function(__modules){
 const {contactPlaybackProgress}=__modules["contact-playback.js"];
 const {sampleKerrRadius}=__modules["kerr-transfer.js"];
-// Bounded moving-start transfer estimates in a local flat reference frame.
-// Shuttle: 1 g proper acceleration, reverse thrust halfway, then 1 g braking.
-// NASA Warp Explorer: fictional clock protection and a smooth selected-warp ramp.
 const {speedForWarp,warpForSpeed,FLIGHT_WARP_MAX}=__modules["flight-dynamics.js"];
-// Gravity and moving-target corrections belong to the scene controller.
 const TRANSFER_LIGHT_SPEED=299792458;
 const TRANSFER_GRAVITY=9.80665;
 const MAX_DISTANCE=1e100;
@@ -6578,7 +5937,7 @@ function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options=
  const initialSpeed=Math.max(0,Number(options.initialSpeed)||0),finalSpeed=Math.max(0,Number(options.finalSpeed)||0);
  if(type==='enterprise'){
   if(options.cruiseWarpLimit>0&&requested>0){
-   // A speed-limited Auto cruise uses the same integrated endpoints as a
+
    // timed cruise, but solves for trip duration instead of peak speed.
    const warp=Math.min(options.cruiseWarpLimit,Math.max(.1,requestedWarp??options.cruiseWarpLimit));
    const cruiseSpeed=speedForWarp(warp),rampFraction=.20,mean=(1-rampFraction)*cruiseSpeed+.5*rampFraction*(initialSpeed+finalSpeed);
@@ -6586,7 +5945,7 @@ function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options=
    return {type,distanceMeters:requested,properSeconds:T,coordinateSeconds:T,dilationSeconds:0,peakSpeed:Math.max(cruiseSpeed,initialSpeed,finalSpeed),peakRapidity:0,accelerationMetersPerSecondSquared:0,warpFactor:warp,initialSpeed,finalSpeed,cruiseSpeed,rampFraction};
   }
   if(!options.rejoin&&options.transferProperSeconds>0&&Number.isFinite(options.transferProperSeconds)&&requested>0){
-   // The warp bubble's protected clock runs at chart time. Two equal smooth
+
    // ramps each average their endpoint speeds; solve their distance integral
    // plus the intervening coast for the cruise speed, not just distance / time.
    const T=options.transferProperSeconds,mean=requested/T;
@@ -6596,25 +5955,25 @@ function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options=
    return {type,distanceMeters:requested,properSeconds:T,coordinateSeconds:T,dilationSeconds:0,peakSpeed:Math.max(initialSpeed,cruiseSpeed,finalSpeed),peakRapidity:0,accelerationMetersPerSecondSquared:0,warpFactor:warpForSpeed(cruiseSpeed),initialSpeed,finalSpeed,cruiseSpeed,rampFraction};
   }
   if(options.rejoin){
-   // A nearby recovery needn't reach interstellar speed. An initial speed
+
    // above warp eight is inherited and reduced, never clipped at takeover.
    const cruise=Math.min(speedForWarp(8),Math.max(initialSpeed,finalSpeed,requested/8));
    const mean=.15*(initialSpeed+finalSpeed)+.70*cruise,seconds=mean>0?requested/mean:0;
    return {type,distanceMeters:requested,properSeconds:seconds,coordinateSeconds:seconds,dilationSeconds:0,peakSpeed:Math.max(initialSpeed,cruise,finalSpeed),peakRapidity:0,accelerationMetersPerSecondSquared:0,warpFactor:warpForSpeed(cruise),initialSpeed,finalSpeed,rejoinCruise:cruise};
   }
   const warpFactor=Math.max(.1,Math.min(FLIGHT_WARP_MAX,Number(requestedWarp)||1)),peak=speedForWarp(warpFactor);
-  // Positive Bernstein speed controls preserve both endpoint velocities and
+
   // give an analytic distance integral. Rest-to-rest is the old quintic ease.
   const center=Math.max(0,(peak-.3125*(initialSpeed+finalSpeed))/.375),velocityControls=[initialSpeed,initialSpeed,center,finalSpeed,finalSpeed],average=(2*initialSpeed+center+2*finalSpeed)/5;
   const seconds=requested/Math.max(1,average);
   return {type,distanceMeters:requested,properSeconds:seconds,coordinateSeconds:seconds,dilationSeconds:0,peakSpeed:requested?Math.max(peak,initialSpeed,finalSpeed):0,peakRapidity:0,accelerationMetersPerSecondSquared:0,warpFactor,initialSpeed,finalSpeed,velocityControls};
  }
- // For a straight leg the body rotates with the engine off. A short
+
  // coasting distance is included in the clocks, symmetrically about the
  // speed-matching flip point. Near the stopping limit that distance shrinks.
- // Reach the circular speed before contact, with enough proper time for the
+
  // attitude jets to turn the braking hull prograde on the incoming tangent.
- // If a very short hop needs all its distance to brake, turn after capture.
+
  if(options.parkingArrival&&finalSpeed>0&&finalSpeed<c){
   const gamma=Math.cosh(rapidityFor(finalSpeed)),turnSeconds=8;
   const duration=turnSeconds*gamma,coastMeters=duration*finalSpeed;
@@ -6638,7 +5997,7 @@ function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options=
    return {...burnPlan,burnPlan,peak,coast,coastT,coastTau,coastLag,distanceMeters:requested,properSeconds:burnPlan.properSeconds+coastTau,coordinateSeconds:burnPlan.coordinateSeconds+coastT,dilationSeconds:burnPlan.dilationSeconds+coastLag};
   }
  }
- // Integrate two constant-proper-acceleration rapidity intervals. The planner
+
  // lengthens too-short paths to the stopping distance instead of teleporting
  // away a moving ship's kinetic state. cosh(eta)-1 avoids low-speed loss.
  const initialRapidity=rapidityFor(initialSpeed),finalRapidity=rapidityFor(finalSpeed),minimumDistanceMeters=minimumTransferDistance(initialSpeed,finalSpeed,a),distance=Math.max(requested,minimumDistanceMeters),g0=gammaExcess(initialRapidity),gf=gammaExcess(finalRapidity);
@@ -6646,10 +6005,10 @@ function estimateTransfer(distanceMeters,type='shuttle',requestedWarp=1,options=
  return {type:'shuttle',distanceMeters:distance,properSeconds,coordinateSeconds:Math.max(0,coordinateSeconds),dilationSeconds:Math.max(0,dilationSeconds),peakSpeed:speedAt(peakRapidity),peakRapidity,initialRapidity,finalRapidity,upRapidity,downRapidity,initialSpeed:speedAt(initialRapidity),finalSpeed:speedAt(finalRapidity),minimumDistanceMeters,accelerationMetersPerSecondSquared:a,warpFactor:0};
 }
 function scalarBezier(values,u){const q=[...values];for(let n=q.length-1;n>0;n--)for(let i=0;i<n;i++)q[i]+=(q[i+1]-q[i])*u;return q[0];}
-// Inverse-dynamics spiral in the scene's fixed parking plane. Choose a smooth
+
 // radius and positive circular *tangential* speed. The radial velocity and
 // both components of acceleration come from differentiating that same path.
-// This is a powered Newtonian trajectory, not an impulsive Hohmann transfer.
+
 const SPIRAL_BINS=96;
 const spiralEase=u=>u*u*u*(10+u*(-15+6*u));
 const spiralSlope=u=>30*u*u*(1-u)*(1-u);
@@ -6660,13 +6019,13 @@ function spiralKinematics(p,u){
  const vt=Math.sqrt(p.mu/r),T=p.coordinateSeconds,k=L*spiralSlope(u)/T,vr=r*k;
  const radialDrive=r*(k*k+L*spiralCurvature(u)/(T*T)),tangential=.5*vt*k;
  const g=p.mu/(r*r),e=p.height/r,atten=Math.exp(-1.5*Math.log1p(e*e));
- // In an elevated plane maintaining the reference circle already needs
+
  // support: Newtonian gravity points to the body, not to the circle's center.
  const steadyRadial=g*Math.expm1(-1.5*Math.log1p(e*e)),steadyNormal=g*e*atten;
  return {r,vt,vr,omega:vt/r,speed:Math.hypot(vr,vt),radialDrive,tangential,steadyRadial,steadyNormal,g};
 }
 const lagRate=v=>{const b=v/c;return b*b/(1+Math.sqrt((1-b)*(1+b)));};
-// Integrated angle, actual path length, and SR clock deficit. Accumulate the
+
 // deficit directly rather than subtracting almost equal clocks at low speeds.
 function spiralIntegral(p,u0,u1){
  const mid=(u0+u1)/2,half=(u1-u0)/2,dx=half*.7745966692414834;
@@ -6685,9 +6044,9 @@ function circularRadiusPlan(ra,rb,mu,height=0){
   return Math.hypot(h*Math.expm1(alpha),mu*z/Math.hypot(r,z)**3);
  };
  const feasible=steadyBound(floorRadius)<a;
- // Bound each time derivative over every bin, rather than merely sampling the
+
  // peak thrust. |S''| <= 10/sqrt(3); S' is monotone on either side of 1/2.
- // If the steady parking demand is itself over budget, keep the diagnostic
+
  // flythrough available; its required support remains visible and uncapped.
  let T=1;
  for(let i=0;i<SPIRAL_BINS;i++){
@@ -6704,12 +6063,12 @@ function circularRadiusPlan(ra,rb,mu,height=0){
  for(let i=0;i<SPIRAL_BINS;i++){const d=spiralIntegral(p,i/SPIRAL_BINS,(i+1)/SPIRAL_BINS),last=rows[i];rows.push(d.map((v,j)=>last[j]+v));}
  const end=rows.at(-1);p.distanceMeters=end[1];p.dilationSeconds=end[2];p.properSeconds=p.coordinateSeconds-end[2];return p;
 }
-// Reserve a short real circular coast on each side of a conventional radius
+
 // change. The attitude jets can turn the hull as the ship continues orbiting.
 function radiusSlewPlan(spiral){
  const seconds=4,entry=sampleCircularRadius(spiral,0),exit=sampleCircularRadius(spiral,1);
- // Holding a displaced plane during engine-off alignment requires side jets.
- // The close-approach controller rates those jets at 0.012 m/s² per axis.
+
+
  if(Math.max(entry.requiredSupportG,exit.requiredSupportG)*a>.012)return {error:'This elevated circle requires more station-keeping thrust than the attitude jets can supply during alignment. Choose a larger radius or a lower flight plane.'};
  const coast=(s)=>({angle:seconds*s.tangentialVelocity/s.radius,distance:seconds*s.tangentialVelocity,lag:seconds*lagRate(s.tangentialVelocity)});
  const first=coast(entry),last=coast(exit);
@@ -6726,7 +6085,7 @@ function sampleRadiusSlew(p,u){
  s.dilationSeconds+=entry*p.first.lag+exit*p.last.lag;
  s.coordinateSeconds=seconds;s.properSeconds=seconds-s.dilationSeconds;
  s.distanceFraction=clamp01(s.distanceMeters/p.distanceMeters);s.fraction=clamp01(s.properSeconds/p.properSeconds);
- // During each coast only the steady support of an elevated parking plane
+
  // is needed. On an ordinary central orbit the main engine is off.
  s.burnFraction=inner;
  if(seconds<=dt||seconds>=T+dt){
@@ -6780,7 +6139,7 @@ function sampleTransfer(plan,fraction){
  }
  if(plan.type==='enterprise'){
   if(plan.cruiseSpeed!==undefined||plan.rejoinCruise!==undefined){
-   // Analytic integral of a seventh-degree speed ramp. Four zero powers at
+
    // rest make even the displayed warp factor (proportional to v^0.3) smooth.
    const cruise=plan.cruiseSpeed??plan.rejoinCruise,T=plan.coordinateSeconds,span=plan.rampFraction??.3;
    const ramp=(t,v)=>{const s=t**4*(35+t*(-84+t*(70-20*t))),integral=t**5*(7+t*(-14+t*(10-2.5*t)));
@@ -6802,13 +6161,13 @@ function sampleTransfer(plan,fraction){
  return {fraction:u,distanceFraction,distanceMeters:distance*distanceFraction,speedMetersPerSecond:u===0?plan.initialSpeed||0:u===1?plan.finalSpeed||0:speedAt(rapidity),properSeconds:u*plan.properSeconds,coordinateSeconds:outward?localCoordinate:plan.coordinateSeconds-localCoordinate,dilationSeconds:Math.max(0,outward?localDifference:plan.dilationSeconds-localDifference),rapidity,lorentzFactor:Math.cosh(rapidity),accelerationSign:u===0||u===1?0:outward?1:-1};
 }
 
-// Time spent on camera is independent of the physical 1 g clock.
+
 const TRANSFER_WALL_SECONDS=10;
 const HALF_TURN_SECONDS=3;
 const transferEase=x=>{const u=clamp01(x);return u*u*u*(10+u*(-15+6*u));};
 const TRANSFER_PHASES=['Leaving orbit','Accelerating','Flip and burn','Decelerating','Entering orbit'];
 const shots=[0,.29,.39,.61,.71,1];
-// Cache a small monotone distance-vs-viewing-time spline. On each orbital
+
 // spiral its timing mixes distance and actual changes in tangent: equal
 // lengths take more screen time in tight bends than on the uncoiling tail.
 function playbackClock(route){
@@ -6828,7 +6187,7 @@ function playbackClock(route){
  spiral(arr,1,shots[4],1,last,1);
  for(let i=0;i<knots.length;i++){const p=knots[i],lo=knots[i-1],hi=knots[i+1],l=lo?(p[1]-lo[1])/(p[0]-lo[0]):0,h=hi?(hi[1]-p[1])/(hi[0]-p[0]):0;
   p[2]=!lo?h:!hi?l:l*h>0?2*l*h/(l+h):0;}
- // Join the on-screen speed of a preceding/following playlist lap. Limit the
+
  // endpoint slope to the monotonic range when a destination is exceptionally close.
  if(route.orbitLapSeconds>0&&route.arc?.at(-1)>0){
   const scale=2*Math.PI*route.wallSeconds/(route.orbitLapSeconds*route.arc.at(-1));
@@ -6837,14 +6196,14 @@ function playbackClock(route){
  }
  return knots;
 }
-// Both adjacent pieces have zero presentation derivative at contact, but
+
 // progress is strictly increasing on the open interval. The ship never
 // stops in the physical model. Quintic easing also matches acceleration.
 const arcPlaybackFraction=transferEase;
 function straightPlayback(route,progress){
  const u=clamp01(progress),p=route.plan,warp=p?.type==='enterprise';
  if(warp&&(p.cruiseSpeed!==undefined||p.rejoinCruise!==undefined)){
-  // The neighboring playlist arc eases its presentation rate to zero at
+
   // contact. Match that slope on the timed warp leg without stopping the
   // physical ship or changing its arrival speed, proper time or ETA.
   const t=route.endpointClock?transferEase(u):u;
@@ -6869,11 +6228,11 @@ function straightPlayback(route,progress){
  const peak=p.peak||sampleTransfer(p,p.upRapidity/Math.max(1e-30,p.upRapidity+p.downRapidity));
  const x0=clamp01(peak.distanceMeters/p.distanceMeters),dx=clamp01((p.coast||0)/p.distanceMeters);
  const width=HALF_TURN_SECONDS/TRANSFER_WALL_SECONDS,a=(1-width)/2,b=(1+width)/2,m=dx/(b-a),phaseIndex=u<a?1:u<b?2:3;
- // Quintic Hermite edges meet the linear coast with equal first and
+
  // second derivatives. During that coast the attitude rotates smoothly
  // around scene up but the direction of motion remains constant.
  const h=t=>t*(1-t)**3*(1+3*t);
- // On interplanetary legs even a tiny fraction of L can span hundreds of
+
  // kilometres in the last rendered frame. Stretch near-contact screen time;
  // the remap becomes the identity (through second derivative) at the coast.
  const depth=.9*Math.min(1,p.distanceMeters/1e10),contact=t=>t*(1-depth*(1-t)**4*(1+4*t));
@@ -6895,7 +6254,7 @@ function baseTransferPlayback(route,progress){
  const warp=(route.craftType||route.type||route.plan?.type)==='enterprise',turnAngle=Math.PI*(transferEase((u-shots[2])/(shots[3]-shots[2]))+transferEase((u-shots[4])/(1-shots[4])));
  return {phaseIndex,phaseProgress,phase:warp?['Leaving orbit','Warp acceleration','Cruising','Slowing down','Entering orbit'][phaseIndex]:TRANSFER_PHASES[phaseIndex],distanceFraction:u===1?1:Math.max(a[1],Math.min(b[1],x)),commandedThrustG:warp||u>=1||phaseIndex===2?0:1,turnAngle:warp?0:turnAngle};
 }
-// Invert the cheap analytic clock profile, so reshaping presentation time does
+
 // not change the total estimated onboard/reference duration or SR difference.
 function sampleTransferAtDistance(plan,fraction,remainingFraction=1-fraction){
  const d=clamp01(fraction);if(plan?.radiusTransfer)return circularSampleAt(plan,d,'distanceMeters',plan.distanceMeters);if(d===0||remainingFraction<=0||!plan?.distanceMeters)return sampleTransfer(plan,d);
@@ -6922,7 +6281,7 @@ function sampleTransferAtDistance(plan,fraction,remainingFraction=1-fraction){
  return {...sampleTransfer(plan,elapsed/Math.max(1e-30,up+down)),distanceFraction:d,distanceMeters:x};
 }
 // de Casteljau evaluates cubic legacy curves and degree-seven orbit blends.
-// A single numeric workspace avoids thousands of tiny temporary arrays per
+
 // transfer frame. Evaluation is synchronous; returned vectors own their data.
 let curveWorkspace=new Float64Array(24);
 function evaluateCurve(points,t,derivative=false){
@@ -6934,18 +6293,18 @@ function evaluateCurve(points,t,derivative=false){
 function compositeSegment(points,t){const n=points.segments.length,u=clamp01(t)*n,index=Math.min(n-1,Math.floor(u));return {points:points.segments[index],t:u-index,scale:n};}
 function transferCurvePoint(points,t){if(points.segments){const part=compositeSegment(points,t);return evaluateCurve(part.points,part.t);}return evaluateCurve(points,t);}
 function transferCurveDerivative(points,t){if(points.segments){const part=compositeSegment(points,t);return evaluateCurve(part.points,part.t,true).map(v=>v*part.scale);}return evaluateCurve(points,t,true);}
-// The local departure/insertion legs are clothoids: curvature changes linearly
+
 // with distance from circular-orbit curvature 1/R to zero. Five-point quadrature
 // is used only while planning; runtime follows cached quintic polynomial pieces.
-// Each leg turns between one and two revolutions and ends tangent to the transit leg.
+
 const vectorAdd=(a,b)=>a.map((v,i)=>v+b[i]),vectorSub=(a,b)=>a.map((v,i)=>v-b[i]),vectorScale=(a,s)=>a.map(v=>v*s),vectorDot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),vectorUnit=a=>vectorScale(a,1/(Math.hypot(...a)||1));
 function quinticPose(p0,p1,v0,v1,a0,a1){return [p0,vectorAdd(p0,vectorScale(v0,.2)),vectorAdd(vectorAdd(p0,vectorScale(v0,.4)),vectorScale(a0,.05)),vectorAdd(vectorSub(p1,vectorScale(v1,.4)),vectorScale(a1,.05)),vectorSub(p1,vectorScale(v1,.2)),p1];}
 function spiralLeg(start,center,forward,toward){
  const radial=vectorSub(start,center),radius=Math.hypot(...radial),tangent=vectorUnit(forward),inward=vectorUnit(vectorSub(vectorScale(radial,-1),vectorScale(tangent,-vectorDot(radial,tangent))));
  if(!(radius>0))return null;
  if(Math.abs(vectorDot(vectorUnit(radial),tangent))>.05){
-  // A moon's inertial velocity includes the motion of its parent planet.
-  // Keep that exact departure tangent, but turn within the local parking
+
+
   // clearance before handing off to an orbital spiral. A system-sized first
   // control handle would otherwise cut through the moon before bending away.
   const outward=vectorUnit(radial),projection=vectorSub(tangent,vectorScale(outward,vectorDot(tangent,outward))),side=Math.hypot(...projection)>1e-8?vectorUnit(projection):vectorUnit(Math.abs(outward[1])<.9?[-outward[2],0,outward[0]]:[0,outward[2],-outward[1]]),angle=.12,nextRadius=radius*1.12,nextRadial=vectorAdd(vectorScale(outward,Math.cos(angle)),vectorScale(side,Math.sin(angle))),next=vectorAdd(center,vectorScale(nextRadial,nextRadius)),nextTangent=vectorAdd(vectorScale(side,Math.cos(angle)),vectorScale(outward,-Math.sin(angle))),initialLength=radius*.035,finalLength=radius*.15;
@@ -6960,14 +6319,14 @@ function spiralLeg(start,center,forward,toward){
 }
 function orbitTransferPath({start,end,startCenter,startTangent,endCenter,endTangent,lift=[0,0,0]}){
  const departure=startCenter?spiralLeg(start,startCenter,startTangent,end):null,arrival=endCenter?spiralLeg(end,endCenter,vectorScale(endTangent,-1),start):null,p0=departure?.end||start,p1=arrival?.end||end,t0=departure?.tangent||startTangent,t1=arrival?vectorScale(arrival.tangent,-1):endTangent,delta=vectorSub(p1,p0),handle=Math.hypot(...delta)*.65;
- // Zero endpoint curvature makes this middle blend C2 in arc length at both
+
  // clothoid joins, even when the two orbital planes are inclined differently.
  const middle=[p0,vectorAdd(p0,vectorScale(t0,handle/7)),vectorAdd(p0,vectorScale(t0,2*handle/7)),vectorAdd(vectorAdd(p0,vectorScale(delta,.28)),lift),vectorAdd(vectorAdd(p0,vectorScale(delta,.72)),lift),vectorSub(p1,vectorScale(t1,2*handle/7)),vectorSub(p1,vectorScale(t1,handle/7)),p1];
  const departureCount=departure?.segments.length||0,arrivalCount=arrival?.segments.length||0,count=departureCount+1+arrivalCount;
  return {segments:[...(departure?.segments||[]),middle,...(arrival?.segments.slice().reverse().map(segment=>segment.slice().reverse())||[])],departureEndParameter:departureCount/count,arrivalStartParameter:(departureCount+1)/count,departureTurns:(departure?.turn||0)/(Math.PI*2),arrivalTurns:(arrival?.turn||0)/(Math.PI*2)};
 }
 const curvePoint=transferCurvePoint,curveDerivative=transferCurveDerivative;
-// Five-point Gaussian quadrature and three bounded Newton iterations eliminate
+
 // the velocity steps from linearly interpolating a sparse arc-length table.
 const GAUSS_X=[0,-.5384693101056831,.5384693101056831,-.906179845938664,.906179845938664],GAUSS_W=[.5688888888888889,.4786286704993665,.4786286704993665,.2369268850561891,.2369268850561891];
 function curveLength(p,lo,hi){const half=(hi-lo)*.5,mid=(hi+lo)*.5;let n=0;for(let i=0;i<5;i++)n+=GAUSS_W[i]*Math.hypot(...curveDerivative(p,mid+half*GAUSS_X[i]));return n*half;}
@@ -6981,15 +6340,15 @@ function sampleTransferCurve(curve,fraction){
  return {position:curvePoint(curve.points,t),tangent:tangent.map(v=>v/length),parameter:t};
 }
 
-// Exact partial arc length within one cached interval; useful for a magnified
+
 // path overlay where even a tiny fraction of an AU would miss the spacecraft.
 function transferCurveFraction(curve,parameter){const t=clamp01(parameter),n=curve.arc.length-1,i=Math.min(n-1,Math.floor(t*n)),total=curve.arc[n];return total>0?(curve.arc[i]+curveLength(curve.points,i/n,t))/total:0;}
 
 return {TRANSFER_LIGHT_SPEED,TRANSFER_GRAVITY,minimumTransferDistance,estimateTransfer,circularRadiusPlan,radiusSlewPlan,sampleCircularRadius,sampleTransfer,TRANSFER_WALL_SECONDS,HALF_TURN_SECONDS,transferEase,TRANSFER_PHASES,arcPlaybackFraction,transferPlayback,sampleTransferAtDistance,transferCurvePoint,transferCurveDerivative,orbitTransferPath,buildTransferCurve,sampleTransferCurve,transferCurveFraction};
 };
 __factories["contact-playback.js"]=function(__modules){
-// Budget screen time by the apparent angle swept past a parking circle.
-// Along a tangent atan(distance from contact / radius) is the angle to the
+
+
 // body's center: this stays useful on both a lunar hop and a galactic route.
 const secondsPerRadian=5;
 function contactScreenSeconds(distance,radius){
@@ -6999,7 +6358,7 @@ function contactPlaybackClock(length,departureRadius,arrivalRadius,baseSeconds){
  const enter=contactScreenSeconds(length,arrivalRadius),leave=contactScreenSeconds(length,departureRadius);
  return {length,departureRadius,arrivalRadius,baseSeconds,enter,wallSeconds:baseSeconds+leave+enter};
 }
-// The original timeline is strictly monotone; inserting these two positive
+
 // angle budgets never reverses it. Invert the combined display clock so pose,
 // velocity, thrust and ship time still come from exactly one physical sample.
 function contactPlaybackProgress(clock,screenFraction,distanceAt){
@@ -7008,7 +6367,7 @@ function contactPlaybackProgress(clock,screenFraction,distanceAt){
  let lo=0,hi=1;
  for(let i=0;i<44;i++){
   const u=(lo+hi)/2,shot=distanceAt(u),x=typeof shot==='number'?shot:shot.distanceFraction;
-  // Optional directly evaluated remaining fraction: subtracting x from one
+
   // rounds away local motion on the last kilometres of a galactic approach.
   const remaining=shot.remainingFraction??1-x;
   const t=u*baseSeconds+contactScreenSeconds(length*x,departureRadius)+enter-contactScreenSeconds(length*remaining,arrivalRadius);
@@ -7030,15 +6389,13 @@ const {SCENE_ORIGIN}=__modules["scene-origin.js"];
 const {blendAttitude,attitudeAngle,turnDuration,TURN_SECONDS}=__modules["flight-attitude.js"];
 const {clockHullMeters,stopMinimumMeters,orbitClearance,oneGravityRadius}=__modules["orbit-clearance.js"];
 const {parkedOrbitGeometry,parkedCameraFraming,limbForward,AUTO_EYE_ELEVATION}=__modules["orbit-path.js"];
-// Guided travel is a bounded cinematic transfer, not an N-body rendezvous solver.
-// Physical trip clocks advance through an analytic profile independently of the display clock used to resolve orbital contact.
 const {hullType,REFERENCE_RG_METERS,OBJECT_CLASS}=__modules["objects.js"];
 const {clockRate,compactExteriorRadius,PROTECTED_CLOCK_RATE,tickAtClockRate}=__modules["object-clocks.js"];
 const {circularRadiusPlan,radiusSlewPlan,sampleCircularRadius,estimateTransfer,minimumTransferDistance,sampleTransfer,sampleTransferAtDistance,transferPlayback,TRANSFER_WALL_SECONDS,transferEase,transferCurvePoint,transferCurveDerivative,transferCurveFraction}=__modules["travel-math.js"];
 const {orthonormalFrame,warpVelocity,warpForSpeed}=__modules["flight-dynamics.js"];
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>mul(a,1/(Math.hypot(...a)||1));
 const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
-// Anchor at the nearer endpoint: blending two interstellar coordinates adds
+
 // another round of world-scale quantization to a shuttle-sized displacement.
 const mix=(a,b,t)=>t<=.5?a.map((v,i)=>v+(b[i]-v)*t):b.map((v,i)=>v+(a[i]-v)*(1-t));
 function directionMix(a,b,t){if(t<=0)return a;if(t>=1)return b;const d=Math.max(-1,Math.min(1,dot(a,b))),v=sub(b,mul(a,d)),m=Math.hypot(...v);if(d>.999)return unit(mix(a,b,t));const angle=Math.atan2(m,d),n=m<1e-12?unit(cross(a,Math.abs(a[1])<.8?[0,1,0]:[1,0,0])):mul(v,1/m);return add(mul(a,Math.cos(angle*t)),mul(n,Math.sin(angle*t)));}
@@ -7048,7 +6405,7 @@ function travelTargets(r,options={}){
  const craft=travelCraft(r,options);if(!craft||r.state.bridge)return [];
  const key=[craft.id,r.geometryRevision,r.objects.length].join(':');if(r.travelTargetCache?.key===key)return r.travelTargetCache.items;
  const nodes=r.getObjectTree(),byId=new Map(nodes.map(n=>[n.id,n])),objects=new Map(r.objects.map(o=>[o.id,o])),mass=id=>id==='primary'?r.state.mass*1e6:id==='secondary'?r.state.mass*1e6*r.state.binaryRatio:id==='planet'?r.state.planetMass*3e-6:id==='tidalStar'?1:r.objectMassSolar(objects.get(id)||{}),descendants=new Set([craft.id]),queue=[craft.id];while(queue.length){const node=byId.get(queue.pop());for(const id of node?.children||[]){descendants.add(id);queue.push(id);}}
- const candidates=nodes.filter(n=>n.type!=='habitat'&&n.id!=='space'&&!descendants.has(n.id)&&n.canAdd&&OBJECT_CLASS[n.type]>=OBJECT_CLASS[craft.type]&&mass(n.id)>0);
+ const candidates=nodes.filter(n=>(n.type!=='habitat'||n.id===craft.parentId&&hullType(craft)!=='shuttle')&&n.id!=='space'&&!descendants.has(n.id)&&n.canAdd&&OBJECT_CLASS[n.type]>=OBJECT_CLASS[craft.type]&&mass(n.id)>0);
  const items=candidates.filter(n=>OBJECT_CLASS[n.type]>OBJECT_CLASS[craft.type]||r.canParentObject(craft.type,n.id,craft.id).ok).map(n=>({id:n.id,name:n.label,label:n.label,type:n.type}));
  if(hullType(craft)==='shuttle')for(const n of nodes)if(n.type==='habitat'&&!descendants.has(n.id))items.push({id:n.id,name:n.label,label:n.label,type:n.type,dockable:true});
  for(const n of nodes)if(n.type==='waypoint')items.push({id:n.id,name:n.label,label:n.label,type:n.type,waypoint:true});
@@ -7056,7 +6413,7 @@ function travelTargets(r,options={}){
 }
 function targetInfo(r,id,options){return travelTargets(r,options).find(n=>n.id===id);}
 const MU=1.32712440018e20,RG=REFERENCE_RG_METERS;
-// Waypoints are fixed in the origin frame. Circles can share an elevated
+
 // navigation plane, but moving a marker onto it would miss the actual stop.
 const planeTolerance=(a,b)=>Math.max(.002,32*Number.EPSILON*Math.max(1,Math.abs(a),Math.abs(b)));
 const planeError='The fixed waypoints and parking clearances must share one flight plane. Move the waypoint into the route plane.';
@@ -7073,7 +6430,7 @@ function sequencePlaneHeight(r,craft,targetIds){
  if(fixed!==null)return Number.isFinite(clearance)&&fixed+planeTolerance(coordinateScale,clearance)<clearance?NaN:fixed;
  const parked=parkedOrbitGeometry(r,craft.id);if(parked)clearance=Math.max(clearance,dot(parked.center,up));return Number.isFinite(clearance)?clearance:0;
 }
-// The forward common tangent keeps both centres on the left. Its reverse
+
 // direction is a different common tangent, not the same line driven backwards.
 function directedExternalTangent(A,ra,B,rb,up){
  const delta=sub(B,A),flat=sub(delta,mul(up,dot(delta,up))),D=Math.hypot(...flat);
@@ -7081,16 +6438,16 @@ function directedExternalTangent(A,ra,B,rb,up){
  const e=mul(flat,1/D),k=(ra-rb)/D,n=add(mul(e,k),mul(cross(e,up),Math.sqrt((1-k)*(1+k)))),tangent=unit(cross(up,n));
  return {start:add(A,mul(n,ra)),end:add(B,mul(n,rb)),radial:n,tangent,length:D*Math.sqrt((1-k)*(1+k))};
 }
-// Two concentric circles have no common external tangent. The prescribed
+
 // chord touches the inner circle and crosses the outer one. The chosen
 // prograde branch leaves the centre on the pilot's left at inner contact.
-// Minimum work per unit mass along the direct tangent back to the outer
+
 // circular orbit, in standard gravities. This is a route-specific lower bound.
 function minimumReturnG(mu,r,R){
  return mu>0&&r>0&&R>r?mu/(2*9.80665*r*R)*Math.sqrt((R-r)/(R+r)):0;
 }
-// Invert the same direct-return work test used by the planner and readout.
-// For fixed R the bound decreases strictly with r. Keep the feasible side
+
+
 // of the bracket and round outward to a metre so reconstructed contacts
 // don't exceed the threshold by an ulp.
 function closestReturnOrbit(mu,R,floor,limitG=1){
@@ -7106,14 +6463,14 @@ function concentricChord(center,ra,rb,up,departureRadial){
  const tangent=outward?t:unit(cross(up,arrivalRadial));
  return {concentric:true,start:add(center,mul(departureRadial,ra)),end:add(center,mul(arrivalRadial,rb)),radial:departureRadial,departureTangent:t,arrivalRadial,tangent,arrivalTangent:unit(cross(up,arrivalRadial)),length};
 }
-// Rotate only body-local axes; adding a chart origin is the final operation.
+
 function circularRadiusPose(leg,sample){
  const cs=Math.cos(sample.angle),sn=Math.sin(sample.angle),radial=add(mul(leg.radial,cs),mul(leg.departureTangent,sn)),tangent=add(mul(leg.departureTangent,cs),mul(leg.radial,-sn));
  const velocity=add(mul(radial,sample.radialVelocity),mul(tangent,sample.tangentialVelocity));
  return {radial,tangent,forward:unit(velocity),p:add(leg.orbitCenter,mul(radial,sample.radius))};
 }
-// Check the actual arc, not its endpoint chord (or an entire annulus).
-// Each subdivision bounds the spiral by its monotone angle and radius.
+
+
 function circularRadiusObstacle(leg,o){
  const delta=sub(o.center,leg.orbitCenter),height=dot(delta,leg.normal),q=sub(delta,mul(leg.normal,height)),D=Math.hypot(...q);
  if(Math.abs(height)>=o.limit)return false;
@@ -7124,7 +6481,7 @@ function circularRadiusObstacle(leg,o){
  function hit(a,b,lo,hi,depth){
   const r0=Math.min(a.radius,b.radius),r1=Math.max(a.radius,b.radius),radialGap=Math.max(0,r0-D,D-r1);
   if(radialGap>=planarLimit)return false;
-  // If the bearing is not spanned, the nearer interval endpoint bounds
+
   // the angular part of d²=(r-D)²+4rD sin²(delta/2) from below.
   const angle=phi+tau*Math.ceil((a.angle-phi)/tau);
   const halfSine=angle<=b.angle?0:Math.min(Math.abs(Math.sin(wraps(a.angle-phi)/2)),Math.abs(Math.sin(wraps(b.angle-phi)/2)));
@@ -7155,7 +6512,7 @@ function orbitalTangentLeg(r,id,options={},restStart=null){
  const from=restStart||(parked?parked.parentCenter:manual?[...craft.flight.position]:mul(ship.position,RG)),center=mul(target.position,RG),shipRadius=physical(ship),mu=MU*Math.max(0,target.massSolar||0);
  const rawSpeed=restStart?0:manual?(craft.flight.speed||0):(parked?.circularSpeedMetersPerSecond||0),initialSpeed=Math.min(craft.type==='shuttle'?299792458*(1-8*Number.EPSILON):Infinity,Math.abs(rawSpeed));
  const floor=Math.max(1.2*physical(target)+2*shipRadius,4*(target.horizonRadius||0)*RG,shipRadius*8,1),ceiling=Math.max(floor,Math.hypot(...sub(center,from))*.08),remember=options.orbitRadii?.[id];
- // A manual handoff uses the vehicle's measured velocity, not its nose or
+
  // its old orbital parent. Finish this braking leg before turning onto a
  // new line; the physical stopping distance can be appreciable near c.
  const rejoin=options.rejoin&&manual;
@@ -7176,7 +6533,7 @@ function orbitalTangentLeg(r,id,options={},restStart=null){
  const A=parked?add(from,mul(up,hA)):from,B=waypoint?center:add(center,mul(up,hB)),ra=parked?.radius||0;
  if(!waypoint&&hB+tol<orbitClearance(r,craft,id)*RG)return {error:'The current flight plane is below this destination’s parking clearance.'};
  if(concentric&&Math.abs(ra-radius)<=Math.max(.001,32*Number.EPSILON*ra))return {error:'Already at this parking radius.'};
- // If a stopped manual craft is inside the requested circle, too close
+
  // to gain the arrival speed at 1g, or below the safe parking plane, no
  // straight tangent can join it. Fly out to a real stationary staging
  // point first; the normal tangent then departs from that point at rest.
@@ -7194,7 +6551,7 @@ function orbitalTangentLeg(r,id,options={},restStart=null){
  }
  const destinationDelta=sub(center,from),pointDistance=Math.hypot(...destinationDelta);
  const line=rejoin&&waypoint?{start:from,end:center,length:pointDistance,radial:plane[0],tangent:pointDistance?mul(destinationDelta,1/pointDistance):[...craft.flight.basis[2]]}:concentric&&craft.type==='shuttle'?circularRadiusLeg(A,ra,radius,mu,up,parked.radial,hA,Math.abs(hA)<.002?edgeKerrMetric(r,craft,id):null):concentric?concentricChord(A,ra,radius,up,mul(parked.radial,-1)):directedExternalTangent(A,ra,B,radius,up);
- // An unparked vehicle has a velocity independent of its nose. An arbitrary
+
  // destination cannot be reached by instantly redirecting that vector. First
  // brake along the actual velocity; from the stop there is a true tangent.
  if(manual&&!restStart&&initialSpeed>0){
@@ -7215,7 +6572,7 @@ function orbitalTangentLeg(r,id,options={},restStart=null){
  const arrivalPhase=line.arrivalRadial?Math.atan2(dot(line.arrivalRadial,plane[2]),dot(line.arrivalRadial,plane[0])):phase;
  return {...line,waypoint,sourceId:parked?.parentId||fromPoint||null,targetId:id,departurePhase:phase,arrivalPhase,departureRadius:ra,arrivalRadius:radius,planeHeightMeters:H,departureHeightMeters:hA,arrivalHeightMeters:hB,initialSpeed,finalSpeed,center};
 }
-// A finite moving-start acquisition, only for a manual coast misaligned
+
 // with a new leg. The coast allows a real turn to retrograde; braking at
 // constant proper 1g (or a bounded warp ramp) finishes at exactly zero.
 const angleBetween=(a,b)=>Math.atan2(Math.hypot(...cross(a,b)),dot(a,b));
@@ -7230,13 +6587,13 @@ function makeCapture(type,start,velocity,direction,range,attitude,up){
 }
 const captureFraction=r=>r.capture?r.capture.viewSeconds/r.wallSeconds:0;
 function levelTurn(from,to,up,t){
- // Planar turns keep scene up. A pilot can also hand back a pitched
+
  // heading: rotate on the actual great circle, including at the endpoints.
  if(Math.abs(dot(from,up))+Math.abs(dot(to,up))>1e-9)return directionMix(from,to,transferEase(t));
  const angle=Math.atan2(dot(cross(from,to),up),dot(from,to))*transferEase(t);
  return unit(add(mul(from,Math.cos(angle)),mul(cross(up,from),Math.sin(angle))));
 }
-// Signed nose angle from CCW prograde toward radial-out, measured in the
+
 // orbital plane. The first/last nonzero force of a quintic radial ramp is
 // radial; take those one-sided limits when the motor is off at a contact.
 function edgeBurnYaw(plan,u,sample){
@@ -7248,7 +6605,7 @@ function edgeParkingYaw(r,craft,derivative=false){
  const last=r.lastTransfer;
  const inbound=last?.craftId===craft.id&&last?.targetId===craft.parentId?last.arrivalHullYaw||0:0;
  if(!w)return derivative?null:leg?.radiusPlan?edgeBurnYaw(leg.radiusPlan,0):inbound;
- // Slew while coasting around the circle, so the nozzle can follow the
+
  // actual acceleration vector from ignition until cutoff without any bank.
  const u=w.progress||0,exit=leg?.radiusPlan?edgeBurnYaw(leg.radiusPlan,0):0;
  if(derivative){
@@ -7257,18 +6614,18 @@ function edgeParkingYaw(r,craft,derivative=false){
  }
  return inbound*(1-smooth(u/.2))+exit*smooth((u-.8)/.2);
 }
-// A 1g migration between tight Kerr orbits can wind thousands of times.
-// Display representative turns only. The omitted azimuth spans
+
+
 // whole turns, so the display agrees exactly at both contacts.
-// The integrator's unwrapped angle, velocity, acceleration and clocks stay intact.
+
 function radiusChartSample(plan,u,physical=sampleCircularRadius(plan,u)){
  return plan.viewAzimuth===undefined?physical:{...physical,angle:plan.viewAzimuth*u};
 }
-// Add screen time where the actual torque vector swings. The azimuth can be
+
 // quiet while the nozzles change from pointing radially to tangentially.
 const radiusHeadingClocks=new Map();
 function radiusHeadingClock(plan,endpointClock,leg,up,edge){
- // Repeated route previews and the HUD ask for the same time law. Azimuthal
+
  // symmetry makes this budget independent of the starting longitude.
  const key=[edge,plan.ra,plan.rb,plan.height,plan.mu,plan.kerr?.spin,plan.coordinateSeconds,endpointClock.wallSeconds].join('/');
  if(radiusHeadingClocks.has(key))return radiusHeadingClocks.get(key);
@@ -7292,14 +6649,14 @@ function radiusPlaybackProgress(clock,u){
 }
 function guidedSample(t,progress,up,edgeShuttle){
  if(t.radiusTransfer){
-  // Slow the presentation clock near ignition and cutoff to resolve the
+
   // brief radial-to-tangential yaw. The underlying physical clock and orbit
   // are sampled together, without changing the applied thrust.
   progress=radiusPlaybackProgress(t.headingClock,progress);
   const {ra,rb,logRatio}=t.plan;
   const physicalProgress=transferEase;
   const radialFraction=u=>ra*Math.expm1(logRatio*transferEase(physicalProgress(u)))/(rb-ra);
-  // Allocate visible time to the engine-off turns even when four physical
+
   // seconds are a negligible fraction of a long transfer.
   const contact=.12,screen=progress,staged=t.plan.spiral;
   if(staged)progress=Math.max(0,Math.min(1,(screen-contact)/(1-2*contact)));
@@ -7320,7 +6677,7 @@ function guidedSample(t,progress,up,edgeShuttle){
   }
   return {sample,playback:sample,...pose,facing,fraction:progress};
  }
- // At the non-tangent departure from an outer circle, let the pilot see
+
  // the nose slew before ignition. This is a presentation hold at contact:
  // no simulated path length or onboard travel time elapses during it.
  const prep=(t.prepSeconds||0)/t.wallSeconds;
@@ -7375,9 +6732,9 @@ function planRoute(r,id,options={}){
  if(obstacle){
   if(leg.radiusTransfer)return {error:'The circular transfer region intersects '+obstacle.name+'. Choose another parking radius.'};
   if(options.rejoin&&!leg.rejoinStage&&!options.usedClearanceStage){
-   // The departure world can hide the destination after a manual coast.
-   // Test both sides in the route plane. Accept a staging point only if
-   // BOTH the approach and the true onward parking tangent clear all bodies.
+
+
+
    const up=r.configCache.primaryBasis[1],flat=sub(tangent,mul(up,dot(up,tangent))),axis=Math.hypot(...flat)>1e-8?unit(flat):r.configCache.primaryBasis[0],side=unit(cross(up,axis));
    const middle=add(obstacle.center,mul(up,dot(sub(start,obstacle.center),up)));
    let best;
@@ -7408,7 +6765,7 @@ function planRoute(r,id,options={}){
   const integrate=(profile,from,to,n)=>{let previous=0;for(let i=1;i<=n;i++){const next=sampleTransfer(profile,i/n),mid=sampleTransfer(profile,(i-.5)/n);gravityLag+=(next.coordinateSeconds-previous)*gravity(mix(from,to,mid.distanceFraction));previous=next.coordinateSeconds;}};
   if(capture){const brakeStart=add(capture.start,mul(capture.direction,capture.coast));gravityLag+=capture.coastT*gravity(mix(capture.start,brakeStart,.5))+capture.alignT*gravity(capture.stop);integrate(capture.brake,brakeStart,capture.stop,8);}
   if(leg.radiusTransfer){
-   // Gauss quadrature with bins clustered near both endpoints: the lapse
+
    // can change by orders of magnitude in the final metres of a deep pass.
    const source=sources.find(o=>o.id===id),close=source?.horizonMeters>0&&Math.hypot(Math.min(plan.ra,plan.rb),plan.height)<source.horizonMeters*1.02;
    const rows=plan.gravityTimeline=[[0,0]],steps=close?288:48,xi=Math.sqrt(3/5);
@@ -7420,7 +6777,7 @@ function planRoute(r,id,options={}){
     rows.push([u*plan.coordinateSeconds,gravityLag]);prevU=u;
    }
   }else if(length>1e15&&!capture){
-   // With years of travel per display second a single render sample can
+
    // overweight the gravity at arrival. Forecast and playback instead share
    // a small cumulative quadrature in ship time, concentrated near the ends.
    const rows=plan.gravityTimeline=[[0,0]],bins=48;let prevTime=0,prevU=0;
@@ -7440,20 +6797,20 @@ function planRoute(r,id,options={}){
  const reverseStart=!leg.radiusTransfer&&craft.type==='shuttle'&&!plan.coast&&plan.upRapidity<1e-13&&plan.downRapidity>plan.upRapidity;
  const departureBasis=orthonormalFrame([initialBasis[0],r.configCache.primaryBasis[1],reverseStart?mul(tangent,-1):tangent]);
  const prepSeconds=!leg.radiusTransfer&&!capture?turnDuration(attitudeAngle(initialBasis,departureBasis)):0;
- // Spend screen time on the last few planetary radii, wherever this leg is
+
  // flown. Use radial travel for a spiral rather than counting its many laps.
  const endpointClock=contactPlaybackClock(leg.radiusTransfer?Math.abs(plan.rb-plan.ra):length,leg.departureRadius,leg.arrivalRadius,TRANSFER_WALL_SECONDS+(plan.parkingCoast?.viewSeconds||0));
  const headingClock=leg.radiusTransfer?radiusHeadingClock(plan,endpointClock,leg,r.configCache.primaryBasis[1],r.sceneId==='nasa-shuttle'&&craft.type==='shuttle'):null;
  return {headingClock,endpointClock,radiusTransfer:!!leg.radiusTransfer,radiusChange:!!leg.radiusTransfer,straight:!leg.radiusTransfer,straightLeg:!leg.radiusTransfer,rejoinOptions:leg.rejoinStage?{usedClearanceStage:!!leg.clearanceStage||!!options.usedClearanceStage,craftId:craft.id,rejoin:true,fromSequence:true,sequenceManaged:true,orbitRadii:options.orbitRadii,warpFactor:options.warpFactor}:null,departureBasis,prepSeconds,capture,waypoint:leg.waypoint,tangentLeg:leg,departureOrbitRadius:leg.departureRadius,initialBasis,initialVelocity,initialSpeed:capture?.speed??initialSpeed,finalSpeed,craftId:craft.id,craftType:craft.type,type:craft.type,warpFactor:plan.warpFactor,wallSeconds:(headingClock?.seconds??endpointClock.wallSeconds)+prepSeconds+(capture?.viewSeconds||0),targetId:id,targetName:item.name,targetMassSolar:r.getFocusFrame(id).massSolar||0,mode:craft.type==='shuttle'?'1g':'Warp '+Number(plan.warpFactor.toFixed(2)),coordinateSeconds:plan.coordinateSeconds+gravityLag+(capture?.coordinateSeconds||0),properSeconds:plan.properSeconds+(capture?.properSeconds||0),distanceMeters:length+(capture?.length||0),orbitRadiusMeters:leg.arrivalRadius,dilationSeconds:plan.dilationSeconds+gravityLag+(capture?.dilationSeconds||0),estimatedDilationSeconds:plan.dilationSeconds+gravityLag+(capture?.dilationSeconds||0),pathPoints:capture?[capture.start,...pathBasePoints]:pathBasePoints,pathParameters,pathBasePoints,pathFractions,plan,points,arc,center,offset:sub(end,center),phase:leg.arrivalPhase,tangent};
 }
-// A numerical forecast for the itinerary inspector. Skip visual path sampling,
+
 // and retain the modelled clock deficit even when the two totals round alike.
 function summarizePlannedRoute(r,id,options){
  const route=planRoute(r,id,options);if(route.error)return route;
  const {properSeconds,coordinateSeconds,dilationSeconds,distanceMeters,plan}=route;
  let peakSpeed=plan.peakSpeed;
  if(plan.radiusTransfer||plan.velocityControls){
-  // Include radial motion on a spiral and endpoint speed on a warp ramp:
+
   // the maximum need not fall at an endpoint or at exactly half the trip.
   const sample=plan.radiusTransfer?sampleCircularRadius:sampleTransfer,speed=u=>sample(plan,u).speedMetersPerSecond;
   let best=0,maximum=speed(0);for(let i=1;i<=64;i++){const v=speed(i/64);if(v>maximum){maximum=v;best=i;}}
@@ -7465,14 +6822,14 @@ function summarizePlannedRoute(r,id,options){
   arrivalRadial:route.tangentLeg.arrivalRadial||route.tangentLeg.radial,
   description:plan.viewAzimuth!==undefined?'Powered circular radius change; representative turns are shown.':plan.radiusTransfer?'Powered circular radius change.':route.craftType==='enterprise'?'Warp transfer with a protected onboard clock.':'1g transfer with a flip and braking burn.'};
 }
-// Global orbit context plus magnified samples around the ship. A physical-size
-// Shuttle is only tens of metres across while transfers span AU: global samples
+
+
 // alone produce a chord that can miss the visible vehicle by kilometres.
 function routePathSamples(route,r){
  if(route.radiusTransfer){
   const leg=route.tangentLeg,plan=route.plan,u=route.curveParameter||0,here=radiusChartSample(plan,u),origin=circularRadiusPose(leg,here);
   const span=physical(r.getFocusFrame(route.craftId)||{})*(r.camera?.focusDistance||6);
-  // Limit a multi-revolution spiral to the adjacent turns rather than drawing
+
   // enormous chords through its centre. Add precision samples around the ship.
   const angleAt=x=>radiusChartSample(plan,x).angle;
   const bound=target=>{let a=0,b=1;for(let j=0;j<36;j++){const x=(a+b)/2;if(angleAt(x)<target)a=x;else b=x;}return (a+b)/2;};
@@ -7481,7 +6838,7 @@ function routePathSamples(route,r){
   const eps=1e-6,v=radiusChartSample(plan,Math.min(1,u+eps)),w=radiusChartSample(plan,Math.max(0,u-eps)),du=Math.min(1,u+eps)-Math.max(0,u-eps);
   const localLength=Math.hypot(v.radius-w.radius,here.radius*(v.angle-w.angle))/du;
   for(let d=Math.max(1,span*.02)/Math.max(1,localLength),j=0;j<48&&d<hi-lo;j++,d*=1.65)for(const x of [u-d,u+d])if(x>lo&&x<hi)samples.add(x);
-  // Preserve unwrapped azimuth through optical decimation. Connecting sparse
+
   // projected samples of a tight spiral otherwise invents a chord through it.
   const knots=[...samples].sort((a,b)=>a-b).map(x=>({x,s:radiusChartSample(plan,x)}));
   let budget=64;
@@ -7495,7 +6852,7 @@ function routePathSamples(route,r){
   return route.pathOffsets.map(o=>add(origin.p,o));
  }
  if(route.straightLeg){
-  // Keep signed offsets around the shuttle. On a Galactic leg even t + 1m/L
+
   // can round back to t; never add that small offset to a distant position
   // or to a large travelled distance before projecting the guide.
   const L=route.tangentLeg.length,T=route.tangent,c=route.capture,x=(route.curveParameter||0)*L;
@@ -7525,14 +6882,14 @@ function routePathSamples(route,r){
  entries.sort((a,b)=>a.parameter-b.parameter);const samples=[];let previous=-1;
  const pointAt=parameter=>{if(parameter===current)return [...position];const point=transferCurvePoint(route.points,parameter);if(!drift.some(Boolean))return point;const fraction=transferCurveFraction(route,parameter),factor=transferEase(fraction);return point.map((v,i)=>v+drift[i]*factor);};
  for(const {parameter,index}of entries){if(parameter===previous)continue;previous=parameter;const point=parameter===current?[...position]:index>=0?route.pathBasePoints[index].map((v,i)=>v+drift[i]*transferEase(route.pathFractions[index])):pointAt(parameter);samples.push({parameter,point});}
- // Refine only the nearby magnified curve. A bounded screen-error estimate
+
  // prevents sharp polygonal corners without retessellating an AU-long path.
  const observer=r.cameraFrame?.observer?.map(v=>v*REFERENCE_RG_METERS)||position,height=Math.min(1080,r.canvas?.height||650),pixelScale=height/.83,result=[];let remaining=64;
  const refine=(a,b,depth=0)=>{const parameter=(a.parameter+b.parameter)*.5,near=Math.min(Math.hypot(...sub(a.point,position)),Math.hypot(...sub(b.point,position)));if(remaining>0&&depth<6&&near<span*128){const point=pointAt(parameter),distance=Math.max(span*.1,Math.hypot(...sub(point,observer))),error=Math.hypot(...sub(point,mix(a.point,b.point,.5)))*pixelScale/distance;if(error>.35){remaining--;const m={parameter,point};refine(a,m,depth+1);refine(m,b,depth+1);return;}}result.push(b.point);};
  result.push(samples[0].point);for(let i=1;i<samples.length;i++)refine(samples[i-1],samples[i]);return result;
 }
 function previewRoute(r,id,options={}){const p=planRoute(r,id,options);if(p.error)return p;
- // A preview may precede the departure tangent. Anchor the proposed line to
+
  // its real contact, not to the ship until the intervening arc has been flown.
  const orbit=parkedOrbitGeometry(r,p.craftId);let shift=[0,0,0];
  if(orbit){
@@ -7550,35 +6907,35 @@ function beginRoute(r,id,options={}){
  const excursion=warpStudyId(r.sceneId)==='warp-excursion'&&!!r.excursionFrame?.(r.getFocusFrame(craft.id)),sideGuide=r.cameraGuide,sideDistance=r.camera.focusDistance,sideTarget=r.target.focusDistance;
  if(autonomous&&!r.setFreeDrive(craft.id,true,{guidance:true}))return false;
  if(excursion){r.cameraGuide=sideGuide;r.camera.focusDistance=sideDistance;r.target.focusDistance=sideTarget;}
- // Drive can hold its analytic orbit at zero throttle. Guidance takes over only
+
  // after Go, from the exact previewed pose, with no loading or respawn.
  const departure=route.capture?.start||route.points[0];delete craft.waypointHoldId;delete craft.waypointHoldBasis;craft.flight.orbitHold=false;craft.flight.position=[...departure];craft.flight.basis=route.initialBasis.map(v=>[...v]);craft.flight.velocity=[...route.initialVelocity];craft.flight.speed=route.initialSpeed;craft.driveBasis=craft.flight.basis.map(v=>[...v]);craft.drivePosition=mul(departure,1/REFERENCE_RG_METERS);
  r.navigationModes??={};r.navigationModes[craft.id]='auto';
- // A destination selected from the map may have changed the viewing target.
+
  if(r.focusId!==craft.id||r.focusMode!=='track')r.focusTarget(craft.id,'track');
  r.updateCameraFrame();const ship=r.getFocusFrame(craft.id),reference=r.focusReferenceFrame?.id===craft.id?r.focusReferenceFrame.basis:ship.frame,eye=unit(mul(cameraRelative(ship.position,r.cameraFrame),-1));
  if(!excursion)r.cameraGuide=null;r.focusReferenceFrame={id:craft.id,basis:reference.map(v=>[...v])};
- // Synchronize the actual engine and the HUD at handover, before a frame
+
  // can sample stale manual throttle or label an engine-off alignment as 1g.
  const ignition=guidedSample(route,0,r.configCache.primaryBasis[1],r.sceneId==='nasa-shuttle'&&craft.type==='shuttle');
  craft.flight.thrust=craft.type==='shuttle'?ignition.playback.commandedThrustG:0;
  r.transfer={...route,departureEye,cameraAdjusted:departureCameraAdjusted,curveParameter:0,currentPosition:[...departure],currentDistanceFraction:0,targetDrift:[0,0,0],active:true,autonomous,craftId:craft.id,elapsed:0,wallSeconds:route.wallSeconds,progress:0,initialSpeed:route.initialSpeed,parkingSpeed:route.finalSpeed,initialBasis:craft.flight.basis.map(v=>[...v]),cameraBasis:reference.map(v=>[...v]),cameraEye:eye,cameraInitialUp:[...r.cameraFrame.up],cameraAngles:[r.target.yaw,r.target.pitch,r.target.lookYaw,r.target.lookPitch,r.target.focusDistance],sample:ignition.sample,gravityLag:0,coordinateElapsedSeconds:0,properElapsedSeconds:0,phaseName:route.capture?(route.capture.turnSeconds?'Turning to brake':craft.type==='shuttle'?'Braking to rest':'Slowing down'):route.radiusTransfer?sampleCircularRadius(route.plan,0).phase:'Leaving orbit',commandedThrustG:craft.flight.thrust};
- // Keep the circular camera's local orientation and manual offsets across the change of motion authority.
+
  if(route.radiusTransfer&&departureGuide?.craftId===craft.id)r.parkedCamera=departureGuide;
  if(route.radiusTransfer){r.transfer.orbitRadial=route.tangentLeg.radial;r.transfer.orbitRadius=route.departureOrbitRadius;}
  r.transfer.pathPoints=routePathSamples(r.transfer,r);r.transfer.cameraTarget=mul(route.center,1/REFERENCE_RG_METERS);r.transfer.cameraAimOffset=[0,0,0];r.transfer.cameraPathUp=[...r.cameraFrame.up];r.transfer.cameraGuideBlend=0;r.lastTransfer=null;r.flightInput={speed:0,curvature:0,torsion:0};craft.flight.brakeSpeed=false;craft.flight.brakeTurn=false;r.state.paused=false;
  if(craft.type==='enterprise'){r.state.warp=true;r.warpObjectId=craft.id;r.state.warpScenario=warpStudyId(r.sceneId)==='warp-excursion'&&route.waypoint?'excursion':'orbit';r.state.warpFactor=warpForSpeed(craft.flight.speed);craft.flight.warpSetting=r.state.warpFactor;for(const o of r.objects)o.warpEnabled=o.id===craft.id;r.refreshConfiguration();}
  return true;
 }
-// Camera stays in the craft's normal orbit controls. Its default eye follows
+
 // the nearby curve, not the destination or the nose during the braking flip.
 function guideRouteCamera(r,t,craft,position,pathBasis){
  if(r.bridgeHullCamera?.(craft.id))return; // Orbit/look offsets already live in the hull frame.
  if(t.radiusTransfer)return; // The ordinary orbit camera continues through the burn and hull flip.
  if(warpStudyId(r.sceneId)==='warp-excursion'&&r.excursionFrame?.(r.getFocusFrame(craft.id)))return;
 
- // Follow the instantaneous trajectory tangent, including during a nose flip.
- // Keep the vanishing point just above center on straight legs.
+
+
  const sceneUp=r.configCache?.primaryBasis?.[1]||pathBasis[1],forward=pathBasis[2];
  const level=(along,fallback)=>{const across=cross(sceneUp,along),right=Math.hypot(...across)>1e-8?unit(across):fallback;return [right,unit(cross(along,right)),along];};
  const path=level(forward,pathBasis[0]),toWorld=(frame,v)=>add(add(mul(frame[0],v[0]),mul(frame[1],v[1])),mul(frame[2],v[2]));
@@ -7590,13 +6947,13 @@ function guideRouteCamera(r,t,craft,position,pathBasis){
    t.cameraPathReference=t.cameraBasis.map(v=>entry.map(axis=>dot(v,axis)));
    t.cameraDepartureDirection=initial.map(axis=>dot(axis,entryForward));
   }
-  // Stay slightly above the hull while the optical axis aims along the
+
  // forward path. The ship sits just below center, away from the vanishing point.
   const duration=t.wallSeconds||10,blend=transferEase(Math.min(1,t.elapsed/(duration*.14))),endBlend=transferEase(Math.max(0,(t.elapsed/duration-.86)/.14));
   const elevation=craft.type==='shuttle'?.23:AUTO_EYE_ELEVATION;
   const raised=toWorld(path,[0,-Math.sin(elevation),Math.cos(elevation)]);
   let aim=directionMix(toWorld(path,t.cameraDepartureDirection),raised,blend),weight=blend;
-  // Keep the departure and approach looking along the trajectory. Across
+
   // interstellar space the side view reveals the field and the passing stars.
   if(craft.type==='enterprise'&&t.distanceMeters>9.46073e13&&!t.waypoint&&t.cameraAngles){ // beyond 0.01 light-year
    const u=t.elapsed/duration,side=smooth((u-.23)/.19)*smooth((.67-u)/.13);
@@ -7622,7 +6979,7 @@ function guideRouteCamera(r,t,craft,position,pathBasis){
   }
   const body=r.getFocusFrame?.(craft.id);
   if(craft.type==='shuttle'&&t.cameraAngles){
-   // Pull back enough to clear both the destination sightline and the full
+
    // hull on a landscape viewport. Manual zoom continues to scale the shot.
    t.cruiseZoom=1+weight*Math.max(0,6.5/t.cameraAngles[4]-1);
   }
@@ -7637,7 +6994,7 @@ function releaseGuidedAim(r,t){
  if(r.bridgeHullCamera?.(t.craftId))return;
  if(warpStudyId(r.sceneId)==='warp-excursion'&&r.excursionFrame?.(r.getFocusFrame(t.craftId)))return;
  if(r.focusId!==t.craftId||r.focusMode!=='track'||r.focusReferenceFrame?.id!==t.craftId||!r.cameraFrame)return;
- // Bake the complete guided pose into ordinary orbit/look controls. Solving
+
  // only the forward vector preserved heading but could jump in camera roll.
  const body=r.getFocusFrame(t.craftId);if(!body)return;
  const frame=r.cameraFrame,c=r.camera,eyeToShip=cameraRelative(body.position,frame),worldEye=unit(mul(eyeToShip,-1)),eye=[Math.cos(c.pitch)*Math.sin(c.yaw),Math.sin(c.pitch),Math.cos(c.pitch)*Math.cos(c.yaw)],baseForward=mul(eye,-1),baseRight=unit(cross(baseForward,Math.abs(baseForward[1])>.9999?[0,0,1]:[0,1,0])),baseUp=cross(baseRight,baseForward);
@@ -7656,25 +7013,25 @@ function advanceRoute(r,dt){
  t.elapsed=Math.min(t.wallSeconds,t.elapsed+Math.max(0,dt));if(t.elapsed>t.wallSeconds-1e-9)t.elapsed=t.wallSeconds;const progress=t.elapsed/t.wallSeconds,shot=guidedSample(t,progress,r.configCache.primaryBasis[1],r.sceneId==='nasa-shuttle'&&craft.type==='shuttle'),{playback,sample,p,forward,fraction}=shot,old=t.sample;
  const curve={parameter:fraction},targetDrift=[0,0,0];r.lastGeometryTime=null;
  t.cameraTarget=[...target.position];t.curveParameter=curve.parameter;t.currentPosition=p;t.captureDistance=shot.captureDistance;t.currentDistanceFraction=sample.distanceFraction;t.targetDrift=targetDrift;t.progress=progress;t.pathPoints=routePathSamples(t,r);
- // Aircraft and camera share a level flight plane. A direction-only
+
  // transported frame can acquire bank in a curved transfer, even at rest.
  const normal=r.configCache.primaryBasis[1],across=cross(normal,forward),right=Math.hypot(...across)>1e-8?unit(across):(t.pathBasis||t.initialBasis)[0],up=unit(cross(forward,right)),pathBasis=[right,up,forward];t.pathBasis=pathBasis;
  const turn=craft.type==='shuttle'?playback.turnAngle:0,along=add(mul(forward,Math.cos(turn)),mul(pathBasis[0],Math.sin(turn))),basis=orthonormalFrame([sub(mul(pathBasis[0],Math.cos(turn)),mul(forward,Math.sin(turn))),pathBasis[1],along]);
- // Observer alignment yields to manual orbit/zoom; look offsets stay live.
+
  guideRouteCamera(r,t,craft,p,pathBasis);
 
  const acquire=t.capture||t.prepSeconds?1:transferEase(t.elapsed/TURN_SECONDS);
  let attitude;
  if(shot.attitude)attitude=shot.attitude;
  else if(r.sceneId==='nasa-shuttle'&&craft.type==='shuttle'){
-  // A half-turn around the orbit normal has no arbitrary 3-D interpolation
+
   // axis, even if Auto is acquiring the opposite heading from manual Drive.
   const flat=v=>unit(sub(v,mul(normal,dot(v,normal))));
   const nose=shot.facing?flat(shot.facing):acquire>=1?flat(basis[2]):levelTurn(flat(t.initialBasis[2]),flat(basis[2]),normal,t.elapsed/TURN_SECONDS);
   attitude=[unit(cross(normal,nose)),normal,nose];
  }else if(shot.facing)attitude=orthonormalFrame([pathBasis[0],normal,shot.facing]);
  else attitude=acquire>=1?basis:blendAttitude(t.initialBasis,basis,acquire);
- // Measure hull yaw relative to the path tangent, removing the turn of the orbit itself.
+
  const yaw=Math.atan2(dot(attitude[2],right),dot(attitude[2],forward)),previous=t.yawHistory;
  if(dt>1e-6&&craft.type==='shuttle'){
   const rate=previous?Math.atan2(Math.sin(yaw-previous.yaw),Math.cos(yaw-previous.yaw))/dt:null;
@@ -7687,8 +7044,8 @@ function advanceRoute(r,dt){
  if(craft.type==='enterprise'){r.state.warpFactor=warpForSpeed(f.speed);f.warpSetting=r.state.warpFactor;advanceWarpOptics(f,dt*r.effectivePlaybackSpeed());}
  f.visualJet=craft.type==='enterprise'?warpYawCommand(dt>0?(f.angularVelocity-priorOmega)/dt:0):playback.phaseIndex===2&&Number.isFinite(playback.phaseProgress)?(playback.phaseProgress<.5?1:-1):Math.max(-1,Math.min(1,(f.angularVelocity-priorOmega)/Math.max(.001,dt)));
  t.progress=progress;t.phaseName=t.plan.viewAzimuth!==undefined?playback.phase+' · representative turns':playback.phase;t.phaseIndex=playback.phaseIndex;t.commandedThrustG=f.thrust;t.turningSign=Math.abs(f.angularVelocity)>.003?Math.sign(f.angularVelocity):0;t.headingDegrees=-Math.atan2(Math.sin(f.headingAngle),Math.cos(f.headingAngle))*180/Math.PI;
- // For a protected cabin the simulated chart interval is also the onboard interval.
- // Never feed the bubble's coordinate speed into a passenger Lorentz factor.
+
+
  if(craft.clock&&craft.type==='enterprise'){
   tickAtClockRate(craft.clock,sample.coordinateSeconds-old.coordinateSeconds,PROTECTED_CLOCK_RATE);
  }else if(craft.clock){
@@ -7697,8 +7054,8 @@ function advanceRoute(r,dt){
   const extra=t.plan.kerr||Number.isFinite(sample.guidedGravityLag)?0:Math.max(0,r.clockRateForObject(craft).gravityExcess||0),distant=Math.max(0,sample.coordinateSeconds-old.coordinateSeconds),proper=Math.max(0,sample.properSeconds-old.properSeconds),lag=Math.max(0,sample.dilationSeconds-old.dilationSeconds),gravityLag=Number.isFinite(sample.guidedGravityLag)?Math.max(0,sample.guidedGravityLag-(old.guidedGravityLag||0)):extra*distant;
   addClock(craft.clock,'coordinateSeconds','coordinateCompensation',distant+gravityLag);addClock(craft.clock,'properSeconds','properCompensation',proper);addClock(craft.clock,'lagSeconds','lagCompensation',lag+gravityLag);craft.clock.rapidityVector=mul(forward,sample.rapidity);t.gravityLag+=gravityLag;
   const required=r.advanceCrewExposure?.(craft,proper,sample);
-  // Use the same locally corrected force demand for the engine and the HUD.
-  // On an infeasible diagnostic track the installed engine still saturates.
+
+
   if(t.radiusTransfer&&Number.isFinite(required)){
    const slew=sample.slew!==undefined;
    t.commandedThrustG=f.thrust=sample.commandedThrustG=slew?0:Math.min(1,required);
@@ -7711,7 +7068,7 @@ function advanceRoute(r,dt){
  t.sample=sample;t.coordinateElapsedSeconds=sample.coordinateSeconds+t.gravityLag;t.properElapsedSeconds=sample.properSeconds;
  if(progress>=1){
   if(t.rejoinOptions){
-   // Do not count the temporary staging point in the playlist or reparent
+
    // the ship there. Swap directly to the final tangent from this rest pose.
    r.transfer=null;f.speed=0;f.velocity=[0,0,0];f.thrust=0;f.warpSetting=0;
    if(beginRoute(r,t.targetId,t.rejoinOptions))return true;
@@ -7721,7 +7078,7 @@ function advanceRoute(r,dt){
   const completed={...routeState(r),active:false,autopilot:false,phase:'Arrived',stage:'Arrived',commandedThrustG:0,turningSign:0};if(r.sceneId==='nasa-shuttle'&&craft.type==='shuttle'&&t.radiusTransfer)completed.arrivalHullYaw=edgeBurnYaw(t.plan,1);
   r.transfer=null;craft.completedTransfer=true;
   if(t.waypoint){
-   // Detach from the old gravitational parent. Local coordinates are metres
+
    // relative to the origin; the marker is not a massive orbital parent.
    craft.waypointHoldId=t.targetId;craft.waypointHoldBasis=f.basis.map(v=>[...v]);
    craft.parentId='space';craft.referenceId=null;craft.placement='local';craft.motion='orbit';[craft.x,craft.y,craft.z]=t.points[1];
@@ -7729,7 +7086,7 @@ function advanceRoute(r,dt){
    f.angularVelocity=0;f.curvature=0;f.torsion=0;if(craft.clock)craft.clock.rapidityVector=[0,0,0];
    delete craft.orbitMeters;delete craft.routeParkingHeightMeters;craft.heightMeters=0;craft.height=0;
   }else{
-   // The parked frame now owns the orbital attitude. Do not preserve the
+
    // time-compressed visual yaw as a real Drive turn command or in a save.
    f.angularVelocity=0;f.curvature=0;f.torsion=0;f.thrust=0;f.visualJet=0;f.headingTarget=f.headingAngle;
    delete craft.waypointHoldId;delete craft.waypointHoldBasis;
@@ -7746,7 +7103,6 @@ return {travelCraft,travelTargets,sequencePlaneHeight,directedExternalTangent,mi
 };
 __factories["camera-framing.js"]=function(__modules){
 const {effectiveWarpRadius}=__modules["warp-physics.js"];
-// Match the closed viewport HUD, in CSS pixels. The flight strip itself is
 // outside the canvas. Rectangular obstacles avoid throwing away an entire row
 // merely because a control occupies its corner.
 function warpViewObstacles(width,height,driving=false,cssWidth=width,cssHeight=height){
@@ -7767,7 +7123,7 @@ function warpViewObstacles(width,height,driving=false,cssWidth=width,cssHeight=h
  return rectangles.filter(([x0,y0,x1,y1])=>x1>x0&&y1>y0);
 }
 
-// In normalized model coordinates the two transverse rings dominate the beam;
+
 // the nose and engines are narrower. Circumscribe each circular ring with a
 // 12-sided prism so even an oblique track view cannot crop its silhouette.
 const warpHullBounds=[...[-.43,.43].flatMap(z=>[-.088,.088].flatMap(dz=>Array.from({length:12},(_,i)=>{
@@ -7775,7 +7131,7 @@ const warpHullBounds=[...[-.43,.43].flatMap(z=>[-.088,.088].flatMap(dz=>Array.fr
  return [r*Math.cos(angle),r*Math.sin(angle),z+dz];
 }))),...[-.921,.921].flatMap(z=>[-.20,.20].flatMap(x=>[-.15,.15].map(y=>[x,y,z])))];
 
-// Exact perspective extent for the bubble's bounding sphere; use the craft's
+
 // transverse rings and longitudinal bounds when fitting the hull at zero warp.
 function warpSideFraming(width,height,factor=4,{enabled=true,fieldRadius,yaw=-Math.PI/2,pitch=0,lookYaw=0,lookPitch=0,driving=false,cssWidth=width,cssHeight=height}={}){
  width=Math.max(1,width);height=Math.max(1,height);
@@ -7807,10 +7163,10 @@ function warpSideFraming(width,height,factor=4,{enabled=true,fieldRadius,yaw=-Ma
  return {distance,radius,pixels,fov,margin,obstacles};
 }
 
-// Capture cone of the renderer's central -3 M h²/r⁴ optical force. Its critical
+
 // ray turns at 3M: E=h²/(54M²), E=1/2-Mh²/r³. This is a cheap smooth guide to
 // the apparent silhouette, not a ray aimed at the hidden coordinate horizon.
-// Frame dragging and the finite-step optical renderer make the Kerr edge
+
 // approximate; this does not claim an exact Kerr observer/shadow solution.
 function apparentCaptureAngle(radius,mass){
  const r=Math.max(1e-12,radius/Math.max(mass,1e-20));
@@ -7818,7 +7174,7 @@ function apparentCaptureAngle(radius,mass){
  const angle=Math.asin(sin);return r>=3?angle:Math.PI-angle;
 }
 
-// Keep the craft-scale eye displacement separate when a galactic position
+
 // is too large to add a meter to it in double precision.
 function cameraRelative(point,frame){
  const origin=frame.eyeOrigin,offset=frame.eyeOffset;
@@ -7829,30 +7185,29 @@ return {warpViewObstacles,warpSideFraming,apparentCaptureAngle,cameraRelative};
 };
 __factories["warp-physics.js"]=function(__modules){
 const {speedForWarp,FLIGHT_LIGHT_SPEED,FLIGHT_WARP_MAX}=__modules["flight-dynamics.js"];
-// A finite illustrative display radius, in ship bounding radii. Warp factor
 // controls this automatically; it is not an Alcubierre engineering prediction.
 function effectiveWarpRadius(factor=0){
  const w=Math.max(0,Math.min(10,Number(factor)||0));
  return 2.4+.18*w+.025*w*w;
 }
 
-// The metric shift uses beta=v/c. Screen displacement is logarithmically
+
 // compressed to stay readable at fictional superluminal speeds, not substituted
 // into the physical Alcubierre equation as an exact geodesic calculation.
 function warpDisplayStrength(factor=0){
  const beta=speedForWarp(factor)/FLIGHT_LIGHT_SPEED;
  return 3*Math.log1p(beta)/Math.log1p(speedForWarp(FLIGHT_WARP_MAX)/FLIGHT_LIGHT_SPEED);
 }
-// Closed planar Lissajous route, entirely inside the authored anomaly region.
+
 function anomalyCruise(phase,center,radius){
  const t=Number(phase)||0,R=Math.max(0,radius),x=-.55*R*Math.cos(t),z=.35*R*Math.sin(2*t);
  const tangent=[.55*Math.sin(t),0,.70*Math.cos(2*t)],length=Math.hypot(...tangent)||1;
  return {position:[center[0]+x,center[1],center[2]+z],forward:tangent.map(v=>v/length)};
 }
 
-// Illustrative shield against the local tidal field. Masses are GM/c² in
+
 // world units; M/r³ is the Schwarzschild tidal scale (not a Kerr solution).
-// Calibrate in fixed physical units, so larger holes are gentler at equal r/M.
+
 const SHIELD_REFERENCE_DISTANCE=21;
 function tidalLoad(m,h,dx,dy,dz){
  if(!(m>0&&h>0))return 0;
@@ -7868,7 +7223,7 @@ function shieldDemand(position,holes,horizons,compactBodies=[],solarMassUnit=430
  for(const body of compactBodies)if(body.collapsed){
   const p=body.position;tide+=tidalLoad(body.massSolar/solarMassUnit,body.horizonRadius,position[0]-p[0],position[1]-p[1],position[2]-p[2]);
  }
- // Saturate smoothly toward warp-eight *appearance* only. No shield term
+
  // changes propulsion speed, heading, clocks, or translation of the grid.
  return 8*(tide/(1+tide));
 }
@@ -7894,15 +7249,15 @@ function originLabelVisible(r){
 return {SCENE_ORIGIN,originLabelVisible};
 };
 __factories["flight-attitude.js"]=function(__modules){
-// A turn is a rotation of a rigid hull. Interpolating its nose and up vectors
+
 // separately can lose the roll axis at a half turn, then flip it in one frame.
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const world=(basis,v)=>basis[0].map((_,i)=>basis[0][i]*v[0]+basis[1][i]*v[1]+basis[2][i]*v[2]);
 const TURN_SECONDS=3;
-const turnDuration=radians=>Math.abs(radians)<1e-6?0:Math.max(2.4,TURN_SECONDS*Math.min(1,Math.abs(radians)/Math.PI));
+const turnDuration=(radians,halfTurnSeconds=TURN_SECONDS)=>Math.abs(radians)<1e-6?0:Math.max(2.4,halfTurnSeconds*Math.min(1,Math.abs(radians)/Math.PI));
 const turnEase=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(10+u*(-15+6*u));};
-// Return the unit quaternion rotating the reference triad to the goal,
+
 // expressed in reference coordinates. Largest-diagonal branch is stable at π.
 function rotation(a,b){
  const m=b.map(v=>a.map(axis=>dot(axis,v))),trace=m[0][0]+m[1][1]+m[2][2],q=[0,0,0,0];
@@ -7923,7 +7278,7 @@ function blendAttitude(a,b,u){
  const axis=world(a,q.slice(0,3).map(x=>x/n)),angle=2*Math.atan2(n,Math.abs(q[3]))*u,c=Math.cos(angle),s=Math.sin(angle);
  return a.map(v=>{const k=cross(axis,v),d=dot(axis,v)*(1-c);return v.map((x,i)=>x*c+k[i]*s+axis[i]*d);});
 }
-// Carry the outgoing hull with the moving parking frame while it slews. The
+
 // choice of which way to make a retrograde half-turn is fixed at contact.
 function handoffAttitude(handoff,goal){
  if(!handoff.attitudeOnly)return blendAttitude(handoff.basis,goal,turnEase(handoff.elapsed/TURN_SECONDS));
@@ -7939,7 +7294,6 @@ const {warpStudyId}=__modules["warp-studies.js"];
 const {edgeKerrMetric,kerrCircularState}=__modules["kerr-transfer.js"];
 const {cameraRelative}=__modules["camera-framing.js"];
 const {effectiveWarpRadius}=__modules["warp-physics.js"];
-// Orbital guides share the transfer's optical overlay. Geometry is sampled
 // around the observer, so a close view stays smooth without a huge orbit mesh.
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const RG=REFERENCE_RG_METERS;
@@ -7954,7 +7308,7 @@ function parkedOrbitGeometry(r,craftId){
  if(r.state?.bridge&&!bridge)return null;
  const parent=bridge?{id:bridge.targetId,position:bridge.center,velocity:[0,0,0],radius:r.getNavigationWaypoints?.(craftId)?.find(o=>o.id===bridge.targetId)?.radius||0}:r.getFocusFrame?.(object?.parentId);
  if(!parent||!bridge&&(!(parent.massSolar>0)||object?.placement!=='orbit'||(object?.motion&&object.motion!=='orbit')))return null;
- // An elevated circle has the same fixed normal as its disk, not the
+
  // angular momentum normal of a radius measured to the unelevated body.
  const normal=unit(bridge?.basis?.[1]||r.configCache?.primaryBasis?.[1]||[0,1,0]);
  const relative=sub(craft.position,parent.position),height=dot(relative,normal);
@@ -7966,7 +7320,7 @@ function parkedOrbitGeometry(r,craftId){
  const v=unit(cross(normal,u)),phase=wrap(Math.atan2(dot(radial,v),dot(radial,u))),radiusMeters=radius*RG,center=mul(orbitCenter,RG),length=TAU*radiusMeters;
  const sampleAtDistance=distance=>{const a=distance/radiusMeters;return add(center,mul(add(mul(u,Math.cos(a)),mul(v,Math.sin(a))),radiusMeters));};
  const outward=unit(radial),tangent=unit(cross(normal,outward));
- // Use cos(d)-1 = -2 sin²(d/2). A short arc remains measurable beside the
+
  // shuttle even when both the body centre and absolute phase are enormous.
  const offsetAtAngle=d=>add(mul(outward,-2*radiusMeters*Math.sin(d/2)**2),mul(tangent,radiusMeters*Math.sin(d)));
  const metric=edgeKerrMetric(r,object,parent.id);
@@ -7976,12 +7330,12 @@ function parkedOrbitGeometry(r,craftId){
 function captureParkedOrbit(r,craftId){
  const orbit=parkedOrbitGeometry(r,craftId);if(!orbit)return null;
  const distance=Math.max(orbit.craft.radius*2,r.cameraFrame?.observer?Math.hypot(...cameraRelative(orbit.craft.position,r.cameraFrame)):0),step=Math.min(.035,distance*RG/orbit.radius*.045);
- // Draw only the arc actually flown in a multi-body cycle, then extend its
+
  // outgoing tangent to the next arrival. A lone orbital stop retains a circle.
  const wait=r.flightSequences?.[craftId]?.orbitWait;
  if(wait?.leg&&!wait.leg.radiusTransfer&&Number.isFinite(wait.sweepRadians)&&Array.isArray(wait.leg.start)&&Array.isArray(wait.leg.end)){
   const total=Math.max(0,wait.sweepRadians),done=Math.max(0,Math.min(total,(wait.unwrappedPhase-wait.startPhase)*wait.direction)),sweep=Math.min(TAU,total);
-  // Every complete lap covers precisely the same circle. Draw it once, ending
+
   // at the real departure contact even while the ship is still on an earlier lap.
   const swept=total>TAU?sweep-(total-done)%TAU:done;
   const angles=new Set([-swept,0,sweep-swept]);for(let i=1;i<48;i++)angles.add(sweep*i/48-swept);
@@ -7995,7 +7349,7 @@ function captureParkedOrbit(r,craftId){
   return {craftId,kind:'arc-transfer',pathPoints:points,pathOffsets,pathDistances:distances,pathLengthMeters:arcLength+length,orbit};
  }
  const angles=new Set(Array.from({length:65},(_,i)=>i*TAU/64-orbit.phase));angles.add(0);
- // Sample signed angular offsets; do not round a tiny angle onto a large phase.
+
  for(let a=step,n=0;a<Math.PI&&n<60;a*=1.26,n++)for(const sign of [-1,1]){const d=sign*a;angles.add(d< -orbit.phase?d+TAU:d>TAU-orbit.phase?d-TAU:d);}
  const ordered=[...angles].sort((a,b)=>a-b),points=ordered.map(d=>orbit.sampleAtDistance((orbit.phase+d)*orbit.radius));
  return {craftId,kind:'orbit',pathPoints:points,pathAngles:ordered,pathOffsets:ordered.map(orbit.offsetAtAngle),pathDistances:ordered.map(d=>(orbit.phase+d)*orbit.radius),pathLengthMeters:orbit.length,orbit};
@@ -8007,7 +7361,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a.map((v,i)=>v*(1-t)
 function viewBasis(eye,up){const forward=mul(eye,-1),raw=cross(forward,up),right=unit(Math.hypot(...raw)>1e-8?raw:cross(forward,Math.abs(forward[1])<.8?[0,1,0]:[1,0,0]));return [right,unit(cross(right,forward)),forward];}
 function mappedBasis(local,world){return [0,1,2].map(j=>[0,1,2].map(i=>world[0][i]*local[0][j]+world[1][i]*local[1][j]+world[2][i]*local[2][j]));}
 function directionMix(a,b,t){const cosine=clamp(dot(a,b),-1,1);if(cosine>.9999)return unit(mix(a,b,t));let tangent=sub(b,mul(a,cosine));if(Math.hypot(...tangent)<1e-8)tangent=cross(a,Math.abs(a[1])<.8?[0,1,0]:[1,0,0]);tangent=unit(tangent);const angle=Math.acos(cosine)*t;return add(mul(a,Math.cos(angle)),mul(tangent,Math.sin(angle)));}
-// Pick the forward sightline on the tangent cone through the craft. A small
+
 // downward pitch places the eye above the hull without moving the body limb
 // away from screen center. Keep the side of the cone with body left.
 const AUTO_EYE_ELEVATION=.15;
@@ -8021,11 +7375,11 @@ function limbForward(bodyRay,orbital,up,bodyRadius){
 function parkedCameraFraming(r,orbit){
  const rect=r.canvas?.getBoundingClientRect?.()||{width:900,height:650},width=Math.max(1,rect.width),height=Math.max(1,rect.height),aspect=width/height,fov=.83*Math.max(1,1.35/aspect),mobile=width<600;
  const top=Math.min(mobile?150:120,height*.19),bottom=Math.min(mobile?190:170,height*.31),safe=Math.max(height*.12,Math.min(height*.5-top,height-bottom-height*.5,width*.38));
- // Look through the ship tangent to the body's real limb, even when the
+
  // parking circle is raised for disk clearance. Scene up fixes screen roll.
  const up=r.configCache?.primaryBasis?.[1]||orbit.normal,bodyRay=sub(orbit.craft.position,mul(orbit.parentCenter||orbit.center,1/RG));
  const orbital=unit(cross(orbit.normal,orbit.radial)),bodyRadius=orbit.parentRadius/RG*(r.state.lensing&&['hole','blackhole','whitehole'].includes(orbit.parentType)?2.7:1),forward=limbForward(bodyRay,orbital,up,bodyRadius),eye=mul(forward,-1),right=unit(cross(forward,up));
- // Keep the shadow above Meridian's broad observation deck. Raise the
+
  // tracking eye progressively as the apparent angular size of the hole grows.
  if(r.sceneId==='nasa-shuttle'&&orbit.craft.type==='shuttle'&&orbit.parentId==='primary'){
   const near=clamp(3*bodyRadius/Math.max(bodyRadius,Math.hypot(...bodyRay)),0,1);
@@ -8035,12 +7389,12 @@ function parkedCameraFraming(r,orbit){
   const distance=Math.max(7,2.8/(aspect*fov));
   return {eye:elevated,up,distance,compositionY:0,targetOffset:mul(up,distance*orbit.craft.radius*.05),width,height,fov};
  }
- // The visible shell extends beyond its characteristic metric radius. Fit
+
  // its projected silhouette instead of the hull when following the field.
  if(orbit.craft.type==='enterprise'&&r.state.warp&&r.warpObjectId===orbit.craftId&&(r.state.warpFactor>0||r.state.blackHole)){
   const field=r.warpEnvelope?.(orbit.craft)?.radius??effectiveWarpRadius(r.state.warpFactor),radius=field*1.22;
   if(warpStudyId(r.sceneId)==='warp-orbit'){
-   // Keep the shadow to port, the craft to starboard, and the upper
+
    // face of the disk visible. Angular composition adapts to portrait.
    const horizontal=aspect*fov,angle=Math.min(.53,.35*horizontal),centerRay=unit(mul(bodyRay,-1));
    const gaze=unit(add(mul(centerRay,Math.cos(angle)),mul(orbital,Math.sin(angle))));
@@ -8064,18 +7418,18 @@ function parkedCameraFraming(r,orbit){
   return x1-x0<=maxWidth&&y1-y0<=maxHeight&&Math.max(Math.abs(y0),Math.abs(y1))<safe;
  };
  let lo=1.15,hi=16;for(let i=0;i<24;i++){const mid=(lo+hi)/2;if(fits(mid))hi=mid;else lo=mid;}
- // Looking through the craft keeps it centered and places the tangency in the
+
  // same center pixel. No rescaling of physical geometry is necessary.
  return {eye,up,distance:1.12*hi,compositionY:0,targetOffset:[0,0,0],width,height,fov};
 }
-// Orbit controls remain centered on the vehicle; the default gaze points at
+
 // the instantaneous path tangent. User gestures release automatic placement.
 function parkingOrBurnFraming(r,orbit){
  const fit=parkedCameraFraming(r,orbit),t=r.transfer;
  if(!t?.radiusTransfer||orbit.craft.type!=='shuttle')return fit;
  const velocity=r.objectById.get(t.craftId)?.flight?.velocity;
  if(!velocity||Math.hypot(...velocity)<1e-8)return fit;
- // Move smoothly from the limb to the flight path and back at circular insertion.
+
  const edge=Math.min(t.elapsed,t.wallSeconds-t.elapsed),u=clamp(edge/Math.min(3,t.wallSeconds*.22),0,1),blend=u*u*(3-2*u);
  const sight=unit(velocity),vertical=unit(sub(fit.up,mul(sight,dot(sight,fit.up))));
  const eye=add(mul(sight,-Math.cos(.25)),mul(vertical,Math.sin(.25)));
@@ -8104,7 +7458,7 @@ function updateParkedCamera(r,focused){
  const dt=clamp(now-guide.time,0,.1);guide.time=now;
  if(!guide.released&&dt>0){
   const fit=parkingOrBurnFraming(r,orbit),blend=1-Math.exp(-dt*3),follow=(a,b)=>directionMix(a,b,Math.min(blend,dt*.8/Math.max(.000001,Math.acos(clamp(dot(a,b),-1,1)))));
-  // Radius changes continuously on the spiral. Follow its changing limb
+
   // directly, without the angular lag used when acquiring a new camera pose.
   const eye=r.transfer?.radiusTransfer?fit.eye:follow(transform(r.focusReferenceFrame.basis,localEye),fit.eye),up=fit.up,world=viewBasis(eye,up);
   r.focusReferenceFrame.basis=mappedBasis(local,world);guide.cameraPathUp=up;guide.cameraAimOffset=mul(guide.cameraAimOffset,1-blend);guide.cameraTargetOffset=fit.targetOffset;guide.cameraTargetBlend+=(1-guide.cameraTargetBlend)*blend;guide.cameraCompositionY=(guide.cameraCompositionY??.045/fit.fov)*(1-blend)+fit.compositionY*blend;
@@ -8117,7 +7471,7 @@ return {parkedOrbitGeometry,captureParkedOrbit,AUTO_EYE_ELEVATION,limbForward,pa
 };
 __factories["autopilot.js"]=function(__modules){
 const {JANUS_GATE_PASS_SECONDS}=__modules["janus-gate-lane.js"];
-const {usesFixedJanusGate,fixedJanusStops,fixedJanusPose,fixedJanusPlan,fixedJanusSample}=__modules["fixed-janus-gate.js"];
+const {usesFixedJanusGate,fixedJanusStops,fixedJanusLane,fixedJanusPose,fixedJanusPlan,fixedJanusSample}=__modules["fixed-janus-gate.js"];
 const {warpStudyId}=__modules["warp-studies.js"];
 const {warpYawCommand}=__modules["flight-dynamics.js"];
 const {PROTECTED_CLOCK_RATE,tickAtClockRate}=__modules["object-clocks.js"];
@@ -8125,8 +7479,6 @@ const {accumulateCrewExposure}=__modules["crew-load.js"];
 const {proximityOrbits}=__modules["proximity-orbits.js"];
 const {effectiveWarpRadius}=__modules["warp-physics.js"];
 const {HALF_TURN_SECONDS}=__modules["travel-math.js"];
-// Editable flight queues and a bounded optical-chart wormhole itinerary.
-// These are cinematic routes with analytic clocks, not an N-body solver.
 const {parkedOrbitGeometry,parkedCameraFraming}=__modules["orbit-path.js"];
 const {REFERENCE_RG_METERS,isJanusPod,JANUS_THRUST_MAX_G}=__modules["objects.js"];
 const {bridgeWorldLayout,PROXIMA_GATE_SCENE_ID}=__modules["proxima-gate-layout.js"];
@@ -8154,7 +7506,7 @@ function waypointPose(r,id,forward,heading){
 }
 function setBridgePose(r,craft,pose){r.lastGeometryTime=null;craft.drivePosition=mul(pose.position,1/REFERENCE_RG_METERS);craft.driveBasis=pose.basis.map(v=>[...v]);if(craft.flight){craft.flight.position=[...pose.position];craft.flight.basis=pose.basis.map(v=>[...v]);}}
 function bridgeTravelTargets(r,options={}){
- if(!r.state.bridge||!travelCraft(r,options))return [];
+ if(!r.state.bridge||r.sceneId==='nearby-wormhole-loop'||!travelCraft(r,options))return [];
  const b=r.configCache.bridgeRadius,axis=r.configCache.primaryBasis[2],worlds=r.state.bridgeSurfaces,earth=r.state.bridgeWorlds==='earth-proxima';
  const paired=r.sceneId===PROXIMA_GATE_SCENE_ID,nearWorld=bridgeWorldLayout(false,r.sceneId),farWorld=bridgeWorldLayout(true,r.sceneId);
  const craft=travelCraft(r,options);
@@ -8165,16 +7517,17 @@ function bridgeTravelTargets(r,options={}){
   });
  }
  const near=worlds?nearWorld.distance*b:bridgeIsotropicRadius(6*b,b),far=worlds?b/(4*farWorld.distance):bridgeIsotropicRadius(-6*b,b);
- const gate=(id,name,side)=>({id,name,type:'waypoint',side,position:mul(axis,b*.5),radius:0,waypoint:true});
- return [{id:'bridge-near-world',name:worlds?(earth||paired?'Earth':'Caladan'):r.sceneId==='bridge-nebulae'?'Fire waypoint':'Near-side space',type:worlds?'planet':'waypoint',side:'near',position:mul(axis,near),radius:worlds?nearWorld.radius*b:0,waypoint:!worlds},
+ const lane=usesFixedJanusGate(r,craft)?fixedJanusLane(r):1;
+ const gate=(id,name,side)=>({id,name,type:'waypoint',side,position:mul(axis,b*.5*lane),radius:0,waypoint:true});
+ return [{id:'bridge-near-world',name:worlds?(earth||paired?'Earth':'Caladan'):r.sceneId==='bridge-nebulae'?'Red nebula':'Near-side space',type:worlds?'planet':'waypoint',side:'near',position:mul(axis,near),radius:worlds?nearWorld.radius*b:0,waypoint:!worlds},
  ...(paired?[gate('bridge-earth-gate','Earth gate','near')]:[gate('bridge-throat','Wormhole throat','throat')]),
- {id:'bridge-far-world',name:worlds?(paired?'Proxima Centauri':earth?'Proxima Centauri b':'Arakas'):r.sceneId==='bridge-nebulae'?'Ice waypoint':'Far-side space',type:paired?'star':worlds?'planet':'waypoint',side:'far',position:mul(axis,far),radius:worlds?farWorld.radius*b/(4*farWorld.distance**2):0,waypoint:!worlds},
+ {id:'bridge-far-world',name:worlds?(paired?'Proxima Centauri':earth?'Proxima Centauri b':'Arakas'):r.sceneId==='bridge-nebulae'?'Blue nebula':'Far-side space',type:paired?'star':worlds?'planet':'waypoint',side:'far',position:mul(axis,far),radius:worlds?farWorld.radius*b/(4*farWorld.distance**2):0,waypoint:!worlds},
  ...(paired?[gate('bridge-proxima-gate','Proxima gate','far')]:[])].map(t=>({...t,label:t.name,virtual:true}));
 }
 function bridgeParkingOrbit(r,id){
  const p=r.bridgeParking?.[id];if(!r.state.bridge||!p||!isWorld(p.targetId)||!r.state.bridgeSurfaces||r.objects.find(o=>o.id===id)?.flight?.orbitHold===false)return null;
  const orbit=bridgeOrbit(r,p.targetId==='bridge-far-world',id),pose=orbitPose(orbit,p.phase),throat=r.configCache.bridgeRadius*REFERENCE_RG_METERS,world=bridgeWorldLayout(orbit.far,r.sceneId),scale=world.radiusMeters/(world.radius*throat);
- // Bridge "worlds" set the route speed/length scale; there is no separate
+
  // planetary gravitational field in the Ellis metric. This track is guided.
  const k=mul(sub(orbit.center,pose.position),1/(orbit.radius*orbit.radius));
  const requiredSupportG=bridgeTrackLoadG(pose.position,pose.basis[2],k,throat,scale,orbit.speed);
@@ -8183,6 +7536,9 @@ function bridgeParkingOrbit(r,id){
 function configureAutopilot(r,preset){
  r.autopilot=null;r.flightSequences={};r.bridgeParking={};
  const craft=r.objects.find(o=>['shuttle','enterprise'].includes(o.type));if(!craft)return null;
+
+
+ if(preset.id==='nearby-wormhole-loop'||r.state.bridge&&craft.hullModel==='heighliner')return null;
  if(r.state.bridge){
   r.state.bridgeTravel=false;r.state.warp=false;r.warpObjectId=null;craft.warpEnabled=false;
   if(usesFixedJanusGate(r,craft)){
@@ -8209,8 +7565,8 @@ function configureAutopilot(r,preset){
   r.selectedId=craft.id;r.refreshConfiguration();
   setFlightSequence(r,craft.id,stops.map(stop=>({targetId:stop.id,kind:'waypoint',warpFactor:cruiseWarp})),{loop:true});
  }else if(preset.autopilot){
-  // The previous scene may have packed a different hole (or none).
-  // Resolve the physical primary for these stops before deriving either radius.
+
+
   if(preset.autopilot.destinations.some(s=>(s.target||s)==='primary'))r.fillHoles();
   const nodes=[];
   for(const stop of preset.autopilot.destinations){
@@ -8226,7 +7582,7 @@ function configureAutopilot(r,preset){
   if(preset.autopilot.startAtFirstOrbit)r.setOrbitRadiusMeters(craft.id,nodes[0].radiusMeters);
   setFlightSequence(r,craft.id,nodes,{loop:true,restartOnLoop:preset.id==='nasa-shuttle',legacyRadii:preset.autopilot.legacyRadii??(preset.id!=='solar-system')});
  }else{
-  // Natural parking orbits are visible playlist items too. Leave the scene's
+
   // existing orbital clock untouched until another destination is appended.
   for(const vehicle of r.objects)ensureParkingPlaylist(r,vehicle);
   return null;
@@ -8266,7 +7622,7 @@ function bridgePlan(r,id,options={},departure=null){
  if((options.rejoin||r.state.bridgeSurfaces)&&craft.type==='shuttle'&&f&&!f.orbitHold&&Math.hypot(...f.velocity)>1e-8){
   const direction=unit(f.velocity),world=bridgeWorldLayout(Math.hypot(...start.position)<b*.5,r.sceneId),scale=r.state.bridgeSurfaces?world.radiusMeters/(world.radius*b):1;
   const c=makeCapture('shuttle',start.position,f.velocity,direction,0,start.basis[2],plane[1]);
-  // The generic braking profile measures SI distance; only its drawing is
+
   // converted to the wormhole's compressed isotropic chart.
   const ds=bridgeRayStep(start.position,direction,b,c.length/scale),end=add(start.position,mul(direction,ds));
   const points=[start.position,end],built=buildTransferCurve(points),turnSeconds=HALF_TURN_SECONDS*c.angle/Math.PI,wallSeconds=turnSeconds+1.5;
@@ -8301,7 +7657,7 @@ function bridgePlan(r,id,options={},departure=null){
   parts.push({points,arc:built.arc,length:built.length,plan,impulse:partImpulse,warpFactor:partWarp,initialSpeed:index===0?initialSpeed:0});from=to;
  }
  const cinematicBridge=craft.type==='enterprise'&&!r.state.bridgeSurfaces&&crossing&&impulse&&!Number.isFinite(options.throatHeading),wallSeconds=pairedGate?parts.reduce((n,p)=>n+GATE_LEG_SECONDS+(p.apertureTime?.extra||0),0):cinematicBridge?Math.PI/.12:options.wallSeconds??TRANSFER_WALL_SECONDS;
- // A radial passage is a single leg in signed proper distance l, even
+
  // though its isotropic chart radius changes scale at the throat. Never
  // insert a second rest-to-rest burn or a chart-speed kink at the crossing.
  const axis=plane[2],r0=dot(start.position,axis),r1=dot(end.position,axis);
@@ -8314,7 +7670,7 @@ function bridgePlan(r,id,options={},departure=null){
  const points={segments:parts.flatMap(p=>p.points.segments)},built=buildTransferCurve(points),alignHold=pairedGate||warpRejoin||cinematicBridge||flyThrough?0:(crossing||id==='bridge-throat')?(crossing?TRANSFER_WALL_SECONDS/10:TRANSFER_WALL_SECONDS/5):0;
  const totals=parts.reduce((a,p)=>({coordinateSeconds:a.coordinateSeconds+p.plan.coordinateSeconds,properSeconds:a.properSeconds+p.plan.properSeconds,dilationSeconds:a.dilationSeconds+p.plan.dilationSeconds}),{coordinateSeconds:alignHold,properSeconds:alignHold,dilationSeconds:0});
  if(throughPlan)Object.assign(totals,{coordinateSeconds:throughPlan.coordinateSeconds,properSeconds:radialPass&&!isJanusPod(craft)?throughPlan.coordinateSeconds:throughPlan.properSeconds,dilationSeconds:radialPass&&!isJanusPod(craft)?0:throughPlan.dilationSeconds});
- // The two mouths have very different chart scales. Use each planet's
+
  // *local chart radius*, never its SI radius or its opposite-mouth image.
  const parked=r.bridgeParking?.[craft.id],fromOrbit=departure?departure.orbit:
   r.state.bridgeSurfaces&&isWorld(parked?.targetId)&&(!f||f.orbitHold)?bridgeOrbit(r,parked.targetId==='bridge-far-world',craft.id):null;
@@ -8325,7 +7681,7 @@ function bridgePlan(r,id,options={},departure=null){
  const pathPoints=departure?[]:Array.from({length:193},(_,i)=>transferCurvePoint(points,i/192));
  return {craftId:craft.id,craftType:craft.type,type:craft.type,mode:craft.type==='shuttle'?'1g · wormhole shortcut':impulse?'Impulse · wormhole shortcut':warpRejoin?'Warp recovery':'Warp '+initialWarp,warpFactor:warpRejoin?Math.max(...parts.map(p=>p.plan.warpFactor)):initialWarp,targetId:id,targetName:target.name,waypoint:target.waypoint,heading:options.heading,wallSeconds:(contactClock?.wallSeconds??baseView)+turnSeconds,turnSeconds,departureDirection,contactClock,pairedGate,cinematicBridge,radialPass,flyThrough,throughPlan,peakFraction,distanceMeters:throughPlan?.distanceMeters??parts.reduce((s,p)=>s+p.plan.distanceMeters,0),orbitRadiusMeters:endOrbit?.radius||0,pathPoints,parts,points,arc:built.arc,length:built.length,crossing,fromThroat,impulse,alignHold,endPose:end,endPhase,startPose:start,initialSpeed,initialThrust:f?.thrust||0,coordinateSeconds:totals.coordinateSeconds+turnSeconds,properSeconds:totals.properSeconds+turnSeconds,dilationSeconds:totals.dilationSeconds,estimatedDilationSeconds:totals.dilationSeconds};
 }
-// Estimate from the stop's authored departure contact rather than the current
+
 // craft pose. A throat between two worlds belongs to one compound flight.
 function bridgePlaylistLeg(r,craft,sequence,fromIndex,toIndex){
  const nodes=sequence?.nodes||[],len=nodes.length,at=i=>sequence.loop&&len?nodes[(i+len)%len]:nodes[i];
@@ -8391,7 +7747,7 @@ function beginBridgeRoute(r,id,options={}){
  r.lastTransfer=null;r.flightInput={speed:0,curvature:0,torsion:0};r.state.paused=false;return true;
 }
 function addClock(clock,key,comp,delta){const y=delta-(clock[comp]||0),old=clock[key]||0,n=old+y;clock[comp]=(n-old)-y;clock[key]=n;}
-// The two wormhole charts use very different length scales. Allocate view
+
 // time to changes of heading as well as chart distance, separately on each
 // side, so the flip still occurs exactly at the throat.
 const bridgeViewClocks=new WeakMap();
@@ -8420,10 +7776,10 @@ function bridgePhase(t,progress){
   return {index:i,stage:sign>0?1:sign<0?3:2,local:u,ease:sample.distanceFraction,second:i>0,fraction:sample.distanceFraction,turn:0,phase:sign>0?'Warp acceleration':sign<0?'Slowing down':'Warp cruise',thrust:0,hold:0};
  }
  if(t.flyThrough){
-  // One continuous burn/brake profile. The throat is a pass-through constraint,
+
   // not a second arrival; cinematic chart distances map onto the analytic peak.
   const width=HALF_TURN_SECONDS/(t.contactClock?.baseSeconds??t.wallSeconds),fp=(progress-(1-width)/2)/width,second=progress>=.5,local=second?(progress-.5)*2:progress*2,distance=(Number(second)+transferEase(local))/2;
-  // Rotate off the braking attitude while still on the insertion leg;
+
   // the final orbital tangent is then also the ship's final heading.
   const insertion=(progress-.76)/.24,turn=Math.PI*(transferEase(fp)+transferEase(insertion)),flipping=fp>=0&&fp<=1,aligning=insertion>0;
   return {index:second?1:0,stage:aligning?4:flipping?2:second?3:1,local:aligning?insertion:fp,ease:distance,second,fraction:bridgePlaybackCurve(t.parts[second?1:0],second?(distance-.5)*2:distance*2),turn,phase:aligning?'Aligning for arrival':flipping?'Flip through gate':progress<.12?'Leaving orbit':progress>.88?'Entering orbit':second?'Decelerating':'Accelerating',thrust:flipping||aligning?0:1,hold:0};
@@ -8490,7 +7846,7 @@ function advanceBridgeAutopilot(r,dt){
   return ((ph.second?t.parts[0].length:0)+part.length*ph.fraction)/t.contactClock.length;
  }),phase=bridgePhase(t,baseProgress),part=t.parts[phase.second?1:0],raw=phase.sample||sampleTransferAtDistance(t.throughPlan||part.plan,t.radialPass?phase.ease:t.flyThrough?(phase.second?t.peakFraction+(1-t.peakFraction)*phase.fraction:t.peakFraction*phase.fraction):phase.fraction),before=!t.throughPlan&&phase.second?t.parts[0].plan:null;
  if(part.impulse&&!isJanusPod(craft)){raw.properSeconds=raw.coordinateSeconds;raw.dilationSeconds=0;}
- // This authored curve schedules each chart segment for the camera, separately
+
  // from the longitudinal clock. Neither a nonzero throttle nor a rotating
  // nose establishes the net proper acceleration of the drawn worldline.
  const restingAtWaypoint=t.alignHold>0&&!phase.second&&phase.stage===4&&phase.fraction===1&&raw.speedMetersPerSecond===0;
@@ -8498,7 +7854,7 @@ function advanceBridgeAutopilot(r,dt){
  const curve=sampleTransferCurve(part,phase.fraction),forward=unit(transferCurveDerivative(part.points,curve.parameter)),up=r.configCache.primaryBasis[1],right=unit(cross(up,forward)),targetAlong=unit(add(mul(forward,Math.cos(phase.turn)),mul(right,Math.sin(phase.turn)))),along=t.pairedGate?targetAlong:blendDirection(t.initialBasis[2],targetAlong,transferEase(progress/.08)),basis=orthonormalFrame([cross(up,along),up,along]),old=t.sample,previousForward=[...f.basis[2]];
  const consumed=phase.second?t.parts[0].length:0,distanceFraction=(consumed+part.length*phase.fraction)/Math.max(1e-30,t.length),global=sampleTransferCurve(t,distanceFraction);t.curveParameter=global.parameter;t.currentDistanceFraction=distanceFraction;t.currentPosition=[...curve.position];
  setBridgePose(r,craft,{position:curve.position,basis});
- // Follow the local chart leg. A concatenated curve has differently scaled
+
  // parameter intervals; using those intervals for metre-sized lookahead can
  // jump across the throat even though the positions and tangents agree.
  const whole={points:t.points,arc:t.arc,curveParameter:t.curveParameter,currentDistanceFraction:t.currentDistanceFraction};
@@ -8518,7 +7874,7 @@ function advanceBridgeAutopilot(r,dt){
  return true;
 }
 
-// The local radial arc is geodesic in angle. Its only proper acceleration
+
 // is the longitudinal thrust supplied by the short-range Janus maneuver.
 function advanceFixedJanus(r,t,craft,f,dt){
  const {position,basis,velocity,time,sample}=fixedJanusSample(r,t),previous=t.sample,up=r.configCache.primaryBasis[1],oldBow=f.basis[2],omega=f.angularVelocity||0;
@@ -8543,7 +7899,7 @@ function advanceFixedJanus(r,t,craft,f,dt){
 return {manualDriveEligibility,bridgeTravelTargets,bridgeParkingOrbit,configureAutopilot,autopilotState,advanceAutopilot,bridgePlaylistLeg,previewBridgeRoute,beginBridgeRoute,advanceBridgeAutopilot};
 };
 __factories["fixed-janus-gate.js"]=function(__modules){
-// Radial Janus passage in the Ellis chart. All pilot distances are signed
+
 // proper metres from the throat; only the optical renderer uses isotropic r.
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const {JANUS_GATE_STANDOFF,JANUS_GATE_PASS_SECONDS,janusGateLane,janusGateTurn}=__modules["janus-gate-lane.js"];
@@ -8560,9 +7916,15 @@ function usesFixedJanusGate(r,craft){
 function fixedJanusStops(r){
  return r.sceneId===PROXIMA_GATE_SCENE_ID?['bridge-earth-gate','bridge-proxima-gate']:['bridge-near-world','bridge-far-world'];
 }
-function fixedJanusPose(r,targetId){
+
+
+function fixedJanusLane(r,position=r.objectById.get(r.bridgeObjectId)?.drivePosition){
+ const z=r.configCache.primaryBasis[2];
+ return position?(position.reduce((sum,v,i)=>sum+v*z[i],0)<0?-1:1):(r.sceneId===PROXIMA_GATE_SCENE_ID?-1:1);
+}
+function fixedJanusPose(r,targetId,lane=fixedJanusLane(r)){
  const [x,y,z]=r.configCache.primaryBasis,sign=far(targetId)?-1:1,b=r.configCache.bridgeRadius*REFERENCE_RG_METERS;
- return {position:scale(z,bridgeIsotropicRadius(sign*JANUS_GATE_STANDOFF,b)),basis:[scale(x,-sign),[...y],scale(z,-sign)]};
+ return {position:scale(z,lane*bridgeIsotropicRadius(sign*JANUS_GATE_STANDOFF,b)),basis:[scale(x,-sign*lane),[...y],scale(z,-sign*lane)]};
 }
 function lagAt(t){
  // v/c never exceeds 6e-8. Integrating v²/(2c²) for the smoothstep lane
@@ -8573,37 +7935,38 @@ function lagAt(t){
 function fixedJanusPlan(r,craft,target,start,preview=false){
  const sign=far(target.id)?1:-1,b=r.configCache.bridgeRadius*REFERENCE_RG_METERS;
  const radius=Math.hypot(...start.position),offset=-sign*bridgeProperRadius(radius,b);
- const z=r.configCache.primaryBasis[2],sideError=Math.hypot(...start.position.map((v,i)=>v-radius*z[i]));
+ const z=r.configCache.primaryBasis[2],lane=fixedJanusLane(r,start.position);
+ const sideError=Math.hypot(...start.position.map((v,i)=>v-radius*lane*z[i]));
  if(sideError>1e-4||Math.abs(offset)>JANUS_GATE_STANDOFF+.01)return {error:'Bring Janus to a gate’s approach lane before starting the passage.'};
  if(offset>=JANUS_GATE_STANDOFF-.000001)return {error:'Janus is already stationed at this gate.'};
  let lo=0,hi=duration;
  for(let i=0;i<45;i++){const t=(lo+hi)/2;if(janusGateLane(t).offset<offset)lo=t;else hi=t;}
  const resumed=offset<=-JANUS_GATE_STANDOFF+.000001?0:(lo+hi)/2;
- // A saved mid-pass pose can rejoin the same lane. A manually piloted
+
  // pod must match its direction and speed before handing back the helm;
  // issuing Go must never turn the window or reverse velocity in one frame.
  if(!preview&&craft.flight&&!craft.flight.orbitHold){
-  const current=fixedJanusSample(r,{janusGatePass:{sign,b,resumed,offset},elapsed:0,distanceMeters:1});
+  const current=fixedJanusSample(r,{janusGatePass:{sign,b,resumed,offset,lane},elapsed:0,distanceMeters:1});
   const velocity=craft.flight.velocity||[0,0,0];
   if(attitudeAngle(start.basis,current.basis)>.01||Math.hypot(...velocity.map((v,i)=>v-current.velocity[i]))>.2)return {error:'Match the gate lane’s heading and speed before engaging guidance.'};
  }
- const end=fixedJanusPose(r,target.id),points=[start.position,end.position],curve=buildTransferCurve(points);
+ const end=fixedJanusPose(r,target.id,lane),points=[start.position,end.position],curve=buildTransferCurve(points);
  const distance=JANUS_GATE_STANDOFF-offset,seconds=duration-resumed,lag=lagAt(duration)-lagAt(resumed);
  const part={...curve,points,impulse:true,warpFactor:0,plan:{type:'shuttle',distanceMeters:distance,peakSpeed:janusGateLane(JANUS_GATE_PASS_SECONDS).speed,coordinateSeconds:seconds,properSeconds:seconds-lag,dilationSeconds:lag}};
- return {craftId:craft.id,craftType:craft.type,type:craft.type,mode:'Thrusters · gate passage',warpFactor:0,targetId:target.id,targetName:target.name,waypoint:true,wallSeconds:seconds,distanceMeters:distance,orbitRadiusMeters:0,pathPoints:preview?[]:points,parts:[part],points,...curve,crossing:offset<0,impulse:true,alignHold:0,endPose:end,endPhase:0,startPose:start,initialSpeed:janusGateLane(resumed).speed,initialThrust:0,coordinateSeconds:seconds,properSeconds:seconds-lag,dilationSeconds:lag,estimatedDilationSeconds:lag,janusGatePass:{sign,b,resumed,offset}};
+ return {craftId:craft.id,craftType:craft.type,type:craft.type,mode:'Thrusters · gate passage',warpFactor:0,targetId:target.id,targetName:target.name,waypoint:true,wallSeconds:seconds,distanceMeters:distance,orbitRadiusMeters:0,pathPoints:preview?[]:points,parts:[part],points,...curve,crossing:offset<0,impulse:true,alignHold:0,endPose:end,endPhase:0,startPose:start,initialSpeed:janusGateLane(resumed).speed,initialThrust:0,coordinateSeconds:seconds,properSeconds:seconds-lag,dilationSeconds:lag,estimatedDilationSeconds:lag,janusGatePass:{sign,b,resumed,offset,lane}};
 }
 function fixedJanusSample(r,t){
- const {sign,b,resumed,offset}=t.janusGatePass,time=Math.min(duration,resumed+t.elapsed),motion=janusGateLane(time);
+ const {sign,b,resumed,offset,lane=1}=t.janusGatePass,time=Math.min(duration,resumed+t.elapsed),motion=janusGateLane(time);
  const angle=Math.PI*janusGateTurn(time),[x,y,z]=r.configCache.primaryBasis;
- const forward=scale(z,-sign),right=scale(x,-sign),co=Math.cos(angle),si=Math.sin(angle);
+ const forward=scale(z,-sign*lane),right=scale(x,-sign*lane),co=Math.cos(angle),si=Math.sin(angle);
  const basis=[right.map((v,i)=>v*co-forward[i]*si),[...y],forward.map((v,i)=>v*co+right[i]*si)];
- const position=scale(z,bridgeIsotropicRadius(-sign*motion.offset,b)),lag=lagAt(time)-lagAt(resumed);
+ const position=scale(z,lane*bridgeIsotropicRadius(-sign*motion.offset,b)),lag=lagAt(time)-lagAt(resumed);
  const acceleration=motion.acceleration/9.80665,speed=motion.speed;
  return {position,basis,velocity:scale(forward,speed),time,sample:{coordinateSeconds:t.elapsed,properSeconds:t.elapsed-lag,dilationSeconds:lag,distanceMeters:motion.offset-offset,distanceFraction:(motion.offset-offset)/t.distanceMeters,speedMetersPerSecond:speed,rapidity:Math.atanh(speed/299792458),lorentzFactor:1/Math.sqrt(1-(speed/299792458)**2),accelerationSign:Math.sign(acceleration),bridgeProperG:Math.abs(acceleration)}};
 }
 
-// The previous Proxima preset used four stops and a full orbit at each world.
-// Reopen its saved default tour at the gate on the same side, retaining its
+
+
 // clock and loop setting. Authored routes and an occupied manual helm are left
 // at their original poses.
 function migrateFixedJanusTour(r){
@@ -8621,10 +7984,10 @@ function migrateFixedJanusTour(r){
  if(pod.flight)Object.assign(pod.flight,{position:pose.position,basis:pose.basis,speed:0,velocity:[0,0,0],thrust:0,angularVelocity:0,visualJet:0,orbitHold:true});
 }
 
-return {usesFixedJanusGate,fixedJanusStops,fixedJanusPose,fixedJanusPlan,fixedJanusSample,migrateFixedJanusTour};
+return {usesFixedJanusGate,fixedJanusStops,fixedJanusLane,fixedJanusPose,fixedJanusPlan,fixedJanusSample,migrateFixedJanusTour};
 };
 __factories["proximity-orbits.js"]=function(__modules){
-// Named landmarks are evaluated from the live mass, disc and vehicle, not
+
 // the order of the playlist. Editing or reordering a stop cannot relabel it
 // as a physical boundary it no longer represents.
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
@@ -8641,11 +8004,11 @@ function proximityOrbits(r,craft,body){
  const key=[body.id,mu,elevation,horizon,hull,disc,r.state.spin,r.sceneId].join(':');
  const saved=cache.get(r);if(saved?.key===key)return saved.radii;
  const floor=stopMinimumMeters(r,craft,body.id,elevation);
- // The playlist's radius is horizontal; the 1g field and horizon gap
+
  // refer to true centre distance, including the elevated flight plane.
  const outer=Math.max(floor,Math.sqrt(Math.max(0,(fieldDistance-elevation)*(fieldDistance+elevation))));
- // Keep the full rendered shuttle outside the horizon at the authored stop.
- // The interactive clock comparison still permits a closer reference point.
+
+
  const nearHorizon=Math.max(floor,Math.ceil(1000*compactCircleMinimum(horizon,hull,elevation))/1000);
  const radii={outer,stable:r.sceneId==='nasa-shuttle'?floor:null,inner:closestReturnOrbit(mu,outer,floor),disc,horizon:nearHorizon};
  cache.set(r,{key,radii});return radii;
@@ -8663,8 +8026,8 @@ function edgeOrbitName(r,craft,targetId,radius,radii){
 return {proximityOrbits,edgeOrbitName};
 };
 __factories["paired-gate-flight.js"]=function(__modules){
-// Fit each local transfer before inverting the far mouth into the Ellis chart.
-// Equal chart distances on opposite sides can correspond to very different
+
+
 // physical distances. The flight clock and the picture therefore have
 // separate cumulative distance tables, sampled on the same continuous path.
 const {buildTransferCurve,transferCurvePoint,transferCurveDerivative,transferCurveFraction,sampleTransferCurve,estimateTransfer,sampleTransferAtDistance,transferPlayback,transferEase}=__modules["travel-math.js"];
@@ -8683,7 +8046,7 @@ function bridgeOrbit(r,far=false,craftId,radiusMeters){
  const distance=world.distance*b,R=radiusMeters||r.flightSequences?.[craft?.id]?.nodes.find(n=>n.targetId===(far?'bridge-far-world':'bridge-near-world'))?.radiusMeters||Math.max(oneGravityRadius(crewType,world.massSolar)/Math.sqrt(craft?.hullModel==='janusPod'?JANUS_THRUST_MAX_G:1)*world.radius*b/world.radiusMeters,world.radius*b*1.04+2*(craft?r.objectRadius(craft)*REFERENCE_RG_METERS:0)),factor=far?b*b/(4*(distance*distance-R*R)):1;
  const physicalRadiusMeters=R*world.radiusMeters/(world.radius*b),speed=limitedCrew(crewType)?Math.sqrt(1.32712440018e20*world.massSolar/physicalRadiusMeters):R*factor*.12;return {chartRadius:R,center:mul(plane[2],distance*factor),radius:R*factor,speed,localRadiusMeters:physicalRadiusMeters,physicalRadiusMeters:limitedCrew(crewType)?physicalRadiusMeters:undefined,plane,far};
 }
-// A throat point is a fixed point of inversion. The derivative across the
+
 // throat reflects the radial component of a local tangent. Choose its normal
 // to bisect the incoming and outgoing directions so velocity is continuous.
 function bridgeTangentContacts(r,id,departFar,startRadius,endRadius,axisGate=false,startPoint=null){
@@ -8696,8 +8059,8 @@ function bridgeTangentContacts(r,id,departFar,startRadius,endRadius,axisGate=fal
   const chart=orbit.far?mul(p,.25/dot(p,p)):p;
   return {dir:mul(v,1/norm(v)),phase:Math.atan2(chart[1]-dot(orbit.center,axes[2])/b,chart[0])};
  };
- // After manual flight, the recovery brake ends at an arbitrary rest point.
- // Match that actual line to the receiving tangent in the same way.
+
+
  const fixed=startPoint&&[dot(startPoint,axes[0])/b,dot(startPoint,axes[2])/b];
  const localFixed=fixed&&departFar?mul(fixed,.25/dot(fixed,fixed)):fixed;
  let point=[0,.5];
@@ -8715,9 +8078,9 @@ function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,finalSpee
  const derivative=(p,v)=>far?mul(sub(v,mul(p,2*dot(p,v)/dot(p,p))),b*b/(4*dot(p,p))):v;
  const a=transform(from.position),z=transform(to.position),line=sub(z,a);
  const local=[a,add(a,mul(line,1/3)),add(a,mul(line,2/3)),z];
- // Cubic Hermite segments preserve position and tangent through inversion,
+
  // including at the throat. SI distance uses the conformal metric.
- // Cluster knots at the two contacts, where the projected scale changes
+
  // fastest, to keep per-frame worker snapshots compact.
  const n=32,segments=[],cumulative=[0];
  let last=a,tangent=transferCurveDerivative(local,0),previousParameter=0;
@@ -8729,7 +8092,7 @@ function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,finalSpee
   last=p;tangent=v;previousParameter=t;
  }
  const points={segments},curve=buildTransferCurve(points),lengthMeters=cumulative.at(-1);
- // Leave a short terminal coast to swing from the braking attitude into
+
  // the forward transit / parking attitude with the engine off.
  const coastLength=finalSpeed>0?.025*lengthMeters:0,burn=estimateTransfer(lengthMeters-coastLength,'shuttle',1,{flipCoast:true,initialSpeed,finalSpeed,thrustG});
  if(burn.error)return {plan:burn};
@@ -8741,7 +8104,7 @@ function pairedGatePart(from,to,b,far,metersPerChartMeter,initialSpeed,finalSpee
 
 const GATE_LEG_SECONDS=21;
 
-// Measure the two aperture contacts on the planned worldline. Spend the same
+
 // viewing time on the moving gate as on the original research bridge. The
 // physical position, engine, clock and metric continue to share one sample.
 function timeGateTransition(part,b){
@@ -8768,7 +8131,7 @@ function gateFlightProgress(part,seconds){
  if(!clock||seconds<=clock.start)return seconds/GATE_LEG_SECONDS;
  const {start,end,extra}=clock;
  if(seconds>=end+extra)return (seconds-extra)/GATE_LEG_SECONDS;
- // Invert a monotone smoothstep dilation. Its end slopes match the flight
+
  // clock on both sides, so approaching the gate never introduces a speed cut.
  let lo=0,hi=1;
  for(let i=0;i<22;i++){
@@ -8809,13 +8172,12 @@ return {isBridgeGate,bridgeOrbit,bridgeTangentContacts,pairedGatePart,GATE_LEG_S
 };
 __factories["flight-sequence.js"]=function(__modules){
 const {sceneCruiseWarp}=__modules["config.js"];
+const {warpStudyId}=__modules["warp-studies.js"];
 const {edgeKerrMetric,kerrCircularState}=__modules["kerr-transfer.js"];
 const {warpForSpeed}=__modules["flight-dynamics.js"];
 const {resolveOrbitLaps,validExtraLaps}=__modules["orbit-laps.js"];
 const {tickAtClockRate,createObjectClock,PROTECTED_CLOCK_RATE}=__modules["object-clocks.js"];
 const {stopMinimumMeters,oneGravityRadius,limitedCrew}=__modules["orbit-clearance.js"];
-// User-authored route queues use the same commands as the preset demonstrations.
-// Only one leg is planned at a time; no work scales with the simulated trip time.
 const {orbitalTangentLeg,sequencePlaneHeight}=__modules["travel-routes.js"];
 const {arcPlaybackFraction}=__modules["travel-math.js"];
 const {turnDuration,attitudeAngle,blendAttitude}=__modules["flight-attitude.js"];
@@ -8825,14 +8187,14 @@ const {REFERENCE_RG_METERS,JANUS_THRUST_MAX_G}=__modules["objects.js"];
 const RG=REFERENCE_RG_METERS;
 const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
 const craftFor=(r,id)=>{const ids=id?[id]:[r.selectedId,r.focusId,r.driveId];return ids.map(key=>r.objects.find(o=>o.id===key&&['shuttle','enterprise'].includes(o.type))).find(Boolean);};
-// Viewing time for a complete revolution. The physical orbital clock is integrated separately.
+
 const SEQUENCE_ORBIT_SECONDS=24;
 const SEQUENCE_LEG_SECONDS=10;
-// Use the same angular pacing on planetary parking arcs in either wormhole chart.
+
 const BRIDGE_PARKING_SECONDS=SEQUENCE_ORBIT_SECONDS;
 const TAU=2*Math.PI;
 const blank=craftId=>({craftId,nodes:[],loop:false,active:false,index:0,waitSeconds:0,inFlight:false,legsCompleted:0,advanceCount:1,orbitWait:null,holding:false,error:''});
-// A parked Auto vehicle has a real orbit item even if it was added in the
+
 // editor or its last queued destination was removed.
 function stopRadius(r,craft,id,target,legacy=false){
  if(target.waypoint)return undefined;
@@ -8851,7 +8213,7 @@ function stopRadius(r,craft,id,target,legacy=false){
 function assignLaps(r,nodes){
  return resolveOrbitLaps(nodes,id=>{const f=r.getFocusFrame(id);return f?.collapsed||['hole','blackhole','whitehole'].includes(f?.type);});
 }
-// Old files and automatic stops omit the override. Resolve them against the
+
 // restored objects (including compact remnants), not against a stale preset.
 function restoreLapDefaults(r,q){
  if(q?.nodes.some(n=>n.extraLaps===undefined&&(!n.kind||n.kind==='orbit'))){
@@ -8873,20 +8235,20 @@ function ensureParkingPlaylist(r,craft){
 function flightSequenceState(r,id){
  const craft=craftFor(r,id),q=craft&&(ensureParkingPlaylist(r,craft)||r.flightSequences?.[craft.id]);restoreLapDefaults(r,q);const result=clone(q||blank(craft?.id||id||null));if(craft&&q?.active&&!r.transfer?.active){result.orbitalAccelerationG=orbitalPathGravityUnits(r,craft);if(parkedAt(r,craft))result.orbitalSpeed=q.orbitWait?.speedMetersPerSecond??(craft.waypointHoldId?0:r.state.bridge?(r.getBridgeParkingOrbit(craft.id)?.circularSpeedMetersPerSecond||0):Math.sqrt(1.32712440018e20*r.parentMassSolar(craft)/(craft.orbitMeters||craft.radius*r.massScale*RG)));}return result;
 }
-// Edits are cheap: retain the current leg unless its destination/commands
+
 // change. A changed current item is replanned from the live vehicle state.
 const legKey=(nodes,index,loop,bridge)=>{const first=nodes[index],leg=isBridgeGate(first?.targetId)?[first,nodes[index+1]||(loop?nodes[0]:null)]:[first];return JSON.stringify(leg.map(n=>n?[n.targetId,n.kind,n.port??null,n.radiusMeters??null,n.warpFactor??1,n.transferProperSeconds??null,bridge?n.heading??null:null]:null));};
 function setFlightSequence(r,id,nodes,options={}){
  const craft=craftFor(r,id);if(!craft||!Array.isArray(nodes)||nodes.length>64)return false;
  const targets=new Map(r.getTravelTargets({craftId:craft.id}).map(o=>[o.id,o]));
  if(nodes.some(n=>!n||!targets.has(n.targetId)||n.kind!==undefined&&!['orbit','waypoint','dock'].includes(n.kind)||n.warpFactor!==undefined&&(!Number.isFinite(n.warpFactor)||n.warpFactor<0||n.warpFactor>=10)||n.heading!==undefined&&(!Number.isFinite(n.heading)||Math.abs(n.heading)>360)))return false;
- if(nodes.some(n=>{const berth=targets.get(n.targetId).dockable;return berth?(n.kind!==undefined&&n.kind!=='dock'||n.port!==undefined&&!['south','north'].includes(n.port)||['radiusMeters','extraLaps','transferProperSeconds','heading','warpFactor'].some(k=>n[k]!==undefined)):(n.kind==='dock'||n.port!==undefined);}))return {error:'Choose a Meridian station port for docking, or an orbit for a celestial body.'};
+ if(nodes.some(n=>{const berth=targets.get(n.targetId).dockable;return berth&&!(n.kind==='orbit'&&craft.placement==='orbit'&&craft.parentId===n.targetId)?(n.kind!==undefined&&n.kind!=='dock'||n.port!==undefined&&!['south','north'].includes(n.port)||['radiusMeters','extraLaps','transferProperSeconds','heading','warpFactor'].some(k=>n[k]!==undefined)):(n.kind==='dock'||n.port!==undefined);}))return {error:'Choose a Meridian station port for docking, or an orbit for a celestial body.'};
  if(nodes.some(n=>n.transferProperSeconds!==undefined&&(craft.type!=='enterprise'||!Number.isFinite(n.transferProperSeconds)||n.transferProperSeconds<=0)))return false;
  if(nodes.some(n=>n.extraLaps!==undefined&&(!validExtraLaps(n.extraLaps)||targets.get(n.targetId).waypoint)))return {error:'Full orbits must be a whole number from 0 to 99 on an orbital stop.'};
  const old=r.flightSequences?.[craft.id];
  r.fillHoles();r.fillObjects();
  const cruiseLimit=craft.type==='enterprise'?sceneCruiseWarp(r.sceneId):null;
- const normalized=nodes.map(n=>targets.get(n.targetId).dockable?{targetId:n.targetId,kind:'dock',port:n.port||'south'}:({targetId:n.targetId,kind:targets.get(n.targetId).waypoint?'waypoint':'orbit',...(n.extraLaps!==undefined?{extraLaps:n.extraLaps}:{}),...(n.defaultExtraLaps!==undefined?{defaultExtraLaps:n.defaultExtraLaps}:{}),...(!targets.get(n.targetId).waypoint?{radiusMeters:n.radiusMeters??stopRadius(r,craft,n.targetId,targets.get(n.targetId),options.legacyRadii)}:{}),...(cruiseLimit?{warpFactor:Math.min(cruiseLimit,Math.max(.1,n.warpFactor??cruiseLimit))}:n.warpFactor!==undefined?{warpFactor:n.warpFactor}:{}),...(!cruiseLimit&&n.transferProperSeconds!==undefined?{transferProperSeconds:n.transferProperSeconds}:{}),...(n.heading!==undefined?{heading:n.heading}:{})}));
+ const normalized=nodes.map(n=>targets.get(n.targetId).dockable&&n.kind!=='orbit'?{targetId:n.targetId,kind:'dock',port:n.port||'south'}:({targetId:n.targetId,kind:targets.get(n.targetId).waypoint?'waypoint':'orbit',...(n.extraLaps!==undefined?{extraLaps:n.extraLaps}:{}),...(n.defaultExtraLaps!==undefined?{defaultExtraLaps:n.defaultExtraLaps}:{}),...(!targets.get(n.targetId).waypoint?{radiusMeters:n.radiusMeters??stopRadius(r,craft,n.targetId,targets.get(n.targetId),options.legacyRadii)}:{}),...(cruiseLimit?{warpFactor:Math.min(cruiseLimit,Math.max(.1,n.warpFactor??cruiseLimit))}:n.warpFactor!==undefined?{warpFactor:n.warpFactor}:{}),...(!cruiseLimit&&n.transferProperSeconds!==undefined?{transferProperSeconds:n.transferProperSeconds}:{}),...(n.heading!==undefined?{heading:n.heading}:{})}));
  for(const [i,n] of normalized.entries())if(n.kind==='orbit'&&nodes[i].radiusMeters===undefined&&limitedCrew(craft.type)){
   const world=bridgeWorldLayout(n.targetId==='bridge-far-world',r.sceneId);
   const floor=r.state.bridge?oneGravityRadius(craft.type,world.massSolar)*world.radius*r.configCache.bridgeRadius*RG/world.radiusMeters:oneGravityRadius(craft.type,r.getFocusFrame(n.targetId)?.massSolar);
@@ -8894,7 +8256,7 @@ function setFlightSequence(r,id,nodes,options={}){
  }
  assignLaps(r,normalized);
  const parked=parkedAt(r,craft);
- // Preserve a leg already underway or the currently occupied stop, but never
+
  // insert the current body into an explicitly edited list: reaching its first
  // destination may require a one-off departure from outside the playlist.
  if(normalized.some(n=>n.radiusMeters!==undefined&&(!Number.isFinite(n.radiusMeters)||n.radiusMeters<=0)))return false;
@@ -8904,7 +8266,7 @@ function setFlightSequence(r,id,nodes,options={}){
    if(n.radiusMeters<minimum||n.radiusMeters>1e17)return {error:'Choose a circle radius of at least '+(minimum/1000)+' km for vehicle clearance, and below 100 trillion km.'};
   }else if(n.radiusMeters>=bridgeWorldLayout(n.targetId==='bridge-far-world',r.sceneId).distance*r.configCache.bridgeRadius*RG)return {error:'Choose a parking orbit that fits between the planet and the bridge.'};
  }
- // A radius edit of a unique occupied stop moves that orbit. A second orbit
+
  // of the same body is a separate destination, not an edit to the first.
  const occupiedMatches=n=>n.targetId===parked;
  const currentStop=normalized.filter(occupiedMatches).length===1&&normalized.find(occupiedMatches),oldStop=old?.nodes?.filter(occupiedMatches).length===1&&old.nodes.find(occupiedMatches);
@@ -8912,7 +8274,7 @@ function setFlightSequence(r,id,nodes,options={}){
   const result=r.setOrbitRadiusMeters(craft.id,currentStop.radiusMeters);if(!result)return false;currentStop.radiusMeters=result.radiusMeters;
  }
  const previous=old?.nodes?.[old.index],matchesPrevious=n=>sameStop(n,previous);
- // An append continues past already played items. A replacement starts at
+
  // its first item even if the craft happens to sit at its new *last* item.
  let cursor=0;
  if(old?.inFlight){
@@ -8923,13 +8285,13 @@ function setFlightSequence(r,id,nodes,options={}){
  }
  const index=Number.isInteger(options.index)?options.index:cursor;
  const q={...blank(craft.id),orbitRadii:{...old?.orbitRadii},nodes:normalized,loop:options.loop===undefined?!!old?.loop:!!options.loop,index:Math.max(0,Math.min(index,Math.max(0,normalized.length-1))),legsCompleted:old?.legsCompleted||0};
- // Replaying the authored proximity study is a timeline cut, not a return
+
  // flight. Ordinary edited itineraries still use ordinary loop transfers.
  if(options.restartOnLoop||(old?.restartOnLoop&&normalized.length===old.nodes.length&&normalized.every((n,i)=>sameStop(n,old.nodes[i])))){
   q.restartOnLoop=true;q.replayPhase=old?.replayPhase??r.currentPhase(craft);
  }
  r.flightSequences??={};r.flightSequences[craft.id]=q;
- // The docking pilot flies the currently committed contact. The queue remains
+
  // editable; the next departure is always looked up from the latest queue.
  const mission=r.dockingMission?.craftId===craft.id&&r.dockingMission;
  if(mission){
@@ -8949,7 +8311,7 @@ function setFlightSequence(r,id,nodes,options={}){
   const unchanged=old&&legKey(old.nodes,old.index,old.loop,r.state.bridge)===legKey(q.nodes,q.index,q.loop,r.state.bridge);
   if(r.transfer?.active&&r.transfer.craftId===craft.id&&unchanged&&!old?.pendingAtContact){q.inFlight=true;q.advanceCount=old.advanceCount||1;syncLegacy(r,q);}
   else if(!r.state.bridge&&r.transfer?.active&&r.transfer.craftId===craft.id){
-   // A new straight line cannot depart a moving point in an arbitrary
+
    // direction without an impulse. Finish the committed leg; route edits
    // take effect from that circle's actual incoming contact.
    q.inFlight=true;q.pendingAtContact=true;q.index=0;q.advanceCount=0;syncLegacy(r,q);
@@ -8970,7 +8332,7 @@ function setFlightSequence(r,id,nodes,options={}){
  }else if(r.autopilot?.craftId===craft.id)r.autopilot.enabled=false;
  return flightSequenceState(r,craft.id);
 }
-// Capture the pending destination before dropping the old arc/leg geometry.
+
 function suspendForDrive(r,craft){
  const q=ensureParkingPlaylist(r,craft)||r.flightSequences?.[craft.id];
  if(q?.active&&!q.inFlight&&!q.holding){
@@ -8991,7 +8353,7 @@ function parkedAt(r,craft){
  if(craft.waypointHoldId&&r.driveId!==craft.id)return craft.waypointHoldId;
  return craft.placement==='orbit'&&(craft.flight?.orbitHold||r.driveId!==craft.id)?craft.parentId:null;
 }
-// Queued stops traverse their CCW contact arc, with only this craft's orbital
+
 // phase sped up for display. Keplerian velocities and clock estimates retain
 // their existing physical approximation; the rest of the system is untouched.
 function parkedPhase(r,craft){
@@ -9000,7 +8362,7 @@ function parkedPhase(r,craft){
  if(craft.placement!=='orbit'||craft.motion&&craft.motion!=='orbit'||!(r.parentMassSolar?.(craft)>0))return null;
  const phase=r.currentPhase(craft);return Number.isFinite(phase)?{targetId,phase,direction:-1}:null;
 }
-// In an open bridge the near and far stops are fixed chart points. They
+
 // have no scene-object waypoint ID, but their traveler still turns at rest.
 function stationaryStop(r,craft){
  return r.state.bridge?(!r.state.bridgeSurfaces?parkedAt(r,craft):null):craft?.waypointHoldId;
@@ -9009,8 +8371,8 @@ function orbitalPathGravityUnits(r,craft){
  if(!parkedAt(r,craft))return null;
  if(craft.waypointHoldId||r.state.bridge&&!parkedPhase(r,craft))return 0;
  if(r.state.bridge){const orbit=r.getBridgeParkingOrbit?.(craft.id);return orbit?.radius>0?orbit.circularSpeedMetersPerSecond**2/((orbit.physicalRadiusMeters||orbit.radius*RG)*9.80665):null;}
- // Rate of turning of the chart velocity, distinct from the accelerometer.
- // A Kerr geodesic and a guided warp circle need not obey Newton's GM/r².
+
+
  const radius=craft.orbitMeters||craft.radius*r.massScale*RG;
  const omega=r.orbitalOmega(craft)*299792458/(18*RG);
  return radius>0&&Number.isFinite(omega)?radius*omega*omega/9.80665:null;
@@ -9030,7 +8392,7 @@ function nextIndex(r,craft,q,at){
  }
  return -1;
 }
-// The cursor usually points to the next destination. Walk backwards from it
+
 // to find the occupied occurrence, including repeated stops at different radii.
 function departureStop(r,craft,q,at,next){
  for(let step=1;step<=q.nodes.length;step++){
@@ -9042,7 +8404,7 @@ function departureStop(r,craft,q,at,next){
 function orbitTiming(base,extra,seconds){
  return {baseSweepRadians:base,extraLaps:extra,sweepRadians:base+TAU*extra,wallSeconds:(base>0?Math.max(4,seconds*base/TAU):0)+seconds*extra};
 }
-// Editing a lap count while the craft is already circling must not replay the
+
 // part it has flown or move the departure tangent. Choose the next reachable
 // contact if the shortened sequence would have departed in the past.
 function retimeOrbitWait(q,requested){
@@ -9057,7 +8419,7 @@ function retimeOrbitWait(q,requested){
 function applyParkingWarp(r,q,craft,at,orbit){
  if(orbit&&craft.type==='enterprise'&&!r.state.bridge){
   const stop=q.nodes.find((n,i)=>i===q.index&&isOccupied(r,craft,n,at))||q.nodes.find(n=>isOccupied(r,craft,n,at));
-  // Timed legs enter and leave the circle at its tangent velocity. Keep the
+
   // protected warp speed and the physical arc clock consistent at contact.
   const meters=craft.orbitMeters||craft.radius*r.massScale*RG;
   const warp=(stop?.transferProperSeconds||sceneCruiseWarp(r.sceneId))?warpForSpeed(Math.sqrt(1.32712440018e20*r.parentMassSolar(craft)/meters)):stop?.warpFactor;
@@ -9077,7 +8439,7 @@ function beginSequenceOrbitWait(r,q){
  const next=nextIndex(r,craft,q,at);if(next<0)return hold(r,q);
  if(q.nodes[next].kind==='dock'){q.index=next;return false;}
  const duration=r.state.bridge?BRIDGE_PARKING_SECONDS:SEQUENCE_ORBIT_SECONDS;
- // The terminal stop has a lap and no outgoing trajectory. In particular,
+
  // do not ask the flight planner for a fictional last-to-first burn.
  if(q.restartOnLoop&&q.loop&&next===0&&orbit&&isOccupied(r,craft,q.nodes.at(-1),at)){
   q.index=q.nodes.length-1;
@@ -9118,7 +8480,7 @@ function beginSequenceOrbitWait(r,q){
    q.readyLeg=leg;
    return beginPointTurn(r,q,craft,leg.tangent);
   }
-  // A radius burn can start anywhere on the circle. Only the requested
+
   // complete laps precede it; there is no straight-line departure contact.
   sweep=leg.radiusTransfer?0:((orbit.phase-leg.departurePhase)%TAU+TAU)%TAU;
   const height=leg.departureHeightMeters;if(craft.routeParkingHeightMeters!==height||(craft.orbitMeters?craft.heightMeters!==height:craft.height!==height/(r.massScale*RG))){
@@ -9137,7 +8499,7 @@ function beginSequenceOrbitWait(r,q){
 }
 const dot=(a,b)=>a.reduce((sum,x,i)=>sum+x*b[i],0);
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-// Use the shortest signed turn in the route plane. The point never moves
+
 // during alignment; reversing the route may need no turn after a retroburn.
 function beginArrivalTurn(r,q,craft){
  const at=stationaryStop(r,craft),node=q.nodes[q.index];if(!at||q.pendingAtContact||node?.targetId!==at||!Number.isFinite(node.heading))return false;
@@ -9150,17 +8512,19 @@ function beginPointTurn(r,q,craft,desired){
  const x=dot(forward,plane[0]),z=dot(forward,plane[2]),length=Math.hypot(x,z);
  const start=length>1e-9?plane[0].map((v,i)=>(x*v+z*plane[2][i])/length):[...desired];
  const side=cross(up,start),sine=dot(desired,side),cosine=dot(desired,start);
- // At exact opposition either sign is valid; use one stable half-turn.
+
  const angle=Math.abs(sine)<1e-12&&cosine<0?Math.PI:Math.atan2(sine,cosine);
- const duration=turnDuration(attitudeAngle(from,to));if(duration===0)return false;
+
+ const fiveSecondTurn=r.sceneId==='bridge-nebulae'||warpStudyId(r.sceneId)==='warp-excursion';
+ const duration=turnDuration(attitudeAngle(from,to),fiveSecondTurn?5:undefined);if(duration===0)return false;
  q.holding=false;q.pointTurn={up:[...up],start,side,angle,from:from.map(v=>[...v]),to,elapsed:0,wallSeconds:duration};
  q.waitSeconds=q.pointTurn.wallSeconds;return true;
 }
 function advancePointTurn(r,q,dt){
  const t=q.pointTurn,craft=craftFor(r,q.craftId);if(!t||!stationaryStop(r,craft)){q.pointTurn=null;q.waitSeconds=0;return false;}
  const elapsed=Math.min(t.wallSeconds,t.elapsed+dt);
- // The ship is resting at this waypoint: its turn has a 1:1 playback interval.
- // Consume only this slice, even if the rest of the frame starts the next leg.
+
+
  if(craft.clock){tickAtClockRate(craft.clock,elapsed-t.elapsed,craft.type==='enterprise'&&craft.hullModel!=='janusPod'?PROTECTED_CLOCK_RATE:r.clockRateForObject(craft));r.transferClockObjectId=craft.id;}
  t.elapsed=elapsed;const u=t.elapsed/t.wallSeconds,a=t.angle*arcPlaybackFraction(u);
  const planar=t.start.map((v,i)=>v*Math.cos(a)+t.side[i]*Math.sin(a)),basis=t.from&&t.to?blendAttitude(t.from,t.to,arcPlaybackFraction(u)):[cross(t.up,planar),t.up,planar],forward=basis[2];
@@ -9179,7 +8543,7 @@ function advanceOrbitWait(r,q,dt){
  if(craft.driveReturn?.attitudeOnly)craft.driveReturn.elapsed+=Math.min(Math.max(0,dt),wait.wallSeconds-wait.elapsed);
  const seconds=wait.wallSeconds;wait.elapsed=Math.min(seconds,wait.elapsed+Math.max(0,dt));wait.progress=seconds?wait.elapsed/seconds:1;
  const fraction=arcPlaybackFraction(wait.progress),delta=Math.max(0,fraction-(wait.arcFraction||0));wait.arcFraction=fraction;
- // Older saved warp circuits have no per-arc clock rate.
+
  const rate=craft.type==='enterprise'&&craft.hullModel!=='janusPod'?PROTECTED_CLOCK_RATE:wait.clockRate;
  if(rate&&craft.clock){tickAtClockRate(craft.clock,delta*wait.durationSeconds,rate);r.transferClockObjectId=craft.id;}
  wait.lastPhase=wait.unwrappedPhase=wait.startPhase+wait.direction*wait.sweepRadians*fraction;
@@ -9187,7 +8551,7 @@ function advanceOrbitWait(r,q,dt){
  q.waitSeconds=Math.max(0,seconds-wait.elapsed);
  if(q.waitSeconds>1e-9)return true;
  if(wait.replayAfterLap){
-  // Leave the scene, its controls and camera selection intact. Rewind just
+
   // the shuttle and its instruments; no flight time elapses across the cut.
   const first=q.nodes[0];craft.orbitMeters=first.radiusMeters;craft.radius=first.radiusMeters/(r.massScale*RG);
   craft.phase=q.replayPhase;craft.epoch=r.time;craft.clock=createObjectClock();
@@ -9198,7 +8562,7 @@ function advanceOrbitWait(r,q,dt){
   r.updateCameraFrame();return true;
  }
  if(wait.blockedReason){
-  // Keep flying the inner circle; a rejected burn must never teleport the
+
   // ship or count as a completed leg. Changing the playlist can try again.
   hold(r,q);q.error=wait.blockedReason;return true;
  }
@@ -9248,21 +8612,21 @@ function advanceFlightSequences(r,dt){
  if(q.holding)return false;
  if(q.pointTurn?.arrival){
   if(advancePointTurn(r,q,dt)){syncLegacy(r,q);return false;}
-  // Initial or edited stop was already parked. Re-evaluate its following
+
   // item now that we face the requested heading exactly.
   if(!q.inFlight&&beginSequenceOrbitWait(r,q)){syncLegacy(r,q);return false;}
  }
  if(q.inFlight){
-  // Terminal heading is a stationary maneuver. It should consume real
+
   // screen time before the next item starts or the final point is held.
   if(beginArrivalTurn(r,q,craftFor(r,q.craftId))){syncLegacy(r,q);return false;}
   q.inFlight=false;q.legsCompleted++;if(!q.pendingAtContact)q.index+=q.advanceCount||1;else{
-   // The current contact is the transient departure of the revised route;
+
    // never insert a removed stop permanently into the user's new cycle.
    q.pendingAtContact=false;
   }q.advanceCount=1;
   if(q.index>=q.nodes.length){if(q.loop)q.index%=q.nodes.length;else{q.index=q.nodes.length-1;return hold(r,q);}}
-  // Every orbital stop is an orbit item, including a finite playlist's
+
   // intermediate destinations. Waypoints continue without an artificial orbit.
   if(beginSequenceOrbitWait(r,q)){syncLegacy(r,q);return false;}
  }
@@ -9272,7 +8636,7 @@ function advanceFlightSequences(r,dt){
  const paused=r.state.paused,result=launch(r,q);r.state.paused=paused;return result;
 }
 
-// Keep editable queues serializable when a craft or destination is removed.
+
 function reconcileFlightSequences(r){
  const crafts=new Set(r.objects.filter(o=>['shuttle','enterprise'].includes(o.type)).map(o=>o.id));
  for(const field of ['flightSequences','navigationModes','bridgeParking'])for(const id of Object.keys(r[field]||{}))if(!crafts.has(id))delete r[field][id];
@@ -9283,8 +8647,8 @@ function reconcileFlightSequences(r){
 return {SEQUENCE_ORBIT_SECONDS,BRIDGE_PARKING_SECONDS,ensureParkingPlaylist,flightSequenceState,setFlightSequence,suspendForDrive,stopFlightSequence,beginSequenceOrbitWait,startFlightSequence,advanceFlightSequences,reconcileFlightSequences};
 };
 __factories["orbit-laps.js"]=function(__modules){
-// A lap belongs to the circular stop being *left*, never the incoming burn.
-// Keep the automatic value distinct from an explicit zero: adding a second
+
+
 // radius to an existing single-circle playlist can change the default.
 const MAX_EXTRA_LAPS=99;
 function validExtraLaps(value){
@@ -9483,7 +8847,7 @@ function captureAnnotationFrame(renderer){
  const labelContext=annotationLabelContext(renderer);
  const fleet=renderer.sceneId==='shuttle-space'?new Set(renderer.objects.filter(isDriveCraft).map(o=>o.id)):null;
  const tourCraft=s.annotations&&s.destinationOnlyLabels?(renderer.transfer?.craftId||renderer.dockingMission?.craftId||Object.values(renderer.flightSequences||{}).find(q=>q.active)?.craftId||Object.values(renderer.janusRoutes||{}).find(q=>q.auto)?.craftId):null;
- const travelCraft=[renderer.selectedId,...(fleet?[]:[renderer.driveId]),renderer.focusId,tourCraft].map(id=>renderer.objects?.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type))).find(Boolean),autoCraft=travelCraft&&(renderer.getNavigationState?.(travelCraft.id)?.mode||'auto')==='auto',travelCraftId=autoCraft?travelCraft.id:null;
+ const travelCraft=[renderer.selectedId,...(fleet?[]:[renderer.driveId]),renderer.focusId,tourCraft].map(id=>renderer.objects?.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type))).find(Boolean),scriptedGuild=travelCraft?.hullModel==='heighliner'&&s.bridge&&s.bridgeTravel&&!renderer.flightSequences?.[travelCraft.id]?.nodes.length,autoCraft=travelCraft&&!scriptedGuild&&(renderer.getNavigationState?.(travelCraft.id)?.mode||'auto')==='auto',travelCraftId=autoCraft?travelCraft.id:null;
  const bridgePod=travelCraft?.hullModel==='janusPod'&&s.annotations?renderer.getJanusBridge?.(travelCraft.id):null;
  const queue=travelCraftId&&renderer.flightSequences?.[travelCraftId],trip=renderer.transfer;
  const craftTrip=trip?.active&&trip.craftId===travelCraftId?trip:null;
@@ -9494,7 +8858,7 @@ function captureAnnotationFrame(renderer){
  const localGate=bridgePod&&(bridgePod.stage==='gateApproach'||bridgePod.stage==='gateAlign')?bridgePod.entryGateId:bridgePod?.stage==='gateDeparture'?bridgePod.exitGateId:null;
  const janusTarget=bridgePod?.active?(localGate||bridgePod.destinationId):bridgePod?.auto?(s.destinationOnlyLabels?bridgePod.currentId:bridgePod.destinationId):null;
  const destinationId=bridgePod?janusTarget:s.annotations&&travelCraftId?(nextGate||dockTarget||craftTrip?.targetId||queue?.orbitWait?.targetId||queue?.nodes?.[queue.index]?.targetId)||null:null;
- let virtual=s.annotations?(renderer.getNavigationWaypoints?.(travelCraft?.id)||[]):[];
+ let virtual=s.annotations&&!scriptedGuild?(renderer.getNavigationWaypoints?.(travelCraft?.id)||[]):[];
  if(s.annotations&&s.bridge&&s.bridgeSurfaces&&renderer.sceneId===PROXIMA_GATE_SCENE_ID)virtual=proximaRouteLabels(renderer,optics,virtual);
  const guildWorlds=s.annotations&&s.bridge&&s.bridgeSurfaces&&s.bridgeTravelerType==='heighliner'&&s.bridgeWorlds==='caladan'?guildWorldLabels(renderer,optics):[];
  virtual.push(...guildWorlds);
@@ -9712,7 +9076,6 @@ return {formatDestinationDistance,captureAnnotationFrame,openSurfacePick,install
 };
 __factories["dyson-preview.js"]=function(__modules){
 const {gardenWaterDistance}=__modules["garden-waters.js"];
-// Dimensions match the GPU cutaway model; all lengths are fractions of the
 // inner shell radius. Rays and latitudes use the scene's +Y spin axis.
 const TAU=2*Math.PI;
 const DYSON_TUBE_HALF_WIDTH=.075;
@@ -9731,7 +9094,7 @@ function dysonObserverUnderGlass([x,y,z],cutaway=0){
 const fract=v=>v-Math.floor(v);
 const border=v=>Math.abs(fract(v+.5)-.5);
 
-// Intersect each conical strip of the semicircular canopy. Only its inward
+
 // half exists: the other half would sit below the walking floor. The common
 // planar cut keeps the glass and the shell open to the same viewing window.
 function dysonCanopyHit(origin,direction,cutaway=0,maximum=Infinity){
@@ -9772,7 +9135,7 @@ function lit(hex,light){
  return '#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(hex.slice(i,i+2),16)*s)).toString(16).padStart(2,'0')).join('');
 }
 
-// Unlike shell RGB, which fills a pixel, a canopy sample transmits the true
+
 // background under the ray. A ray leaving through the cutaway can show sky.
 function dysonCanopyMaterial(hit,ray,phase=0,illumination=1){
  const [x,y,z]=hit.point,lon=(Math.atan2(z,x)+phase)/TAU;
@@ -9880,9 +9243,6 @@ __factories["optical-projection.js"]=function(__modules){
 const {pelagiaRayDistance}=__modules["pelagia-tide.js"];
 const {cameraRelative}=__modules["camera-framing.js"];
 const {anomalyGradient}=__modules["anomaly.js"];
-// Bounded inverse projection through the same optical approximation as shaders.js.
-// A previous solution is only a Newton seed: it never smooths a displayed anchor.
-// Nonconvergent or occulted images fail closed instead of drawing a false locator.
 const {shkadovHit}=__modules["shkadov.js"];
 const {dysonShellHit}=__modules["dyson.js"];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -9928,14 +9288,14 @@ function rayBody(a,axis,length,body){
  return ellipsoid([0,0,0],body.shapeAxes);
 }
 
-// Below a quarter pixel even the maximal grazing-ray deflection is invisible.
-// Ordinary Solar System bodies take this inexpensive path regardless of which
+
+
 // few bodies fit in the GPU uniforms; compact objects still use the ray solver.
 function hasWeakOpticalField(c){return !c.bridge&&!c.anomalies?.length&&!c.holes.length&&!c.warp?.enabled&&c.bodies.every(b=>!b.collapsed&&(!activeGravity(c,b)||4*b.mass/Math.max(b.radius,1e-30)*c.height/c.fov<.25));}
-// A conservative screen-space broadphase for a single immutable optical pose.
-// It only rejects rays outside a body's enclosing sphere; the original exact
+
+
 // sphere/ellipsoid/water-cap test still decides every possible occultation.
-// Near-plane and observer-enclosing bodies deliberately keep unbounded boxes.
+
 function prepareDirectOcclusion(c){
  const bodies=c.occluders||[...c.holes,...c.bodies],bounds=new Float64Array(bodies.length*4),sx=Math.hypot(...c.right),sy=Math.hypot(...c.up),sz=Math.hypot(...c.forward);
  for(let i=0;i<bodies.length;i++){
@@ -9982,7 +9342,7 @@ function opticalForce(c,p,v){
 function bridgeForce(c,p,v){let gradient=[0,0,0];const b2=(c.bridgeScale||1)**2;for(const center of c.crossed?[[0,0,0],[.72,0,0]]:[[0,0,0]]){const q=sub(p,center),r2=Math.max(dot(q,q),1e-12);gradient=add(gradient,mul(q,-2*b2/(r2*(4*r2+b2))));}gradient=add(gradient,mul(opticalForce(c,mul(p,c.bridgeRadius),v),c.bridgeRadius));return c.lensing?sub(gradient,mul(v,dot(v,gradient))):[0,0,0];}
 function firstBlocker(c,a,b,ignore){let first=null,t=Infinity;const v=sub(b,a),length=Math.hypot(...v);if(length<=1e-30)return null;const axis=mul(v,1/length);for(const body of c.occluders||[...c.holes,...c.bodies]){if(body.id===ignore||((body.opacity??1)<.999&&!body.cutaway)||c.hideIndex>=0&&body.index===c.hideIndex||!(body.radius>0))continue;const hit=body.cutaway?raySphere(a,axis,length,body.center,body.radius*.22):rayBody(a,axis,length,body);if(hit!==null&&hit<t){t=hit;first=body.id;}}return first;}
 
-// Integrate one ray to a target plane, retaining occlusion along that same ray.
+
 function traceProjection(c,xy,target,ignoreId=null,{capture=false,skipOcclusion=false}={}){
  if(c.budget.rays>=c.budget.maxRays||c.budget.iterations>=c.budget.maxIterations||clock()>c.budget.deadline){c.budget.limited=true;return null;}c.budget.rays++;let p=[...c.observer],v=unit(add(c.forward,add(mul(c.right,xy.x*c.fov),mul(c.up,xy.y*c.fov)))),blocked=null;
  const plane=dot(sub(target,c.observer),c.forward),straight=!c.lensing||c.interior||c.cpu||!c.bridge&&!c.holes.length&&!c.warp?.enabled&&(c.gravityCount===0||!c.bodies.some(b=>activeGravity(c,b)&&b.mass>0));
@@ -10000,7 +9360,7 @@ function traceProjection(c,xy,target,ignoreId=null,{capture=false,skipOcclusion=
    }
   }}
   if(!c.holes.length&&!c.anomalies?.length){const den=dot(v,c.forward),t=(plane-dot(sub(p,c.observer),c.forward))/den;return t>0?{point:add(p,mul(v,t)),blocked:null,ray:v}:null;}
-  // The world pass starts from the original observer with the exiting local
+
   // direction, exactly as the compact precision pass in the scene shader.
   p=[...c.observer];
  }
@@ -10028,18 +9388,18 @@ function traceProjection(c,xy,target,ignoreId=null,{capture=false,skipOcclusion=
 function newton(c,target,seed,ignoreId,tolerance){let xy={x:seed.x,y:seed.y};for(let i=0;i<8;i++){const hit=traceProjection(c,xy,target,ignoreId,{skipOcclusion:true});if(!hit)return null;const error=sub(hit.point,target),ex=dot(error,c.right),ey=dot(error,c.up);if(Math.hypot(ex,ey)<tolerance){const checked=traceProjection(c,xy,target,ignoreId);return checked&&!checked.blocked?{...xy,z:dot(sub(target,c.observer),c.forward),error:Math.hypot(ex,ey)}:null;}const eps=.0003,a=traceProjection(c,{x:xy.x+eps,y:xy.y},target,ignoreId,{skipOcclusion:true}),b=traceProjection(c,{x:xy.x,y:xy.y+eps},target,ignoreId,{skipOcclusion:true});if(!a||!b)return null;const da=mul(sub(a.point,hit.point),1/eps),db=mul(sub(b.point,hit.point),1/eps),xx=dot(da,c.right),xyJ=dot(db,c.right),yx=dot(da,c.up),yy=dot(db,c.up),det=xx*yy-xyJ*yx;if(Math.abs(det)<1e-24)return null;let dx=(yy*ex-xyJ*ey)/det,dy=(-yx*ex+xx*ey)/det;const damp=Math.min(1,.35/Math.max(Math.hypot(dx,dy),1e-30));xy.x-=dx*damp;xy.y-=dy*damp;if(Math.abs(xy.x)>c.aspect||Math.abs(xy.y)>1)return null;}return null;}
 function projectLensedPoint(c,worldPoint,{id=null,radius=0,seed=null,index=-1}={}){
  const target=sub(worldPoint,c.origin),direct=directProjection(target,c,c.aspect,c.fov);if(!direct)return null;
- // The precision inspector is itself a straight camera pass, before the field.
+
  const own=c.bodies.find(b=>b.index===index),geometryTrace=c.geometry&&own&&['star','planet','moon','planetoid','asteroid'].includes(own.type)&&c.lensing&&!c.interior&&(c.bridge||c.gravityCount>0||c.holes.length>0||c.warp?.enabled),inspected=!c.transparent&&!geometryTrace&&index>=0&&index===c.inspectIndex&&!c.warp?.local&&!(own&&['star','blackhole','whitehole'].includes(own.type)&&(own.collapsed||2*own.mass/Math.max(own.radius,1e-20)>.01));
  if(c.cpu||!c.lensing||c.interior||inspected){const hit=traceProjection({...c,lensing:false},direct,target,id);return hit&&!hit.blocked?direct:null;}
  if(c.warp?.local&&!c.holes.length&&index!==c.warp.index)return null;
  const tolerance=Math.max(radius*.012,direct.z*c.fov/Math.max(1,c.height)*.35),seeds=[];if(seed)seeds.push(seed);
- // The thin-lens solutions are seeds only; every reported point is checked by
+
  // the full bounded optical integrator, including the foreground occultations.
  for(const h of c.holes){const lens=directProjection(h.center,c,c.aspect,c.fov);if(!lens||lens.z>=direct.z)continue;const dx=direct.x-lens.x,dy=direct.y-lens.y,beta=Math.hypot(dx,dy),e2=4*h.mass*(direct.z-lens.z)/(lens.z*direct.z*c.fov*c.fov);if(e2<=0)continue;const axis=beta>1e-8?[dx/beta,dy/beta]:[1,0],root=Math.sqrt(beta*beta+4*e2);for(const theta of [(beta+root)*.5,(beta-root)*.5])seeds.push({x:lens.x+axis[0]*theta,y:lens.y+axis[1]*theta});}
  seeds.push(direct);for(const candidate of seeds.slice(0,4)){const result=newton(c,target,candidate,id,tolerance);if(result)return result;}return null;
 }
 
-// A hole has no visible central emitter. Its anchor is the midpoint of the
+
 // actual capture-mask cross sections, not a projected coordinate horizon.
 function projectShadow(c,body){if(!(body.radius>0))return null;const target=sub(body.position,c.origin),direct=directProjection(target,c,c.aspect,c.fov);if(!direct)return null;const estimate=body.radius/Math.max(direct.z,1e-20)/c.fov*(c.cpu?1.6:2.6);if(!c.lensing&&!c.cpu)return {...direct,radius:body.radius/Math.max(direct.z,1e-20)/c.fov};if(c.cpu){const mass=c.holes.find(h=>h.id===body.id)?.mass||c.bodies.find(b=>b.id===body.id)?.mass||body.radius/2;return {...direct,radius:(c.cpuLensing?3*Math.sqrt(3)*mass:body.radius)/Math.max(direct.z,1e-20)/c.fov};}let exhausted=false;const capture=xy=>{const trace=traceProjection(c,xy,target,body.id,{capture:true});if(!trace)exhausted=true;return trace?.captureId===body.id;};let center={x:direct.x,y:direct.y};if(!capture(center)){const seed=projectLensedPoint({...c,holes:c.holes.filter(h=>h.id!==body.id),bodies:c.bodies.filter(b=>b.id!==body.id)},body.position,{id:body.id,radius:body.radius});if(!seed||!capture(seed))return null;center={x:seed.x,y:seed.y};}
  const edges=[];for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let lo=0,hi=Math.max(estimate,1/c.height);for(let j=0;j<3&&capture({x:center.x+dx*hi,y:center.y+dy*hi});j++)hi*=1.8;for(let j=0;j<7;j++){const mid=(lo+hi)*.5;if(capture({x:center.x+dx*mid,y:center.y+dy*mid}))lo=mid;else hi=mid;}edges.push((lo+hi)*.5);}
@@ -10048,8 +9408,8 @@ function projectShadow(c,body){if(!(body.radius>0))return null;const target=sub(
 return {directProjection,hasWeakOpticalField,prepareDirectOcclusion,projectDirectVisible,createOpticalContext,opticalForce,traceProjection,projectLensedPoint,projectShadow};
 };
 __factories["anomaly.js"]=function(__modules){
-// A smooth, compact optical disturbance for the fictional anomaly scene.
-// It has no body, horizon, mass or singularity. This is not an Einstein solution.
+
+
 const MAX_ANOMALIES=4;
 function anomalyGradient(point,region,time=0){
  const r=Math.max(1e-20,region.radius),q=point.map((v,i)=>(v-region.position[i])/r),rr=q.reduce((n,v)=>n+v*v,0);
@@ -10074,7 +9434,7 @@ function anomalySkyDirection(direction,observer,regions,time=0){
 return {MAX_ANOMALIES,anomalyGradient,anomalyGridOffset,anomalySkyDirection};
 };
 __factories["object-taxonomy.js"]=function(__modules){
-// Presentation categories are independent of the shared rocky-body shader.
+
 // “Planetoid” is a useful informal grouping here, not a mass-only IAU rule.
 const PLANETARY_SURFACE_TYPES=Object.freeze(['planet','moon','planetoid','asteroid']);
 const isPlanetarySurface=type=>PLANETARY_SURFACE_TYPES.includes(type);
@@ -10101,7 +9461,7 @@ function mapCategoryVisible(body,filters){
  const category=body.category||objectCategory(body);
  return category==='anchors'||!!filters[category];
 }
-// Natural satellites have no lower size cutoff. A small moonlet remains a
+
 // moon; asteroids and dwarf planets can also have natural satellites.
 function naturalParentReason(type,parentType){
  if(type==='moon'&&!['planet','planetoid','asteroid'].includes(parentType))return 'Moons orbit planets, planetoids, or asteroids.';
@@ -10127,7 +9487,7 @@ function annotationLabelVisible(body,context){
 return {PLANETARY_SURFACE_TYPES,isPlanetarySurface,MAP_FILTERS,DEFAULT_MAP_FILTERS,objectCategory,mapCategoryVisible,naturalParentReason,annotationLabelContext,annotationLabelVisible};
 };
 __factories["transfer-path.js"]=function(__modules){
-// Frame-aligned route geometry, with bounded optical projection and no extra
+
 // render pass. Smooth guides share the scene lensing and bounded point budget.
 const {hullType,REFERENCE_RG_METERS}=__modules["objects.js"];
 const RG=REFERENCE_RG_METERS;
@@ -10138,8 +9498,8 @@ const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=
 const transform=(basis,p)=>[0,1,2].map(i=>basis[0][i]*p[0]+basis[1][i]*p[1]+basis[2][i]*p[2]);
 function hull(points){const p=points.filter(Boolean).sort((a,b)=>a.x-b.x||a.y-b.y),cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);if(p.length<3)return [];const a=[],b=[];for(const v of p){while(a.length>1&&cross(a.at(-2),a.at(-1),v)<=0)a.pop();a.push(v);}for(let i=p.length-1;i>=0;i--){const v=p[i];while(b.length>1&&cross(b.at(-2),b.at(-1),v)<=0)b.pop();b.push(v);}return a.slice(0,-1).concat(b.slice(0,-1));}
 const ellipsoid=(center,radii)=>{const p=[];for(const y of [-1,-.7,0,.7,1])for(let i=0;i<12;i++){const a=i*Math.PI/6,s=Math.sqrt(1-y*y);p.push([center[0]+radii[0]*Math.cos(a)*s,center[1]+radii[1]*y,center[2]+radii[2]*Math.sin(a)*s]);}return p;};
-// Meridian is a stack of circular sections around its thrust axis (+Z).
-// Keep the sky between the deck, tank pods and engines clear of the route mask.
+
+
 const section=(x,y,r,z)=>Array.from({length:24},(_,i)=>{const t=i*Math.PI/12;return [x+r*Math.cos(t),y+r*Math.sin(t),z];});
 const revolved=(profile,x=0,y=0)=>profile.flatMap(([z,r])=>section(x,y,r,z));
 const MERIDIAN=[revolved([[.175,.160],[.31,.400],[.35,.460],[.45,.49],[.56,.49],[.665,.446],[.68,.405]]),
@@ -10147,7 +9507,7 @@ const MERIDIAN=[revolved([[.175,.160],[.31,.400],[.35,.460],[.45,.49],[.56,.49],
  revolved([[-.60,.13],[.18,.16]]),
  ...[0,1,2,3].map(i=>ellipsoid([.18*Math.cos(i*Math.PI/2),.18*Math.sin(i*Math.PI/2),-.23],[.055,.055,.24])),
  ...[-.13,.13].flatMap(x=>[-.13,.13].map(y=>revolved([[-.86,.09],[-.67,.055]],x,y)))];
-// Mask the hull and individual pieces of each annulus, not a solid disc:
+
 // a planned orbit remains visible through the open spaces between the spokes.
 const ringPoint=(angle,r,z)=>[Math.cos(angle)*r,Math.sin(angle)*r,z];
 const WARP_EXPLORER=[ellipsoid([0,0,0],[.176,.15,.68]),ellipsoid([0,0,.56],[.235,.105,.36]),ellipsoid([0,0,-.70],[.166,.15,.22]),
@@ -10155,7 +9515,7 @@ const WARP_EXPLORER=[ellipsoid([0,0,0],[.176,.15,.68]),ellipsoid([0,0,.56],[.235
   ...Array.from({length:16},(_,i)=>[0,1].flatMap(k=>[.415,.53].flatMap(r=>[-.086,.086].map(dz=>ringPoint((i+k)*Math.PI/8,r,z+dz))))),
   ...Array.from({length:4},(_,i)=>[-.047,.047].flatMap(da=>[.13,.416].flatMap(r=>[-.026,.026].map(dz=>ringPoint((i+.5)*Math.PI/2+da,r,z+dz)))))
  ])];
-// The route overlay needs the same negative space as the visible hull.
+
 const CLASSIC_ENTERPRISE=[
  ellipsoid([0,.06,.505],[.415,.08,.415]),ellipsoid([0,-.17,-.075],[.093,.093,.33]),
  [[-.025,-.16,-.03],[.025,-.16,-.03],[-.025,.02,.45],[.025,.02,.45]],
@@ -10171,13 +9531,13 @@ function craftSilhouette(renderer,c,craft,straight){
  const craftCenter=local?sub(craft.position,frame.eyeOrigin):craft.position;
  const direct=directProjection(craftCenter,view,c.aspect,c.fov);if(!direct)return [];
  const center=straight?direct:renderer.annotationSolvedPose?.values?.find(o=>o.id===craft.id)?.anchor||projectLensedPoint(c,craft.position,{id:craft.id,radius:craft.radius});if(!center)return [];
- // A local image-plane translation follows the lensed center. Project actual
+
  // hull components separately: the route stays visible through pylon gaps and
  // beside the engine spine rather than disappearing inside a bounding-circle cutout.
  const pieces=ROUTE_MASKS[hullType(craft)]||[];
  return pieces.map(piece=>hull(piece.map(p=>{const a=directProjection(add(craftCenter,transform(craft.frame,mul(p,craft.radius))),view,c.aspect,c.fov);return a?{x:a.x+center.x-direct.x,y:a.y+center.y-direct.y}:null;}))).filter(p=>p.length>=3);
 }
-// In a small neighborhood of the camera, even a distant strong lens has
+
 // negligible angular effect. Bound the bending over that neighborhood before
 // spending the optical solver's fixed budget on wider parts of the path.
 function directGuideRadius(c){
@@ -10199,8 +9559,8 @@ function captureTransferPath(renderer,optics){
  const straight=hasWeakOpticalField(optics)||!optics.lensing||optics.cpu||optics.interior,c={...optics,budget:{rays:0,iterations:0,maxRays:96,maxIterations:4096,deadline:Infinity,limited:false}},directRadius=straight?Infinity:directGuideRadius(c);
  if(directRadius>0&&!c.directOcclusion)prepareDirectOcclusion(c);
  const craft=renderer.getFocusFrame?.(route.craftId),craftCenter=craft?sub(craft.position,c.origin):null,offsets=craftCenter&&route.pathOffsets?.length===points.length?route.pathOffsets:null;
- // Convert a craft-relative displacement directly into the optical chart.
- // Adding it to a galactic coordinate even once would erase the near-hull
+
+
  // points. All occluders and the optical observer are already in this chart.
  const anchor=route.pathAnchor?sub(route.pathAnchor,c.origin):craftCenter;
  const chart={...c,origin:[0,0,0]},targets=points.map((p,i)=>offsets?add(anchor,mul(offsets[i],1/RG)):sub(mul(p,1/RG),c.origin));
@@ -10210,7 +9570,7 @@ function captureTransferPath(renderer,optics){
  if(points.length>count){const context=straight?32:8,near=distances.map((d,i)=>({i,d})).sort((a,b)=>a.d-b.d).slice(0,count-context).map(p=>p.i);indices=[...new Set([...near,...Array.from({length:context},(_,i)=>Math.round(i*(points.length-1)/(context-1)))])].sort((a,b)=>a-b);}
  const angles=route.pathAngles?.length===points.length?route.pathAngles:null;
  if(angles&&points.length>count){
-  // Reserve enough of the fixed budget for the orbital outline, independent
+
   // of the many magnified points around the vehicle. Never span unseen turns.
   const arcCount=Math.min(count-4,Math.max(2,Math.ceil((angles.at(-1)-angles[0])/.27)+1)),arc=[];
   for(let j=0,i=0;j<arcCount;j++){
@@ -10238,7 +9598,7 @@ function captureTransferPath(renderer,optics){
  return segments.length?{segments,craftSilhouette:craftSilhouette(renderer,c,craft,straight||!!craftCenter&&Math.hypot(...sub(craftCenter,c.observer))<=directRadius),kind:route.kind||'transfer',active,progress:route.progress||0}:null;
 }
 
-// Clamped Catmull–Rom tangents give a continuous curve through the sampled
+
 // positions without allowing a long distant chord to overshoot a nearby bend.
 function smoothGuide(segment,screen){
  const points=segment.map(screen),parts=['M'+points[0].join(' ')];
@@ -10270,6 +9630,7 @@ function renderTransferPath(path,width,height,aspect=width/height){
 return {captureTransferPath,renderTransferPath};
 };
 __factories["bridge-glsl.js"]=function(__modules){
+const {NEARBY_MOUTH_SEPARATION}=__modules["bridge-math.js"];
 const {BRIDGE_GATE_GLSL}=__modules["bridge-gate-glsl.js"];
 const {warpGridSurface}=__modules["warp-glsl.js"];
 // An Ellis wormhole optical chart, compiled only for the bridge experiment.
@@ -10290,7 +9651,86 @@ function bridgeFlatWorldSphere(observer,throat=1,axis=[0,0,1],layout=BRIDGE_WORL
  const farObserver=observer.map(x=>x*scale),delta=axis.map((x,i)=>x*layout.distance*throat-farObserver[i]),along=delta.reduce((sum,x,i)=>sum+x*n[i],0);
  return {center:observer.map((x,i)=>x+(delta[i]-2*n[i]*along)/scale),radius:layout.radius*throat/scale,other:true};
 }
-function bridgeGLSL({planetary=false,hardware=false,grid=true,warpJets=false,ultra=false,photo=false,photoSteps=3072,probe=false,attachments=false,bodyGravity=false,nebulaVolume=false}={}) {
+// One exterior contains both mouths. In throat-radius units the minimal
+// isotropic sphere is r=1/2. Use the nearest Ellis exterior on each side of
+// the bisector, then identify the two boundaries with an axial reflection.
+function nearbyBridgeTrace({grid,ultra,photo,photoSteps}){
+ return `
+// Unresolved starlight in a distant stellar disk provides a continuous
+// landmark across the lens. Every ray samples this same fixed celestial sky.
+vec3 pairedStellarSky(vec3 direction){
+ if(uSpectrum==5)return vec3(0);
+ vec3 base=sky(direction);
+ if(uFlags2.x<.5||uStars<=0.0)return base;
+ vec3 normal=unit(vec3(.18,.97,.14)),x=unit(cross(normal,vec3(1,0,0))),y=cross(normal,x);
+ vec3 d=vec3(dot(direction,x),dot(direction,y),dot(direction,normal));
+ float latitude=d.z,band=exp(-latitude*latitude*165.0);
+ float core=exp(-latitude*latitude*35.0)*pow(max(0.0,d.x),8.0);
+ float grain=.55+.45*noise(direction*160.0);
+ vec3 tint=uSpectrum==0?vec3(.74,.81,1.0):uSpectrum==1?vec3(1.0,.60,.31):vec3(.37,.44,.59);
+ return base+tint*((.050*band+.030*core)*grain*uStars*uSkyParams.x);
+}
+vec3 pairedCenter(vec3 p,vec3 axis,vec3 end){return dot(p,axis)>${(NEARBY_MOUTH_SEPARATION/2).toFixed(1)}?end:vec3(0);}
+vec3 pairedForce(vec3 p,vec3 v){
+ float rr=max(dot(p,p),.20);
+ vec3 gradient=-2.0*p/(rr*(4.0*rr+1.0));
+ return uFlags.z>.5?gradient-v*dot(v,gradient):vec3(0);
+}
+vec3 pairedImagePoint(vec3 local,vec3 partner,vec3 axis){
+ return partner+reflect(local,axis)*(.25/max(dot(local,local),1e-8));
+}
+vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
+ float throat=max(uBridge.y,1e-20);
+ vec3 axis=bridgeMouthAxis(),end=axis*${NEARBY_MOUTH_SEPARATION.toFixed(1)},midpoint=.5*end;
+ vec3 p=camera/throat,v=original,color=vec3(0),metricColor=vec3(0);
+ float transmission=1.0,travelled=0.0,transparentMask=0.0;
+ // Ray directions in both mouths sample the same world-space star atlas.
+ // Start a distant camera at the edge of the finite ray-march volume.
+ float bound=length(midpoint)+18.0;
+ vec3 offset=p-midpoint;
+ if(length(offset)>bound){
+  float along=dot(offset,v),discriminant=bound*bound-dot(cross(offset,v),cross(offset,v));
+  if(along>=0.0||discriminant<0.0)return pairedStellarSky(v);
+  travelled=max(0.0,-along-sqrt(discriminant));p+=travelled*v;
+ }
+ for(int i=0;i<${photo?photoSteps:ultra?768:288};i++){
+  if(i>=uSteps||transmission<.01)break;
+  vec3 center=pairedCenter(p,axis,end),partner=end-center,nearP=p-center;
+  float radius=length(nearP);
+  if(length(p-midpoint)>bound+.01&&dot(p-midpoint,v)>0.0)break;
+  float ds=min(.34*radius,(.038+.14*abs(radius-.5))*288.0/float(uSteps));
+  vec3 halfV=unit(v+pairedForce(nearP,v)*(.5*ds)),halfP=nearP+.5*ds*v;
+  vec3 nextV=unit(v+pairedForce(halfP,halfV)*ds),next=p+ds*halfV;
+  float along=dot(nearP,halfV),det=.25-dot(cross(nearP,halfV),cross(nearP,halfV));
+  float hit=-along-sqrt(max(0.0,det));
+  bool crossed=along<0.0&&det>=0.0&&hit<=ds&&hit>=-.00005;
+  if(crossed){float t=clamp(hit/ds,0.0,1.0);next=p+ds*t*halfV;nextV=unit(mix(v,nextV,t));}
+  vec3 from=p,to=next;
+  // A hull straddling a mouth has a visible portion in each exterior.
+  if(uObjectCount>0 && radius<1.5 && length(uObjects[0].xyz/throat-partner)<.5+2.0*uObjects[0].w/throat){
+   from=pairedImagePoint(p-center,partner,axis);to=pairedImagePoint(next-center,partner,axis);
+  }
+  float fraction=1.0;
+  vec4 body=vec4(0);
+  if(uObjectCount>0 && distance(from,to)>.0000001)body=objectHit(to*throat,from*throat,unit(to-from),fraction,transparentMask);
+  vec3 stop=mix(p,next,fraction);
+  metricColor=max(metricColor,transmission*diagnosticSegment(p*throat,stop*throat,travelled*throat,pixelAngle));
+  ${grid?`vec4 guide=bridgeGridSegmentAxis(p-center,stop-center,travelled,pixelAngle,uBridgeGridAxis,center);
+  color+=transmission*guide.rgb;transmission*=1.0-guide.a;`:''}
+  color+=transmission*body.rgb*body.a;transmission*=1.0-body.a;
+  travelled+=distance(p,stop);
+  if(body.a>.999)break;
+  if(crossed){
+   vec3 normal=unit(next-center);
+   p=partner+.50001*reflect(normal,axis);
+   v=unit(reflect(reflect(nextV,normal),axis));
+  }else{p=next;v=nextV;}
+ }
+ color+=transmission*pairedStellarSky(v);
+ return color+metricColor;
+}`;
+}
+function bridgeGLSL({pairedMouths=false,planetary=false,hardware=false,grid=true,warpJets=false,ultra=false,photo=false,photoSteps=3072,probe=false,attachments=false,bodyGravity=false,nebulaVolume=false}={}) {
  return `
 float bridgeMetricScale(){float radius=max(uBridgeStage.x,.0001);return uBridgeStage.y>.5?1.0/radius:radius;}
 float bridgeConformalAt(vec3 p){float throat=bridgeMetricScale();return 1.0+.25*throat*throat/max(dot(p,p),1e-12);}
@@ -10396,7 +9836,7 @@ vec3 bridgeWorldMaterial(vec3 normal,vec3 ray,bool other,bool moon){
   if(other)return bodySurface(normal,ray,vec3(1.0,.47,.32),2.0,vec4(2,.73,0,.023),illumination);
   vec3 localNormal=localPoint(normal,uPrimaryAxis);
   float profile=moon?2.0:1.0;
-  return namedPlanetSurface(localNormal,normal,ray,moon?vec3(.55):vec3(.07,.26,.48),vec4(0),vec4(profile,0,0,0),illumination);
+  return namedPlanetSurface(localNormal,normal,ray,vec3(1),vec4(0),vec4(profile,0,0,0),illumination);
  }`:''}
  // Reuse the same rocky material and tint as the Proxima b catalog scene.
  // Its geography is unknown; it must not inherit Arakas's dune texture.
@@ -10434,7 +9874,7 @@ vec4 bridgeDepartureHit(vec3 a,vec3 b,out float fraction){
  fraction=1.0;if(uBridge.z<.5)return vec4(0);
  vec3 delta=b-a;float span=length(delta);if(span<1e-12)return vec4(0);
  vec3 ray=delta/span;
- vec3 bestNormal=vec3(0),bestRay=ray;int best=-1;
+ vec3 bestNormal=vec3(0),bestRay=ray;int best=-1;${planetary?'float bestRange=0.;':''}
  for(int end=0;end<3;end++){
   if(end==2&&uBridge.w<1.5)break;
   vec2 size=bridgeBodySize(end);vec3 worldCenter=bridgeMouthAxis()*size.x;
@@ -10448,10 +9888,10 @@ vec4 bridgeDepartureHit(vec3 a,vec3 b,out float fraction){
   if(distance<0.0||distance>span||distance/span>=fraction)continue;
   fraction=distance/span;vec3 hit=a+ray*distance,point=other?hit*farScale/(4.0*dot(hit,hit)):hit/nearScale;
   vec3 radial=unit(hit),tangent=other?unit(ray-2.0*radial*dot(radial,ray)):ray;
-  best=end;bestNormal=unit(point-worldCenter);bestRay=tangent;
+  best=end;bestNormal=unit(point-worldCenter);bestRay=tangent;${planetary?'\n  bestRange=length(hit-uObserver/max(1e-20,uBridge.y))/max(1e-20,radius);':''}
  }
  if(best<0)return vec4(0);
- if(uSpectrum==5)return vec4(vec3(.20+.55*max(0.0,dot(bestNormal,-bestRay))),1);
+ if(uSpectrum==5)return vec4(vec3(.20+.55*max(0.0,dot(bestNormal,-bestRay))),1);${planetary?'\n bodyPixelFootprint=surfacePixelWidth(bestRange,dot(bestNormal,bestRay));':''}
  return vec4(bridgeWorldMaterial(bestNormal,bestRay,best==1,best==2),1);
 }
 vec3 bridgeRegionSky(vec3 direction,bool other){
@@ -10509,7 +9949,8 @@ vec4 bridgeBubbleGrid(vec3 start,vec3 end,float travelled,float pixelAngle);
 vec3 bridgeFlatTrace(vec3 camera,vec3 original,float pixelAngle){
  float throat=max(uBridge.y,1e-20);vec3 p=camera/throat,v=original;
  bool far=uBridgeStage.y>.5;vec3 skyDirection=far?unit(v-2.0*unit(p)*dot(unit(p),v)):v;
- float span=far?max(length(p)*3.0,.1):50.0,fraction=1.0,mask=0.0,planetFraction=1.0;
+ float span=far?max(length(p)*3.0,.1):50.0,fraction=1.0,mask=0.0,planetFraction=1.0;${planetary?`
+ if(!far&&uBridge.w>1.5)span=max(span,uBridgeMoon.x+uBridgeMoon.y+length(p));`:''}
  ${nebulaVolume?'float flatCloudDistance=1e30;':''}
  vec4 body=objectHit((p+v*span)*throat,p*throat,v,fraction,mask),planet=vec4(0);
  if(far&&uBridge.z>.5){
@@ -10518,7 +9959,7 @@ vec3 bridgeFlatTrace(vec3 camera,vec3 original,float pixelAngle){
   // nearby destination incorrectly as the route gets shorter.
   vec2 arrivalWorld=bridgeBodySize(1);vec3 arrival=p/(4.0*max(dot(p,p),1e-12)),offset=arrival-bridgeMouthAxis()*arrivalWorld.x;
   float along=dot(offset,skyDirection),radius=arrivalWorld.y,discriminant=radius*radius-dot(cross(offset,skyDirection),cross(offset,skyDirection));
-  if(discriminant>=0.0){float distance=-along-sqrt(discriminant);if(distance>0.0){vec3 normal=unit(offset+skyDirection*distance);planet=vec4(uSpectrum==5?vec3(.20+.55*max(0.0,dot(normal,-skyDirection))):bridgeWorldMaterial(normal,skyDirection,true,false),1);}}
+  if(discriminant>=0.0){float distance=-along-sqrt(discriminant);if(distance>0.0){vec3 normal=unit(offset+skyDirection*distance);${planetary?'bodyPixelFootprint=surfacePixelWidth(distance/radius,dot(normal,skyDirection));':''}planet=vec4(uSpectrum==5?vec3(.20+.55*max(0.0,dot(normal,-skyDirection))):bridgeWorldMaterial(normal,skyDirection,true,false),1);}}
   if(body.a<=0.0){body=planet;${nebulaVolume?'if(planet.a>.5)flatCloudDistance=max(0.0,-along-sqrt(max(0.0,discriminant)))*throat;':''}}
  }else{planet=bridgeDepartureHit(p,p+v*span,planetFraction);if(planet.a>.5&&(body.a<=0.0||planetFraction<fraction))body=planet;}
  ${hardware?`{
@@ -10573,7 +10014,7 @@ vec4 bridgeBubbleGrid(vec3 start,vec3 end,float travelled,float pixelAngle){
  float blend=warpPatchWeight(length(hit.xz));if(blend<=0.0)return vec4(0);warpPatchCoverage=max(warpPatchCoverage,blend);
  return blend*bridgeWarpGridAt(hit,a,unit(delta),travelled*scale+skipped+length(delta)*t);
 }`:`vec4 bridgeBubbleGrid(vec3 a,vec3 b,float d,float p){return vec4(0);}`}
-vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
+${pairedMouths?nearbyBridgeTrace({grid,ultra,photo,photoSteps}):`vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
  if(uBridgeStage.x<.001)return bridgeFlatTrace(camera,original,pixelAngle);
  float throat=max(uBridge.y,1e-20),gate=bridgeMetricScale();
  vec3 p=camera/throat,v=original,color=vec3(0),metricColor=vec3(0);float transmission=1.0,travelled=0.0,transparentMask=0.0;
@@ -10599,7 +10040,13 @@ vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
   float radius=max(length(p),1e-7);
   if(uSceneOptions.y>.5)radius=min(radius,max(length(p-bridgeSecondCenter()),1e-7));
   if(radius<(uBridge.z>.5?.008:.018)*min(gate,1.0)){otherSide=true;break;}
-  if(radius>traceBound+.05&&dot(p,v)>0.0)break;
+  if(radius>traceBound+.05&&dot(p,v)>0.0)break;${planetary?`
+  // Beyond both local worlds, only the distant Moon can still intercept
+  // an escaping ray. Extend its integration only within the lunar cone.
+  if(uBridge.w>1.5&&radius>50.0&&dot(p,v)>0.0){
+   vec3 lunarOffset=bridgeMouthAxis()*uBridgeMoon.x-p;
+   if(dot(lunarOffset,v)<=0.0||length(cross(lunarOffset,v))>uBridgeMoon.y+.002*uBridgeMoon.x)break;
+  }`:''}
   // Scale steps in the isotropic chart: this remains smooth at r=b/2,
   // the nonsingular throat, and resolves the increasingly compressed end.
   float step=min(.13*radius,.035*gate+.10*abs(radius-.5*gate))*288.0/float(uSteps);
@@ -10660,7 +10107,7 @@ vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
   }
  }
  return color+metricColor;
-}
+}`}
 `;
 }
 
@@ -10855,22 +10302,22 @@ vec4 bridgeHardwareSegment(vec3 a,vec3 b,out float fraction){
 return {GATE_HARDWARE_GLSL,BRIDGE_GATE_GLSL};
 };
 __factories["bridge-gate-layout.js"]=function(__modules){
-// Gate-local lengths in throat radii. Opposite pentagons face the flight
+
 // axis (+Z and -Z). Faces describe openings; only edges and nodes are solid.
 const GATE_RADIUS=2.95;
 const GATE_RAIL_SCALE=.60;
 const GATE_NODE_SCALE=.70;
 const GATE_OPTIC_INSET=.274*GATE_NODE_SCALE;
 const sector=2*Math.PI/5,sin=Math.sin,cos=Math.cos;
-// Construct first at unit edge length: the polar ring spans a pentagonal
+
 // face, its longitudinal edges slope outward to the wider equatorial ring.
 const polar=.5/sin(sector/2),run=cos(sector)/sin(sector/2),equator=polar+run;
 const low=.5*Math.sqrt(1-(2*equator*sin(sector/4))**2),high=low+Math.sqrt(1-run**2);
 const scale=GATE_RADIUS/Math.hypot(polar,high);
 const rows=[[polar,high,0],[equator,low,0],[equator,-low,sector/2],[polar,-high,sector/2]];
 const GATE_VERTICES=rows.flatMap(([r,z,offset])=>Array.from({length:5},(_,k)=>[scale*r*cos(offset+k*sector),scale*r*sin(offset+k*sector),scale*z]));
-// Each representative and its four 72-degree rotations exhaust one orbit.
-// The GPU can use the same vertices as the polygonal CPU renderer without
+
+
 // walking all thirty accelerator banks for each distance evaluation.
 const GATE_SECTOR_VERTICES=[0,5,10,15];
 const GATE_SECTOR_EDGES=[[0,1],[0,5],[5,10],[5,14],[10,15],[15,16]];
@@ -11122,15 +10569,15 @@ vec4 warpGridSegment(vec3 start,vec3 end,float travelled){return vec4(0);}
 return {warpGridSurface,WARP_PATCH_GLSL,WARP_FIELD_GLSL,warpTraceGLSL,WARP_TRACE_GLSL,warpFieldGLSL};
 };
 __factories["warp-grid-profile.js"]=function(__modules){
-// The patch is measured in the ship's sheet plane, in bubble radii. The
+
 // optical field is a separate volume and can extend past this finite chart.
 const WARP_GRID_SPACING=.16;
 const WARP_GRID_FADE_START=1.1;
 const WARP_GRID_RADIUS=1.4;
 const ease=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
 
-// Canvas samples the same displaced surface and exterior visibility as GLSL.
-// Inside the wall the local reference grid remains legible even at zero slope.
+
+
 function warpGridSample(x,z,sharp,strength){
  const r=Math.hypot(x,z),e=Math.exp(-(((r-1)*sharp)**2)),k=-.34*strength;
  const h=k*x*e;
@@ -11204,7 +10651,7 @@ function velocityGlyph(body,p,pixelRadius,{width,height,mobile}){
 return {annotationMotion,projectVelocity,velocityGlyph};
 };
 __factories["scene-address.js"]=function(__modules){
-// Only a built-in preset can be reconstructed from the public URL. File
+
 // imports keep their objects and camera locally, even if based on a preset.
 function replaceSceneAddress(id, browser = window) {
  if (!browser.history?.replaceState || !browser.location?.href) return;
@@ -11217,7 +10664,7 @@ function replaceSceneAddress(id, browser = window) {
  try {
   browser.history.replaceState(browser.history.state, '', url.pathname + url.search + url.hash);
  } catch (error) {
-  // Embedded viewers can prohibit history changes while still running scenes.
+
   if (error?.name !== 'SecurityError') throw error;
  }
 }
@@ -11288,7 +10735,7 @@ const { naturalParentReason }=__modules["object-taxonomy.js"];
 // emitted below is accepted: mappings, sequences, finite scalars and JSON arrays.
 // No tags, executable values, aliases, merge keys, or prototype-bearing keys.
 const { DEFAULTS, SCENE_PRESETS, GRID_DENSITY_RANGE }=__modules["config.js"];
-const { OBJECT_CLASS, OBJECT_KIND, MAX_WORLD_METERS, JANUS_THRUST_MAX_G, compactSatellite, acceptsHull, hullType, importedObjectName }=__modules["objects.js"];
+const { OBJECT_CLASS, OBJECT_KIND, MAX_WORLD_METERS, JANUS_THRUST_MAX_G, compactSatellite, vehicleHullProperties, acceptsHull, hullType, importedObjectName }=__modules["objects.js"];
 const { snapshotRenderer }=__modules["render-state.js"];
 const { FLIGHT_LIGHT_SPEED,SHUTTLE_THRUST_MAX_G }=__modules["flight-dynamics.js"];
 const SCENE_FILE_VERSION='1.65.0';
@@ -11327,7 +10774,7 @@ const STATE_RANGE={sceneGridDensity:GRID_DENSITY_RANGE,warpGridDensity:GRID_DENS
 const OBJECT_RANGE={anomalyStrength:[0,3],anomalyScale:[.3,3],anomalyMotion:[0,2],dysonCutaway:[0,.8],tidalDeformation:[0,1],diskThickness:[.15,6],diskDensity:[0,4],jetSpread:[.15,5],jetIntensity:[0,4],angularVelocity:[-1000000,1000000],collapsePeriod:[1,10000],collapseRadiusMin:[.01,1e15],collapseRadiusMax:[.01,1e15],radius:[0,1e7],phase:[-1e20,1e20],height:[-30,30],scale:[.001,1000],epoch:[0,1e20],x:[-MAX_WORLD_METERS,MAX_WORLD_METERS],y:[-MAX_WORLD_METERS,MAX_WORLD_METERS],z:[-MAX_WORLD_METERS,MAX_WORLD_METERS],motionEpoch:[0,1e20],logLuminosity:[0,8],surfaceId:[0,100],axialTilt:[-360,360],surfaceRotationPhase:[-1e6,1e6],rotationPeriodSeconds:[-1e12,1e12],orbitInclination:[-180,180],orbitNode:[-360,360],argumentPeriapsis:[-360,360],orbitalPeriodSeconds:[-1e20,1e20],opacity:[0,1],eccentricity:[0,.99],heightMeters:[-1e17,1e17],routeParkingHeightMeters:[0,1e17],radiusMeters:[.01,1e15],massSolar:[0,1e12],radiusProxyMeters:[0,1e15],orbitMeters:[0,1e17],spots:[0,1],corona:[0,2],rotation:[0,10],innerRadiusRatio:[.01,.9999],thicknessRatio:[.00001,.2]};
 const OBJECT_BOOL=['completedTransfer','collapseEnabled','warpEnabled','tidallyLocked','radiusEstimated','massEstimated','physicalRadiusKnown','barycentric','orbitBarycenter'];
 const OBJECT_TEXT=['catalogId','dataNote','sourceKey','reference','bodyClass','sourceFrame','orbitReferenceFrame'];
-const OBJECT_ENUM={janusChartAnchor:['sol','m31','deep'],podPropulsion:['warp','impulse'],hullModel:['classicEnterprise','heritageShuttle','janusPod'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],diskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],placement:['orbit','local'],motion:['orbit','infall','horizon'],starStyle:['main','protostar','redgiant','supergiant','dwarf','whitedwarf','neutron','tzo'],planetStyle:['rocky','gas','ice','ocean'],material:['rocky','icy','metallic'],shapeStyle:['contact','rubble','ellipsoid']};
+const OBJECT_ENUM={janusChartAnchor:['sol','m31','deep'],podPropulsion:['warp','impulse'],hullModel:['classicEnterprise','heritageShuttle','janusPod','heighliner'],diskStyle:['thermal','hydrogen','helium','dust','nebula','radiant','ribbons','aurora'],diskPalette:['physical','artistic','rainbow'],jetStructure:['steady','knots','helix'],placement:['orbit','local'],motion:['orbit','infall','horizon'],starStyle:['main','protostar','redgiant','supergiant','dwarf','whitedwarf','neutron','tzo'],planetStyle:['rocky','gas','ice','ocean'],material:['rocky','icy','metallic'],shapeStyle:['contact','rubble','ellipsoid']};
 const OBJECT_SPECIAL=['janusAddressLy','wheelPlayback','transferSpindle','waypointHoldId','waypointHoldBasis','clock','referenceId','shapeAxes','drivePosition','driveBasis','driveReturn','driveRestore','flight','color','surfaceTint'];
 function stateValue(key,value,path){
  check(own(DEFAULTS,key),`Unknown setting ${path}.`);const type=typeof DEFAULTS[key];check(typeof value===type,`${path} must be ${type}.`);
@@ -11492,7 +10939,7 @@ function parseScene(text){
  function visit(node,parent=null,depth=0){check(depth<=MAX_DEPTH&&nodes.size<MAX_OBJECTS+10,'The object tree is too large or too deep.');fields(node,['id','type','name','order','properties','children'],'object');id(node.id,'object.id');check(!nodes.has(node.id),`Duplicate object id ${node.id}.`);check(Array.isArray(node.children),`${node.id}.children must be a list.`);nodes.set(node.id,{...node,parentId:parent?.id||null});
   if(!parent){check(node.id==='space'&&node.type==='space','Space must be the root object.');fields(node.properties,Object.keys(DEFAULTS).filter(k=>!DISPLAY.includes(k)),'space.properties');for(const [key,value]of Object.entries(node.properties)){stateValue(key,value,`space.${key}`);state[key]=value;}}
   else if(own(VIRTUAL,node.id)){const [type,requiredParent]=VIRTUAL[node.id];check((node.type===type||['primary','secondary'].includes(node.id)&&node.type==='whitehole')&&(!requiredParent||parent.id===requiredParent),`Invalid component ${node.id}.`);fields(node.properties,COMPONENTS[node.id],`${node.id}.properties`);for(const key of COMPONENTS[node.id]){check(own(node.properties,key)&&!own(state,key),`Missing or duplicate setting ${key}.`);stateValue(key,node.properties[key],`${node.id}.${key}`);state[key]=node.properties[key];}}
-  else{check(own(OBJECT_KIND,node.type),`Unsupported object type ${node.type}.`);if(node.properties?.hullModel)check(acceptsHull(node.type,node.properties.hullModel),'Hull does not match the spacecraft drive.');objectProperties(node.properties,`${node.id}.properties`,doc.simulation?.dockingMission?.craftId===node.id);if(node.type==='shuttle'&&node.properties.flight){const old=node.properties.flight;check((old.thrust||0)<=10,'Invalid legacy Shuttle command.');if(own(old,'thrust'))old.thrust=Math.min(SHUTTLE_THRUST_MAX_G,old.thrust);if(own(old,'brakeInitialSpeed'))old.brakeInitialSpeed=Math.min(SHUTTLE_THRUST_MAX_G,old.brakeInitialSpeed);check(node.properties.flight.mode!=='warp','A Shuttle cannot use warp drive.');const flight=node.properties.flight;check(flight.speed<FLIGHT_LIGHT_SPEED&&(!flight.velocity||Math.hypot(...flight.velocity)<FLIGHT_LIGHT_SPEED),'Shuttle flight velocity must remain below the speed of light.');}if(node.properties.podPropulsion)check(node.properties.hullModel==='janusPod','Only Janus can select propulsion.');if(node.properties.hullModel==='janusPod'){
+  else{check(own(OBJECT_KIND,node.type),`Unsupported object type ${node.type}.`);const hull=vehicleHullProperties(node.type);if(hull.hullModel){node.type=hull.type;node.properties.hullModel=hull.hullModel;node.name??=hull.name;if(hull.podPropulsion)node.properties.podPropulsion=hull.podPropulsion;}if(node.properties?.hullModel)check(acceptsHull(node.type,node.properties.hullModel),'Hull does not match the spacecraft drive.');objectProperties(node.properties,`${node.id}.properties`,doc.simulation?.dockingMission?.craftId===node.id);if(node.type==='shuttle'&&node.properties.flight){const old=node.properties.flight;check((old.thrust||0)<=10,'Invalid legacy Shuttle command.');if(own(old,'thrust'))old.thrust=Math.min(SHUTTLE_THRUST_MAX_G,old.thrust);if(own(old,'brakeInitialSpeed'))old.brakeInitialSpeed=Math.min(SHUTTLE_THRUST_MAX_G,old.brakeInitialSpeed);check(node.properties.flight.mode!=='warp','A Shuttle cannot use warp drive.');const flight=node.properties.flight;check(flight.speed<FLIGHT_LIGHT_SPEED&&(!flight.velocity||Math.hypot(...flight.velocity)<FLIGHT_LIGHT_SPEED),'Shuttle flight velocity must remain below the speed of light.');}if(node.properties.podPropulsion)check(node.properties.hullModel==='janusPod','Only Janus can select propulsion.');if(node.properties.hullModel==='janusPod'){
    const pod=node.properties,f=pod.flight;
    const oldWarp=f&&(f.mode==='warp'||!f.mode&&pod.podPropulsion==='warp');
    pod.podPropulsion='impulse';pod.warpEnabled=false;
@@ -11522,7 +10969,8 @@ function parseScene(text){
  const nav=doc.navigation,sim=doc.simulation;for(const key of NAVIGATION)check(own(nav,key),`navigation.${key} is required.`);if(!own(sim,'janusRoutes'))sim.janusRoutes={};if(!own(sim,'dockingCoastId'))sim.dockingCoastId=null;if(!own(sim,'dockingMission'))sim.dockingMission=null;if(!own(sim,'gapOrbitTime'))sim.gapOrbitTime=0;if(!own(sim,'warpLocalGridPhase'))sim.warpLocalGridPhase=0;number(sim.warpLocalGridPhase,'warpLocalGridPhase',0,4096);for(const key of SIMULATION)check(own(sim,key),`simulation.${key} is required.`);camera(nav.camera,'camera');camera(nav.target,'target');
  for(const key of ['freePosition','freeTarget','freeReferencePosition'])if(own(nav,key))optionalVector(nav[key],key);if(own(nav,'freeBasis'))freeBasis(nav.freeBasis,'freeBasis');
  if(nav.savedOverview!==null){fields(nav.savedOverview,['camera','target','viewMode','travel','freePosition','freeTarget','freeBasis'],'savedOverview');camera(nav.savedOverview.camera,'savedOverview.camera');camera(nav.savedOverview.target,'savedOverview.target');enumeration(nav.savedOverview.viewMode,STATE_ENUM.viewMode,'savedOverview.viewMode');check(typeof nav.savedOverview.travel==='boolean','savedOverview.travel must be boolean.');optionalVector(nav.savedOverview.freePosition,'savedOverview.freePosition');optionalVector(nav.savedOverview.freeTarget,'savedOverview.freeTarget');freeBasis(nav.savedOverview.freeBasis,'savedOverview.freeBasis');}
- const validId=(value,key,nullable=true)=>{if(nullable&&value===null)return;id(value,key);check(nodes.has(value)||(value==='bridge'&&state.bridge),`Unknown target ${key}: ${value}.`);};
+ const bridgeFocusIds=doc.scene==='nearby-wormhole-loop'?['bridge','bridge-entry','bridge-pair']:['bridge'];
+ const validId=(value,key,nullable=true)=>{if(nullable&&value===null)return;id(value,key);check(nodes.has(value)||(state.bridge&&bridgeFocusIds.includes(value)),`Unknown target ${key}: ${value}.`);};
  for(const key of ['sceneFocusId','selectedId','focusId','freeReferenceId'])if(own(nav,key))validId(nav[key],key);
  if(nav.focusReferenceFrame!==null){fields(nav.focusReferenceFrame,['id','basis'],'focusReferenceFrame');validId(nav.focusReferenceFrame.id,'focusReferenceFrame.id',false);check(nav.focusReferenceFrame.id===nav.focusId&&nav.focusMode==='track','A stabilized camera frame must belong to the tracked body.');basis(nav.focusReferenceFrame.basis,'focusReferenceFrame.basis');}
  enumeration(nav.cameraGuide,[null,'dyson-approach','dyson-orbit','warp-side','blue-fire-edge','dock-ferry'],'cameraGuide');enumeration(nav.focusMode,[null,'track','onboard','chase'],'focusMode');check(nav.focusId===null?nav.focusMode===null:nav.focusMode!==null,'The camera target and mode must agree.');
@@ -11536,10 +10984,11 @@ function parseScene(text){
  const objectById=new Map(objects.map(o=>[o.id,o]));if(sim.driveId){const driven=objectById.get(sim.driveId);check(driven&&['enterprise','shuttle'].includes(driven.type)&&driven.drivePosition&&driven.driveBasis,'Free drive requires a positioned spacecraft.');}
  if(sim.dockingCoastId!==null)check(sim.dockingCoastId===sim.driveId&&hullType(objectById.get(sim.dockingCoastId))==='shuttle'&&!sim.dockingMission,'Released docking coast must identify the controlled Meridian.');
  check(plain(sim.janusRoutes)&&Object.keys(sim.janusRoutes).length<=64,'Invalid Janus itineraries.');
+ const janusStop=id=>{const type=nodes.get(id)?.type;return type==='gate'||type==='waypoint'||type!=='space'&&OBJECT_CLASS[type]>=2;};
  for(const [craftId,p] of Object.entries(sim.janusRoutes)){
   check(objectById.get(craftId)?.hullModel==='janusPod'&&p.craftId===craftId,'An exchange must belong to a Janus pod.');
   fields(p,['craftId','stops','gatePairs','passage','berth','laps','radii','arrivalRadius','localLeg','localSpeed','localVelocity','localYawJet','localThrustG','cursor','auto','loop','stage','elapsed','exchanges','sourceId','destinationId','locationId','locationName','coordinate','coordinateName','oldOffset','lastChart','addressLy','targetAddressLy','targetChart','home','sourceSky','initiatedByAuto'],'exchange');
-  check(Array.isArray(p.stops)&&p.stops.length<=64&&p.stops.every(id=>['star','planet','moon','planetoid','asteroid','waypoint','gate'].includes(objectById.get(id)?.type)),'Invalid exchange destinations.');
+  check(Array.isArray(p.stops)&&p.stops.length<=64&&p.stops.every(id=>janusStop(id)),'Invalid exchange destinations.');
   const gateStage=['gateAlign','gateApproach','gateDeparture'].includes(p.stage);
   if(p.berth!=null){
    // The manual helm and a released helm integrate their displacement in the
@@ -11582,7 +11031,7 @@ function parseScene(text){
   if(p.localThrustG!=null)number(p.localThrustG,'local thrust in g',0,0.3);
   if(p.localYawJet!=null)number(p.localYawJet,'local trim',-1,1);
   if(p.laps!=null)check(Array.isArray(p.laps)&&p.laps.length===p.stops.length&&p.laps.every(n=>Number.isInteger(n)&&n>=0&&n<=99),'Invalid Janus orbit count.');
-  for(const id of [p.sourceId,p.destinationId,p.locationId])if(id!==null)check(['star','planet','moon','planetoid','asteroid','waypoint','gate'].includes(objectById.get(id)?.type),'Missing exchange destination.');
+  for(const id of [p.sourceId,p.destinationId,p.locationId])if(id!==null)check(janusStop(id),'Missing exchange destination.');
   check(typeof p.auto==='boolean'&&typeof p.loop==='boolean'&&Number.isSafeInteger(p.cursor)&&p.cursor>=0&&p.cursor<Math.max(1,p.stops.length)&&Number.isSafeInteger(p.exchanges)&&p.exchanges>=0,'Invalid exchange itinerary.');
   enumeration(p.stage,['orbit','local','charge','settle','gateAlign','gateApproach','gateDeparture'],'exchange stage');
   const gateLimit=p.stage==='gateAlign'?TURN_SECONDS:p.passage?.localLane?JANUS_GATE_PASS_SECONDS:p.stage==='gateApproach'?16:15;
@@ -11600,7 +11049,9 @@ function parseScene(text){
   if(p.home!=null){fields(p.home,['position','chart','addressLy'],'departure bookmark');vector(p.home.position,'departure position');enumeration(p.home.chart,['sol','m31','deep'],'departure chart');if(p.home.addressLy!=null)vector(p.home.addressLy,'departure address');}
   migrateGateRoute(p,objectById.get(craftId),preset,objects,sim);
  }
- sim.dockingMission=readDockingMission(sim.dockingMission,objectById,sim.driveId,{check,fields,number,vector,basis,enumeration,string});
+ const dockOwner=sim.dockingMission?.craftId;
+ const companionHelm=dockOwner&&sim.driveId!==dockOwner&&nav.navigationModes?.[sim.driveId]==='manual'&&objectById.get(dockOwner)?.flight;
+ sim.dockingMission=readDockingMission(sim.dockingMission,objectById,companionHelm?dockOwner:sim.driveId,{check,fields,number,vector,basis,enumeration,string});
  // Older ferries owned a second queue inside the docking pilot. Migrate
  // the stops and their actual ports once; the ordinary playlist owns replay.
  const mission=sim.dockingMission;
@@ -11645,7 +11096,7 @@ function parseScene(text){
  for(const [craftId,parking]of Object.entries(nav.bridgeParking)){spacecraft(craftId,'bridgeParking craft');check(state.bridge&&craftId===sim.bridgeObjectId,'Bridge parking belongs to the active bridge traveler.');fields(parking,['targetId','phase','heading'],'bridgeParking');enumeration(parking.targetId,bridgeTargets,'bridgeParking.targetId');number(parking.phase,'bridgeParking.phase',-Math.PI,Math.PI);if(own(parking,'heading'))number(parking.heading,'bridgeParking.heading',-360,360);}
  if(state.warp)check(objectById.get(sim.warpObjectId)?.type==='enterprise'&&objectById.get(sim.warpObjectId)?.warpEnabled,'Warp requires its enabled warp ship.');else check(sim.warpObjectId===null,'Inactive warp must not have an owner.');
  check(objects.filter(o=>o.warpEnabled).length===(state.warp?1:0),'Only the active warp ship can own a warp field.');
- if(state.bridge){check(objects.length===1&&['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(objectById.get(sim.bridgeObjectId)?.type),'A bridge scene must contain one supported traveler.');check(objectById.get(sim.bridgeObjectId).type===state.bridgeTravelerType,'The bridge traveler type does not match.');}
+ if(state.bridge){check(objects.length===1&&['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(objectById.get(sim.bridgeObjectId)?.type),'A bridge scene must contain one supported traveler.');check(objectById.get(sim.bridgeObjectId).type===state.bridgeTravelerType||hullType(objectById.get(sim.bridgeObjectId))===state.bridgeTravelerType,'The bridge traveler type does not match.');}
  else check(sim.bridgeObjectId===null,'Inactive bridge must not have a traveler.');
  return{autopilot:null,transfer:null,travelPreview:null,lastTransfer:null,parkedCamera:null,state,objects,sceneId:doc.scene,quality:doc.display.quality,...nav,...sim};
 }
@@ -11653,7 +11104,7 @@ function parseScene(text){
 return {SCENE_FILE_VERSION,MAX_SCENE_FILE_BYTES,SceneFileError,prepareSceneFile,serializeScene,serializeSceneData,parseScene};
 };
 __factories["docking-file.js"]=function(__modules){
-// Scene files keep endpoint poses in SI units, not the sampler’s derived
+
 // solver coefficients. Its profile selects the matching trajectory on load.
 const {hullType}=__modules["objects.js"];
 const {makeDockingLeg,makeLegacyDockingLeg}=__modules["docking-flight.js"];
@@ -11679,7 +11130,7 @@ function readDockingMission(m,byId,driven,v){
  time(m.startSceneTime,'docking epoch');time(m.duration,'phase duration',1e-6);time(m.elapsed,'elapsed docking time');time(m.viewSeconds,'docking playback interval',.001);
  if(m.wallElapsed===undefined)m.wallElapsed=m.elapsed/m.duration*m.viewSeconds;
  check(m.phase==='docked'||m.elapsed<=m.duration+1e-6,'Docking time exceeds the phase duration.');
- // A playlist-guided mission stores exactly one copy of its itinerary, in
+
  // navigation.flightSequences. Only older files stored a second private route.
  if(Object.hasOwn(m,'playlist')){
   check((m.loop??false)===false&&(m.index??0)===0&&Array.isArray(m.route??[])&&(m.route??[]).length===0,'A docking mission cannot have a second playlist.');
@@ -11728,7 +11179,7 @@ function readDockingMission(m,byId,driven,v){
 return {savedDockingMission,readDockingMission};
 };
 __factories["docking-flight.js"]=function(__modules){
-// Station rendezvous in physical metres and distant-frame seconds. The final
+
 // corridor is defined in the nonspinning hub frame, never in the spinning rim.
 const {contactScreenSeconds}=__modules["contact-playback.js"];
 const {rimTurnCommand}=__modules["meridian-rcs.js"];
@@ -11747,7 +11198,7 @@ function face(nose,ref=id){
  const f=unit(nose,ref[2]),right=unit(project(ref[0],f),unit(cross(ref[1],f),unit(cross(Math.abs(f[1])<.85?[0,1,0]:[0,0,1],f))));
  return [right,cross(f,right),f];
 }
-// Rotate the whole triad, including at a 180-degree braking flip. Then recover
+
 // any roll difference, so both endpoint bases are reproduced without a snap.
 function turn(a,b,u,eased=true){
  if(u<=0)return a;if(u>=1)return b;
@@ -11769,7 +11220,7 @@ function sampleDockingClose(station,craftRadiusMeters,progress,direction='dock')
  const v=clamp(u/.76),remaining=corridor*(1-S(u)),lateral=offset*(1-S(v)),position=add(add(contact,mul(normal,remaining)),mul(basis[0],lateral));
  const relative=mul(add(mul(normal,-corridor*V(u)),mul(basis[0],-offset*V(v)/.76)),sign/T);
  const kinematic=mul(add(mul(normal,-corridor*A(u)),mul(basis[0],-offset*A(v)/(.76*.76))),1/(T*T)),o=circular(station),thrust=sub(kinematic,gravityDifference(o,sub(position,station.position))),extension=S(clamp((u-.66)/.23));
- // Final contact has zero closing speed/acceleration. The tube finishes
+
  // extending before contact and stays extended throughout separation of the seals.
  const range=remaining+(1-extension)*(tip-MERIDIAN_DOCK_TIP_STOWED*craftRadiusMeters);
  return {position,velocity:add(station.velocity||Z,relative),basis,acceleration:add(station.acceleration||(o?mul(o.r,-(o.omega**2)):Z),kinematic),properAcceleration:thrust,extension,
@@ -11779,7 +11230,7 @@ function sampleDockingClose(station,craftRadiusMeters,progress,direction='dock')
 }
 function dockingStandOff(station,craftRadiusMeters){return sampleDockingClose(station,craftRadiusMeters,0);}
 
-// A station-relative circular formation: two objects on the same circular
+
 // orbit retain their angular separation. Insert behind the station; the jets,
 // not a fictitious speed difference on the same orbit, close the last km.
 function circular(s){
@@ -11787,7 +11238,7 @@ function circular(s){
  const r=sub(s.position,s.parentPosition),v=sub(s.velocity||Z,s.parentVelocity),R=len(r),L=cross(r,v),omega=len(L)/(R*R);
  return R>(s.parentRadiusMeters||0)&&Number.isFinite(omega)&&omega>1e-10?{r,v,R,h:unit(L),omega}:null;
 }
-// The ferry waits on the station orbit for the tangent pointing toward
+
 // the next system; choose the arrival anomaly the same way. Both trims
 // then run away from (or toward) the local planet on the clear side.
 function ferryTangentWait(s,direction){
@@ -11800,7 +11251,7 @@ function dockingOrbitDuration(s){const o=circular(s);return o?Math.PI/o.omega:0;
 function formation(s,craft,o,dt=0){
  const {r,v,R,h,omega}=o,angle=-Math.min(.16,((s.ferry?1.55:3.2)*s.radiusMeters+2*craft)/R);
  const rr=rotate(r,h,omega*dt),vv=rotate(v,h,omega*dt);
- // Evaluate R*(cos(theta)-1) without subtracting two planetary positions.
+
  const offset=q=>add(mul(q,-2*Math.sin(angle/2)**2),mul(cross(h,q),Math.sin(angle)));
  const dr=offset(rr),dv=offset(vv),basis=face(add(vv,dv),[h,rr,vv]);
  return {dr,dv,rr,basis};
@@ -11822,12 +11273,12 @@ function directionArc(from,to,u){
 function sampleDockingAcquire(s,craft,progress,reverse=false){
  const u=clamp(reverse?1-progress:progress),o=circular(s);if(!o)return dockingStandOff(s,craft);
  const gate=dockingStandOff(s,craft),T=dockingAcquireDuration(s,craft),gateOffset=sub(gate.position,s.position);
- // Cross the station's equatorial plane OUTSIDE the habitat, then enter the
+
  // axial corridor. Interpolate direction on a sphere, never cut a chord
  // through the rotating rim/spokes. Work with km-scale offsets throughout:
  // second-differencing absolute heliocentric positions loses precision.
- // Interpolate against a single orbital triad at the maneuver midpoint.
- // Re-solving a shortest turn from a moving triad every frame changes its
+
+
  // roll branch at ±π; the former Neptune release visibly rolled over in one frame.
  const sign=reverse?-1:1,mid=formation(s,craft,o,(.5-u)*T*sign).basis;
  function at(dt){
@@ -11841,15 +11292,15 @@ function sampleDockingAcquire(s,craft,progress,reverse=false){
  const basis=k.basis,velocity=u===0?sampleDockingOrbit(s,craft).velocity:u===1?gate.velocity:add(s.velocity,dv);
  return {position:u===1?gate.position:add(s.position,k.q),velocity,acceleration:add(s.acceleration||mul(o.r,-(o.omega**2)),da),properAcceleration:force,basis,rcs:basis.map(n=>clamp(dot(n,force)/.04,-1,1)),rcsTorque:rimTurnCommand(before.basis,basis,after.basis,h),mainThrustG:0,extension:0,docking:true,phase:reverse?'Rim jets · clearing hub':'Rim jets · acquiring hub',rangeMeters:len(k.q),relativeSpeed:len(dv),radiusMeters:craft};
 }
-// Difference of the local gravitational field and that at the station: this
+
 // support term disappears in circular free fall, but not at a fixed axial offset.
 function gravityDifference(o,offset){
  if(!o)return Z;
  const r2=add(o.r,offset),q=o.R/len(r2);
  return mul(add(mul(offset,q**3),mul(o.r,Math.expm1(3*Math.log(q)))),-(o.omega**2));
 }
-// New rendezvous use the same endpoint-angle pacing as ordinary transfers.
-// Give EACH engine-off attitude change its own wall time; an interplanetary
+
+
 // transfer also includes two local planet-clearance legs with their own flips.
 const playbackCache=new WeakMap();
 const DOCKING_EDGE_RATE=40/6; // SI seconds per screen second at a stage handoff (the docked clock rate).
@@ -11858,7 +11309,7 @@ function dockingStageElapsed(duration,wallSeconds,u){
  const tangent=Math.min(DOCKING_EDGE_RATE*wallSeconds, duration*1.5);
  return duration*u*u*(3-2*u)+tangent*u*(1-u)*(1-2*u);
 }
-// Spend the extra viewing time while the hull slews between the orbital
+
 // tangent and hub axis. Zero endpoint slope of S preserves the neighboring
 // stages' clock rates; ship motion and proper time use the original SI path.
 function dockingAttitudeElapsed(duration,baseSeconds,wallSeconds,progress){
@@ -11881,7 +11332,7 @@ function turnSeconds(a,b){
  const angle=Math.acos(clamp((a.reduce((n,axis,i)=>n+dot(axis,b[i]),0)-1)/2,-1,1));
  return angle<.01 ? .4 : 3.2+2*angle/Math.PI;
 }
-// Build once per flight. Allocate the short ferry shot by observable angular
+
 // motion (planet bearings, limb growth, and rigid-body rotation), so most of
 // the compressed interplanetary distance can pass while its sky looks steady.
 function ferryPlayback(plan){
@@ -11894,7 +11345,7 @@ function ferryPlayback(plan){
   });
   return {basis:p.basis,sky};
  };
- // The powered transfer gets ten seconds, including its two short velocity
+
  // trims. The tangent coasts at both ends give the planets time to grow.
  for(const [index,leg] of plan.legs.entries()){
   const segments=index===2?[[leg.hold+leg.burn,2],[leg.hold+leg.burn+leg.coast,2.5],[leg.T,2]]:[[leg.T,leg.coastOnly?2.65:index===3?3:1.25]];
@@ -11926,7 +11377,7 @@ function dockingPlayback(plan){
  let total=0,epoch=0;
  for(const [i,p] of plan.legs.entries()){
   const first=i===0,last=i===N-1;
-  // The deep-space leg starts/ends only eight planetary radii outside
+
   // the parking circle. A planet is still large there; do not turn off
   // the encounter clock at the artificial gateway.
   const start=first?keys.departureRadius:i===main?8*keys.departureRadius:0,end=last?keys.arrivalRadius:i===main?8*keys.arrivalRadius:0;
@@ -11936,17 +11387,17 @@ function dockingPlayback(plan){
   const span=[turnSeconds(p.a.basis,p.boost),burn,turnSeconds(p.boost,p.brake),burn,turnSeconds(p.brake,p.b.basis)];
   const w=[0];for(const dt of span)w.push(w.at(-1)+dt);
   const speeds=span.map((v,j)=>(t[j+1]-t[j])/v),slope=j=>Math.min(speeds[j-1]??DOCKING_EDGE_RATE,speeds[j]??DOCKING_EDGE_RATE);
-  // Continuous, monotone rate even between a compressed burn and a slow flip.
+
   function physical(x){
    const wall=x*w[5];let j=0;while(j<4&&wall>w[j+1])j++;
    const u=clamp((wall-w[j])/span[j]),h=t[j+1]-t[j];
    return t[j]+u*((1-u)*(1-u)*span[j]*slope(j)+u*((3-2*u)*h+(u-1)*span[j]*slope(j+1)));
   }
-  // Arc length in the translating parent frame, rather than heliocentric
+
   // distance: the whole parking system travels with the ship on a local leg.
   const leaving=i===main?p.v0:first?p.v1:p.v0,entering=i===main?p.v1:leaving;
   const begins=[0],ends=[0],times=[0],sky=[0];let before=p.a.position;
-  // New intercepts also budget the measured change in apparent direction and
+
   // angular radius. Moving targets can sweep sideways even late on a straight
   // braking leg, when the old distance-only encounter clock barely changes.
   const views=[keys.departureWorld,keys.arrivalWorld].filter(Boolean);
@@ -11956,7 +11407,7 @@ function dockingPlayback(plan){
   }
   let oldViews=views.map(w=>view(w,before,0));
   for(let k=1;k<=128;k++){
-   // Short segments at each contact resolve the slow initial acceleration
+
    // on a two-week cruise without repeatedly sampling the solver at runtime.
    const time=p.T*(.5-.5*Math.cos(Math.PI*k/128)),now=legSample(p,time).position;
    const dx=sub(now,before),dt=time-times.at(-1);for(const [arr,v] of [[begins,leaving],[ends,entering]])arr.push(arr.at(-1)+len(sub(dx,mul(v,dt))));
@@ -11983,8 +11434,8 @@ function dockingPlayback(plan){
  const out={spans,total};playbackCache.set(plan,out);return out;
 }
 function dockingTransitScreenSeconds(plan){return plan?.playback?dockingPlayback(plan).total:26;}
-// A short physical turn is otherwise unobservable alongside a days-long burn.
-// This monotone playback map does not change the route, velocities or onboard time.
+
+
 function dockingTransitElapsed(plan,screenFraction){
  const f=clamp(screenFraction);if(!plan?.profile||!plan.legs?.length||f===0||f===1)return (plan?.duration||0)*f;
  if(plan.playback){
@@ -12004,7 +11455,7 @@ function dockingTransitElapsed(plan,screenFraction){
    return s.epoch+s.physical((a+b)/2);
   }
  }
- // Preserve the physical time of an in-progress flight from an older file.
+
  const N=plan.legs.length,main=plan.legs.reduce((i,l,j,arr)=>l.T>arr[i].T?j:i,0),weights=plan.legs.map((_,j)=>j===main?1-(N-1)*.12:.12);
  let offset=0,wall=0,j=0;
  while(j+1<N&&f>wall+weights[j]){offset+=plan.legs[j].T;wall+=weights[j++];}
@@ -12042,8 +11493,8 @@ function legacyLegSample(p,t){
  if(t<=0){position=a.position;velocity=v0;basis=a.basis;}if(t>=T){position=b.position;velocity=v1;basis=b.basis;}
  return {position,velocity,basis,acceleration,phase};
 }
-// The long transfer is a finite slew between two near-rectangular burns.
-// Each burn changes the FULL velocity vector; the peak velocity is solved
+
+
 // from its integrated displacement. The two burn lengths split the required
 // delta-v: neither endpoint's orbital velocity is discarded on arrival.
 function makeDockingLeg(a,b,T,coastOnly=false){
@@ -12066,7 +11517,7 @@ function makeDockingLeg(a,b,T,coastOnly=false){
 }
 function legSample(p,t){
  if(p.coastOnly){
-  // Slew as the planet sweeps past, with zero angular speed at both contacts.
+
   const u=clamp(t/p.T),a=p.coastOnly==='arrival'?1-Math.atan(5*(1-u))/Math.atan(5):Math.atan(5*u)/Math.atan(5);
   const edge=.08,x=Math.min(a,1-a),v=(x<edge?x*x/(2*edge):x-edge/2)/(1-edge);
   return {position:t>=p.T?p.b.position:add(p.a.position,mul(p.v0,t)),velocity:p.v0,basis:turn(p.a.basis,p.b.basis,a<.5?v:1-v,false),acceleration:Z,phase:'Tangent coast'};
@@ -12075,7 +11526,7 @@ function legSample(p,t){
  if(!p.profile)return legacyLegSample(p,t);
  const {a,b,T,hold,coast,burn,braking,v0,v1,start,vPeak,vup,vdown,boost,brake,p1,p2}=p;
  let position,velocity,acceleration=Z,basis,phase;
- // Integrate a unit plateau with symmetric, linear, two-second valve ramps.
+
  function fire(o,v,dv,B,t,frame){
   const h=Math.min(2,B*.04),x=Math.min(t,B-t),area=B-h;
   const vInt=x<h?x*x/(2*h):x-h/2,pInt=x<h?x*x*x/(6*h):.5*x*(x-h)+h*h/6;
@@ -12092,7 +11543,7 @@ function legSample(p,t){
  if(t<=0){position=a.position;velocity=v0;basis=a.basis;}if(t>=T){position=b.position;velocity=v1;basis=b.basis;}
  return {position,velocity,acceleration,basis,phase};
 }
-// Root-find for an ACTUAL moving arrival, not a duration fitted to a nominal
+
 // distance. At the accepted epoch each vector pulse just fits the 1g budget.
 function burnDuration(make,guess){
  let a=.01,b=Math.max(6,guess),v=make(b);
@@ -12106,14 +11557,14 @@ function planetGuide(state,station,dir,arrival){
  const radial=sub(state.position,station.parentPosition),r=len(radial),R=station.parentRadiusMeters;
  if(!(r>0&&r<9*R))return null;
  const pv=station.parentVelocity||Z,relv=sub(state.velocity,pv),sign=arrival?-1:1;
- // An orbital departure and insertion run on the local velocity tangent.
- // Integrate translation of the primary separately from that local line.
+
+
  const tangent=unit(relv,unit(project(dir,radial.map(n=>n/r)),dir));
  const step=8*R,T=legTime(step,len(relv)),basis=face(tangent,state.basis);
  const position=add(add(state.position,mul(tangent,sign*step)),mul(pv,sign*T));
  return {T,state:{position,velocity:pv,basis}};
 }
-// The two planetary systems have different transverse velocities. Match each
+
 // one outside the near-body region with a finite powered trim, so the deep-
 // space boost, coast, and retroburn can share one straight inertial line.
 function cruiseTrim(gateway,arrival){
@@ -12122,7 +11573,7 @@ function cruiseTrim(gateway,arrival){
  const end={velocity:Z,basis,position:add(position,mul(velocity,sign*.5*T))};
  return {T,state:end};
 }
-// Conservative envelopes for an operated vehicle, not an intersection with
+
 // an invisible sphere enclosing the empty center of the station. The corridor
 // immediately outside each axial mating face must remain usable.
 function unsafeStationPoint(point,station,craftRadius){
@@ -12130,12 +11581,12 @@ function unsafeStationPoint(point,station,craftRadius){
  const halfWidth=.5*craftRadius,halfLength=.86*craftRadius;
  return Math.hypot(Math.max(0,radial-halfWidth),Math.max(0,axial-halfLength))<HABITAT_HUB_RADIUS_UNITS*R&&axial<HABITAT_DOCK_FACE_UNITS*R+halfLength||
   radial<.976*R+halfWidth&&radial>.773*R-halfWidth&&axial<.088*R+halfLength||
-  // Station spin phase is immaterial to its two ports. Avoid the entire thin
+
   // swept envelope of the spokes instead of threading a moving spoke.
   radial<HABITAT_FLOOR_UNITS*R+halfWidth&&axial<.036*R+halfLength;
 }
 function shortRoute(start,initial){
- // The pressurized hub is not a through passage. To change axial sides locally,
+
  // leave the near face axially, cross the wheel plane outside the ring, and
  // return above the other face. Only rim jets are available in this branch.
  let dt=0,at=initial;
@@ -12155,7 +11606,7 @@ function shortRoute(start,initial){
  const spans=nodes.slice(1).map((q,i)=>{const D=len(sub(q,nodes[i])),T=Math.max(10,1.875*D/3.5,Math.sqrt(8*D/.08)+(i===0?7*dv/.08:0));dt+=T;return T;});
  const relativeVelocity=w.map(n=>dot(sub(start.velocity,at.velocity||Z),n));
  const plan={local:true,nodes,spans,duration:dt,localTurnSeconds:dt*.18,station:at,start,relativeVelocity,craftRadius:start.radiusMeters};
- // Refuse a fast, poorly placed manual intercept if depleting that momentum
+
  // would cross hardware before the rim jets can bend the path clear.
  for(let j=0,t=0;j<spans.length;j++){
   for(let k=1;k<=64;k++){
@@ -12166,9 +11617,9 @@ function shortRoute(start,initial){
  }
  return plan;
 }
-// Coast along the orbital tangent while slewing, then blend the inherited
+
 // transverse orbital velocity into the rectilinear cruise with a single burn.
-// The two trim displacements are trapezoidal velocity integrals. Subtracting
+
 // them before choosing the cruise heading yields an exactly collinear midleg.
 function ferryTransfer(start,origin,predictArrival){
  const V=150000,trim=(V+100000)/(.80*G)+120;
@@ -12177,7 +11628,7 @@ function ferryTransfer(start,origin,predictArrival){
  function solve(T,all=false){
   const transferEnd=leave+2*trim+T;
   let arrival=predictArrival(transferEnd),end=sampleDockingOrbit(arrival,start.radiusMeters),enter=coast(end,arrival);
-  // The ferry stations follow circular planet-fixed tracks, so the duration
+
   // of the final local tangent is independent of orbital phase.
   arrival=predictArrival(transferEnd+enter);end=sampleDockingOrbit(arrival,start.radiusMeters);
   const b=sub(end.position,mul(end.velocity,enter));
@@ -12219,7 +11670,7 @@ function createDockingTransit(startCraft,stationAtArrival,options={}){
  const guess=legTime(len(sub(initial.position,start.position)),len(sub(initial.velocity,start.velocity)));
  const arrivalAt=cruise=>{
   let lag=0,epoch=(dep?.T||0)+(outTrim?.T||0)+cruise,station=stationAtArrival(epoch),arr=insert(station),loc=planetGuide(arr,station,direction,true);
-  // The gateway's duration is based only on its parent's radius and orbital
+
   // speed. Resolve the small residual variation for eccentric edited orbits.
   for(let i=0;i<8;i++){const contact=loc?.state||arr,next=(loc?.T||0)+(len(contact.velocity)>1e-5?cruiseTrim(contact,true).T:0);if(i&&Math.abs(next-lag)<1e-5)break;lag=next;station=stationAtArrival(epoch+lag);arr=insert(station);loc=planetGuide(arr,station,direction,true);}
   const contact=loc?.state||arr,inTrim=len(contact.velocity)>1e-5?cruiseTrim(contact,true):null;
@@ -12247,7 +11698,7 @@ function sampleDockingTransitRaw(plan,elapsedSISeconds,liveStation=null){
   const lift=q=>w.reduce((acc,n,k)=>add(acc,mul(n,q[k])),[0,0,0]);
   let offset=add(plan.nodes[i],mul(delta,S(u))),dv=mul(delta,V(u)/T),da=mul(delta,A(u)/(T*T));
   if(i===0&&u<1){const v=plan.relativeVelocity;
-   // Endpoint Hermite term: preserve the starting relative velocity while
+
    // bringing it to zero with continuous acceleration at the next gate.
    const H=u*(1-u)**3*(1+3*u);
    offset=add(offset,mul(v,T*H));dv=add(dv,mul(v,1-18*u*u+32*u**3-15*u**4));da=add(da,mul(v,(-36*u+96*u*u-60*u**3)/T));
@@ -12272,8 +11723,8 @@ function sampleDockingTransit(plan,elapsedSISeconds,liveStation=null){
 return {dockTimeFactor,dockingPortGeometry,dockingCloseDuration,sampleDockingClose,dockingStandOff,ferryTangentWait,dockingOrbitDuration,sampleDockingOrbit,dockingAcquireDuration,sampleDockingAcquire,DOCKING_EDGE_RATE,dockingStageElapsed,dockingAttitudeElapsed,dockingAcquisitionScreenTime,dockingTransitScreenSeconds,dockingTransitElapsed,makeLegacyDockingLeg,makeDockingLeg,createDockingTransit,sampleDockingTransit};
 };
 __factories["meridian-rcs.js"]=function(__modules){
-// Four pods on each passenger-deck rim. Directions are hull-fixed, +Z bow.
-// Short visual pulses represent duty cycle, not a simulated valve frequency.
+
+
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -12282,7 +11733,7 @@ function rimJets(force=[0,0,0],torque=[0,0,0]){
  const jets=[];
  for(const n of radial){
   const tangent=[-n[1],n[0],0],axial=.5*force[2]+torque[0]*n[1]-torque[1]*n[0];
-  // Common scaling prevents saturation from steering a mixed translation/turn.
+
   const scale=Math.max(1,.5*Math.abs(force[2])+Math.max(Math.abs(torque[0]),Math.abs(torque[1])));
   for(const sign of [-1,1]){
    const z=sign<0?.350:.645;
@@ -12293,15 +11744,15 @@ function rimJets(force=[0,0,0],torque=[0,0,0]){
    };
    add(n,.0205,clamp(-dot(n,force)/scale));
    add([0,0,sign],.016,clamp(-sign*axial/scale));
-   // Counter-directed tangential exhaust at opposite sides makes a roll couple.
+
    add(tangent.map(v=>-Math.sign(torque[2])*v),.030,clamp(.25*Math.abs(torque[2])/scale));
   }
  }
  return jets;
 }
 // alpha = half the sum of e_i × d²e_i/dt² for an orthonormal triad.
-// The centripetal parts cancel, so a constant-rate turn does not burn jets.
-// Command is proportional to physical angular acceleration, not playback rate.
+
+
 function rimTurnCommand(before,at,after,h){
  if(!(h>0))return [0,0,0];
  const alpha=[0,0,0];
@@ -12317,11 +11768,11 @@ function rimTurnCommand(before,at,after,h){
 return {rimJets,rimTurnCommand};
 };
 __factories["habitat-spin.js"]=function(__modules){
-// A 1-km walking radius at the nominal model size. Rates are measured in
+
 // the local station frame; the rim's inward support is independent of orbit.
 const HABITAT_FLOOR_UNITS=.92;
 const HABITAT_FLOOR_METERS=1000;
-// The pressurized hub retains the former ellipsoid's major radius. Its
+
 // independently driven polar hatches are fitted into two planar cuts of the
 // sphere. Use the actual mating plane, not the antipode, to register the ship.
 const HABITAT_HUB_RADIUS_UNITS=.165;
@@ -12339,7 +11790,7 @@ function habitatSpin(scale=1){
   rimAccelerationMetersPerSecond2:angularSpeedRadPerSecond**2*floorRadiusMeters,rimAccelerationG:1};
 }
 
-// A rendezvous may show half a planetary orbit in seconds. Keep the wheel and
+
 // its axial bearing on one continuous display clock; the physical hub clock,
 // orbital ephemeris and 1g spin model still use all elapsed proper time.
 function habitatWheelSeconds(station,proper=station.clock?.properSeconds||0){
@@ -12349,7 +11800,7 @@ function habitatWheelSeconds(station,proper=station.clock?.properSeconds||0){
 function paceHabitatWheel(station,previousProper,screenSeconds,model){
  const proper=station.clock.properSeconds,elapsed=Math.max(0,proper-previousProper);
  const shown=habitatWheelSeconds(station,previousProper);
- // At most real-time spin, and at most one turn per displayed minute for a
+
  // miniature station. Pause, slow motion and ordinary clock dilation still work.
  const budget=screenSeconds*Math.min(1,model.periodSeconds/60);
  station.wheelPlayback={proper,shown:shown+Math.min(elapsed,budget)};
@@ -12358,13 +11809,13 @@ function paceHabitatWheel(station,previousProper,screenSeconds,model){
 return {HABITAT_FLOOR_UNITS,HABITAT_FLOOR_METERS,HABITAT_HUB_RADIUS_UNITS,HABITAT_AIRLOCK_RADIUS_UNITS,HABITAT_DOCK_FACE_UNITS,HABITAT_DOCK_RING_UNITS,HABITAT_DOCK_BORE_UNITS,HABITAT_HATCH_DEPTH_UNITS,habitatSpin,habitatWheelSeconds,paceHabitatWheel};
 };
 __factories["meridian-port.js"]=function(__modules){
-// Fractions of Meridian's model radius (37.24 m / 1.72). The terminal plane,
+
 // not the center of its bellows, is what must meet the station's mating face.
 const MERIDIAN_DOCK_TIP_STOWED=.86;
 const MERIDIAN_DOCK_STROKE=.12;
 const MERIDIAN_DOCK_OUTER=1.25*1.72/37.24;
 const MERIDIAN_DOCK_INNER=.90*1.72/37.24;
-// Roof opening and fixed pressure-ring seat. The seat slightly overlaps the cut
+
 // edge of both glass and shielding; neither can paint across the sealed hatch.
 const MERIDIAN_ROOF_OPENING=.072;
 const MERIDIAN_DOCK_SEAT=.078;
@@ -12374,21 +11825,20 @@ return {MERIDIAN_DOCK_TIP_STOWED,MERIDIAN_DOCK_STROKE,MERIDIAN_DOCK_OUTER,MERIDI
 };
 __factories["render-state.js"]=function(__modules){
 const {migrateFixedJanusTour}=__modules["fixed-janus-gate.js"];
-// Plain-data snapshots keep the UI controller independent of render-thread work.
 const FIELDS=['janusRoutes','dockingCoastId','dockingMission','meridianIrises','gapOrbitTime','routeChartY','routeVisualTime','navigationModes','flightSequences','bridgeParking','parkedCamera','autopilot','transfer','travelPreview','lastTransfer','sceneRevision','driveId','freeReferenceId','freeReferencePosition','state','camera','target','cameraGuide','focusReferenceFrame','objects','time','orbitOverrides','sceneId','sceneFocusId','bridgeObjectId','bridgeTime','bridgeTravelTime','freePosition','freeTarget','freeBasis','nextObjectId','selectedId','focusId','focusMode','warpObjectId','savedOverview','warpLocalGridPhase','warpTravelWorld','warpTravelPosition','warpTravelTime','travel'];
 const copy=value=>typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));
 function snapshotRenderer(renderer,{includeObjects=true,includeInteraction=false,objectIds=[]}={}){
  const value={};for(const field of FIELDS)if(renderer[field]!==undefined&&(field!=='objects'||includeObjects))value[field]=renderer[field];
- // These small control records travel with pose-only packets too. They never
+
  // require resending the hundreds of immutable natural-body catalog entries.
  for(const field of ['navigationModes','flightSequences','bridgeParking'])value[field]=renderer[field]||{};
  value.parkedCamera=renderer.parkedCamera||null;
  value.janusRoutes=renderer.janusRoutes||{};
  value.dockingMission=renderer.dockingMission||null;
  value.dockingCoastId=renderer.dockingCoastId||null;
- // Dynamic pose packets retain the worker's immutable catalog and orbital
+
  // metadata. At most the controlled craft / returning craft need replacement.
- // Workers draw the host's time; they don't independently integrate clocks.
+
  if(!includeObjects&&renderer.hasHabitat)value.habitatTimes=renderer.clockActors.filter(o=>o.type==='habitat').map(o=>[o.id,o.clock.properSeconds,o.wheelPlayback||null,o.transferSpindle||null]);
  if(!includeObjects&&objectIds.length){const ids=new Set(objectIds);value.objectUpdates=renderer.objects.filter(o=>ids.has(o.id));}
  value.quality=renderer.quality;if(includeInteraction)value.cameraInteracting=renderer.now()<(renderer.cameraInteractionUntil||0);return copy(value);
@@ -12398,14 +11848,14 @@ function restoreRenderer(renderer,snapshot){
  const newScene=Object.hasOwn(snapshot,'sceneRevision')&&snapshot.sceneRevision!==renderer.sceneRevision||Object.hasOwn(snapshot,'sceneId')&&snapshot.sceneId!==renderer.sceneId;
  const newTarget=Object.hasOwn(snapshot,'focusId')&&snapshot.focusId!==renderer.focusId;
  const newDrive=Object.hasOwn(snapshot,'driveId')&&snapshot.driveId!==renderer.driveId;
- // Camera-only transport retains the logical object array and its geometry
+
  // cache. Full files/retries still rebuild and validate configuration as usual.
  const geometryChanged=Object.hasOwn(snapshot,'objects')||snapshot.state&&!equalScalars(renderer.state,snapshot.state)||snapshot.orbitOverrides&&!equalScalars(renderer.orbitOverrides?.planet,snapshot.orbitOverrides.planet)||snapshot.orbitOverrides&&!equalScalars(renderer.orbitOverrides?.secondary,snapshot.orbitOverrides.secondary);
  if(Object.hasOwn(snapshot,'routeChartY')&&snapshot.routeChartY!==renderer.routeChartY)renderer.lastGeometryTime=null;
  const saved=copy(snapshot);
  if(newScene||Object.hasOwn(saved,'objects')){renderer.janusCabinChartPod=null;renderer.janusCabinChart=null;}
  if((newScene||Object.hasOwn(saved,'objects'))&&!Object.hasOwn(saved,'janusRoutes'))renderer.janusRoutes={};
- // The telescope and rim jets can move while the background ephemeris is held.
+
  if(renderer.dockingMission||saved.dockingMission)renderer.lastGeometryTime=null;
  if((newScene||Object.hasOwn(saved,'objects'))&&!Object.hasOwn(saved,'dockingMission'))renderer.dockingMission=null;
  if(newScene)for(const field of ['navigationModes','flightSequences','bridgeParking'])if(!Object.hasOwn(saved,field))renderer[field]={};
@@ -12416,7 +11866,14 @@ function restoreRenderer(renderer,snapshot){
  if(newScene&&!Object.hasOwn(saved,'parkedCamera'))renderer.parkedCamera=null;
  if(!Object.hasOwn(saved,'objects')&&Array.isArray(saved.objectUpdates)){
   const byId=renderer.objectById||new Map(renderer.objects.map(o=>[o.id,o]));
-  for(const update of saved.objectUpdates){const object=byId.get(update.id);if(!object)continue;if(object.phase!==update.phase||object.epoch!==update.epoch)renderer.lastGeometryTime=NaN;for(const key of Object.keys(object))if(!Object.hasOwn(update,key))delete object[key];Object.assign(object,update);}
+  for(const update of saved.objectUpdates){
+   const object=byId.get(update.id);if(!object)continue;
+
+   // is held. Invalidate just the sampled frames, including the last pose.
+   const turning=saved.flightSequences?.[update.id]?.pointTurn||renderer.flightSequences?.[update.id]?.pointTurn;
+   if(turning||object.phase!==update.phase||object.epoch!==update.epoch)renderer.lastGeometryTime=NaN;
+   for(const key of Object.keys(object))if(!Object.hasOwn(update,key))delete object[key];Object.assign(object,update);
+  }
  }
  for(const field of FIELDS)if(Object.hasOwn(saved,field))renderer[field]=saved[field];
  if(saved.habitatTimes)for(const [id,time,playback,spindle] of saved.habitatTimes){
@@ -12431,21 +11888,21 @@ function restoreRenderer(renderer,snapshot){
  if(saved.objects&&saved.transfer===null&&saved.autopilot===null&&renderer.state.bridge)migrateFixedJanusTour(renderer);
  renderer.fillHoles();renderer.fillObjects();renderer.updateMeridianIrises?.();renderer.updateCameraFrame();
  if(snapshot.quality&&renderer.quality!==snapshot.quality)renderer.setQuality(snapshot.quality);
- // The worker receives snapshots rather than loadScene calls. Retain its
+
  // measured fidelity while resetting timing for a new scene/view; camera/time
  // messages must not reset the ongoing adaptation.
- // Taking the controls can move the camera much closer without changing its
+
  // target. Treat entry/exit as a fresh view, not every in-flight state update.
  if(newScene||newTarget||newDrive)renderer.beginSceneRendering?.();
  if(snapshot.cameraInteracting)renderer.noteCameraInteraction?.();
  renderer.didRestoreSnapshot?.();
 }
 function renderSignature(renderer){
- // Slot capacity is backend-local (the UI host has no real GL limits).
- // Readiness tracks requested scene features, not hardware-specific packing.
+
+
  const {objectSlots,derivatives,derivativeExtension,ultra,...features}=renderer.shaderFeatures();return JSON.stringify([renderer.sceneRevision||0,renderer.sceneId,renderer.focusId||null,renderer.driveId||null,renderer.quality,features,renderer.state.spectrum,renderer.state.whiteHole]);
 }
-// Only one state message is in flight; fast gestures replace the pending state.
+
 class LatestStateMailbox {
  constructor(send){this.send=send;this.inflight=false;this.pending=null;this.serial=0;this.closed=false;}
  push(value){if(this.closed)return;this.pending=value;this.flush();}
@@ -12454,7 +11911,7 @@ class LatestStateMailbox {
  close(){this.closed=true;this.pending=null;this.inflight=false;}
 }
 
-// Readiness belongs to a completed frame of a specific scene revision. Browser
+
 // suspension is excluded from the deadline; a paused simulation still renders.
 const GPU_SCENE_LOAD_TIMEOUT_MS=60000;
 const GPU_FRAME_TIMEOUT_MS=30000;
@@ -12463,12 +11920,12 @@ const CPU_FRAME_TIMEOUT_MS=15000;
 class SceneLoadLifecycle {
  constructor({cpu=false,now=()=>performance.now()}={}){this.now=now;this.loadTimeout=cpu?CPU_SCENE_TIMEOUT_MS:GPU_SCENE_LOAD_TIMEOUT_MS;this.frameTimeout=cpu?CPU_FRAME_TIMEOUT_MS:GPU_FRAME_TIMEOUT_MS;this.revision=0;this.begin();}
  begin(){this.revision++;this.recoveryAttempt=0;this.probe=null;this.lastProbeAt=0;this.lastProgressAt=0;this.probeAnswered=false;this.state='loading';this.timeout=this.loadTimeout;this.error='';this.elapsed=0;this.suspended=false;this.lastCheck=this.now();return this.revision;}
- // In-scene changes such as powering the Explorer can require a cold shader
+
  // without changing the scene revision. Keep all time since the last good
  // frame, even if the requested features change repeatedly during a stall.
  awaitChangedView(){if(this.state==='ready'){this.state='loading';this.timeout=this.loadTimeout;}}
  check(suspended=false){const now=this.now(),gap=Math.max(0,now-this.lastCheck);this.lastCheck=now;const wasSuspended=this.suspended;this.suspended=suspended;if(this.state==='failed')return false;if(!suspended&&!wasSuspended)this.elapsed+=gap;if(this.elapsed<this.timeout)return false;this.fail(this.state==='loading'?'This scene did not finish loading. Retry, or choose another scene.':'The renderer stopped producing complete frames. Retry, or choose another scene.');return true;}
- retry(){this.recoveryAttempt=1;this.probe=null;this.lastProbeAt=this.elapsed;this.lastProgressAt=this.elapsed;this.probeAnswered=false;this.state='loading';this.timeout=this.loadTimeout;}
+ retry(){this.recoveryAttempt=1;this.probe=null;this.lastProbeAt=this.elapsed;this.lastProgressAt=this.elapsed;this.probeAnswered=false;this.state='loading';this.error='';this.timeout=this.elapsed+this.loadTimeout;}
  complete(revision){if(revision!==this.revision||this.state==='failed')return false;this.recoveryAttempt=0;this.probe=null;this.lastProbeAt=0;this.lastProgressAt=0;this.probeAnswered=false;this.state='ready';this.timeout=this.frameTimeout;this.error='';this.elapsed=0;this.lastCheck=this.now();return true;}
  fail(message){this.state='failed';this.error=String(message||'This scene could not load. Retry, or choose another scene.');}
  get stats(){return {sceneLoadState:this.state,sceneLoadRevision:this.revision,sceneLoadError:this.error};}
@@ -12491,7 +11948,7 @@ function createSceneFileService(){
   const fallback=()=>{
    const large=operation==='parse'?payload.text.length>SMALL_FILE_BYTES||new TextEncoder().encode(payload.text).length>SMALL_FILE_BYTES:payload.snapshot.objects.length>SMALL_SCENE_OBJECTS;
    if(large){task.finish(new Error('Cannot '+(operation==='parse'?'load':'save')+': This larger scene needs a browser with Web Workers enabled.'));return;}
-   // The small fallback yields a paint before its tightly bounded work.
+
    timeout=setTimeout(()=>{try{task.finish(null,operation==='parse'?parseScene(payload.text):serializeSceneData(payload.snapshot,payload.nodes));}catch(error){task.finish(error);}},0);
   };
   if(typeof Worker!=='function'||typeof Blob!=='function'||typeof URL?.createObjectURL!=='function'){fallback();return;}
@@ -12537,7 +11994,10 @@ function nextLoadAction(host,phase){
   if(frameRemaining<remainingMs){remainingMs=frameRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
  }
  if(host.worker&&load.probe&&elapsed-load.probe.sentAt>=1500){
-  const grace=coldGpu||phase==='compiling'?35000:(load.recoveryAttempt?16000:9000);
+  // A synchronous driver cannot answer messages while linking. Keep the
+  // in-flight compile for the same budget as a parallel, responsive one.
+  if(phase==='compiling')return {remainingMs,nextAction:load.recoveryAttempt?'offer-recovery':'retry'};
+  const grace=coldGpu?35000:(load.recoveryAttempt?16000:9000);
   const responseRemaining=Math.max(0,load.probe.sentAt+grace-elapsed);
   if(responseRemaining<remainingMs){remainingMs=responseRemaining;nextAction=load.recoveryAttempt?'offer-recovery':'retry';}
  }
@@ -12549,11 +12009,11 @@ function dynamicSnapshotIds(renderer){
  return renderer.objects.filter(o=>{
   const route=renderer.janusRoutes?.[o.id];
   return o.id===renderer.driveId||o.id===renderer.dockingMission?.craftId||o.driveReturn||
-   renderer.bridgeParking?.[o.id]||renderer.flightSequences?.[o.id]?.orbitWait||
+   renderer.bridgeParking?.[o.id]||renderer.flightSequences?.[o.id]?.orbitWait||renderer.flightSequences?.[o.id]?.pointTurn||
    (route&&(route.berth||route.auto||route.stage!=='orbit'));
  }).map(o=>o.id);
 }
-const hostFrameKey=renderer=>JSON.stringify([renderer.meridianIrisRevision,renderer.dockingMission?.phase,renderer.dockingMission?.elapsed,renderer.dockingMission?.stationId,renderer.controlRevision,renderer.geometryRevision,renderer.sceneRevision,renderer.sceneId,renderer.quality,renderer.state,renderer.camera,renderer.target,renderer.focusId,renderer.focusMode,renderer.selectedId,renderer.driveId,renderer.objects.find(o=>o.driveReturn)?.driveReturn.elapsed,renderer.state.viewMode==='free'?renderer.freePosition:null,renderer.freeTarget,renderer.freeBasis,renderer.time,renderer.gapOrbitTime,renderer.routeVisualTime,renderer.warpLocalGridPhase,Object.values(renderer.flightSequences||{}).filter(q=>q.active&&q.orbitWait).map(q=>[q.craftId,q.orbitWait.lastPhase]),renderer.objects.length]);
+const hostFrameKey=renderer=>JSON.stringify([renderer.meridianIrisRevision,renderer.dockingMission?.phase,renderer.dockingMission?.elapsed,renderer.dockingMission?.stationId,renderer.controlRevision,renderer.geometryRevision,renderer.sceneRevision,renderer.sceneId,renderer.quality,renderer.state,renderer.camera,renderer.target,renderer.focusId,renderer.focusMode,renderer.selectedId,renderer.driveId,renderer.objects.find(o=>o.driveReturn)?.driveReturn.elapsed,renderer.state.viewMode==='free'?renderer.freePosition:null,renderer.freeTarget,renderer.freeBasis,renderer.time,renderer.gapOrbitTime,renderer.routeVisualTime,renderer.warpLocalGridPhase,Object.values(renderer.flightSequences||{}).filter(q=>q.active&&(q.orbitWait||q.pointTurn)).map(q=>[q.craftId,q.orbitWait?.lastPhase,q.pointTurn?.elapsed]),renderer.objects.length]);
 const viewport=canvas=>{const r=canvas.getBoundingClientRect();return {width:Math.max(2,r.width),height:Math.max(2,r.height),dpr:Math.min(3,window.devicePixelRatio||1),cssWidth:window.innerWidth||r.width,cssHeight:window.innerHeight||r.height};};
 const workerAvailable=()=>typeof Worker==='function'&&typeof Blob==='function'&&typeof URL?.createObjectURL==='function';
 function workerRenderingSupported(canvas){return workerAvailable()&&typeof canvas?.transferControlToOffscreen==='function';}
@@ -12664,20 +12124,28 @@ class RenderHost extends BlackHoleRenderer {
    if(this.cpuProducer)this.produceCpuFrame(now);
    else if(!this.delegate.captureRequest&&!this.delegate.contextLost&&now-(this.lastDirectAttempt??-Infinity)>=PROBE_INTERVAL_MS)this.delegate.render(now,true);
   }
-  if(!suspended&&!expired&&this.worker){
+  if(!suspended&&this.worker){
    const load=this.sceneLoad;
    // A single outstanding probe also requests one draw if a browser hasn't
    // delivered the worker's animation callbacks. Never build a probe backlog.
-   if(!load.probe&&load.elapsed>=STALLED_VIEW_MS&&load.elapsed-load.lastProbeAt>=PROBE_INTERVAL_MS&&this.worker.postMessage){
+   if(!expired&&!load.probe&&load.elapsed>=STALLED_VIEW_MS&&load.elapsed-load.lastProbeAt>=PROBE_INTERVAL_MS&&this.worker.postMessage){
     const id=this.probeSerial=(this.probeSerial||0)+1;
     load.probe={id,sentAt:load.elapsed};load.lastProbeAt=load.elapsed;
     this.worker.postMessage({type:'frame-probe',id,signature,sceneRevision:this.sceneRevision});
    }
    const stalled=nextLoadAction(this,phase).remainingMs===0;
-   if(!load.recoveryAttempt&&(stalled||waitingBehindOldScene&&load.elapsed>=SUPERSEDED_WORKER_MS)){
-    this.retriedWorkerRevision=this.sceneRevision;load.retry();this.restartRendering();this.emitHostStats(true);return;
+   const blockedCompiler=expired&&phase==='compiling'&&!!load.probe;
+   if(!load.recoveryAttempt&&(blockedCompiler||!expired&&(stalled||waitingBehindOldScene&&load.elapsed>=SUPERSEDED_WORKER_MS))){
+    this.retriedWorkerRevision=this.sceneRevision;load.retry();
+    if(!this.workerReady&&!this.cpu){
+     // Some browsers expose worker graphics but never finish creating the
+     // worker's context. The page can still use the same WebGL renderer.
+     this.releaseWorkerSource();this.worker.terminate();this.worker=null;this.mailbox?.close();
+     this.deferDirectFallback('Worker graphics did not start. Trying WebGL on the page.');
+    }else this.restartRendering();
+    this.emitHostStats(true);return;
    }
-   if(stalled&&load.recoveryAttempt){
+   if(!expired&&stalled&&load.recoveryAttempt){
     this.workerFailed('The restarted renderer could not present a frame. Retry graphics or choose another scene.',{allowFallback:false});return;
    }
   }
@@ -12730,11 +12198,12 @@ class RenderHost extends BlackHoleRenderer {
  emitHostStats(force=false){if(this.preparedSceneLoad&&this.deferSceneStats)return;const now=this.now();if(!force&&now-this.lastStatsNotice<(this.cpu?250:200))return;this.lastStatsNotice=now;this.onStats(this.getState());}
  queueSnapshot(){
   if(!this.mailbox||this.hostDisposed||this.delegate||!this.workerReady||this.photoRunning||this.preparedSceneLoad)return;
-  if(!this.cpu&&!PLANET_TEXTURE_DATA.atlas&&this.shaderFeatures().planetary)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
+  const needsMaps=!this.cpu&&!this.workerAssetsSent&&this.needsMappedPlanets();
+  if(needsMaps&&!PLANET_TEXTURE_DATA.atlas)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
   // Do not repeatedly clone a scene while its worker is busy. The next ACK
   // takes a fresh snapshot, retaining only the latest user intent.
   if(this.mailbox.inflight){this.snapshotDirty=true;return;}this.snapshotDirty=false;
-  const assetsPending=!this.cpu&&!this.workerAssetsSent&&!!PLANET_TEXTURE_DATA.atlas&&this.shaderFeatures().planetary;
+  const assetsPending=needsMaps&&!!PLANET_TEXTURE_DATA.atlas;
   const stateKey=hostFrameKey(this);if(this.lastSnapshotKey===stateKey&&!this.resizeSnapshotPending&&!assetsPending)return;this.lastSnapshotKey=stateKey;this.resizeSnapshotPending=false;
   const signature=renderSignature(this);if(this.commandPlayer?.busy&&this.commandSignature!==signature)this.commandPlayer.cancelFrame();
   // Orbital time and camera changes do not mutate the catalog. Transfer its
@@ -13053,7 +12522,7 @@ const {SCENE_ORIGIN}=__modules["scene-origin.js"];
 const {clockHullMeters,compactCircleMinimum,stopMinimumMeters,orbitClearance,oneGravityRadius,limitedCrew}=__modules["orbit-clearance.js"];
 const {combinedWarpEnvelope,shieldDemand}=__modules["warp-physics.js"];
 const { configureAutopilot, advanceAutopilot, advanceBridgeAutopilot, autopilotState, manualDriveEligibility,bridgeTravelTargets,previewBridgeRoute,beginBridgeRoute,bridgeParkingOrbit }=__modules["autopilot.js"];
-const {flightSequenceState,setFlightSequence,startFlightSequence,stopFlightSequence,suspendForDrive,reconcileFlightSequences}=__modules["flight-sequence.js"];
+const {ensureParkingPlaylist,flightSequenceState,setFlightSequence,startFlightSequence,stopFlightSequence,suspendForDrive,reconcileFlightSequences}=__modules["flight-sequence.js"];
 const { isPlanetarySurface, naturalParentReason }=__modules["object-taxonomy.js"];
 /* All geometry is in fixed GM_ref/c² units, M_ref=4.3 million solar masses.
  * Holding observer position fixed while changing M therefore changes apparent
@@ -13064,7 +12533,7 @@ const { geometryRainChart, geometryRainLabel, geometryRainConstants }=__modules[
 const { weakGridFlowWindow }=__modules["grid-glsl.js"];
 const {CYLINDER_OMEGA,CYLINDER_EYE,CYLINDER_AIM,CYLINDER_BOUND,CYLINDER_DECK_FOCUS}=__modules["oneill-cylinder.js"];
 const {dysonHabitableRadius,dysonIllumination,dysonSpin}=__modules["dyson.js"];
-const { OBJECT_KIND, OBJECT_CLASS, OBJECT_TYPES, OBJECT_DIMENSIONS, REFERENCE_RG_METERS, MAX_WORLD_METERS, acceptsHull, isDriveCraft, isJanusPod, usesWarpHelm, JANUS_THRUST_MAX_G, hullType, objectRadiusMeters, isCompactType, compactSatellite }=__modules["objects.js"];
+const { OBJECT_KIND, OBJECT_CLASS, OBJECT_TYPES, OBJECT_DIMENSIONS, REFERENCE_RG_METERS, MAX_WORLD_METERS, vehicleHullProperties, acceptsHull, isDriveCraft, isJanusPod, usesWarpHelm, JANUS_THRUST_MAX_G, hullType, objectRadiusMeters, isCompactType, compactSatellite }=__modules["objects.js"];
 const { effectiveWarpRadius, anomalyCruise }=__modules["warp-physics.js"];
 const {explorerYawJet,warpArcSteering}=__modules["warp-thrusters.js"];
 const { illustrativeCancellationPair }=__modules["compact-merger.js"];
@@ -13073,8 +12542,9 @@ const {pelagiaTide}=__modules["pelagia-tide.js"];
 const { tidalShape }=__modules["tidal-shape.js"];
 const { RenderBudget, QUALITY_PROFILES, STARTUP_PROFILE }=__modules["performance-controller.js"];
 const { XRViewController }=__modules["xr-view.js"];
+const { MAPPED_PLANET_IDS }=__modules["planet-profiles.js"];
 const { PlanetTextureCache }=__modules["planet-textures.js"];
-const { bridgePath, bridgeJourney, bridgeResearchGateStage, bridgeConformal, bridgeProperRadius, BRIDGE_VEHICLE_CAMERA, BRIDGE_HULL_CAMERAS }=__modules["bridge-math.js"];
+const { NEARBY_MOUTH_SEPARATION,nearbyBridgeJourney,nearbyBridgeTime,nearbyBridgeScale,nearbyBridgeOffset,bridgePath,bridgeJourney, bridgeResearchGateStage, bridgeConformal, bridgeProperRadius, BRIDGE_VEHICLE_CAMERA, BRIDGE_HULL_CAMERAS }=__modules["bridge-math.js"];
 const { stellarInfo, stellarPatch, STELLAR_STYLE_IDS, LIGHT_SPEED, SOLAR_RG_METERS }=__modules["stellar-physics.js"];
 const { warpVelocity, warpCruiseSplit, integrateFrenet, integratePlanar, setPlanarHeading, orthonormalFrame, speedForWarp, warpForSpeed, flightControlRates, shuttleThrustSetting, warpStarRate, warpStarVisuals, shuttleRelativity, resetFlightClocks, FLIGHT_STANDARD_GRAVITY, SHUTTLE_THRUST_MAX_G, ENTERPRISE_THRUST_MAX_G, impulseThrustSetting }=__modules["flight-dynamics.js"];
 const {updateParkedCamera}=__modules["orbit-path.js"];
@@ -13221,6 +12691,7 @@ class BlackHoleRenderer {
    slots:objects.reduce((n,o)=>n+(o.type==='anomaly'||o.type==='waypoint'?0:1),0),
    chartAnchor:objects.some(o=>o.janusChartAnchor),
    planetary:objects.some(o=>isPlanetarySurface(o.type)&&o.surfaceId>0),
+   mappedPlanets:objects.some(o=>isPlanetarySurface(o.type)&&MAPPED_PLANET_IDS.includes(o.surfaceId)),
    gravity:objects.some(o=>['star','planet','moon','planetoid','asteroid','blackhole','whitehole'].includes(o.type)),
    stellar:objects.some(o=>['star','blackhole','whitehole'].includes(o.type)),
    gridSubjects:objects.every(o=>(o.opacity??1)>=1&&!o.collapseEnabled&&o.catalogId!=='geometry-rain-tracer'&&
@@ -13233,6 +12704,7 @@ class BlackHoleRenderer {
   const count=this.shaderCatalog().slots+(this.state.planet?1:0)+(this.state.tidalStar?1:0);
   return Math.min(this.usesWeakField()?6:MAX_RENDER_OBJECTS,this.shaderSlotLimits?.get(this.sceneId)||this.gpuObjectLimit||MAX_RENDER_OBJECTS,count<=2?2:count<=4?4:count<=6?6:count<=8?8:12);
  }
+ needsMappedPlanets(){return this.shaderCatalog().mappedPlanets||this.state.bridge&&this.state.bridgeWorlds==='earth-proxima-star';}
  hasBridgeHardware(){return !!this.state.bridge&&(this.sceneId==='bridge'||this.state.bridgeWorlds==='earth-proxima-star');}
  shaderFeatures(){
   const cluster=this.sceneId==='horizon-hierarchy',nebulaVolume=!!this.state.nebulaVolume&&this.state.spectrum!=='geometry'&&(!!this.state.nebula||!!this.state.bridge&&this.state.bridgeOtherNebula!==false);
@@ -13250,9 +12722,13 @@ class BlackHoleRenderer {
   const warpOnly=warpLocal&&!this.state.blackHole&&!this.state.bridge&&!this.state.planet&&!this.state.tidalStar&&this.objects.every(o=>o.id===this.warpObjectId||o.type==='waypoint');
   const fleetWarpHull=warpLocal&&!warpOnly&&this.configCache.flatFleet&&!nebulaVolume?OBJECT_KIND[hullType(this.objects.find(o=>o.id===this.warpObjectId))]:0;
   const fleetView=this.configCache.flatFleet&&!Object.keys(this.janusRoutes||{}).length&&!catalog.chartAnchor;
+  const emptyObjects=!s.planet&&!s.tidalStar&&!this.objects.length;
+  // The common one-hole view can compile the same ray and disc equations
+  // without a companion, jets, white-hole emission or cloud material.
+  const isolatedBlackHole=emptyObjects&&s.blackHole&&!s.binary&&!s.whiteHole&&!s.jets&&!s.bridge&&!warp&&!s.nebula&&!cluster;
   return {...catalog.features,
+   pairedMouths:s.bridge&&this.sceneId==='nearby-wormhole-loop',isolatedBlackHole,emptyObjects,
    clearGateSky:catalog.features.gateObjects&&!s.nebula&&!s.bridge,
-   emptyObjects:!s.planet&&!s.tidalStar&&!this.objects.length,
    fleetView,fleetWarpHull,horizonGrid,bridgeHardware:this.hasBridgeHardware(),cluster,
    nebulaVolume,weakField,warpLocal,warpOnly,warpLocalOnlyCraft,
    derivatives:!!this.supportsDerivatives,derivativeExtension:!!this.supportsDerivatives&&!this.webgl2,
@@ -13262,8 +12738,8 @@ class BlackHoleRenderer {
    ultra:this.budget.effectiveQuality==='ultra',warp,grid:!!(s.grid||s.warpGridOnly),bridge:!!s.bridge
   };
  }
- programKey(features){return `${features.clearGateSky?1:0}${features.emptyObjects?1:0}${features.gateObjects?1:0}${features.horizonGrid?1:0}${features.kardashev||0}${features.cylinder?1:0}${features.brain?1:0}${features.swarm?1:0}${features.toroid?1:0}${features.bridgeHardware?1:0}${features.pelagia?1:0}${features.cluster?1:0}${features.nebulaVolume?1:0}${features.weakField?1:0}${features.warpLocal?1:0}${features.warpOnly?1:0}${features.warpLocalOnlyCraft?1:0}${features.anomaly?1:0}${features.dyson?1:0}${features.derivatives?1:0}${features.derivativeExtension?1:0}${features.diagnostics?1:0}${features.attachments?1:0}${features.ultra?1:0}${features.warp?1:0}${features.grid?1:0}${features.bridge?1:0}${features.probe?1:0}${features.stellar?1:0}${features.rings?1:0}${features.bodyGravity?1:0}${features.planetary?1:0}:${features.craftMask??(features.craft?15:0)}:${features.objectSlots||MAX_RENDER_OBJECTS}:${features.fleetWarpHull||0}:${features.fleetView?1:0}`;}
- programSupports(features,active=this.activeProgram){const mask=features.craftMask??(features.craft?15:0);return !!active&&(!active.features.clearGateSky||features.clearGateSky)&&(!active.features.emptyObjects||features.emptyObjects)&&!!features.gateObjects===!!active.features.gateObjects&&!!features.fleetView===!!active.features.fleetView&&(features.fleetWarpHull||0)===(active.features.fleetWarpHull||0)&&!!features.horizonGrid===!!active.features.horizonGrid&&(features.kardashev||0)===(active.features.kardashev||0)&&!!features.cylinder===!!active.features.cylinder&&(!features.brain||active.features.brain)&&(!features.swarm||active.features.swarm)&&(!features.toroid||active.features.toroid)&&!!features.bridgeHardware===!!active.features.bridgeHardware&&(!features.pelagia||active.features.pelagia)&&!!features.cluster===!!active.features.cluster&&!!features.nebulaVolume===!!active.features.nebulaVolume&&!!features.weakField===!!active.features.weakField&&!!features.warpLocal===!!active.features.warpLocal&&!!features.warpOnly===!!active.features.warpOnly&&!!features.warpLocalOnlyCraft===!!active.features.warpLocalOnlyCraft&&(!features.anomaly||active.features.anomaly)&&(!features.dyson||active.features.dyson)&&(active.features.objectSlots||MAX_RENDER_OBJECTS)===(features.objectSlots||MAX_RENDER_OBJECTS)&&((active.features.craftMask??(active.features.craft?15:0))&mask)===mask&&(!features.warp||active.features.warp)&&(!features.grid||active.features.grid)&&(!!features.bridge===!!active.features.bridge)&&(!features.diagnostics||active.features.diagnostics)&&(!features.attachments||active.features.attachments)&&(!features.probe||active.features.probe)&&(!features.stellar||active.features.stellar)&&(!features.rings||active.features.rings)&&(!features.bodyGravity||active.features.bodyGravity)&&(!features.planetary||active.features.planetary); }
+ programKey(features){return `${features.pairedMouths?'P':''}${features.isolatedBlackHole?1:0}${features.clearGateSky?1:0}${features.emptyObjects?1:0}${features.gateObjects?1:0}${features.horizonGrid?1:0}${features.kardashev||0}${features.cylinder?1:0}${features.brain?1:0}${features.swarm?1:0}${features.toroid?1:0}${features.bridgeHardware?1:0}${features.pelagia?1:0}${features.cluster?1:0}${features.nebulaVolume?1:0}${features.weakField?1:0}${features.warpLocal?1:0}${features.warpOnly?1:0}${features.warpLocalOnlyCraft?1:0}${features.anomaly?1:0}${features.dyson?1:0}${features.derivatives?1:0}${features.derivativeExtension?1:0}${features.diagnostics?1:0}${features.attachments?1:0}${features.ultra?1:0}${features.warp?1:0}${features.grid?1:0}${features.bridge?1:0}${features.probe?1:0}${features.stellar?1:0}${features.rings?1:0}${features.bodyGravity?1:0}${features.planetary?1:0}:${features.craftMask??(features.craft?15:0)}:${features.objectSlots||MAX_RENDER_OBJECTS}:${features.fleetWarpHull||0}:${features.fleetView?1:0}`;}
+ programSupports(features,active=this.activeProgram){const mask=features.craftMask??(features.craft?15:0);return !!active&&!!active.features.pairedMouths===!!features.pairedMouths&&(!active.features.isolatedBlackHole||features.isolatedBlackHole)&&(!active.features.clearGateSky||features.clearGateSky)&&(!active.features.emptyObjects||features.emptyObjects)&&!!features.gateObjects===!!active.features.gateObjects&&!!features.fleetView===!!active.features.fleetView&&(features.fleetWarpHull||0)===(active.features.fleetWarpHull||0)&&!!features.horizonGrid===!!active.features.horizonGrid&&(features.kardashev||0)===(active.features.kardashev||0)&&!!features.cylinder===!!active.features.cylinder&&(!features.brain||active.features.brain)&&(!features.swarm||active.features.swarm)&&(!features.toroid||active.features.toroid)&&!!features.bridgeHardware===!!active.features.bridgeHardware&&(!features.pelagia||active.features.pelagia)&&!!features.cluster===!!active.features.cluster&&!!features.nebulaVolume===!!active.features.nebulaVolume&&!!features.weakField===!!active.features.weakField&&!!features.warpLocal===!!active.features.warpLocal&&!!features.warpOnly===!!active.features.warpOnly&&!!features.warpLocalOnlyCraft===!!active.features.warpLocalOnlyCraft&&(!features.anomaly||active.features.anomaly)&&(!features.dyson||active.features.dyson)&&(active.features.objectSlots||MAX_RENDER_OBJECTS)===(features.objectSlots||MAX_RENDER_OBJECTS)&&((active.features.craftMask??(active.features.craft?15:0))&mask)===mask&&(!features.warp||active.features.warp)&&(!features.grid||active.features.grid)&&(!!features.bridge===!!active.features.bridge)&&(!features.diagnostics||active.features.diagnostics)&&(!features.attachments||active.features.attachments)&&(!features.probe||active.features.probe)&&(!features.stellar||active.features.stellar)&&(!features.rings||active.features.rings)&&(!features.bodyGravity||active.features.bodyGravity)&&(!features.planetary||active.features.planetary); }
  frameProgramFeatures(features=this.shaderFeatures()){
   // Request and failure handling must agree while the cold preview is active.
   return this.scenePreview&&features.ultra?{...features,ultra:false}:features;
@@ -13290,7 +12766,9 @@ class BlackHoleRenderer {
    this.pendingProgram={key,sceneGeneration:this.sceneGeneration,features:{...features},program,shaders};
    // LINK_STATUS / shader logs can synchronize. With KHR, only ask after its
    // completion bit becomes true in a later animation frame.
-   if(!this.parallelCompile)this.pollProgram();
+   // On a new offscreen canvas there is no earlier draw to submit this
+   // batch. Send the link now, even when the tab has yet to present a frame.
+   if(this.parallelCompile)gl.flush();else this.pollProgram();
   }catch(error){for(const shader of shaders)gl.deleteShader(shader);if(program)gl.deleteProgram(program);this.pendingProgram=null;this.failedPrograms.add(key);if(this.quality==='adaptive'&&features.ultra){this.budget.limitUltra(this.now());this.resizePending=true;this.requestProgram();}else if(!this.retrySmallerProgram(features,error.message)){this.cancelCapture('The selected graphics could not compile.');this.onError('This graphics mode could not start. '+error.message);}}
  }
  shaderCompileMessage(pending,linkMessage=''){
@@ -13548,7 +13026,7 @@ class BlackHoleRenderer {
    }
    if(this.state.warp){this.state.warpScenario=this.state.blackHole?'orbit':'isolated';this.warpObjectId=null;}
   }
-  if(enteringBridge){this.bridgeTime=0;this.bridgeTravelTime=this.time;const traveler=this.objects.find(o=>o.type===this.state.bridgeTravelerType)||this.objects.find(o=>['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(o.type))||this.addObject(this.state.bridgeTravelerType,14,0,1);this.bridgeObjectId=traveler?.id||null;if(traveler)this.state.bridgeTravelerType=traveler.type;}
+  if(enteringBridge){this.bridgeTime=0;this.bridgeTravelTime=this.time;const traveler=this.objects.find(o=>o.type===this.state.bridgeTravelerType)||this.objects.find(o=>['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(o.type))||this.addObject(this.state.bridgeTravelerType,14,0,1);this.bridgeObjectId=traveler?.id||null;if(traveler)this.state.bridgeTravelerType=hullType(traveler)==='heighliner'?'heighliner':traveler.type;}
   if(!this.state.bridge)this.bridgeObjectId=null;
   if(this.state.bridge&&!manualEnterprise){this.warpObjectId=null;for(const object of this.objects)object.warpEnabled=false;}
   this.refreshConfiguration();
@@ -13855,7 +13333,10 @@ class BlackHoleRenderer {
   if(type==='dyson'){const parent=this.objects.find(o=>o.id===parentId);obj.radiusMeters=dysonHabitableRadius(parent);obj.dysonCutaway=0;obj.opacity=1;obj.massSolar=0;obj.color='#a5bdce';obj.height=0;obj.orbitMeters=1;obj.radius=0;obj.rotation=0;obj.dataNote='Fictional rigid collector shell. Rotation provides 1g at the sealed equatorial garden floor, accounting for the central body’s gravity. The shell requires active structural support.';}
   if(options.orbitMeters==null&&options.radius==null)this.applyCrewOrbitDefault(obj);
   if(type==='shuttle')delete this.meridianIrises[obj.id]; // Its final parent/placement is now known.
-  this.updateObject(obj.id,options);if(isJanusPod(obj))ensureJanusParking(this,obj);return {...obj};
+  this.updateObject(obj.id,options);
+  if(isJanusPod(obj))ensureJanusParking(this,obj);
+  else if(isDriveCraft(obj)&&obj.placement==='orbit')ensureParkingPlaylist(this,obj);
+  return {...obj};
  }
  reparentObject(id,parentId){
   const obj=this.objects.find(o=>o.id===id);if(!obj)return false;
@@ -14018,7 +13499,7 @@ class BlackHoleRenderer {
   }else if(bridgeClock&&hasOnboardClock(object.type)&&!bridgeOrbit&&!object.drivePosition){
    // Ellis radial distance l is already a physical distance. A passive
    // traveler can follow the scripted crossing without a flight controller.
-   const path=bridgeJourney(this.bridgeTime,this.configCache.bridgeRadius,this.state.bridgeLifecycle),active=this.state.bridgeTravel!==false;
+   const path=this.bridgeTravelerPath(),active=this.state.bridgeTravel!==false;
    const u=active?path.properSpeed*REFERENCE_RG_METERS:0,gamma=Math.hypot(1,u/LIGHT_SPEED);
    speedMetersPerSecond=Math.abs(u)/gamma;
    const load=active?path.properAcceleration*REFERENCE_RG_METERS/(gamma*FLIGHT_STANDARD_GRAVITY):0;
@@ -14315,9 +13796,10 @@ class BlackHoleRenderer {
   // The initialization's temporary zero throttle is never a camera target.
   if(fitCamera){if(this.focusId===obj.id)this.resumeWarpCameraFit();this.updateCameraFrame();}return this.getFlightState();
  }
- setFlightPower(value){if(this.dockingMission||this.transfer?.active)return false;this.cancelTravel();const obj=this.objects.find(o=>o.id===this.driveId);if(!obj?.flight)return false;this.noteCameraInteraction();if(Number(value)>0)this.releaseOrbitHold(obj);const f=obj.flight,warp=usesWarpHelm(obj);if(warp){f.speed=speedForWarp(clamp(Number(value)||0,0,sceneCruiseWarp(this.sceneId)??9.9999));f.warpSetting=warpForSpeed(f.speed);if(obj.id===this.warpObjectId)this.state.warpFactor=f.warpSetting;if(this.focusId===obj.id)this.resumeWarpCameraFit();}else f.thrust=impulseThrustSetting(value,isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G);f.brakeSpeed=false;return this.getFlightState();}
- setFlightHeading(degrees){if(this.dockingMission||this.transfer?.active)return false;this.cancelTravel();const f=this.objects.find(o=>o.id===this.driveId)?.flight;if(!f||!Number.isFinite(Number(degrees)))return false;setPlanarHeading(f,-Number(degrees)*Math.PI/180);return this.getFlightState();}
- nudgeFlightTurn(direction){if(this.dockingMission)return false;this.cancelTravel();const f=this.objects.find(o=>o.id===this.driveId)?.flight;if(!f)return false;return setPlanarHeading(f,(f.headingTarget??f.headingAngle??0)-Math.sign(Number(direction)||0)*Math.PI/36);}
+ helmInDockingManeuver(){return !!this.dockingMission&&this.dockingMission.craftId===this.driveId;}
+ setFlightPower(value){if(this.helmInDockingManeuver()||this.transfer?.active)return false;this.cancelTravel();const obj=this.objects.find(o=>o.id===this.driveId);if(!obj?.flight)return false;this.noteCameraInteraction();if(Number(value)>0)this.releaseOrbitHold(obj);const f=obj.flight,warp=usesWarpHelm(obj);if(warp){f.speed=speedForWarp(clamp(Number(value)||0,0,sceneCruiseWarp(this.sceneId)??9.9999));f.warpSetting=warpForSpeed(f.speed);if(obj.id===this.warpObjectId)this.state.warpFactor=f.warpSetting;if(this.focusId===obj.id)this.resumeWarpCameraFit();}else f.thrust=impulseThrustSetting(value,isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G);f.brakeSpeed=false;return this.getFlightState();}
+ setFlightHeading(degrees){if(this.helmInDockingManeuver()||this.transfer?.active)return false;this.cancelTravel();const f=this.objects.find(o=>o.id===this.driveId)?.flight;if(!f||!Number.isFinite(Number(degrees)))return false;setPlanarHeading(f,-Number(degrees)*Math.PI/180);return this.getFlightState();}
+ nudgeFlightTurn(direction){if(this.helmInDockingManeuver())return false;this.cancelTravel();const f=this.objects.find(o=>o.id===this.driveId)?.flight;if(!f)return false;return setPlanarHeading(f,(f.headingTarget??f.headingAngle??0)-Math.sign(Number(direction)||0)*Math.PI/36);}
  setFlightInput(input={}){if((this.transfer?.active||this.dockingMission)&&(input.speed||input.curvature||input.torsion))return false;if(input.speed||input.curvature||input.torsion){this.cancelTravel();this.noteCameraInteraction();}this.flightInput={speed:clamp(Number(input.speed)||0,-1,1),curvature:-clamp(Number(input.curvature)||0,-1,1),torsion:clamp(Number(input.torsion)||0,-1,1)};return this.getFlightState();}
  getFlightState(){
   const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(!obj||!f)return {active:false,id:null};
@@ -14327,9 +13809,9 @@ class BlackHoleRenderer {
   const docking=this.dockingMission?.craftId===obj.id?this.dockingMission.sample:null;
   return {active:true,id:obj.id,type:obj.type,navigationMode:this.navigationModes?.[obj.id]||'auto',guided:!!(this.transfer?.active&&this.transfer.craftId===obj.id),flightMode:warp?'warp':'impulse',canWarp:enterprise,maxThrustG,coordinateTimeSeconds,properTimeSeconds,timeLagSeconds,properAcceleration,coordinateAcceleration:accelerationMetersPerSecondSquared,lorentzFactor:warp?null:relativity.lorentzFactor,beta:warp?null:relativity.beta,clockModel:warp?'Protected warp model: onboard and distant elapsed time agree':'Since creation · approximate gravity + local SR',speed:speed,curvature:f.curvature,torsion:f.torsion,speedMetersPerSecond:speed,velocity,velocityMetersPerSecond:[...velocity],curvaturePerMeter:f.curvature,torsionPerMeter:f.torsion,warpFactor,...(warp?{localCruiseMetersPerSecond:warpFactor>0?warpCruiseSplit(speed).local:0,warpTransportMetersPerSecond:warpFactor>0?warpCruiseSplit(speed).shift:0}:{}),thrustSetting,thrustSettingG:thrustSetting,standardGravityMetersPerSecondSquared:FLIGHT_STANDARD_GRAVITY,steeringInput:stopped?0:f.visualJet||0,holdingOrbit:!!f.orbitHold,headingDegrees:-Math.atan2(Math.sin(f.headingAngle||0),Math.cos(f.headingAngle||0))*180/Math.PI,headingTargetDegrees:-Math.atan2(Math.sin(f.headingTarget||0),Math.cos(f.headingTarget||0))*180/Math.PI,travelDirection:warp?(f.travelDirection||1):1,bridgeNavigation:!!this.state.bridge,warpRatePerSecond:throttle*rates.warpRate,curvatureRatePerMeterSecond:stopped?0:(this.flightInput?.curvature||0)*rates.curvatureRate,torsionRatePerMeterSecond:stopped?0:(this.flightInput?.torsion||0)*rates.torsionRate,turnRateRadiansPerSecond:f.angularVelocity||0,twistRateRadiansPerSecond:speed*f.torsion,throttle,accelerationMetersPerSecondSquared,accelerationVectorMetersPerSecondSquared:warp?f.basis[2].map(v=>v*accelerationMetersPerSecondSquared):stopped?[0,0,0]:[...relativity.coordinateAccelerationVector],speedFraction:Math.min(1,speed/maxSpeed),basis:f.basis.map(v=>[...v]),position:[...f.position],travelCompression:f.travelCompression||1,...(docking?{guided:true,throttle:docking.mainThrustG,thrustSettingG:docking.mainThrustG,thrustSetting:docking.mainThrustG,steeringInput:0,properAcceleration:Math.hypot(...docking.properAcceleration),accelerationMetersPerSecondSquared:Math.hypot(...docking.acceleration),accelerationVectorMetersPerSecondSquared:[...docking.acceleration]}:{})};
  }
- brakeFlight(axis='speed'){if(this.dockingMission||this.transfer?.active)return false;this.cancelTravel();const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(!f)return false;if(axis==='turn')f.brakeTurn=true;else{f.brakeSpeed=true;f.brakeInitialSpeed=usesWarpHelm(obj)?f.speed:Math.max(0,f.thrust||0);}return true;}
+ brakeFlight(axis='speed'){if(this.helmInDockingManeuver()||this.transfer?.active)return false;this.cancelTravel();const obj=this.objects.find(o=>o.id===this.driveId),f=obj?.flight;if(!f)return false;if(axis==='turn')f.brakeTurn=true;else{f.brakeSpeed=true;f.brakeInitialSpeed=usesWarpHelm(obj)?f.speed:Math.max(0,f.thrust||0);}return true;}
  reverseFlight(){if(this.transfer?.active)return false;const o=this.objects.find(o=>o.id===this.driveId);if(!o?.flight||!usesWarpHelm(o)||!this.state.bridge)return false;o.flight.travelDirection=-(o.flight.travelDirection||1);return true;}
- resetFlight(){if(this.dockingMission||this.transfer?.active)return false;const obj=this.objects.find(o=>o.id===this.driveId);if(!obj?.flight)return false;if(usesWarpHelm(obj))obj.flight.speed=0;else{obj.flight.thrust=0;obj.flight.brakeSpeed=false;}obj.flight.curvature=0;obj.flight.torsion=0;obj.flight.visualJet=0;obj.flight.angularVelocity=0;obj.flight.headingTarget=obj.flight.headingAngle||0;if(obj.id===this.warpObjectId||obj.id===this.bridgeObjectId)this.state.warpFactor=0;if(obj.type==='enterprise'&&this.focusId===obj.id)this.resumeWarpCameraFit();this.setFlightInput({});return this.getFlightState();}
+ resetFlight(){if(this.helmInDockingManeuver()||this.transfer?.active)return false;const obj=this.objects.find(o=>o.id===this.driveId);if(!obj?.flight)return false;if(usesWarpHelm(obj))obj.flight.speed=0;else{obj.flight.thrust=0;obj.flight.brakeSpeed=false;}obj.flight.curvature=0;obj.flight.torsion=0;obj.flight.visualJet=0;obj.flight.angularVelocity=0;obj.flight.headingTarget=obj.flight.headingAngle||0;if(obj.id===this.warpObjectId||obj.id===this.bridgeObjectId)this.state.warpFactor=0;if(obj.type==='enterprise'&&this.focusId===obj.id)this.resumeWarpCameraFit();this.setFlightInput({});return this.getFlightState();}
  releaseOrbitHold(obj){
   if(!obj?.flight?.orbitHold)return false;this.fillObjects();const frame=this.frameById.get(obj.id),f=obj.flight;f.orbitHold=false;if(this.state.bridge){delete this.bridgeParking?.[obj.id];return true;}if(frame){f.position=frame.position.map(v=>v*REFERENCE_RG_METERS);obj.drivePosition=[...frame.position];if(!usesWarpHelm(obj)){f.velocity=(frame.velocity||[0,0,0]).map(v=>v*LIGHT_SPEED/18);const speed=Math.hypot(...f.velocity);if(speed>=LIGHT_SPEED)f.velocity=f.velocity.map(v=>v/speed*LIGHT_SPEED*(1-8*Number.EPSILON));f.speed=Math.hypot(...f.velocity);}}return true;
  }
@@ -14364,6 +13846,10 @@ class BlackHoleRenderer {
   if(guided)return {position:[...f.position],basis:f.basis.map(v=>[...v]),speed:f.speed,
    velocity:usesWarpHelm(obj)&&!trip?warpVelocity(f):[...f.velocity]};
   const basis=orthonormalFrame(frame.frame);
+  if(this.state.bridge&&this.sceneId==='nearby-wormhole-loop'&&obj.id===this.bridgeObjectId){
+   const speed=this.state.bridgeTravel?this.bridgeTravelerPath().properSpeed*REFERENCE_RG_METERS:0;
+   return {position:mul(frame.position,REFERENCE_RG_METERS),basis,velocity:mul(basis[2],speed),speed};
+  }
   const park=bridge||isParkingCraft(obj)&&!obj.waypointHoldId;
   const atRest=obj.waypointHoldId||this.bridgeParking?.[obj.id]&&!bridge;
   const velocity=(frame.velocity||[0,0,0]).map(v=>v*LIGHT_SPEED/18);
@@ -14389,6 +13875,17 @@ class BlackHoleRenderer {
   this.fillHoles();this.fillObjects();const frame=this.getFocusFrame(craftId);if(!frame)return false;
   const handoff=mode==='manual'?this.manualHandoff(obj,frame):null;
   if(this.parkedCamera?.craftId===craftId)releaseRouteCamera(this);
+  if(mode==='manual'){
+   // Only one hull can own the chart's transfer controls. Taking another
+   // helm keeps the previous route editable at its current item.
+   for(const q of Object.values(this.flightSequences||{})){
+    if(q.craftId!==craftId&&q.active&&!q.holding&&q.craftId!==this.dockingMission?.craftId)stopFlightSequence(this,q.craftId);
+   }
+   if(this.transfer?.active&&this.transfer.craftId!==craftId)this.cancelTravel();
+   if(this.driveId&&this.driveId!==craftId&&this.driveId!==this.dockingMission?.craftId){
+    this.navigationModes[this.driveId]='auto';this.setFreeDrive(this.driveId,false);
+   }
+  }
   if(mode==='manual'){handJanusToPilot(this,craftId);suspendForDrive(this,obj);}
   if(this.transfer?.active&&this.transfer.craftId===craftId)this.cancelTravel();
   if(this.transferClockObjectId===craftId)this.transferClockObjectId=null;
@@ -14432,14 +13929,20 @@ class BlackHoleRenderer {
    this.lastGeometryTime=null;
   }
   this.lastFlightError='';this.fillObjects();
-  if(mode==='auto'&&isJanusPod(obj)&&this.janusRoutes?.[craftId]?.stops.length)setJanusAuto(this,craftId,true);
+  if(mode==='auto'&&this.state.bridge&&this.sceneId==='nearby-wormhole-loop'&&this.bridgeObjectId===craftId){
+   this.setFreeDrive(craftId,false);this.state.warp=false;this.warpObjectId=null;this.state.warpFactor=0;obj.warpEnabled=false;this.refreshConfiguration();this.lastGeometryTime=null;this.fillObjects();
+  }else if(mode==='auto'&&this.dockingMission&&this.dockingMission.craftId!==craftId){
+   this.setFreeDrive(craftId,false);this.driveId=this.dockingMission.craftId;
+  }else if(mode==='auto'&&this.state.bridge&&obj.hullModel==='heighliner'&&!this.flightSequences?.[craftId]?.nodes.length){
+   this.setFreeDrive(craftId,false);
+  }else if(mode==='auto'&&isJanusPod(obj)&&this.janusRoutes?.[craftId]?.stops.length)setJanusAuto(this,craftId,true);
   else if(mode==='auto'&&this.flightSequences?.[craftId]?.nodes.length)startFlightSequence(this,craftId,{rejoin:true});
   if(mode==='manual'&&this.sceneId==='shuttle-space')this.focusTarget(craftId,'chase',true,true);
   this.updateCameraFrame();return this.getNavigationState(craftId);
  }
  getManualDriveEligibility(id=this.driveId||this.selectedId||this.focusId){return manualDriveEligibility(this,id);}
  setFreeDrive(id,enabled,{guidance=false}={}){
-  if(this.dockingMission&&(!guidance||id!==this.dockingMission.craftId))return false;
+  if(this.dockingMission&&(enabled?!guidance||id!==this.dockingMission.craftId:id===this.dockingMission.craftId))return false;
   if(enabled&&!guidance){const permission=this.getManualDriveEligibility(id);if(!permission.allowed){this.lastFlightError=permission.reason;return false;}this.lastFlightError='';handJanusToPilot(this,id);if(this.autopilot)this.autopilot.enabled=false;this.navigationModes??={};this.navigationModes[id]='manual';}
 
   if(this.transfer?.active&&(!enabled||this.transfer.craftId!==id))this.cancelTravel();
@@ -14458,24 +13961,26 @@ class BlackHoleRenderer {
    resetFlightClocks(obj.flight);if(obj.clock){obj.flight.coordinateTimeSeconds=obj.clock.coordinateSeconds;obj.flight.timeLagSeconds=obj.clock.lagSeconds;obj.flight.coordinateTimeCompensation=obj.clock.coordinateCompensation;obj.flight.timeLagCompensation=obj.clock.lagCompensation;}
    this.driveId=id;this.setFlightInput({});if(usesWarpHelm(obj))this.setFlightMode('warp',{fitCamera:!guidance});this.fillObjects();
   }
-  else if(this.driveId===id){if(this.dockingCoastId===id)this.dockingCoastId=null;if(this.state.bridge&&id===this.bridgeObjectId&&this.state.bridgeLifecycle!=='open-transit-close'){const b=this.configCache.bridgeRadius,l=bridgeProperRadius(Math.hypot(...obj.drivePosition),b),phase=Math.acos(clamp(l/(6*b),-1,1)),velocity=obj.type==='enterprise'?obj.driveBasis[2].map(v=>v*(obj.flight?.travelDirection||1)):obj.flight?.velocity||obj.driveBasis[2],inward=dot(velocity,obj.drivePosition)<0;this.bridgeTime=(inward?phase:TAU-phase)/.12;}obj.driveReturn={position:[...obj.drivePosition],basis:(obj.driveBasis||frame.frame).map(v=>[...v]),elapsed:0};delete obj.drivePosition;if(this.janusRoutes?.[id]?.berth)delete obj.driveReturn;this.driveId=null;this.setFlightInput({});
+  else if(this.driveId===id){if(this.dockingCoastId===id)this.dockingCoastId=null;if(this.state.bridge&&id===this.bridgeObjectId&&this.sceneId==='nearby-wormhole-loop'){
+    this.bridgeTime=nearbyBridgeTime(dot(obj.drivePosition,this.configCache.primaryBasis[2]),this.configCache.bridgeRadius);
+   }else if(this.state.bridge&&id===this.bridgeObjectId&&this.state.bridgeLifecycle!=='open-transit-close'){const b=this.configCache.bridgeRadius,l=bridgeProperRadius(Math.hypot(...obj.drivePosition),b),phase=Math.acos(clamp(l/(6*b),-1,1)),velocity=obj.type==='enterprise'?obj.driveBasis[2].map(v=>v*(obj.flight?.travelDirection||1)):obj.flight?.velocity||obj.driveBasis[2],inward=dot(velocity,obj.drivePosition)<0;this.bridgeTime=(inward?phase:TAU-phase)/.12;}obj.driveReturn={position:[...obj.drivePosition],basis:(obj.driveBasis||frame.frame).map(v=>[...v]),elapsed:0};delete obj.drivePosition;if(this.janusRoutes?.[id]?.berth)delete obj.driveReturn;this.driveId=null;this.setFlightInput({});
    const saved=obj.driveRestore;if(saved){const owner=this.objects.find(o=>o.id===saved.warpObjectId&&usesWarpHelm(o));this.state.warp=saved.warp&&!!owner;this.warpObjectId=owner?saved.warpObjectId:null;this.state.warpFactor=saved.warpFactor;this.state.warpScenario=saved.warpScenario;this.warpTravelWorld=saved.warpTravelWorld;this.warpTravelPosition=saved.warpTravelPosition;this.warpTravelTime=saved.warpTravelTime;for(const body of this.objects)body.warpEnabled=this.state.warp&&body.id===this.warpObjectId;delete obj.driveRestore;this.refreshConfiguration();}
   }
   return true;
  }
  freeRoamRelative(id){if(this.driveId&&this.driveId!==id)this.setFreeDrive(this.driveId,false);this.fillObjects();const frame=this.getFocusFrame(id);if(!frame&&id!=='space')return false;if(frame)this.focusTarget(id,'track');this.setViewMode('free');this.freeReferenceId=id==='space'?null:id;this.freeReferencePosition=frame?[...frame.position]:null;return true;}
  getObjectContext(){
-  if(this.state.bridge)return {kind:'bridge',referenceId:this.bridgeObjectId,referenceLabel:'Bridge route',unit:'m',addMode:'traveler',allowedTypes:['janusPod','enterprise','classicEnterprise','shuttle','astronaut','heighliner','blackhole','whitehole']};
+  if(this.state.bridge)return {kind:'bridge',referenceId:this.bridgeObjectId,referenceLabel:'Bridge route',unit:'m',addMode:'traveler',allowedTypes:['janusPod','enterprise','classicEnterprise','shuttle','heritageShuttle','astronaut','heighliner','blackhole','whitehole']};
   if(this.state.blackHole)return {kind:'orbit',referenceId:'primary',referenceLabel:'Black hole',unit:'r_g',addMode:'object',allowedTypes:OBJECT_TYPES.filter(o=>Object.hasOwn(OBJECT_KIND,o.id)).map(o=>o.id)};
   const lookup=id=>this.sceneBuildObjects?this.sceneBuildObjects.get(id):this.objects.find(o=>o.id===id),reference=lookup(this.warpObjectId)||lookup(this.focusId)||lookup(this.selectedId)||this.objects.find(o=>OBJECT_KIND[o.type]>=3)||this.objects[0];
   return {kind:'local',referenceId:reference?.id||null,referenceLabel:reference?OBJECT_TYPES.find(t=>t.id===reference.type)?.label||reference.type:'World origin',unit:'m',addMode:'object',allowedTypes:OBJECT_TYPES.filter(o=>Object.hasOwn(OBJECT_KIND,o.id)).map(o=>o.id)};
  }
  addObject(type='planet',radius,phase=0,scale=1){
-  const kind=type==='janusPod'?'enterprise':Object.hasOwn(OBJECT_KIND,type)?type:'planet',context=this.getObjectContext();
+  const hull=vehicleHullProperties(Object.hasOwn(OBJECT_KIND,type)?type:'planet'),kind=hull.type,context=this.getObjectContext();
   if(context.kind==='bridge'){if(!context.allowedTypes.includes(type))return false;if(this.objects.some(o=>o.id===this.bridgeObjectId))return this.setBridgeTraveler(type);}
   if(kind==='anomaly'&&this.objects.filter(o=>o.type==='anomaly').length>=4){this.lastTreeError='Up to four gravity anomaly regions can be combined.';return false;}
   if(this.objects.length>=MAX_SCENE_OBJECTS)return false;
-  const obj={type:kind,...(type==='janusPod'?{hullModel:'janusPod',name:'NASA Janus',podPropulsion:'impulse'}:{}),radius:clamp(Number(radius)||12,2.2,1e7),phase:Number.isFinite(Number(phase))?Number(phase):0,parentId:context.kind==='orbit'?'primary':'space',height:OBJECT_KIND[kind]>=3?1.1:.1,scale:clamp(Number(scale)||1,.25,4),epoch:this.time,id:`body-${this.nextObjectId++}`,placement:context.kind==='orbit'?'orbit':'local',referenceId:null,x:0,y:0,z:0,warpEnabled:false,motion:'orbit',motionEpoch:this.time,logLuminosity:0};
+  const obj={...hull,radius:clamp(Number(radius)||12,2.2,1e7),phase:Number.isFinite(Number(phase))?Number(phase):0,parentId:context.kind==='orbit'?'primary':'space',height:OBJECT_KIND[kind]>=3?1.1:.1,scale:clamp(Number(scale)||1,.25,4),epoch:this.time,id:`body-${this.nextObjectId++}`,placement:context.kind==='orbit'?'orbit':'local',referenceId:null,x:0,y:0,z:0,warpEnabled:false,motion:'orbit',motionEpoch:this.time,logLuminosity:0};
   if(hasOnboardClock(kind))obj.clock=createObjectClock();
   if(kind==='planetoid'){obj.massSolar=4.72e-10;obj.radiusMeters=469700;obj.planetStyle='rocky';}
   if(kind==='asteroid'){obj.massSolar=4.2e-15;obj.radiusMeters=10000;obj.planetStyle='rocky';obj.shapeAxes=[1,.72,.84];}
@@ -14596,13 +14101,13 @@ class BlackHoleRenderer {
   if(!ship)return false;this.setObjectWarp(ship.id,true);this.focusTarget(ship.id,'track');this.camera.focusDistance=this.target.focusDistance=10;this.updateCameraFrame();return this.getObjects().find(o=>o.id===ship.id);
  }
  setBridgeTraveler(type){
-  const classic=type==='classicEnterprise',janus=type==='janusPod';if(classic||janus)type='enterprise';
+  const model=type,hull=vehicleHullProperties(model),janus=model==='janusPod';type=hull.type;
   if(!this.state.bridge||!['enterprise','shuttle','astronaut','heighliner','blackhole','whitehole'].includes(type))return false;
   let traveler=this.objects.find(o=>o.id===this.bridgeObjectId);
   if(!traveler){traveler=this.addObject(type,12,0,1);if(!traveler)return false;traveler=this.objects.find(o=>o.id===traveler.id);this.bridgeObjectId=traveler.id;}
-  const wasClassic=hullType(traveler)==='classicEnterprise',wasJanus=isJanusPod(traveler),typeChanged=traveler.type!==type;
-  if(typeChanged||classic!==wasClassic||janus!==wasJanus){delete traveler.hullModel;delete traveler.podPropulsion;if(janus){traveler.hullModel='janusPod';traveler.name='NASA Janus';traveler.podPropulsion='impulse';}else if(classic){traveler.hullModel='classicEnterprise';traveler.name='USS Enterprise';}else if(wasClassic||wasJanus)delete traveler.name;}
-  if(typeChanged){for(const key of ['radiusMeters','massSolar','shapeAxes','surfaceId','surfaceTint','starStyle','angularVelocity','flight','drivePosition','driveBasis','driveReturn','clock'])delete traveler[key];traveler.scale=1;if(['blackhole','whitehole'].includes(type))traveler.massSolar=10;}traveler.type=type;traveler.warpEnabled=false;if(janus||this.warpObjectId===traveler.id){this.warpObjectId=null;this.state.warp=false;if(janus)this.state.warpFactor=0;}traveler.placement='local';traveler.referenceId=null;this.state.bridgeTravelerType=type;
+  const typeChanged=traveler.type!==type;
+  if(hullType(traveler)!==model){delete traveler.name;delete traveler.hullModel;delete traveler.podPropulsion;Object.assign(traveler,hull);}
+  if(typeChanged){for(const key of ['radiusMeters','massSolar','shapeAxes','surfaceId','surfaceTint','starStyle','angularVelocity','flight','drivePosition','driveBasis','driveReturn','clock'])delete traveler[key];traveler.scale=1;if(['blackhole','whitehole'].includes(type))traveler.massSolar=10;}traveler.type=type;traveler.warpEnabled=false;if(janus||this.warpObjectId===traveler.id){this.warpObjectId=null;this.state.warp=false;if(janus)this.state.warpFactor=0;}traveler.placement='local';traveler.referenceId=null;this.state.bridgeTravelerType=model==='heighliner'?model:type;
   this.refreshConfiguration();this.fillObjects();if(typeChanged&&['enterprise','shuttle','heighliner'].includes(type))this.resetCamera();else if(!this.focusId||this.focusId==='bridge')this.focusTarget(traveler.id,'track');else this.updateCameraFrame();
   return this.getObjects().find(o=>o.id===traveler.id);
  }
@@ -14630,6 +14135,11 @@ class BlackHoleRenderer {
  getFocusFrame(id=this.focusId){
   if(id===SCENE_ORIGIN.id)return {...SCENE_ORIGIN,index:-1,frame:this.configCache.primaryBasis};
   if(['disk','jets','secondary-disk','secondary-jets'].includes(id)){const k=id.startsWith('secondary-')?1:0,owner=this.getFocusFrame(k?'secondary':'primary');if(!owner)return null;const disk=id.endsWith('disk');return {...owner,id,type:disk?'disk':'jets',radius:disk?this.configCache.diskOuter[k]:this.massScale*(k?this.state.binaryRatio:1)*12,frame:k?basis(this.configCache.secondaryAxis):this.configCache.primaryBasis,label:disk?'Accretion disc':'Polar jets'};}
+  if(this.state.bridge&&this.sceneId==='nearby-wormhole-loop'&&(id==='bridge-entry'||id==='bridge-pair')){
+   const b=this.configCache.bridgeRadius,frame=this.configCache.primaryBasis;
+   const pair=id==='bridge-pair',separation=NEARBY_MOUTH_SEPARATION*b;
+   return {id,type:'bridge',index:-1,position:mul(frame[2],pair?separation/2:separation),radius:pair?.25*separation:b*.5,physicalRadius:b,frame,label:pair?'Both mouths':'Entry mouth'};
+  }
   if(id==='bridge'&&this.state.bridge)return {id,type:'bridge',index:-1,position:[0,0,0],radius:this.configCache.bridgeRadius/2,physicalRadius:this.configCache.bridgeRadius,frame:[[1,0,0],[0,1,0],[0,0,1]],label:'Bridge throat'};
   if(id==='primary'||id==='secondary'){
    const k=id==='primary'?0:1;if(!this.state.blackHole||(k===1&&!this.state.binary)||!(this.holeData[k*4+3]>0))return null;
@@ -14639,7 +14149,11 @@ class BlackHoleRenderer {
  }
  getSceneTargets(objects=this.getObjects(),tree=this.getObjectTree()){
   const targets=[];
-  if(this.state.bridge)targets.push({id:'bridge',label:'Bridge throat',kind:'bridge',canTrack:true,canBoard:false,enabled:true});
+  if(this.state.bridge){
+   const nearby=this.sceneId==='nearby-wormhole-loop';
+   targets.push({id:'bridge',label:nearby?'Exit mouth':'Bridge throat',kind:'bridge',canTrack:true,canBoard:false,enabled:true});
+   if(nearby)targets.push({id:'bridge-entry',label:'Entry mouth',kind:'bridge',canTrack:true,canBoard:false,enabled:true},{id:'bridge-pair',label:'Both mouths',kind:'bridge',canTrack:true,canBoard:false,enabled:true});
+  }
   if(this.state.blackHole){targets.push({id:'primary',label:tree.find(o=>o.id==='primary')?.label||'Primary black hole',kind:'hole',canTrack:true,canBoard:true,enabled:true});if(this.state.binary)targets.push({id:'secondary',label:tree.find(o=>o.id==='secondary')?.label||'Binary companion',kind:'hole',canTrack:true,canBoard:true,enabled:true});}
   if(this.state.planet)targets.push({id:'planet',label:'Environment planet',kind:'planet',canTrack:true,canBoard:true,enabled:true});
   if(this.state.tidalStar)targets.push({id:'tidalStar',label:'Disrupting star',kind:'star',canTrack:true,canBoard:true,enabled:true});
@@ -14658,7 +14172,7 @@ class BlackHoleRenderer {
   // this target camera with a radius measured about the scene origin.
   this.state.viewMode=['onboard','chase'].includes(mode)?'look':'orbit';this.freePosition=this.freeTarget=this.freeBasis=null;this.pointers.clear();this.pinchOwned=false;
   if(this.objects.some(o=>o.id===id))this.selectedId=id;this.focusId=id;this.focusMode=['onboard','chase'].includes(mode)?mode:'track';this.travel=false;this.resetView();
-  const earthInfra=obj.catalogId==='earth-elevator-network',earthPorts=obj.catalogId==='type-i-earth';this.target.yaw=earthInfra?.54:earthPorts?-.95:.7;this.target.pitch=earthInfra?.47:earthPorts?.45:.28;this.target.focusDistance=earthInfra?2.65:earthPorts?3.85:obj.type==='hole'?8:6;this.camera.yaw=this.target.yaw;this.camera.pitch=this.target.pitch;this.camera.focusDistance=this.target.focusDistance;if(mode==='track'&&['enterprise','shuttle'].includes(obj.type)){const view=this.bridgeHullCamera(id)||BRIDGE_VEHICLE_CAMERA;this.camera.yaw=this.target.yaw=view.yaw;this.camera.pitch=this.target.pitch=view.pitch;this.camera.focusDistance=this.target.focusDistance=view.focusDistance;this.camera.lookPitch=this.target.lookPitch=0;}if(reset&&mode==='track'&&obj.type==='enterprise'&&!this.bridgeHullCamera(id)){this.cameraGuide='warp-side';this.camera.yaw=this.target.yaw=-Math.PI/2;this.camera.pitch=this.target.pitch=0;this.fitWarpCamera(true);}this.parkedCamera=null;
+  const earthInfra=obj.catalogId==='earth-elevator-network',earthPorts=obj.catalogId==='type-i-earth';this.target.yaw=id==='bridge-pair'?Math.PI/2:earthInfra?.54:earthPorts?-.95:.7;this.target.pitch=earthInfra?.47:earthPorts?.45:.28;this.target.focusDistance=earthInfra?2.65:earthPorts?3.85:obj.type==='hole'?8:6;this.camera.yaw=this.target.yaw;this.camera.pitch=this.target.pitch;this.camera.focusDistance=this.target.focusDistance;if(mode==='track'&&['enterprise','shuttle'].includes(obj.type)){const view=this.bridgeHullCamera(id)||BRIDGE_VEHICLE_CAMERA;this.camera.yaw=this.target.yaw=view.yaw;this.camera.pitch=this.target.pitch=view.pitch;this.camera.focusDistance=this.target.focusDistance=view.focusDistance;this.camera.lookPitch=this.target.lookPitch=view.lookPitch||0;if(Number.isFinite(view.lookYaw))this.camera.lookYaw=this.target.lookYaw=view.lookYaw;}if(reset&&mode==='track'&&obj.type==='enterprise'&&!this.bridgeHullCamera(id)){this.cameraGuide='warp-side';this.camera.yaw=this.target.yaw=-Math.PI/2;this.camera.pitch=this.target.pitch=0;this.fitWarpCamera(true);}this.parkedCamera=null;
   if(mode==='track'&&((obj.type==='cylinder'&&obj.bodyParams[1]>0)||(obj.type==='dyson'&&obj.bodyParams[0]>0))){
    const cylinder=obj.type==='cylinder';
    this.camera.yaw=this.target.yaw=cylinder?-.98:-2.55;this.camera.pitch=this.target.pitch=cylinder?.32:.12;
@@ -14779,6 +14293,10 @@ class BlackHoleRenderer {
    return item;
   });
  }
+ bridgeTravelerPath(){
+  const b=this.configCache.bridgeRadius;
+  return this.sceneId==='nearby-wormhole-loop'?nearbyBridgeJourney(this.bridgeTime,b):bridgeJourney(this.bridgeTime,b,this.state.bridgeLifecycle);
+ }
  getBridgeStage(){
   const b=this.configCache.bridgeRadius,s=this.state,hardware=this.hasBridgeHardware();
   const natural=s.bridge&&this.sceneId==='bridge-nebulae';
@@ -14787,7 +14305,7 @@ class BlackHoleRenderer {
    if(natural){const r=Math.max(1e-30,Math.hypot(...(position||[0,0,6*b]))),l=bridgeProperRadius(r,b);return {r,l,open:1,far:l<0,phase:'Open natural wormhole',hardware:false};}
    return {...bridgeResearchGateStage(position,b,craft?.flight?.velocity,hardware,hardware&&isJanusPod(craft)?JANUS_GATE_STANDOFF/REFERENCE_RG_METERS:undefined),hardware};
   }
-  return {...bridgeJourney(this.bridgeTime,b,s.bridgeLifecycle),hardware:false};
+  return {...this.bridgeTravelerPath(),hardware:false};
  }
  // A worker reports these fields on presentation. Keep that path independent
  // of object selection, tree construction and per-body UI decoration.
@@ -14890,7 +14408,7 @@ class BlackHoleRenderer {
  }
  driveGeometryPose(){
   const object=this.driveId?(this.objectById?.get(this.driveId)||this.objects.find(o=>o.id===this.driveId)):null,f=object?.flight;
-  return object?[object.id,object.parentId,object.placement,!!f?.orbitHold,f?.speed||0,f?.travelDirection||1,f?.escapeBlend||0,f?.visualJet||0,...(object.drivePosition||[]),...(object.driveBasis||[]).flat(),...(f?.velocity||[])]:[];
+  return object?[object.id,object.parentId,object.placement,!!f?.orbitHold,f?.speed||0,f?.travelDirection||1,f?.escapeBlend||0,f?.visualJet||0,f?.thrust||0,...(object.drivePosition||[]),...(object.driveBasis||[]).flat(),...(f?.velocity||[])]:[];
  }
  fillObjects(){
   const metadataChanged=this.lastGeometryRevision!==this.geometryRevision||this.lastGeometryCount!==this.objects.length||this.geometryObjects!==this.objects;
@@ -14962,6 +14480,16 @@ class BlackHoleRenderer {
    if(this.sceneId==='nasa-shuttle'&&obj.type==='shuttle'&&obj.placement==='orbit'&&this.driveId!==obj.id)headingAngle+=edgeParkingYaw(this,obj);
    const entry=put(obj.type,radius,angle,size,metadataChanged?color(obj.surfaceId>0?(obj.surfaceTint||'#ffffff'):obj.color,obj.type==='star'?'#ff9e40':obj.type==='probe'?'#d1deeb':'#0f4791'):previousFrames.get(obj.id)?.tint,height,obj.id,headingAngle);
    if(metadataChanged)Object.assign(entry,{...obj,name:obj.name,hullModel:obj.hullModel,index:-1,position:entry.position,radius:entry.radius,frame:entry.frame,headingAngle:entry.headingAngle,massSolar:geometry.mass});
+   if(obj.hullModel==='heighliner')entry.type='heighliner';
+   if(metadataChanged){
+    entry.terrainSeed=null;
+    if(obj.surfaceId>=22&&obj.surfaceId<=24){
+     let hash=2166136261;
+     for(const ch of String(obj.catalogId||obj.name||obj.id))hash=Math.imul(hash^ch.charCodeAt(0),16777619);
+     hash=Math.imul(hash^(hash>>>16),0x85ebca6b);
+     entry.terrainSeed=(hash>>>0)/4294967296;
+    }
+   }
    const style=geometry.style;
    if(metadataChanged)entry.bodyParams=['ring','belt','disk','jets'].includes(obj.type)?[['rocky','icy','metallic'].indexOf(obj.material||'rocky'),obj.innerRadiusRatio??.55,obj.thicknessRatio??.015,obj.opacity??.78]:[Math.max(0,style),obj.spots??.35,obj.corona??.35,obj.rotation??1];
    if(geometry.stellar){const compact=geometry.compact,info=obj.collapseEnabled?stellarInfo(geometry.stellarSource,this.time):geometry.stellar;entry.stellar=info;entry.collapsed=compact||info.collapsed;entry.spinParameter=info.spinParameter;entry.horizonRadius=info.horizonMeters/REFERENCE_RG_METERS;entry.innerHorizonRadius=info.innerHorizonMeters/REFERENCE_RG_METERS;entry.singularityRadius=info.singularityRadiusMeters/REFERENCE_RG_METERS;entry.whiteHole=obj.type==='whitehole';entry.radius=(entry.collapsed?info.horizonMeters:info.radiusMeters)/REFERENCE_RG_METERS;entry.massSolar=info.massSolar;entry.bodyParams=[compact?(obj.type==='whitehole'?9:8):Math.max(0,style),obj.spots??.35,entry.collapsed?-Math.max(1e-6,entry.horizonRadius/entry.radius):(obj.corona??.35),info.angularVelocity*18*REFERENCE_RG_METERS/LIGHT_SPEED];}
@@ -14982,7 +14510,13 @@ class BlackHoleRenderer {
    if(this.sceneId==='gravity-anomaly'&&obj.id===this.warpObjectId&&this.driveId!==obj.id){const field=this.objects.find(o=>o.type==='anomaly');if(field){const center=[field.x||0,field.y||0,field.z||0].map(v=>v/REFERENCE_RG_METERS),R=this.objectRadius(field),route=anomalyCruise(this.warpTravelWorld/Math.max(R*.25,1e-20),center,R);entry.position=route.position;entry.velocity=mul(route.forward,this.warpSpeedWorld());entry.frame=[unit(cross(b[1],route.forward)),b[1],route.forward];this.warpTravelPosition=[...entry.position];[obj.x,obj.y,obj.z]=entry.position.map(v=>v*REFERENCE_RG_METERS);}}
   }
   const bridgeElapsed=this.time-this.bridgeTravelTime;if(bridgeElapsed<0)this.bridgeTime=Math.max(0,this.time);else if(s.bridge&&s.bridgeTravel!==false&&this.driveId!==this.bridgeObjectId)this.bridgeTime+=bridgeElapsed;this.bridgeTravelTime=this.time;
-  if(s.bridge){const ship=this.frameById.get(this.bridgeObjectId);if(ship){const physicalRadius=this.objectRadius(this.objectById.get(ship.id)),path=bridgeJourney(this.bridgeTime,this.configCache.bridgeRadius,s.bridgeLifecycle),driving=this.objectById.get(ship.id)?.drivePosition,conformal=bridgeConformal(driving?Math.hypot(...driving):path.r,this.configCache.bridgeRadius);ship.position=driving?[...driving]:mul(b[2],path.r);ship.physicalRadius=physicalRadius;ship.radius=physicalRadius/conformal;if(ship.collapsed){ship.horizonRadius=ship.radius;ship.innerHorizonRadius=0;ship.singularityRadius=0;}ship.headingAngle=path.headingAngle??(path.inward?0:Math.PI);if(Number.isFinite(path.headingAngle)){const c=Math.cos(path.headingAngle),sn=Math.sin(path.headingAngle);ship.frame=[b[0].map((v,i)=>-v*c+b[2][i]*sn),b[1],b[2].map((v,i)=>-v*c-b[0][i]*sn)];}else ship.frame=path.inward?[mul(b[0],-1),b[1],mul(b[2],-1)]:[b[0],b[1],b[2]];}}
+  if(s.bridge){const ship=this.frameById.get(this.bridgeObjectId);if(ship){
+   const physicalRadius=this.objectRadius(this.objectById.get(ship.id)),path=this.bridgeTravelerPath(),driving=this.objectById.get(ship.id)?.drivePosition;
+   ship.position=driving?[...driving]:mul(b[2],path.r);
+   const nearby=this.sceneId==='nearby-wormhole-loop';
+   const conformal=nearby?nearbyBridgeScale(ship.position,b[2],this.configCache.bridgeRadius):bridgeConformal(driving?Math.hypot(...driving):path.r,this.configCache.bridgeRadius);
+   if(nearby&&!driving)ship.velocity=mul(b[2],s.bridgeTravel?path.properSpeed/conformal:0);
+   ship.physicalRadius=physicalRadius;ship.radius=physicalRadius/conformal;if(ship.collapsed){ship.horizonRadius=ship.radius;ship.innerHorizonRadius=0;ship.singularityRadius=0;}ship.headingAngle=path.headingAngle??(path.inward?0:Math.PI);if(Number.isFinite(path.headingAngle)){const c=Math.cos(path.headingAngle),sn=Math.sin(path.headingAngle);ship.frame=[b[0].map((v,i)=>-v*c+b[2][i]*sn),b[1],b[2].map((v,i)=>-v*c-b[0][i]*sn)];}else ship.frame=path.inward?[mul(b[0],-1),b[1],mul(b[2],-1)]:[b[0],b[1],b[2]];}}
   // Logical coordinates are resolved in doubles independently of the small
   // GPU list. A focused moon can therefore be reached even when it was culled.
   const resolved=new Set(),resolving=new Set(),pairs=this.orbitPairs,orbitVelocities=new Map(),orbitOffsets=new Map();
@@ -15005,8 +14539,20 @@ class BlackHoleRenderer {
     const paired=pairs.get(object.id);if(paired){const ratio=this.orbitGeometryById.get(paired.id).pairRatio;entry.position=add(entry.position,mul(orbitOffset(paired),-ratio));entry.velocity=add(entry.velocity||[0,0,0],mul(orbitVelocities.get(paired.id)||[0,0,0],-ratio));}
     if(['disk','jets'].includes(object.type)&&parent){const reference=this.frameById.get(parent.id);entry.frame=reference.frame.map(v=>[...v]);entry.headingAngle=reference.headingAngle;entry.axialTilt=parent.axialTilt||0;entry.bodyParams[3]=reference.spinParameter||0;}
     if(this.driveId===object.id&&object.flight?.orbitHold&&(!this.janusRoutes?.[object.id]||this.janusRoutes[object.id].stage==='orbit')&&!(s.bridge&&object.id===this.bridgeObjectId&&this.autopilot?.kind==='bridge')){object.drivePosition=[...entry.position];object.flight.position=entry.position.map(v=>v*REFERENCE_RG_METERS);object.flight.velocity=(entry.velocity||[0,0,0]).map(v=>v*LIGHT_SPEED/18);object.flight.speed=Math.hypot(...object.flight.velocity);}
-    if(object.drivePosition)entry.position=[...object.drivePosition];else if(object.driveReturn?.attitudeOnly){if(object.driveReturn.elapsed>=TURN_SECONDS)delete object.driveReturn;}else if(object.driveReturn){const t=Math.min(1,object.driveReturn.elapsed/3),smooth=t*t*(3-2*t);entry.position=entry.position.map((v,i)=>object.driveReturn.position[i]*(1-smooth)+v*smooth);if(t>=1)delete object.driveReturn;}
+    if(object.drivePosition)entry.position=[...object.drivePosition];else if(object.driveReturn?.attitudeOnly){if(object.driveReturn.elapsed>=TURN_SECONDS)delete object.driveReturn;}else if(object.driveReturn){
+     const t=Math.min(1,object.driveReturn.elapsed/3),smooth=t*t*(3-2*t),start=object.driveReturn.position;
+     if(this.sceneId==='nearby-wormhole-loop'&&s.bridge&&object.id===this.bridgeObjectId){
+      // Ease a pilot's lateral displacement back onto the moving coast line.
+      // Blending two absolute positions would send the ship backwards across
+      // the entire exterior if a throat crossing occurs during the handoff.
+      const axis=b[2],throat=this.configCache.bridgeRadius,x=clamp(dot(start,axis),.5*throat,(NEARBY_MOUTH_SEPARATION-.5)*throat);
+      const offset=start.map((v,i)=>(v-axis[i]*x)*(1-smooth));
+      entry.position=nearbyBridgeOffset(entry.position,offset,axis,throat).position;
+     }else entry.position=entry.position.map((v,i)=>start[i]*(1-smooth)+v*smooth);
+     if(t>=1)delete object.driveReturn;
+    }
     if(this.driveId===object.id&&object.driveBasis){entry.frame=object.driveBasis.map(v=>[...v]);if(!object.flight?.orbitHold)entry.velocity=object.flight?.velocity?mul(usesWarpHelm(object)&&this.transfer?.craftId!==object.id?warpVelocity(object.flight):object.flight.velocity,1/REFERENCE_RG_METERS):mul(entry.frame[2],(object.flight?.speed||0)/REFERENCE_RG_METERS);}
+    else if(this.sceneId===PROXIMA_GATE_SCENE_ID&&object.id===this.bridgeObjectId&&object.driveBasis&&this.bridgeParking?.[object.id]){entry.frame=object.driveBasis;}
     else if(object.waypointHoldId&&object.waypointHoldBasis){entry.frame=object.waypointHoldBasis.map(v=>[...v]);entry.velocity=[0,0,0];}
     else if(!(this.sceneId==='gravity-anomaly'&&object.id===this.warpObjectId)){const a=entry.headingAngle,plane=this.orbitGeometryById.get(object.id).basis,ca=Math.cos(a),sa=Math.sin(a);entry.frame=[transform(plane,[-ca,0,-sa]),plane[1],transform(plane,[sa,0,-ca])];
      // Local-vertical / local-horizontal attitude: put the ISS truss across
@@ -15025,7 +14571,7 @@ class BlackHoleRenderer {
      if(object.driveBasis)entry.frame=object.driveBasis.map(v=>v.slice());entry.velocity=mul(local.localVelocity||mul(entry.frame[2],local.localSpeed||0),18/LIGHT_SPEED);
     }
     if(object.driveReturn?.basis)entry.frame=handoffAttitude(object.driveReturn,entry.frame);
-    if(s.bridge&&object.type!=='waypoint'){entry.physicalRadius=this.objectRadius(object);entry.radius=entry.physicalRadius/bridgeConformal(Math.hypot(...entry.position),this.configCache.bridgeRadius);}
+    if(s.bridge&&object.type!=='waypoint'){entry.physicalRadius=this.objectRadius(object);entry.radius=entry.physicalRadius/(this.sceneId==='nearby-wormhole-loop'?nearbyBridgeScale(entry.position,b[2],this.configCache.bridgeRadius):bridgeConformal(Math.hypot(...entry.position),this.configCache.bridgeRadius));}
    }
    if(entry&&this.routeChartY!=null&&['planet','moon','planetoid','asteroid','star','blackhole','whitehole'].includes(entry.type)){
     const n=b[1];entry.position=add(entry.position,mul(n,this.routeChartY-(this.tourClearances?.get(entry.id)||0)-dot(entry.position,n)));
@@ -15061,6 +14607,9 @@ class BlackHoleRenderer {
      const {offset,jet}=warpArcSteering(arc),[right,up,nose]=entry.frame,c=Math.cos(offset),sn=Math.sin(offset);
      entry.frame=[add(mul(right,c),mul(nose,-sn)),up,add(mul(nose,c),mul(right,sn))];
      entry.headingAngle-=offset;entry.warpYawJet=jet;
+    }else if(isJanusPod(object)&&this.navigationModes?.[entry.id]==='manual'&&this.driveId===entry.id){
+     // A zero-throttle pod can still steer while riding a circular orbit.
+     entry.warpYawJet=object.flight?.visualJet||0;
     }else entry.warpYawJet=explorerYawJet(this,object);
    }
    if(entry.type==='gate'){
@@ -15369,7 +14918,7 @@ class BlackHoleRenderer {
    if(['disk','jets'].includes(entry.type)){const owner=this.frameById?.get(entry.parentId);this.bodyShapeData.set([entry.innerRadiusRatio??Math.max(.05,(owner?.radius||0)/entry.radius),owner?.spinParameter||0,entry.diskPalette==='rainbow'?2:entry.diskPalette==='artistic'?1:0,radians(tilt)],o);}
    this.bodySurfaceData.set([entry.surfaceId||0,radians(tilt),renderedSpinPhase(entry,this.time),entry.shapeStyle==='watercap'?3:entry.shapeStyle==='contact'?1:entry.shapeStyle==='rubble'?2:0],o);if(!['disk','jets'].includes(entry.type))this.bodyShapeData.set([...(entry.waterCap?[1,entry.waterCap.radiusRatio,entry.waterCap.offsetRatio].map(v=>v*entry.coreRadius/entry.radius):axes.map(v=>v/maximum)),radians(tilt)],o);
    if(isJanusPod(entry))this.bodyShapeData.set([...metricOctDirection(entry.frame[0]),...metricOctDirection(entry.frame[2])],o);
-   if(isPlanetarySurface(entry.type)||entry.type==='probe')this.bodyParamData.set([entry.bodyParams[0]+4*(entry.surfaceId||0),this.bodySurfaceData[o+2],this.bodySurfaceData[o+3],entry.rotation??1],o);
+   if(isPlanetarySurface(entry.type)||entry.type==='probe')this.bodyParamData.set([entry.bodyParams[0]+4*(entry.surfaceId||0),this.bodySurfaceData[o+2],this.bodySurfaceData[o+3],entry.terrainSeed??entry.rotation??1],o);
    if(entry.type==='gate'&&entry.bodyParams[0]>0){
     const remote=gateViews?.get(entry.id);
     this.gateFrameData??=new Float32Array(MAX_RENDER_OBJECTS*3);
@@ -15523,6 +15072,17 @@ class BlackHoleRenderer {
      const zoom=clamp((c.focusDistance-8)/20,0,1),weight=.5*zoom*zoom*(3-2*zoom);
      const podCenter=focused.janusLocalPosition||focused.position;
      const offset=(gate.janusLocalPosition||gate.position).map((x,i)=>x-podCenter[i]);
+     // Compose the station against its real orbital host. In the tracking
+     // view the backdrop follows the orbit, independent of the pod’s turn.
+     const host=this.frameById.get(gate.parentId);
+     if(host?.radius>0){
+      const toHost=(host.janusLocalPosition||host.position).map((v,i)=>v-(gate.janusLocalPosition||gate.position)[i]);
+      if(Math.hypot(...toHost)>host.radius){
+       const viewBasis=gateBerthBasis(mul(toHost,-1));
+       const orbitEye=inverse(reference,transform(viewBasis,eye));
+       eye=mul(directionBlend(unit(eye),unit(orbitEye),2*weight),Math.hypot(...eye));
+      }
+     }
      aim=unit(mul(eye,-1));
      eye=add(eye,mul(inverse(reference,offset),weight/focused.radius));
     }
@@ -15570,6 +15130,13 @@ class BlackHoleRenderer {
    observer=add(focused.position,eyeOffset);
    if(!this.state.bridge&&Math.hypot(...focused.position)>1e11*focused.radius)preciseEye={eyeOrigin:[...focused.position],eyeOffset};
    forward=transform(reference,inspectForward);right=transform(reference,inspectRight);up=transform(reference,inspectUp);
+   // The ship and an offset eye traverse the opening at different times.
+   // Carry the eye's orientation through its own seam, including during drag,
+   // zoom and manual flight. The hull remains in its resident exterior.
+   if(this.sceneId==='nearby-wormhole-loop'&&this.state.bridge&&focused.id===this.bridgeObjectId){
+    const eyePose=nearbyBridgeOffset(focused.position,eyeOffset,this.configCache.primaryBasis[2],this.configCache.bridgeRadius,[forward,right,up]);
+    observer=eyePose.position;[forward,right,up]=eyePose.basis;
+   }
    // Lock screen roll after applying manual look too. The camera may pitch
    // above or below the orbit, but the disk always has the same skyward side.
    if(guide?.cameraPathUp){const across=cross(forward,guide.cameraPathUp);if(Math.hypot(...across)>1e-8){right=unit(across);up=unit(cross(right,forward));inspectRight=inverse(reference,right);inspectUp=inverse(reference,up);}}
@@ -15586,7 +15153,7 @@ class BlackHoleRenderer {
   // Measure the optical camera's actual offset in its chart. Render radii
   // (e.g. the bridge throat) need not equal an object's physical radius.
   // Keep the local offset for astronomical coordinates instead of subtracting two large positions.
-  const subjectRange=focused?(this.state.bridge?Math.hypot(...observer.map((x,i)=>x-focused.position[i])):Math.hypot(...inspectCamera)*focused.radius):null;
+  const subjectRange=focused?(this.state.bridge&&this.sceneId!=='nearby-wormhole-loop'?Math.hypot(...observer.map((x,i)=>x-focused.position[i])):Math.hypot(...inspectCamera)*focused.radius):null;
   this.cameraFrame={...preciseEye,subjectRange,observer,forward,right,up,inspectIndex,hideIndex,inspectCamera,inspectForward,inspectRight,inspectUp};this.packRenderObjects(this.cameraFrame);this.focusSurfaceId=focused?.surfaceId||[...(this.renderObjects||[])].filter(o=>o.surfaceId>0).sort((a,b)=>(b.projectedPixels||0)-(a.projectedPixels||0))[0]?.surfaceId||0;
  }
  validateFrameGeometry(frame=this.cameraFrame){
@@ -15644,7 +15211,7 @@ class BlackHoleRenderer {
   if(u.uAnomalyCount!=null)g.uniform1i(u.uAnomalyCount,anomalies.length);
   if(s.bridge)opticalBounds=k.bounds;
   const driven=this.objectFrames.find(f=>f.dockMainThrottle!=null||f.dockActive)||this.objectFrames.find(f=>f.id===this.driveId)||this.objectFrames.find(f=>this.objectById?.get(f.id)?.driveReturn)||this.objectFrames.find(f=>f.id===this.warpObjectId),df=driven?.frame||[[1,0,0],[0,1,0],[0,0,1]];g.uniform1i(u.uDriveIndex,driven?.index??-1);g.uniform3fv(u.uDriveRight,df[0]);g.uniform3fv(u.uDriveUp,df[1]);g.uniform3fv(u.uDriveForward,df[2]);
-  g.uniform3fv(u.uObserver,observer);g.uniform3fv(u.uForward,frame.forward);g.uniform3fv(u.uRight,frame.right);g.uniform3fv(u.uUp,frame.up);g.uniform1i(u.uInspectIndex,s.metrics||s.spectrum==='geometry'||this.renderObjects?.[frame.inspectIndex]?.brainStar?-1:frame.inspectIndex);g.uniform1i(u.uHideObjectIndex,frame.hideIndex);g.uniform3fv(u.uInspectCamera,frame.inspectCamera);g.uniform3fv(u.uInspectForward,frame.inspectForward);g.uniform3fv(u.uInspectRight,frame.inspectRight);g.uniform3fv(u.uInspectUp,frame.inspectUp);g.uniform2fv(u['uHeadings[0]'],this.headingData.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*2));g.uniform1i(u.uCockpitMode,this.focusMode==='onboard'?({shuttle:1,janusPod:2}[hullType(this.getFocusFrame())]||0):0);
+  g.uniform3fv(u.uObserver,observer);g.uniform3fv(u.uForward,frame.forward);g.uniform3fv(u.uRight,frame.right);g.uniform3fv(u.uUp,frame.up);g.uniform1i(u.uInspectIndex,this.activeProgram?.features.pairedMouths||s.metrics||s.spectrum==='geometry'||this.renderObjects?.[frame.inspectIndex]?.brainStar?-1:frame.inspectIndex);g.uniform1i(u.uHideObjectIndex,frame.hideIndex);g.uniform3fv(u.uInspectCamera,frame.inspectCamera);g.uniform3fv(u.uInspectForward,frame.inspectForward);g.uniform3fv(u.uInspectRight,frame.inspectRight);g.uniform3fv(u.uInspectUp,frame.inspectUp);g.uniform2fv(u['uHeadings[0]'],this.headingData.subarray(0,(this.activeProgram?.features.objectSlots||this.shaderObjectSlots())*2));g.uniform1i(u.uCockpitMode,this.focusMode==='onboard'?({shuttle:1,janusPod:2}[hullType(this.getFocusFrame())]||0):0);
   const warp=(this.warpObjectId?this.objectFrames.find(o=>o.id===this.warpObjectId):null)||driven||null,envelope=s.warp&&warp?this.warpEnvelope(warp,s):null,displayStrength=envelope?.strength||0,visibleWarp=!!s.warp&&!(this.configCache.flatFleet&&displayStrength===0),warpRadius=warp?warp.radius*(envelope?.radius??6):1,warpCenter=warp?.position||[0,0,0];g.uniform3fv(u.uWarpCenter,warpCenter.map((v,i)=>v-origin[i]));g.uniform3fv(u.uWarpAxis,warp?.frame[2]||[0,0,1]);g.uniform1f(u.uWarpRadius,warpRadius);g.uniform1f(u.uWarpStrength,displayStrength);g.uniform1f(u.uWarpThickness,Math.min(20,s.warpThickness*(1+s.warpFactor*.04)));g.uniform4f(u.uWarpFlags,visibleWarp&&warp?1:0,s.warpField?1:0,(s.warpGrid||s.warpGridOnly)?1:0,s.blackHole&&(this.holeData[3]>0||this.holeData[7]>0)?1:0);g.uniform3fv(u.uWarpObserver,cameraRelative(warpCenter,frame).map(v=>-v/warpRadius));g.uniform1i(u.uWarpObjectIndex,warp?.index??-1);const gridMotion=this.warpGridState(warp,warpRadius);g.uniform1f(u.uWarpGridLocalPatch,s.warp&&warp?.type==='enterprise'&&this.warpGridLocalPatch()?1:0);g.uniform2f(u.uWarpGridOffset,...gridMotion.offset);g.uniform2f(u.uWarpGridRotation,...gridMotion.rotation);const motion=this.warpMotionState(),labHaze=this.sceneId==='warp-lab'?this.labNebulaVisibility(motion):-1;g.uniform1f(u.uLabNebulaVisibility,labHaze);g.uniform4f(u.uWarpMotion,motion.phase,motion.rate,motion.beta,motion.active?motion.blend:0);const starStyle=warpStarVisuals(motion.beta);g.uniform4f(u.uWarpStarStyle,starStyle.elongation,starStyle.trailRadians,starStyle.whiteness,starStyle.warp);g.uniform1f(u.uDetail,detail);
   const priorityCraft=this.getFocusFrame(this.transfer?.craftId||this.driveId||this.focusId),priorityType=OBJECT_KIND[hullType(priorityCraft)];g.uniform1f(u.uCraftFocusType,(priorityType>=3&&priorityType<=6||priorityType===12||priorityType===14||priorityType===15||priorityType===16||priorityType===18)?priorityType:-1);
   const flight=this.getFlightState(),dock=!!driven?.dockActive,jets=dock&&driven.dockRcs||[0,0,0];
@@ -15750,8 +15317,10 @@ class BlackHoleRenderer {
   const started=this.now(),g=this.gl,u=this.uniforms,s=this.state,c=this.camera,k=this.configCache;
   this.fillHoles();this.protectObserver();const count=this.fillObjects();this.updateCameraFrame();g.useProgram(this.program);
   const features=this.shaderFeatures();
-  if(features.planetary){
-   if(!this.planetTextures)this.planetTextures=new PlanetTextureCache(g);
+  // Both samplers need a complete texture even in a purely procedural scene.
+  // The neutral pixel is local; catalog imagery is requested only below.
+  if(features.planetary&&!this.planetTextures)this.planetTextures=new PlanetTextureCache(g);
+  if(features.planetary&&this.needsMappedPlanets()){
    let surface=this.getFocusFrame()?.surfaceId?this.getFocusFrame():[...(this.renderObjects||[])].filter(o=>o.surfaceId>0).sort((a,b)=>(b.projectedPixels||0)-(a.projectedPixels||0))[0];
    if(s.bridge&&s.bridgeWorlds==='earth-proxima-star'&&!this.getBridgeStage().far&&!surface){
     // Endpoint spheres live in the bridge chart, outside the ordinary object list.
@@ -15827,7 +15396,8 @@ class BlackHoleRenderer {
   const janusOwner=janusChartOwner(this);this.janusStepOwner=janusOwner;
   if(gap>0&&!this.state.paused&&!this.presentationPaused&&!document.hidden&&!this.photoActive&&!this.photoRunning&&this.sceneLoad?.state!=='loading')advanceJanusExchanges(this,dt*this.effectivePlaybackSpeed());
   this.janusStepOwner=null;
-  const docking=!!this.dockingMission;
+  const companionHelm=!!this.dockingMission&&this.dockingMission.craftId!==this.driveId&&this.navigationModes?.[this.driveId]==='manual';
+  const docking=!!this.dockingMission&&!companionHelm;
   if(docking&&!this.state.paused&&gap>0&&!this.presentationPaused&&!document.hidden&&!this.photoActive&&!this.photoRunning&&this.sceneLoad?.state!=='loading'){
    advanceDock(this,dt*this.effectivePlaybackSpeed());
   }
@@ -15850,10 +15420,10 @@ class BlackHoleRenderer {
     // Ephemeris stays at the last visible date for this chart; there is no
     // accumulated epoch jump when Play returns to normal orbital propagation.
     this.routeVisualTime=(this.routeVisualTime||0)+dt*this.effectivePlaybackSpeed();
-    if(ready)this.advanceChartStages(gap/1000);
+    if(ready&&!companionHelm)this.advanceChartStages(gap/1000);
    }else{
     // No worldline advances before the first timestamp or during a suspended presentation.
-    const step=ready&&gap&&!janusOwner?dt*(released?this.state.speed/DESCENT_SECONDS_PER_SCENE_SECOND:this.effectivePlaybackSpeed()*this.simulationTimeScale()):0;
+    const step=ready&&gap&&!janusOwner&&!companionHelm?dt*(released?this.state.speed/DESCENT_SECONDS_PER_SCENE_SECOND:this.effectivePlaybackSpeed()*this.simulationTimeScale()):0;
     const subject=this.sceneId==='radiant-descent'&&this.state.blackHole&&this.objectById?.get(this.sceneFocusId);
     if(subject?.type==='astronaut'&&this.effectiveBodyMotion(subject)==='infall'){
      if(ready){
@@ -15868,7 +15438,7 @@ class BlackHoleRenderer {
       }
      }
     }else{this.time+=step;this.gapOrbitTime=0;}
-    if(ready){
+    if(ready&&!companionHelm){
      // Preserve the moving bridge scene, but divide a frame at each active
      // journey boundary exactly as in a fixed chart (turn, arc, transfer).
      if(this.state.bridge&&(q||this.transfer?.active))this.advanceChartStages(gap/1000);
@@ -15884,7 +15454,7 @@ class BlackHoleRenderer {
    }const before=[...obj.flight.position];if(!usesWarpHelm(obj)){this.clockSweepStarts??=new Map();this.clockSweepStarts.set(obj.id,before.map(v=>v/REFERENCE_RG_METERS));}if(!obj.flight.orbitHold)driveStep={id:obj.id,localSeconds:0};
     const gatePilot=this.janusRoutes?.[obj.id];
     if(gatePilot?.berth)obj.flight.position=gatePilot.berth.slice();
-    integratePlanar(obj.flight,ready&&gap?dt*this.state.speed:0,this.flightInput,{clockStep:driveStep,lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters,maxSpeed:usesWarpHelm(obj)?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):undefined,warp:usesWarpHelm(obj),maxThrustG:isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,clockExempt:usesWarpHelm(obj),controlled:true});
+    integratePlanar(obj.flight,ready&&gap?dt*this.state.speed:0,this.flightInput,{clockStep:driveStep,janus:isJanusPod(obj),lengthMeters:OBJECT_DIMENSIONS[hullType(obj)].lengthMeters,maxSpeed:usesWarpHelm(obj)?speedForWarp(sceneCruiseWarp(this.sceneId)??9.9999):undefined,warp:usesWarpHelm(obj),maxThrustG:isJanusPod(obj)?JANUS_THRUST_MAX_G:obj.type==='enterprise'?ENTERPRISE_THRUST_MAX_G:SHUTTLE_THRUST_MAX_G,clockExempt:usesWarpHelm(obj),controlled:true});
     if(gatePilot?.berth){
      // Integrate small displacements in metres in the station's moving chart.
      gatePilot.berth=obj.flight.position.slice();
@@ -15895,8 +15465,19 @@ class BlackHoleRenderer {
     }
     if(obj.flight.orbitHold)obj.flight.position=before;if(obj.waypointHoldId&&obj.flight.speed>0){delete obj.waypointHoldId;delete obj.waypointHoldBasis;}this.updateDriveEnvironment(obj,dt);if(this.state.bridge&&obj.id===this.bridgeObjectId&&!obj.flight.orbitHold){
  const f=obj.flight,b=this.configCache.bridgeRadius*REFERENCE_RG_METERS,nominal=Math.hypot(...f.position.map((v,i)=>v-before[i])),limit=b*.40*dt*this.state.speed*Math.min(3,usesWarpHelm(obj)?warpForSpeed(f.speed)/4:f.speed/100),travel=Math.min(nominal,limit),direction=nominal>0?f.position.map((v,i)=>(v-before[i])/nominal*(usesWarpHelm(obj)?(f.travelDirection||1):1)):[0,0,0];
+ if(this.sceneId==='nearby-wormhole-loop'){
+  const axis=this.configCache.primaryBasis[2],scale=nearbyBridgeScale(before,axis,b);
+  // Limit only extreme pilot warp steps. At normal flight speed the manual
+  // helm inherits the same unpowered motion as the automatic traversal.
+  const physicalStep=Math.min(nominal,b*3*dt*this.state.speed);
+  const stepDirection=nominal?unit(f.position.map((x,i)=>x-before[i])):[0,0,0];
+  const pose=nearbyBridgeOffset(before,mul(stepDirection,physicalStep/scale),axis,b,[...f.basis,f.velocity]);
+  f.position=pose.position;f.basis=pose.basis.slice(0,3);f.velocity=pose.basis[3];
+  f.travelCompression=nominal?physicalStep/nominal:1;
+ }else{
  f.position=[...before];for(let j=0;j<12;j++){const r=Math.hypot(...f.position),conformal=bridgeConformal(r,b),step=travel/12/conformal;f.position=f.position.map((v,i)=>v+direction[i]*step);const radius=Math.hypot(...f.position);if(radius<b*.025)f.position=f.position.map(v=>v/radius*b*.025);}
  f.travelCompression=nominal>0?Math.max(1e-15,travel/nominal):1;
+ }
  }obj.drivePosition=obj.flight.position.map(v=>v/REFERENCE_RG_METERS);obj.driveBasis=obj.flight.basis.map(v=>[...v]);if(obj.type==='enterprise'&&obj.id===this.warpObjectId)this.state.warpFactor=this.getFlightState().warpFactor;this.state.warpRadius=effectiveWarpRadius(this.state.warpFactor);}}if(!this.state.paused&&!this.presentationPaused&&!document.hidden&&!this.photoActive&&!this.photoRunning&&this.sceneLoad?.state!=='loading'&&gap>0)
    for(const object of this.objects)if(object.driveReturn&&!(object.driveReturn.attitudeOnly&&this.flightSequences?.[object.id]?.orbitWait))object.driveReturn.elapsed+=dt;
   // Copy the laboratory's displacement, not its absolute phase: switching
@@ -15913,7 +15494,18 @@ class BlackHoleRenderer {
   const smooth=1-Math.exp(-dt*8),travelSmooth=1-Math.exp(-dt*.22);
   for(const key of ['yaw','pitch','lookYaw','lookPitch','focusDistance'])this.camera[key]+=(this.target[key]-this.camera[key])*smooth;
   this.camera.distance+=(this.target.distance-this.camera.distance)*(this.travel?travelSmooth:smooth);
-  if(this.state.viewMode==='free'&&this.freePosition&&this.freeTarget)this.freePosition=this.freePosition.map((v,i)=>v+(this.freeTarget[i]-v)*smooth);
+  if(this.state.viewMode==='free'&&this.freePosition&&this.freeTarget){
+   const offset=this.freeTarget.map((x,i)=>(x-this.freePosition[i])*smooth);
+   if(this.state.bridge&&this.sceneId==='nearby-wormhole-loop'&&this.freeBasis){
+    const basis=[this.freeBasis.forward,this.freeBasis.right,this.freeBasis.up,this.freeTarget.map((x,i)=>x-this.freePosition[i])];
+    const pose=nearbyBridgeOffset(this.freePosition,offset,this.configCache.primaryBasis[2],this.configCache.bridgeRadius,basis);
+    this.freePosition=pose.position;
+    if(pose.basis!==basis){
+     [this.freeBasis.forward,this.freeBasis.right,this.freeBasis.up]=pose.basis;
+     this.freeTarget=add(this.freePosition,mul(pose.basis[3],1-smooth));
+    }
+   }else this.freePosition=add(this.freePosition,offset);
+  }
   if(this.travel&&Math.abs(this.target.distance-this.camera.distance)<.04*this.massScale)this.travel=false;
   if(!this.state.paused&&!this.presentationPaused&&!document.hidden&&!this.photoActive&&!this.photoRunning&&this.sceneLoad?.state!=='loading'&&this.clockActors?.length&&gap>0){
    if(!docking)this.advanceClocks(gap/1000,Math.max(0,this.time-priorSceneTime),driveStep,anchor);
@@ -15934,7 +15526,7 @@ class BlackHoleRenderer {
 return {MAX_SCENE_OBJECTS,MAX_RENDER_OBJECTS,metricOctDirection,packMetricDirection,bodyLensingSignificant,BlackHoleRenderer};
 };
 __factories["gate-transit.js"]=function(__modules){
-// Only local displacements are interpolated. At the throat the pod adopts
+
 // the exit station's moving reference frame with the same relative velocity.
 const {attitudeAngle,blendAttitude,turnEase,TURN_SECONDS}=__modules["flight-attitude.js"];
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
@@ -15987,7 +15579,7 @@ function gateOpening(r,id){
  const p=activeGate(r,id);if(!p||p.stage==='gateAlign')return 0;
  return p.stage==='gateApproach'?turnEase(p.elapsed/4):1-turnEase((p.elapsed-6)/4);
 }
-// Closest approach to the finite rail segment on a radial flight. Reject a
+
 // user-placed obstructed lane; authored berths face open pentagons.
 function clearPass(station,offset,hullRadius){
  const scale=station.radius*RG/3.38,length=norm(offset)/scale,ray=unit(offset);
@@ -16062,7 +15654,6 @@ return {isGateStage,gateStageSeconds,gateBerthBasis,gateAnchorId,gatePair,findGa
 __factories["gate-optics.js"]=function(__modules){
 const {janusSkyAngle}=__modules["janus-aperture.js"];
 const {activeGate}=__modules["gate-transit.js"];
-// Use the exit gate's local chart before subtracting positions. This keeps
 // a metre-scale gate above an M31 planet precise on the Earth side as well.
 const chartKey=frame=>frame.janusChart==='deep'?'deep:'+(frame.janusAddressLy||[0,0,0]).join(','):frame.janusChart||'sol';
 const skyAngle=frame=>janusSkyAngle(chartKey(frame));
@@ -16080,7 +15671,7 @@ function gateWorld(renderer,gate){
 }
 
 function worldAtGate(renderer,gate){
- // Placed gates may orbit a station or moon, or float in empty space. Prefer
+
  // their enclosing world; a free gate uses the largest visible angular disc
  // in its own chart. Never subtract positions from two galactic origins.
  const frames=renderer.frameById,visited=new Set();
@@ -16116,7 +15707,7 @@ function gateView(renderer,gate){
  const peer=renderer.frameById.get(renderer.gatePeerFor?.(gate.id));
  if(!peer)return null;
  const passage=activeGate(renderer,gate.id)?.passage;
- // Outside axes match the two opposed berths. Inverting the Ellis chart
+
  // reverses its radial component; the oriented exit face maps it back into
  // the same world direction the pod is travelling.
  const start=passage?.start||[0,0,1],length=Math.hypot(...start)||1;
@@ -16143,12 +15734,12 @@ function viewedJanus(r){
  if(focus?.hullModel==='janusPod')return focus;
  return r.objectFrames?.find(b=>b.hullModel==='janusPod')||r.frameById?.get(Object.keys(r.janusRoutes||{})[0]);
 }
-// The pod only selects the local star chart. All visible mouths belong to gates.
+
 function janusAperture(r){
  const pod=viewedJanus(r);
  if(!pod)return null;
  const route=r.janusRoutes?.[pod.id];
- // A map or camera selection can visit the other chart while Janus stays
+
  // parked. Use the actual rendered chart for the incident sky and lens.
  const chart=r.lastJanusView||route?.lastChart||pod.janusChart;
  const focus=r.frameById?.get(r.focusId);
@@ -16163,7 +15754,7 @@ function sendJanusAperture(r,frame,w,h,g,u){
 return {JANUS_APERTURE_UNIFORMS,janusSkyAngle,janusAperture,sendJanusAperture};
 };
 __factories["janus-hull.js"]=function(__modules){
-// Body coordinates shared by the analytic and Canvas renderers. Bow is +Z.
+
 const JANUS_RADIUS=.80;
 const JANUS_SEAT_X=.208;
 const JANUS_EYE=[-JANUS_SEAT_X,.216,.018];
@@ -16172,7 +15763,7 @@ const JANUS_WINDOW={y:.195,halfWidth:.526,halfHeight:.207,corner:.085};
 const JANUS_PORT={across:.275,height:.475,outer:.020,inner:.012};
 JANUS_PORT.axial=Math.sqrt(JANUS_RADIUS**2-JANUS_PORT.across**2-JANUS_PORT.height**2);
 const JANUS_SEAT_PARTS=[
- // Positions relative to each seat's centerline. Upholstery, a structural
+
  // pedestal, a separate headrest and armrests remain visible from either side.
  {kind:'box',center:[0,-.312,-.052],half:[.087,.094,.081],material:'janusFrame'},
  {kind:'oval',center:[0,-.170,-.052],half:[.145,.067,.147],material:'janusSeat'},
@@ -16189,7 +15780,7 @@ function janusDashPoint(x,y,z){
 return {JANUS_RADIUS,JANUS_SEAT_X,JANUS_EYE,JANUS_DASH,JANUS_WINDOW,JANUS_PORT,JANUS_SEAT_PARTS,JANUS_COLORS,janusDashPoint};
 };
 __factories["janus-local.js"]=function(__modules){
-// The visible lap is paced in display seconds; angular motion and cabin time
+
 // both advance through the same physical parking orbit. A bridge has no cruise
 // speed: it only consumes the seconds spent opening and closing in each chart.
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
@@ -16204,7 +15795,7 @@ function janusLapSample(r,pod){
  return {periodSeconds,simulatorPeriod,localSpeed,phase:r.currentPhase(pod)};
 }
 function janusChartOwner(r){
- // A local graphics change is never allowed to move or re-time another
+
  // ship's active flight. One navigation route owns the shared ephemeris.
  if(r.transfer?.active||r.dockingMission)return null;
  const routes=Object.values(r.janusRoutes||{});
@@ -16223,7 +15814,7 @@ function advanceJanusChart(r,pod,p,displayDt){
  r.time+=displayDt*janusScheduledRate(r,pod,p);
  return true;
 }
-// The pod has a conventional impulse drive. Clear an obsolete warp field
+
 // when loading a pre-gate itinerary without touching another ship's field.
 function syncJanusLocal(r,pod){
  if(!pod)return false;
@@ -16238,16 +15829,22 @@ return {janusLapSample,janusChartOwner,janusScheduledRate,advanceJanusChart,sync
 __factories["janus-exchange.js"]=function(__modules){
 const {gateAvailability,gatePair,findGatePair,isGateStage,gateStageSeconds,beginGate,sampleGate,holdGate}=__modules["gate-transit.js"];
 const {planJanusManeuver,sampleJanusManeuver}=__modules["janus-maneuver.js"];
-// The itinerary stores local orbital stops and links between external gates.
-// Each side of an intergalactic passage retains its own precision chart.
-const {REFERENCE_RG_METERS}=__modules["objects.js"];
+const {OBJECT_CLASS,REFERENCE_RG_METERS}=__modules["objects.js"];
 const {JANUS_GATE_RANGE}=__modules["janus-gate-lane.js"];
 const {janusLapSample,janusScheduledRate,advanceJanusChart,syncJanusLocal}=__modules["janus-local.js"];
 const {setJanusChart}=__modules["janus-charts.js"];
 const RG=REFERENCE_RG_METERS;
 const DWELL=7.5;
-const body=(r,id)=>r.objectById?.get(id)||r.objects.find(o=>o.id===id);
-const pad=o=>['planet','moon','star','planetoid','asteroid','waypoint','gate'].includes(o?.type);
+const virtualHosts=['primary','secondary','planet','tidalStar'];
+function body(r,id){
+ const object=r.objectById?.get(id)||r.objects.find(o=>o.id===id);
+ if(object||!virtualHosts.includes(id))return object;
+ const frame=r.getFocusFrame(id);
+ if(!frame)return null;
+ const type=frame.type==='hole'?(frame.whiteHole?'whitehole':'blackhole'):frame.type;
+ return {id,type,name:frame.name||frame.label||({planet:'Environment planet',tidalStar:'Disrupting star',primary:'Primary black hole',secondary:'Binary companion'})[id],massSolar:frame.massSolar,radiusMeters:(frame.physicalRadius||frame.radius)*RG};
+}
+const pad=o=>!!o&&(o.type==='waypoint'||o.type==='gate'||OBJECT_CLASS[o.type]>=2&&o.type!=='space');
 const canTarget=(r,id,craft)=>{const o=body(r,id);if(!pad(o))return false;for(let p=o;p;p=body(r,p.parentId))if(p.id===craft)return false;return true;};
 const desc=(r,id)=>body(r,id)?.name||'Local space';
 const nowBody=(r,o)=>o.placement==='orbit'&&(!o.flight||o.flight.orbitHold||r.driveId!==o.id)&&pad(body(r,o.parentId))?o.parentId:o.waypointHoldId||null;
@@ -16276,7 +15873,13 @@ function route(r,id,create=false){
 }
 function ensureJanusParking(r,pod){
  if(pod?.hullModel!=='janusPod'||pod.placement!=='orbit'||!pad(body(r,pod.parentId)))return false;
- const p=route(r,pod.id,true);if(p?.stage==='orbit')return syncJanusLocal(r,pod,p);return false;
+ const p=route(r,pod.id,true);
+ if(p?.stage!=='orbit')return false;
+ const previous=p.locationId;
+ if(!p.stops.length||p.stops.length===1&&p.stops[0]===previous&&!p.gatePairs?.[0]){
+  p.locationId=pod.parentId;p.stops=[pod.parentId];p.laps=[1];p.radii=[pod.orbitMeters||pod.radius*r.massScale*RG];p.cursor=0;
+ }
+ return syncJanusLocal(r,pod,p);
 }
 function parkJanusAtGate(r,pod,station,berth){
  const p=route(r,pod?.id,true);if(!p||station?.type!=='gate')return false;
@@ -16299,7 +15902,8 @@ function setupJanusRoutes(r,preset){
 function janusTargets(r,id){
  const old=r.janusTargetCache;
  if(old?.id===id&&old.objects===r.objects&&old.count===r.objects.length&&old.revision===r.geometryRevision)return old.items;
- const items=r.objects.filter(o=>canTarget(r,o.id,id)).map(o=>({id:o.id,name:o.name||o.type,label:o.name||o.type,type:o.type,gate:o.type==='gate',kind:pointStop(o)?'waypoint':'orbit',waypoint:pointStop(o)}));
+ const candidates=r.objects.concat(virtualHosts.map(key=>body(r,key)).filter(Boolean));
+ const items=candidates.filter(o=>canTarget(r,o.id,id)).map(o=>({id:o.id,name:o.name||o.type,label:o.name||o.type,type:o.type,gate:o.type==='gate',kind:pointStop(o)?'waypoint':'orbit',waypoint:pointStop(o)}));
  r.janusTargetCache={id,objects:r.objects,count:r.objects.length,revision:r.geometryRevision,items};return items;
 }
 function isJanusAtBerth(p){
@@ -16326,7 +15930,7 @@ function nextIndex(p){
  if(p.stops[p.cursor]!==p.locationId)return p.cursor;
  return p.cursor+1<p.stops.length?p.cursor+1:p.loop?0:-1;
 }
-// One itinerary feeds the bridge, the map, the shared Flight playlist editor
+
 // and the save file. An edit can change the next visit without tearing down a
 // bridge that is already exchanging the two surroundings.
 function janusSequence(r,id){
@@ -16354,7 +15958,7 @@ function setJanusSequence(r,id,nodes,opt={}){
   const t=body(r,n.targetId);if(pointStop(t)||!Number.isFinite(n.radiusMeters)||n.radiusMeters<safeRadius(r,t,pod)||n.radiusMeters>1e17)return {error:'Choose a parking radius above the surface and outside the rings.'};
  }
  const old=p.stops,prior=p.cursor,anchor=(p.stage==='orbit'?p.locationId:p.destinationId)||old[prior],ids=nodes.map(n=>n.targetId);
- // Identical consecutive visits count as separate laps; preserve which copy
+
  // is being flown when an unrelated row is inserted or removed.
  const occurrence=old.slice(0,prior+1).filter(x=>x===anchor).length;
  const indices=ids.map((x,i)=>x===anchor?i:-1).filter(i=>i>=0);
@@ -16399,7 +16003,7 @@ function handJanusToPilot(r,id){
  p.auto=false;p.elapsed=p.stage==='orbit'?0:p.elapsed;
 }
 function resetStage(p){delete p.passage;delete p.localLeg;delete p.localSpeed;delete p.localThrustG;delete p.localVelocity;delete p.localYawJet;delete p.arrivalRadius;Object.assign(p,{stage:'orbit',elapsed:0,initiatedByAuto:false,sourceId:null,destinationId:null,coordinate:null,coordinateName:null,oldOffset:null,targetAddressLy:null,targetChart:null});}
-// Legacy files may still call the former onboard exchange command.
+
 function startJanusExchange(){return false;}
 function startGateTransit(r,id,entryGateId,exitGateId){
  const pod=body(r,id);
@@ -16415,7 +16019,7 @@ function beginGuided(r,p,targetId,index){
  r.fillObjects();
  const explicit=p.gatePairs?.[index],pair=explicit||findGatePair(r,pod,p.locationId,t);
  if(pair&&(explicit||p.locationId!==targetId)){
-  // If the occupied stop was removed from a linked loop, join its next stop
+
   // once from the actual berth. Preserve the edited loop for future laps.
   const join=p.auto&&p.loop&&p.berth&&!p.stops.includes(p.locationId)&&p.stops.length>1&&
    p.stops.every((id,i)=>p.gatePairs?.[i]?.exitGateId===id&&p.gatePairs[i].entryGateId===p.stops[(i+p.stops.length-1)%p.stops.length]);
@@ -16444,11 +16048,11 @@ function ringRadius(r,dest,pod){
  return Math.max(1.7*R,R+12*r.objectRadius(pod)*RG,10,...rings.map(o=>1.20*r.objectRadius(o)*RG));
 }
 function arrivalPhase(r,pod){
- // Match the longitude and therefore the orbital tangent across the atlas
+
  // handoff. No need to rotate the pilot, chase camera, or mounted cabin.
  return normalTime(r.currentPhase(pod));
 }
-// Optical mouths belong to gate objects. The pod never emits one.
+
 function janusExchangeOptics(){return null;}
 function finishLocalArrival(r,p){
  const pod=body(r,p.craftId),dest=body(r,p.destinationId),source=body(r,p.sourceId);
@@ -16468,15 +16072,15 @@ function finishLocalArrival(r,p){
  if(f){Object.assign(f,{mode:'impulse',warpSetting:0,thrust:0,orbitHold:!destPoint,brakeSpeed:false,brakeTurn:false,curvature:0,torsion:0,
   velocity:[0,0,0],speed:0,angularVelocity:0,visualJet:0,headingTarget:f.headingAngle||0,basis:attitude});delete f.impulseVelocity;delete f.coastDirection;pod.podPropulsion='impulse';}
  if(p.auto&&f){r.driveId=null;delete pod.flight;}
- p.lastChart=arrivalChart;p.addressLy=arrivalChart==='deep'?(r.frameById.get(dest?.id)?.janusAddressLy||p.targetAddressLy||p.addressLy)?.slice()||null:null;
+ p.lastChart=arrivalChart;p.addressLy=arrivalChart==='deep'?(r.getFocusFrame(dest?.id)?.janusAddressLy||p.targetAddressLy||p.addressLy)?.slice()||null:null;
  setJanusChart(r,dest?.id||arrivalChart);
  r.refreshConfiguration();r.fillObjects();const frame=r.frameById.get(pod.id);
  if(f&&r.driveId===pod.id){f.position=frame.position.map(v=>v*RG);pod.drivePosition=frame.position.slice();pod.driveBasis=attitude;
   if(destPoint)f.velocity=[0,0,0];
-  f.escapeAnchor=(dest&&!destPoint?r.frameById.get(dest.id).position:frame.position).map(v=>v*RG);
+  f.escapeAnchor=(dest&&!destPoint?r.getFocusFrame(dest.id).position:frame.position).map(v=>v*RG);
   f.escapeRadiusMeters=destPoint?Math.max(100,r.objectRadius(pod)*200*RG):pod.orbitMeters*8;
  }
- // Keep the user's view and boom distance. A free camera outside the
+
  // exchanged neighbourhood remains behind; a tracked view follows the pod.
  r.clockSweepStarts?.delete(pod.id);
  p.locationId=dest?.id||null;p.locationName=p.coordinate?p.coordinateName:null;
@@ -16490,7 +16094,7 @@ function advanceJanusExchanges(r,seconds){
   if(!p.auto&&p.stage==='orbit'){
    advanceJanusChart(r,pod,p,seconds);
    if(p.berth&&p.localSpeed>0&&pod.id!==r.driveId){
-    // A released helm continues to coast in the gate frame.
+
     p.berth=p.berth.map((m,i)=>m+p.localVelocity[i]*seconds);
     r.lastGeometryTime=NaN;
    }
@@ -16516,7 +16120,7 @@ function advanceJanusExchanges(r,seconds){
     pod.drivePosition=(f.janusLocalPosition||f.position).slice();
     [pod.x,pod.y,pod.z]=pod.drivePosition.map(x=>x*RG);
     p.stage='gateDeparture';p.locationId=p.passage.exitGateId;p.elapsed=0;p.exchanges++;
-    // Only the pod's pose and viewing chart changed. Its incremental worker
+
     // snapshot carries both. Rebuilding the catalog here would resend every
     // planet and moon precisely as the observer looks out of the exit.
     setJanusChart(r,p.passage.exitGateId);r.fillObjects();
@@ -16527,7 +16131,7 @@ function advanceJanusExchanges(r,seconds){
    else {const i=nextIndex(p),id=p.stops[i];
     if(i<0){p.auto=false;p.elapsed=0;continue;}
     if(id===p.locationId&&(!pod.orbitMeters||Math.abs(visitRadius(r,pod,p,i)-pod.orbitMeters)<1)){p.cursor=i;p.elapsed=0;
-     // A closed list of zero-duration visits has no event to advance to.
+
      if(!p.stops.some((v,k)=>v!==id||lapCount(p,k)>0)){p.auto=false;}continue;}
     if(!beginGuided(r,p,id,i)){p.auto=false;p.elapsed=0;continue;}p.cursor=i;
    }
@@ -16546,7 +16150,7 @@ function reconcileJanusRoutes(r){
 return {ensureJanusParking,parkJanusAtGate,setupJanusRoutes,janusTargets,isJanusAtBerth,janusBridgeState,janusSequence,setJanusSequence,setJanusItinerary,setJanusLoop,setJanusAuto,handJanusToPilot,startJanusExchange,startGateTransit,startJanusGo,janusExchangeOptics,advanceJanusExchanges,reconcileJanusRoutes};
 };
 __factories["janus-maneuver.js"]=function(__modules){
-// Short maneuvers are evaluated in one local chart. Never interpolate a pair
+
 // of positions across an intergalactic origin (or through a parent planet).
 const {REFERENCE_RG_METERS}=__modules["objects.js"];
 const {orbitClearance}=__modules["orbit-clearance.js"];
@@ -16554,7 +16158,7 @@ const {orthonormalFrame}=__modules["flight-dynamics.js"];
 const {blendAttitude,turnEase}=__modules["flight-attitude.js"];
 const RG=REFERENCE_RG_METERS,C=299792458,dtUnits=C/(18*RG);
 const xyz=a=>a.map(x=>x*RG);
-const get=(r,id)=>r.frameById?.get(id);
+const get=(r,id)=>r.frameById?.get(id)||r.getFocusFrame(id);
 const pos=f=>xyz(f.janusLocalPosition||f.position);
 const vel=f=>(f?.velocity||[0,0,0]).map(x=>x*C/18);
 const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
@@ -16577,14 +16181,14 @@ function planJanusManeuver(r,pod,p,target,rad){
  if(!same&&distance>maxRange)return false;
  const curr=p.locationId&&r.objectById.get(p.locationId);
  if(!same&&curr&&curr.type!=='waypoint'){
-  // An inward straight-line adjustment must keep its chord outside the body.
+
   const center=pos(get(r,curr.id)),d=dest.p.map((v,i)=>v-start[i]),c=center.map((v,i)=>v-start[i]),u=Math.max(0,Math.min(1,dot(d,c)/Math.max(1,dot(d,d))));
   if(dist(start.map((v,i)=>v+u*d[i]),center)<r.objectRadius(curr)*RG+5)return false;
  }
  return {start,initialVelocity:vel(a),basis:a.frame.map(v=>[...v]),radius:rad||0,oldRadius:same?pod.orbitMeters:0,seconds:8};
 }
 function sampleJanusManeuver(r,pod,p){
- r.fillObjects();const m=p.localLeg,target=r.objectById.get(p.destinationId);if(!m||!target)return;
+ r.fillObjects();const m=p.localLeg,target=r.objectById.get(p.destinationId)||get(r,p.destinationId);if(!m||!target)return;
  const u=Math.min(1,p.elapsed/m.seconds),s=turnEase(u),ds=30*u*u*(1-u)*(1-u)/m.seconds;
  if(m.oldRadius>0){
   const dest=targetAt(r,pod,target,m.oldRadius+(m.radius-m.oldRadius)*s),center=pos(get(r,target.id)),radial=unit(dest.p.map((v,i)=>v-center[i]));
@@ -16592,10 +16196,10 @@ function sampleJanusManeuver(r,pod,p){
   p.localVelocity=dest.v.map((v,i)=>v+(m.radius-m.oldRadius)*ds*radial[i]);p.localYawJet=Math.sin(u*Math.PI)*Math.sign(m.radius-m.oldRadius)*.42;
  }else{
   const end=targetAt(r,pod,target,m.radius),d=end.p.map((v,i)=>v-m.start[i]);
-  // Cubic Hermite matches both the departing velocity and the arriving
+
   // frame. The orientation slews over a few seconds independently of travel.
   const blend=u*u*(3-2*u),dv=6*u*(1-u)/m.seconds;
-  // Back the moving target off by its current velocity × elapsed time; its
+
   // instantaneous ephemeris then yields the correct terminal derivative.
   const frozen=d.map((v,i)=>v-end.v[i]*p.elapsed);
   const path=m.start.map((v,i)=>v+frozen[i]*blend+m.initialVelocity[i]*m.seconds*u*(1-u)*(1-u)+end.v[i]*m.seconds*u*u*(2-u));
@@ -16616,7 +16220,7 @@ const chartNames=new Set(['sol','m31','deep']);
 const podFor=r=>r.objects.find(o=>o.id===r.focusId&&o.hullModel==='janusPod')||r.objects.find(o=>o.id===r.driveId&&o.hullModel==='janusPod')||r.objects.find(o=>o.hullModel==='janusPod');
 const cabinChart=(r,pod)=>r.janusRoutes?.[pod?.id]?.lastChart||((r.janusCabinChartPod===pod?.id&&r.janusCabinChart)||'sol');
 
-// Resolve ancestry before adding a coarse galactic baseline. Both charts retain
+
 // accurate star-relative double-precision poses all the way down to cabin scale.
 function systemOf(r,id,fallback='sol'){
  if(chartNames.has(id))return id;
@@ -16647,7 +16251,7 @@ function janusViewChart(r){
  return r.focusId?systemOf(r,r.focusId):systemOf(r,pod.id,cabin);
 }
 function rebaseJanusFrames(r,view){
- // Off-chart objects remain in frameById for map selection, remote optics and
+
  // exchange guidance. They never consume a local render/clock/projection slot.
  const pod=podFor(r),route=r.janusRoutes?.[pod?.id];
  const origins={sol:[0,0,0],m31:[M31_LY,0,0],deep:route?.addressLy||[0,0,0]};
@@ -16668,7 +16272,7 @@ function rebaseJanusFrames(r,view){
 return {JANUS_SYSTEM_DISTANCE_METERS,setJanusChart,janusViewChart,rebaseJanusFrames};
 };
 __factories["docking-camera.js"]=function(__modules){
-// The travel axis follows inertial velocity on a transfer, velocity relative
+
 // to the hub on final approach, and the local horizon on a circular orbit.
 const {attitudeAngle,blendAttitude}=__modules["flight-attitude.js"];
 const {limbForward}=__modules["orbit-path.js"];
@@ -16690,7 +16294,7 @@ function updateDockingCamera(r,body){
  const approach=s.docking||m.phase==='docked',reference=orbital?parent:approach?station:null;
  const velocity=reference?minus(s.velocity,scale(reference.velocity||[0,0,0],LIGHT_SPEED/18)):s.velocity;
  const forward=unit(velocity),eyeOffset=.25,now=m.wallElapsed||0;
- // Scene files store this same stabilized frame in navigation. Resume the
+
  // interpolated shot from the saved view even halfway through a handoff.
  let prev=m.cameraView;
  if(!prev&&r.focusReferenceFrame?.id===body.id&&r.camera.yaw===0&&r.camera.pitch===0)
@@ -16705,11 +16309,11 @@ function updateDockingCamera(r,body){
   const up=dot(normal,sky)<0?scale(normal,-1):normal;
   shot=view(scale(limbForward(radial,forward,up,parent.radius),-1),up);distance=6;
  }else if(['approach','docked','undock'].includes(m.phase)){
-  // Remain outside the hub face on release. Following the retreat vector
+
   // from directly behind would put the eye inside the station.
   shot=port;distance=portDistance;
  }else if(Math.hypot(...velocity)>.0005){
-  // Near an axial port the travel direction can be nearly vertical. Project
+
   // a hub axis into the image plane there to keep the wheel legible.
   const hint=approach?station.habitatHubFrame?.[2]||station.frame[2]:sky;
   const skyHint=Math.abs(dot(forward,hint))>.96?(Math.abs(forward[1])<.8?[0,1,0]:[0,0,1]):hint;
@@ -16727,7 +16331,7 @@ function updateDockingCamera(r,body){
   shot=blendAttitude(shot,port,w);distance+=(portDistance-distance)*w;
  }
  if(prev){
-  // The same mission sample can be drawn repeatedly, including by a restored
+
   // worker. Only presentation time consumed since that sample moves the eye.
   const dt=Math.max(0,prev.phase===m.phase?now-prev.time:now+prev.duration-prev.time);
   const angle=attitudeAngle(prev.basis,shot),blend=1-Math.exp(-4*dt);
@@ -16742,7 +16346,7 @@ function updateDockingCamera(r,body){
 return {updateDockingCamera};
 };
 __factories["geometry-tracer.js"]=function(__modules){
-// A point tracer in the equatorial rain chart. Its center and trajectory are
+
 // physical model inputs; the small location bead is a drawing convention only.
 const {geometryRainPose,RAIN_TWIST_GAIN}=__modules["geometry-rain.js"];
 function applyGeometryTracer(r,object,entry){
@@ -16760,7 +16364,7 @@ function applyGeometryTracer(r,object,entry){
   const inward=-18*Math.sqrt(2*mass/radius);
   const relative=entry.velocity.map((v,i)=>v-(parent?.velocity?.[i]||0));
   entry.gridRelativeVelocity=relative.map((v,i)=>v-inward*offset[i]/radius);
-  // In nonrotating PG coordinates, the geodesic circular frequency in T
+
   // is sqrt(M/r³). A constant height offset or an edited timing law need
   // not represent free fall, even if the rendered path is still circular.
   const speed2=relative.reduce((n,v)=>n+v*v,0),kepler2=18**2*mass/radius;
@@ -16778,11 +16382,11 @@ function applyGeometryTracer(r,object,entry){
  entry.rainChart.unmagnifiedSpeed=Math.hypot(p.radialSpeed,p.radius*p.angularSpeed);
  entry.angle=phi;entry.headingAngle=phi;entry.rainChart.angularSpeed=p.angularSpeed;
  entry.gridRelativeVelocity=[0,0,0];
- // The geodesic's E=1, Lz=Q=0 initial data justify zero proper
+
  // acceleration independent of the changing radial speed and azimuth.
  entry.rainChart.geodesic=true;
 }
-// Keep an otherwise sub-pixel tracer legible without enlarging its physical
+
 // radius in the HUD, its gravity, its collision radius, or its follow camera.
 function geometryBeadRadius(body,worldUnitsPerCssPixel){
  return body.rainChart?Math.max(body.radius,6*worldUnitsPerCssPixel):body.radius;
@@ -16874,7 +16478,7 @@ function geometryRainChart(r){
 return {RAIN_TWIST_GAIN,geometryRainConstants,geometryRainLabel,geometryRainRadius,geometryRainPeriod,geometryRainTwist,geometryRainPose,RAIN_PRIMITIVES_GLSL,geometryRainChart};
 };
 __factories["station-docking.js"]=function(__modules){
-// Meridian's docking pilot. All worldline samples use SI units; only the
+
 // renderer adapter converts the ephemeris chart and advances presentation time.
 const {hullType,REFERENCE_RG_METERS}=__modules["objects.js"];
 const {FLIGHT_LIGHT_SPEED,FLIGHT_STANDARD_GRAVITY}=__modules["flight-dynamics.js"];
@@ -16890,7 +16494,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const secondsOnScreen={approach:16,docked:6,undock:12,transit:26,orbit:12,acquire:10,depart:10,departOrbit:18};
 const labels={approach:'Docking approach',docked:'Docked',undock:'Undocking',transit:'Station rendezvous',orbit:'Phasing along station orbit',acquire:'Matching the hub',depart:'Clearing the hub',departOrbit:'Coasting to departure'};
 
-// Shared by the drawing code and the intercept predictor. Return the derivative
+
 // of exactly the same eccentric anomaly, including the orbital-plane rotation.
 function keplerOffset(g,phase){
  const mean=((phase%TAU)+TAU)%TAU,e=g.e,rr=g.semiMajor;let a=mean;
@@ -16900,7 +16504,7 @@ function keplerOffset(g,phase){
  return {position:add(rotate((c-e)*rr,s*g.minorRatio*rr),g.height),velocity:rotate(-s*rr*w,c*g.minorRatio*rr*w)};
 }
 
-// Predict the live station independently of the camera and without ever
+
 // fast-forwarding the actual scene to probe a possible intercept.
 function predict(r,id,sec,cache){
  if(cache.has(id))return cache.get(id);
@@ -16968,7 +16572,7 @@ function stage(r,m,phase,plan=null){
    const index=q?.nodes.findIndex(n=>n.targetId===m.stationId);
    const dest=index>=0?q.nodes[(index+1)%q.nodes.length]:null;
    if(dest?.kind==='dock'&&dest.targetId!==m.stationId){
-    // Divide the local arc on either side of the hub visit. This avoids a
+
     // redundant full revolution when the release is just past the tangent.
     const visit=2*(dockingCloseDuration(e,radius)+dockingAcquireDuration(e,radius))+40;
     const local=endpoint(r,m.stationId,m.side,visit),other=endpoint(r,dest.targetId,m.side,visit);
@@ -17007,7 +16611,7 @@ function startDock(r,craftId,stationId,port,{fromSequence=false}={}){
  if(hullType(o)!=='shuttle'||!e||!['north','south'].includes(port))return fail(r,'Select Meridian and an upper or lower station port.');
  if(r.dockingMission)return fail(r,'Finish or leave the current docking maneuver first.');
  if(r.state.bridge)return fail(r,'This docking pilot requires a station outside the wormhole chart.');
- // Reject an impossible start before taking control. No pose or clock is reset.
+
  const start=shipState(r,o);let plan;try{plan=planTo(r,start,stationId,side,null);}catch(error){return fail(r,error instanceof RangeError?error.message:'A safe station intercept could not be planned.');}
  if(!plan||!(plan.duration>0)||!Number.isFinite(plan.duration))return fail(r,'No clear rendezvous from this position. Move away from the station or the planetary surface and try again.');
  const m={craftId,stationId,side,playlist:fromSequence,loop:false,route:[],index:0};claim(r,o,m);stage(r,m,'transit',plan);sample(r,m);if(!fromSequence)r.state.paused=false;return true;
@@ -17021,7 +16625,7 @@ function startFerry(r,preset){
  if(!result||result.error)return;
  const q=r.flightSequences[o.id],first=q.nodes[0],side=first.port==='north'?1:-1;
  const m={craftId:o.id,stationId:first.targetId,side,playlist:true,loop:false,route:[],index:0};
- // Begin already inserted in the first station's orbit. Subsequent visits,
+
  // including the return to Earth, perform the complete transfer from release.
  claim(r,o,m);stage(r,m,dockingOrbitDuration(endpoint(r,m.stationId,side))>0?'orbit':'approach');
  if(m.phase==='orbit')m.viewSeconds=5; // First insertion starts on the circle, without an incoming tangent.
@@ -17039,7 +16643,7 @@ function cancelDock(r,id){
  if((m.sample?.extension||0)>0)return fail(r,'The docking tube is extended. Finish capture, then undock to take control.');
  if(m.playlist)r.stopFlightSequence(id);endMission(r,m);return true;
 }
-// The mission describes only the current physical contact. All decisions
+
 // about where to go after it come from the editable, ordinary flight queue.
 function following(q,m){
  if(!m.playlist||!q?.active||!q.nodes?.length)return -1;
@@ -17070,7 +16674,7 @@ function next(r,m){
   const i=following(q,m);
   if(i<0){if (m.playlist&&q?.active)r.stopFlightSequence(m.craftId);endMission(r,m);return false;}
   const node=q.nodes[i];
-  // A remote burn must start clear of the hardware. Back out of the
+
   // axial corridor under rim jets, then regain the unpowered orbital track.
   if(m.phase==='undock'&&(node.kind!=='dock'||node.targetId!==m.stationId)&&dockingOrbitDuration(endpoint(r,m.stationId,m.side))>0){
    stage(r,m,'depart');sample(r,m);return true;
@@ -17082,7 +16686,7 @@ function next(r,m){
    sample(r,m);return true;
   }
   if(m.phase==='depart'&&node.kind!=='dock'&&!clearDeparture(r,m,node)){
-   // The ordinary route brakes along the live velocity before rejoining its
+
    // plane. Wait on the real circular orbit for a clear tangent, up to one lap.
    stage(r,m,'departOrbit');sample(r,m);return true;
   }
@@ -17100,7 +16704,7 @@ function next(r,m){
  }
  sample(r,m);return true;
 }
-// Brief easing at either end keeps the orbital pan nearly uniform while
+
 // matching a gentle start and finish at a tangential departure or capture.
 function orbitProgress(u){
  const edge=.04;
@@ -17143,7 +16747,7 @@ function dockStatus(r,id){
 function dockClock(r,o,rate){
  const m=r.dockingMission,s=m?.sample;if(!s||o.id!==m.craftId)return null;
  const v=norm(s.velocity);
- // In strong fields the coordinate velocity of the hub is not its locally
+
  // measured velocity. Close to the hub, start from its own physical clock.
  const hub=m.stationId&&r.objectById.get(m.stationId),near=s.docking&&r.state.blackHole&&hub?r.clockRateForObject(hub):null;
  const local=near&&Number.isFinite(near.speedMetersPerSecond)?Math.max(0,near.speedMetersPerSecond+v-norm(mul(r.frameById.get(hub.id).velocity||Z,C/18))):v;
@@ -17155,8 +16759,8 @@ function dockClock(r,o,rate){
 return {keplerOffset,startDock,startFerry,releaseDock,cancelDock,advanceDock,dockStatus,dockClock};
 };
 __factories["meridian-radiation.js"]=function(__modules){
-// Automatic garden shutter: an illustrative exposure index, not a dosimeter.
-// Lengths are in the renderer's world chart. Never use camera distance, the
+
+
 // screen-space size, background stars, or a dark compact object's gravity.
 const candidates=new WeakMap();
 const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -17172,7 +16776,7 @@ function meridianRadiationSources(r){
   if((j?s.secondaryDisk:s.disk)&&outer>(k.isco?.[j]||0)*m)add(p,1.6*outer,j?s.secondaryDiskDensity:s.diskDensity);
   if(j?s.secondaryJets:s.jets)add(p,18*m*(j?s.secondaryJetLength:s.jetLength),j?s.secondaryJetIntensity:s.jetIntensity,j?k.secondaryAxis:k.primaryAxis,.065*(j?s.secondaryJetSpread:s.jetSpread));
  }
- // Index the logical catalog when it changes. Iterate emitters only, even when
+
  // the scene contains hundreds of moons; update their moving centers every frame.
  let set=candidates.get(r);
  if(!set||set.revision!==r.geometryRevision||set.catalog!==r.objectById||set.objects!==r.objects){
@@ -17200,7 +16804,7 @@ function meridianIrisDemand(position,sources){
   const x=position[0]-p[0],y=position[1]-p[1],z=position[2]-p[2],d2=x*x+y*y+z*z;
   let gain=1;
   if(axis&&d2>0){
-   // Two directed lobes, fading across their width. A jet does not flood
+
    // every orbit at the same radius with the same radiation.
    const axial=x*axis[0]+y*axis[1]+z*axis[2],perp2=Math.max(0,d2-axial*axial);
    const width=Math.sqrt(reach2)*.008+Math.abs(axial)*spread;
@@ -17209,7 +16813,7 @@ function meridianIrisDemand(position,sources){
   index+=gain*reach2/Math.max(1e-30,d2);
   if(index>=1)return 1;
  }
- // For a single emitter begin to close at four times its full-closure
+
  // distance. Interpolate apparent angular radius to make the approach legible.
  return ease((Math.sqrt(index)-.25)/.75);
 }
@@ -17240,6 +16844,7 @@ const { bridgeGLSL }=__modules["bridge-glsl.js"];
 const { TIDAL_STREAM_GLSL }=__modules["tidal-stream.js"];
 const { nebulaVolumeGLSL }=__modules["nebula-volume-glsl.js"];
 const { CLUSTER_GLSL }=__modules["cluster-glsl.js"];
+const { STELLAR_SURFACE_GLSL }=__modules["stellar-surface.js"];
 const { planetMaterialGLSL, planetAtmosphereGLSL }=__modules["planet-glsl.js"];
 const { METRIC_GLSL,OCT_DIRECTION_GLSL }=__modules["metric-glsl.js"];
 const { weakFieldMain,weakFieldHitGLSL,pruneUnreachableGLSL }=__modules["weak-field-glsl.js"];
@@ -17282,8 +16887,12 @@ const NO_GRID_GLSL = `
 vec4 coordinateGridSegment(vec3 start,vec3 end,float travelled,float pixelAngle){return vec4(0);}
 vec4 coordinateGridEscape(vec3 start,vec3 direction,float travelled,float pixelAngle){return vec4(0);}
 `;
-function createFragment({clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
+function createFragment({pairedMouths=false,isolatedBlackHole=false,clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
  const slots=[2,4,6,8,12].includes(objectSlots)?objectSlots:12;
+ // Stills keep their existing independent shader. In the live renderer,
+ // isolatedBlackHole is valid only for an empty, single-hole chart.
+ isolatedBlackHole=isolatedBlackHole&&!photo&&emptyObjects;
+ const holeCount=isolatedBlackHole?1:2;
  const photoBudget=[1024,1536,3072].includes(photoSteps)?photoSteps:3072;
  craft=craft||warp||bridge;
  craftMask=(Number.isInteger(craftMask)?craftMask:15)&511;
@@ -17298,6 +16907,7 @@ function createFragment({clearGateSky=false,emptyObjects=false,gateObjects=false
  // Explorer and Janus have their own nozzle models and command uniforms.
  const shuttleJets=craft&&!!(craftMask&(2|128));
  const lensedGrid=grid&&horizonGrid;
+ const resolvedStars=stellar||planetary&&(bridge||gateObjects);
  const specializeWarp=warp&&!photo,janus=craft&&!!(craftMask&256),warpJets=craft&&!!(craftMask&264);
  let source = `
 ${derivativeExtension?'#extension GL_OES_standard_derivatives : enable':''}
@@ -17609,7 +17219,7 @@ vec3 skyWithEnvironmentChart(vec3 direction,vec3 starRay,vec4 nebulaParams,vec3 
   }
   ${warp?'} if(streakBlend>0.00001)c+=warpStreakSky(starRay,starDensity,brightness,variety)*streakBlend;':''}
  }
- ${clearGateSky?'':`if(nebulaParams.z>0.0){
+ ${clearGateSky||isolatedBlackHole?'':`if(nebulaParams.z>0.0){
   vec3 nd=dir;nd.xz=rot(nebulaParams.w)*nd.xz;
   float scl=max(.2,nebulaParams.y),shape=nebulaParams.x;
   vec3 cloudPosition=nd*(3.3*scl)+vec3(2,6,1);
@@ -17684,7 +17294,7 @@ vec3 force(vec3 p,vec3 v){
   vec3 angular=cross(q,v);total-=3.0*mass*dot(angular,angular)*q/max(rr*rr*r,1e-30);
  }`:''}
  if(uWarpFlags.w<.5)return total;
- for(int k=0;k<2;k++){
+ for(int k=0;k<${holeCount};k++){
   if(k==1&&uBinary==0)break;
   vec3 q=p-uHoles[k].xyz;float m=uHoles[k].w;if(m<=0.0)continue;
   float rr=max(dot(q,q),m*m*.05),r=sqrt(rr);
@@ -17710,7 +17320,7 @@ float diskVerticalMean(float y0,float y1,float thickness){
 vec4 discAt(vec3 p,vec3 previous,vec3 tangent,float dt){
  if(uSpectrum==5||(uFlags.y<.5&&uDiskSecondaryParams.w<.5)||uWarpFlags.w<.5)return vec4(0);
  vec3 color=vec3(0);float alpha=0.0;
- for(int k=0;k<2;k++){
+ for(int k=0;k<${holeCount};k++){
   if(k==1&&uBinary==0)break;
   if((k==0?uFlags.y:uDiskSecondaryParams.w)<.5)continue;
   vec4 diskParams=k==0?uDiskParams:uDiskSecondaryParams;vec3 diskColor=k==0?uDiskColor:uDiskSecondaryColor;
@@ -18018,7 +17628,13 @@ vec3 stellarObserved(vec3 color,float massSolar,float radius){
  float transfer=stellarTransfer(massSolar,radius);
  if(uSpectrum==0){float g=pow(transfer,.25);color*=mix(vec3(1.0,.20,.025),vec3(1),g);}
  return color*transfer;
+}${planetary||stellar||bodyGravity?`
+float bodyPixelFootprint=.012;
+float surfacePixelWidth(float rangeInRadii,float mu){
+ float pixelAngle=.83*max(1.,1.35*uResolution.y/uResolution.x)/max(1.,uResolution.y);
+ return pixelAngle*rangeInRadii/max(.12,abs(mu));
 }
+`:''}${resolvedStars?STELLAR_SURFACE_GLSL:''}
 vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 lightDirection){
  if(type>1.5&&type<2.5&&properties.z<0.0)return properties.x>8.5?vec3(.12,.18,.23):vec3(0);
  if(uSpectrum==5)return geometrySurface(normal,rd);
@@ -18034,8 +17650,19 @@ vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 l
    float lanes=1.-smoothstep(.015,.095,abs(broad-.48));
    vec3 c=mix(vec3(1.45,.255,.021),vec3(5.5,2.88,.77),hot);
    c+=vec3(1.6,.79,.25)*(lanes*.72+granules*.27);
-   float spot=smoothstep(.65,.81,fbm(n*6.4+vec3(4.9,-.6,1.9)))*properties.y;
+   float spot=smoothstep(.65,.81,fbm(n*6.4+vec3(4.9,-.6,1.9)))*properties.y;${stellar?`
+   if(bodyPixelFootprint<.045){
+    float mu=clamp(dot(normal,-rd),0.,1.);
+    vec3 resolved=opticalPhotosphere(n,vec3(1.54,.59,.18),0.,properties.y,mu);
+    return mix(resolved,c*(.70+.30*sqrt(mu))*(1.-.76*spot),smoothstep(.016,.045,bodyPixelFootprint));
+   }`:''}
    return c*(.70+.30*sqrt(max(0.,dot(normal,-rd))))*(1.-.76*spot);
+  }`:''}${resolvedStars?`
+  vec3 resolvedEmission=vec3(0);
+  if(uSpectrum==0&&bodyPixelFootprint<.13){
+   float mu=clamp(dot(normal,-rd),0.,1.);
+   resolvedEmission=opticalPhotosphere(n,tint,properties.x,properties.y,mu);
+   if(bodyPixelFootprint<=.045)return resolvedEmission;
   }`:''}
   bool tzo=properties.x>6.5&&properties.x<7.5;
   float spots=smoothstep(.64,.79,fbm(n*4.1+vec3(7.3,1.8,2.2)))*clamp(properties.y,0.0,1.0);
@@ -18043,7 +17670,7 @@ vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 l
   float cells=.6+.4*noise(n*(tzo?7.0:properties.x> .5&&properties.x<1.5?18.0:36.0));
   vec3 emission=tint*(1.8+1.1*grain+.35*cells)*(1.0-spots*.88);
   if(tzo){grain=fbm(n*3.8+vec3(0,uStellarTime*.006,0));emission=tint*(.95+1.25*grain+.45*cells)*(1.0-spots*.7)*(.52+.48*pow(max(dot(normal,-rd),0.0),.35));}
-  else if(properties.x>2.5)emission*=1.3;
+  else if(properties.x>2.5)emission*=1.3;${resolvedStars?'\n  if(uSpectrum==0&&bodyPixelFootprint<.13)return mix(resolvedEmission,emission*(1.-.18*spots),smoothstep(.045,.13,bodyPixelFootprint));':''}
   return stellarSpectrum(emission,grain,properties.x)*(1.0-.18*spots);
  }
  float detail=fbm(n*4.0),land=smoothstep(.49,.56,detail);
@@ -18332,7 +17959,7 @@ vec4 astronomicalInspector(vec3 worldRay,vec4 focus){
   }`:''}
   vec3 shape=max(uBodyShape[j].xyz,vec3(.01));vec4 hit=${pelagia?'profile.w>3.5?pelagiaHit(localOrigin,localRay,shape,uPelagia[j]):':''}planetShapeHit(localOrigin,localRay,shape,profile.w);
   float distance=hit.w*radius;if(!(hit.w>=0.0&&distance<nearest))continue;
-  vec3 normal=unit(planetWorld(hit.xyz,profile)),point=unit((localOrigin+localRay*hit.w)/shape),color=uColors[j].rgb;
+  vec3 normal=unit(planetWorld(hit.xyz,profile)),point=unit((localOrigin+localRay*hit.w)/shape),color=uColors[j].rgb;${stellar||planetary||bodyGravity?'\n  bodyPixelFootprint=surfacePixelWidth(hit.w,dot(normal,worldRay));':''}
   if(type>.5&&type<1.5){if(uSpectrum==5)color=uColors[j].rgb*(1.25+.25*dot(normal,uUp));else{color*=1.3+.6*noise(point*6.0);color=surfaceSpectrum(color,max(dot(normal,bodyLight(obj.xyz)),0.0),.35,.6);${probe?'color*=max(1.0,uLuminosities[j]);':''}}}
   ${pelagia?'else if(profile.w>3.5){vec3 n=unit(localOrigin+localRay*hit.w);color=uSpectrum==5?geometrySurface(normal,worldRay):pelagiaShade(n,uPelagia[j],normal,worldRay,bodyLight(obj.xyz))+metricSurfaceGrid(pelagiaCrust(n,uPelagia[j].z),normal,worldRay);}':''}else color=planetShade(localOrigin+localRay*hit.w,shape,normal,worldRay,color,type,uBodyParams[j],profile,bodyLight(obj.xyz));
   ${kardashev&2?'if(type<.5&&uSolarPorts[9].x>.5&&uSpectrum==0)color+=uColors[j].rgb*(.18+.18*max(0.,dot(normal,normalize(vec3(-.4,.7,.5)))));':''}
@@ -18504,7 +18131,7 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
     }
     vec3 miss=cross(world.xyz,outgoing);float impact=dot(miss,miss);
     if(world.w>.5&&dot(world.xyz,outgoing)>0.&&impact<1.){
-     vec3 normal=normalize(cross(miss,outgoing)-outgoing*sqrt(1.-impact));
+     vec3 normal=normalize(cross(miss,outgoing)-outgoing*sqrt(1.-impact));${stellar||planetary||bodyGravity?'\n     bodyPixelFootprint=surfacePixelWidth(length(world.xyz+normal),dot(normal,outgoing));':''}
      color=planetShade(planetFrame(normal,profile),vec3(1),normal,outgoing,tint,kind,props,profile,light);
     }else color=uSpectrum==5?vec3(0):sky(skyRay);
    }else continue;
@@ -18544,7 +18171,7 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
    vec3 localOrigin=planetFrame(origin,profile),localDirection=planetFrame(rd,profile);
    vec4 hit=${pelagia?'profile.w>3.5?pelagiaHit(localOrigin,localDirection,shape,uPelagia[j]):':''}planetShapeHit(localOrigin,localDirection,shape,profile.w);t=hit.w+advance;
    if(!(hit.w>=0.0&&t>=0.0&&t<=maximum))continue;
-   normal=unit(planetWorld(hit.xyz,profile));vec3 point=unit((localOrigin+localDirection*hit.w)/shape);
+   normal=unit(planetWorld(hit.xyz,profile));vec3 point=unit((localOrigin+localDirection*hit.w)/shape);${stellar||planetary||bodyGravity?'\n   bodyPixelFootprint=surfacePixelWidth(length((uObserver-obj.xyz)/obj.w-normal),dot(normal,rd));':''}
    if(type>.5&&type<1.5){if(uSpectrum==5)color=uColors[j].rgb*(1.25+.25*dot(normal,uUp));else{color*=1.3+.6*noise(normal*6.0);color=surfaceSpectrum(color,max(dot(normal,unit(uHoles[0].xyz-obj.xyz)),0.0),.35,.6);${probe?'color*=max(1.0,uLuminosities[j]);':''}}}
    ${pelagia?'else if(profile.w>3.5){vec3 n=unit(localOrigin+localDirection*hit.w);color=uSpectrum==5?geometrySurface(normal,rd):pelagiaShade(n,uPelagia[j],normal,rd,bodyLight(obj.xyz))+metricSurfaceGrid(pelagiaCrust(n,uPelagia[j].z),normal,rd);}':''}else color=planetShade(localOrigin+localDirection*hit.w,shape,normal,rd,color,type,uBodyParams[j],profile,bodyLight(obj.xyz));
    ${kardashev&2?'if(type<.5&&uSolarPorts[9].x>.5&&uSpectrum==0)color+=uColors[j].rgb*(.18+.18*max(0.,dot(normal,normalize(vec3(-.4,.7,.5)))));':''}
@@ -18695,7 +18322,7 @@ vec3 thrusterSegment(vec3 from,vec3 to){
 
 ${cluster?CLUSTER_GLSL:''}
 ${nebulaVolume?nebulaVolumeGLSL({warp,bodyGravity,attachments,cluster,photo}):''}
-${bridge?bridgeGLSL({planetary,hardware:bridgeHardware,grid,warpJets,ultra,photo,photoSteps:photoBudget,probe,attachments,bodyGravity,nebulaVolume}):''}
+${bridge?bridgeGLSL({pairedMouths,planetary,hardware:bridgeHardware,grid,warpJets,ultra,photo,photoSteps:photoBudget,probe,attachments,bodyGravity,nebulaVolume}):''}
 void main(){
  vec2 uv=(gl_FragCoord.xy-uRayViewport.xy+uPhotoOffset+uPhotoJitter-.5*uResolution)/uResolution.y;
  vec3 camera=uObserver,forward=unit(uForward),right=unit(uRight),up=unit(uUp);
@@ -18747,7 +18374,7 @@ void main(){
    if(i>=uSteps)break;
    float closest=100000.0,stepLimit=max(.000001,uBounds*.06);
    ${anomaly?'stepLimit=anomalyStepLimit(p,stepLimit);':''}
-   for(int k=0;k<2;k++){
+   for(int k=0;k<${holeCount};k++){
     if(uWarpFlags.w<.5)break;
     if(k==1&&uBinary==0)break;
     float r=length(p-uHoles[k].xyz),m=uHoles[k].w;if(m<=0.0)continue;
@@ -18813,13 +18440,13 @@ void main(){
    vec3 sampleP=(p+previous)*.5;
    ${attachments?'vec4 attachment=attachmentEmissionSegment(previous,p,pixelAngle);color+=trans*attachment.rgb;trans*=1.0-attachment.a;':''}
    vec4 d=discAt(p,previous,v,dt);color+=trans*d.rgb;trans*=1.0-d.a;
-   color+=trans*jetField(previous,p,dt);
+   ${isolatedBlackHole?'':'color+=trans*jetField(previous,p,dt);'}
    ${probe?'color+=trans*probeEmissionSegment(previous,p);':''}
    ${shuttleJets?'color+=trans*thrusterSegment(previous,p);':''}
    ${warpJets?`color+=trans*warpJetSegment(previous,p,${dyson?'true':'sceneTransparent()||localWarp'});`:''}
    ${stellar?'color+=trans*stellarEmissionSegment(previous,p);':''}
    ${bodyGravity||planetary?(photo?'vec3 airBend=vec3(0);photoAtmosphere(previous,p,color,trans,airBend);v+=length(v)*airBend;':'color+=trans*planetAtmosphereSegment(previous,p);'):''}
-   color+=trans*whiteHoleEmission(sampleP,dt);
+   ${isolatedBlackHole?'':'color+=trans*whiteHoleEmission(sampleP,dt);'}
    ${emptyObjects?'':'vec4 tail=debris(sampleP,dt);color+=trans*tail.rgb;trans*=1.0-tail.a;'}
    vec4 warp=warpWorldAppearance(p,previous,dt);color+=trans*warp.rgb;trans*=1.0-warp.a;
    if(obj.a>0.0){color+=trans*obj.rgb*obj.a;trans*=1.0-obj.a;if(obj.a>.999){object=true;break;}p+=unit(v)*max(1e-12,length(p)*1e-7);}
@@ -19702,7 +19329,7 @@ vec3 warpJetSegment(vec3 a,vec3 b,bool includeInspected){
 // Recessed nozzles share their centers with the hull's flush port disks.
 const JANUS_JET_RAY=`
 vec3 janusJetRay(vec3 ro,vec3 rd,float maximum,vec2 cmd){
- if(maximum<=0.||uSpectrum==5||cmd.x+abs(cmd.y)<.001)return vec3(0);
+ if(maximum<=0.||uSpectrum==5||cmd.x+abs(cmd.y)<.000001)return vec3(0);
  float light=0.,p=clamp(cmd.x,0.,1.),yaw=clamp(cmd.y,-1.,1.);
  for(int i=0;i<4;i++){
   float side=mod(float(i),2.)<.5?-1.:1.,y=i<2?-${JANUS_PORT.height}:${JANUS_PORT.height};
@@ -19710,8 +19337,8 @@ vec3 janusJetRay(vec3 ro,vec3 rd,float maximum,vec2 cmd){
    vec3 port=vec3(side*${JANUS_PORT.across},y,-${JANUS_PORT.axial});
    light+=sqrt(p)*warpJetColumn(ro,rd,maximum,port-vec3(0,0,.027+.035*p),vec3(.013,.013,.045+.061*p))*9.0;
   }
-  if(abs(yaw)>.01){
-   float sg=side*sign(yaw);vec3 port=vec3(sg*${JANUS_PORT.axial},y,side*${JANUS_PORT.across});
+  if(abs(yaw)>.000001){
+   float sg=-side*sign(yaw);vec3 port=vec3(sg*${JANUS_PORT.axial},y,side*${JANUS_PORT.across});
    light+=sqrt(abs(yaw))*warpJetColumn(ro,rd,maximum,port+vec3(sg*.035,0,0),vec3(.055,.013,.013))*9.;
   }
  }
@@ -21825,7 +21452,7 @@ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const norm=v=>Math.hypot(...v);
 const unit=v=>{const r=norm(v);return v.map(x=>x/r);};
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-function gateRay(origin,direction,throatRadius,axis){
+function gateRay(origin,direction,throatRadius,axis,exitAxis=axis){
  const straight={direction,peer:false};
  if(!(throatRadius>0))return straight;
  const radius=norm(origin)/throatRadius,radial=radius>0?unit(origin):axis;
@@ -21843,7 +21470,7 @@ function gateRay(origin,direction,throatRadius,axis){
  const F=u*rf(Math.max(0,1-u*u),Math.max(1e-7,1-m*u*u));
  const angle=(k<1?k:1)*(mu<0?2*completeK(m)-F:F);
  let v=n.map((x,i)=>x*Math.cos(angle)+t[i]*Math.sin(angle));
- if(peer){const along=2*dot(v,axis);v=v.map((x,i)=>x-axis[i]*along);}
+ if(peer){const along=2*dot(v,exitAxis);v=v.map((x,i)=>x-exitAxis[i]*along);}
  else{const far=smooth(12,18,reach);v=v.map((x,i)=>x+(direction[i]-x)*far);}
  return {direction:unit(v),peer};
 }
@@ -22181,10 +21808,80 @@ vec3 clusterTrace(vec3 camera,vec3 ray,float pixelAngle,out float surfaceDistanc
 
 return {CLUSTER_GLSL};
 };
+__factories["stellar-surface.js"]=function(__modules){
+// Optical photosphere in body-fixed coordinates; the compact-star transfer
+// and other spectral bands are evaluated separately by the ray tracer.
+const STELLAR_SURFACE_GLSL=`
+float convectionCell(vec3 p){
+ // Distances to the nearest two sites of two interleaved cubic lattices.
+ // Their difference vanishes along shared convection lanes. Smooth domain
+ // displacement breaks the lattice symmetry without sampling neighbour cells.
+ vec3 a=fract(p+.5)-.5,b=fract(p)-.5;
+ float da=dot(a,a),db=dot(b,b);
+ vec3 v=abs(da<db?a:b);
+ float lane=min(abs(da-db),1.-2.*max(v.x,max(v.y,v.z)));
+ return .46*sqrt(clamp(2.4*lane,0.,1.))+.54*smoothstep(.005,.11,lane);
+}
+vec3 opticalPhotosphere(vec3 n,vec3 tint,float style,float activity,float mu){
+ n.xz=rot(dot(tint,vec3(7.,11.,13.))+style*1.83+activity*4.)*n.xz;
+ vec3 limb=1.-vec3(.49,.62,.74)*(1.-pow(mu,.78));
+ if(abs(style-3.)<.5||abs(style-6.)<.5){
+  // A magnetic thermal cap on the neutron star and a quieter white dwarf.
+  float cap=pow(abs(dot(n,vec3(.36,.8,.48))),18.);
+  float contrast=abs(style-3.)<.5?.78:.09;
+  return tint*(2.6+contrast*(cap*3.-.24))*mix(vec3(1.),limb,.52);
+ }
+ bool giant=abs(style-1.)<.5||abs(style-7.)<.5;
+ // A solar granule is much smaller than a starspot. The softer network
+ // remains visible after individual bright upwellings become unresolved.
+ vec3 eddy=vec3(noise(n*4.7+5.),noise(n*5.2-9.),noise(n*4.1+2.));
+ float bulk=noise(n*(giant?2.8:11.)+1.8*eddy+4.);
+ float convection=0.;
+ if(giant){
+  vec3 flow=n*3.1+2.1*eddy;
+  float plume=noise(flow*1.7+.94*vec3(bulk,-bulk,eddy.x));
+  float billow=noise(flow*4.3+1.7*plume);
+  float grain=noise(n*31.+flow*2.+plume*1.8);
+  convection=.91*(bulk-.5)+.67*(plume-.5)+.38*(billow-.5)+.18*(grain-.5)*(1.-smoothstep(.009,.025,bodyPixelFootprint));
+ }else{
+  float bank=noise(n*39.+eddy*3.);
+  convection=.31*(bulk-.5)+.22*(bank-.5)*(1.-smoothstep(.008,.025,bodyPixelFootprint));
+  float scale=abs(style-4.)<.5?76.:185.;
+  float resolved=1.-smoothstep(.17,.68,bodyPixelFootprint*scale*1.65);
+  if(resolved>.001){
+   vec3 cell=n*scale;
+   float warm=noise(cell*.60+1.9*bank);
+   // A broken, turbulent downflow network and smoothly peaked, unequal
+   // granule centres avoid painting the same outline around every cell.
+   cell+=2.8*vec3(noise(cell*.28),noise(cell*.37+8.),noise(cell*.32+21.));
+   float broad=convectionCell(cell),grain=noise(cell*1.83+vec3(2.,6.,9.));
+   float fine=1.-smoothstep(.13,.44,bodyPixelFootprint*scale);
+   convection+=resolved*((broad-.64)*(.12+.50*warm)+.42*(warm-.5)+fine*.14*(grain-.5));
+  }
+ }
+ float spotScale=giant?2.1:6.7;
+ vec3 flux=n*spotScale+1.7*eddy+vec3(7.3,1.8,2.2);
+ float region=.76*noise(flux)+.24*noise(flux*3.15+1.4*eddy);
+ if(style<.5)region-=.11*smoothstep(.50,.90,abs(n.y));
+ float strength=clamp(activity,0.,1.),soft=min(.14,bodyPixelFootprint*2.4);
+ float threshold=mix(.78,.63,strength);
+ float penumbra=smoothstep(threshold-(giant?.16:.052)-soft,threshold+.027+soft,region);
+ float umbra=smoothstep(threshold+(giant?.04:.015)-soft,threshold+(giant?.25:.07)+soft,region);
+ float facula=smoothstep(threshold-.17,threshold-.045,region)*(1.-penumbra);
+ float magnetic=(1.-exp(-7.*strength))*(1.-smoothstep(.04,.18,bodyPixelFootprint));
+ float intensity=(1.+convection)*(1.-magnetic*(.39*penumbra+.45*umbra));
+ intensity+=magnetic*facula*(.08+.32*(1.-mu));
+ vec3 temperature=vec3(1.,1.+.18*convection,1.+.42*convection);
+ return tint*temperature*limb*intensity*(abs(style-7.)<.5?1.65:2.65);
+}
+`;
+
+return {STELLAR_SURFACE_GLSL};
+};
 __factories["planet-glsl.js"]=function(__modules){
 // Geographic source maps are included locally; unmapped geology is explicitly
 // illustrative. Fine procedural material detail never invents map landmarks.
-const {PLANET_ATMOSPHERES}=__modules["planet-profiles.js"];
+const {MAPPED_PLANET_IDS,PLANET_ATMOSPHERES}=__modules["planet-profiles.js"];
 // A finite column through a thin exponential atmosphere. This is evaluated
 // on the existing bent ray segments, already clipped by solid intersections;
 // the halo therefore shares the surface's lensing and foreground occlusion.
@@ -22285,22 +21982,79 @@ function planetMaterialGLSL({photo=false}={}){return `
 uniform sampler2D uPlanetAtlas,uPlanetFocus;
 uniform float uPlanetAtlasReady,uPlanetFocusId;
 float planetMapAvailable(float id){
- return (abs(id-1.0)<.1||abs(id-2.0)<.1||abs(id-3.0)<.1||abs(id-4.0)<.1||abs(id-10.0)<.1||abs(id-11.0)<.1||abs(id-12.0)<.1||abs(id-13.0)<.1||abs(id-14.0)<.1||abs(id-15.0)<.1||abs(id-17.0)<.1||abs(id-18.0)<.1||abs(id-21.0)<.1)?1.0:0.0;
+ return (${MAPPED_PLANET_IDS.map(id=>`abs(id-${id.toFixed(1)})<.1`).join('||')})?1.0:0.0;
 }
-vec3 mappedPlanet(vec3 n,float id){
+vec3 planetFrame(vec3 direction,vec4 profile);
+vec3 mappedPlanet(vec3 n,float id,vec3 ray){
  // In a right-handed Y-up frame, east increases toward -Z at +X.
  // The negative longitude sign preserves coastlines rather than mirroring them.
  vec2 uv=vec2(fract(.5-atan(n.z,n.x)/(2.0*PI)),.5-asin(clamp(n.y,-1.0,1.0))/PI);
+ #if __VERSION__ >= 300
+ // Use the tangent ellipse of a ray pixel. Longitude is periodic and its
+ // analytic derivative stays finite at the seam; hardware can average
+ // along the projected limb without blurring perpendicular to it.
+ float equator=max(.012,length(n.xz));
+ vec3 east=vec3(n.z,0.,-n.x)/equator;
+ if(dot(east,east)<.01)east=vec3(1,0,0);
+ vec3 south=normalize(cross(east,n)),major=ray-n*dot(n,ray);
+ major=dot(major,major)>1e-8?normalize(major):east;
+ vec3 minor=cross(n,major);
+ vec2 texelAngle=bodyPixelFootprint/vec2(2.*PI*equator,PI);
+ vec2 du=texelAngle*vec2(dot(major,east),dot(major,south));
+ vec2 dv=texelAngle*max(.12,abs(dot(n,ray)))*vec2(dot(minor,east),dot(minor,south));
+ if(abs(uPlanetFocusId-id)<.1)return textureGrad(uPlanetFocus,uv,du,dv).rgb;
+ #else
  if(abs(uPlanetFocusId-id)<.1)return planetTexture(uPlanetFocus,uv).rgb;
+ #endif
  // Each 256x128 cell has a two-pixel edge gutter, preserving bilinear seams.
  float cell=id-1.0;vec2 tile=vec2(mod(cell,4.0),floor(cell/4.0));
- return planetTexture(uPlanetAtlas,(tile+mix(vec2(2.5/256.0,2.5/128.0),vec2(253.5/256.0,125.5/128.0),uv))/vec2(4.0,8.0)).rgb;
+ vec2 inset=vec2(2.5/256.,2.5/128.),tiles=vec2(4.,8.);
+ #if __VERSION__ >= 300
+ vec2 margin=min(vec2(.22),inset+.5*(abs(du)+abs(dv)));
+ vec2 atlasUv=(tile+clamp(mix(inset,1.-inset,uv),margin,1.-margin))/tiles;
+ return textureGrad(uPlanetAtlas,atlasUv,clamp(du,-.18,.18)/tiles,clamp(dv,-.18,.18)/tiles).rgb;
+ #else
+ return planetTexture(uPlanetAtlas,(tile+mix(inset,1.-inset,uv))/tiles).rgb;
+ #endif
+}
+float planetResolved(float frequency){
+ return 1.0-smoothstep(.20,.82,bodyPixelFootprint*frequency);
 }
 float planetFine(vec3 n){
- float value=noise(n*64.0)*.6+noise(n*131.0)*.4;
- if(uDetail>1.5)value=value*.8+noise(n*267.0)*.2;
- ${photo?'value=value*.9+noise(n*541.0)*.1;':''}
+ float value=.5;
+ if(planetResolved(64.)>0.)value+=.51*(noise(n*64.)-.5)*planetResolved(64.);
+ if(planetResolved(131.)>0.)value+=.31*(noise(n*131.)-.5)*planetResolved(131.);
+ if(uDetail>1.5&&planetResolved(267.)>0.)value+=.18*(noise(n*267.)-.5)*planetResolved(267.);
+ ${photo?'if(planetResolved(541.)>0.)value+=.07*(noise(n*541.)-.5)*planetResolved(541.);':''}
  return value;
+}
+// Crater cross-sections are confined to their jittered 3-D cell. Two
+// independent scales expose interrupted rims and bowls at the terminator.
+float impactRelief(vec3 n,vec3 sun,float frequency,float seed){
+ float visible=planetResolved(frequency*2.7);if(visible<=0.)return 0.;
+ vec3 p=n*frequency+seed,cell=floor(p);
+ vec3 center=.5+.18*(vec3(hash3(cell),hash3(cell+7.),hash3(cell+23.))-.5);
+ vec3 offset=fract(p)-center;float radius=.12+.24*hash3(cell+11.);
+ float d=length(offset)/radius;
+ if(d>=1.12)return 0.;
+ float rim=1.-smoothstep(.0,.22,abs(d-.86));
+ float bowl=1.-smoothstep(.22,.83,d);
+ float slope=dot(offset-n*dot(n,offset),sun)/radius;
+ return visible*(.12*rim-.10*bowl+slope*(.15*rim-.35*bowl));
+}
+// Wind shears bands in longitude while spherical coordinates carry the
+// smaller cloud filaments continuously across seams and around vortices.
+float cloudFilaments(vec3 p,float latitude,float terrain){
+ float first=planetResolved(32.);if(first<=0.)return 0.;
+ float shear=.21*sin(latitude*12.+2.3*terrain)+.06*sin(latitude*26.);
+ p.xz=rot(shear)*p.xz;
+ float bank=noise(p*vec3(11.,32.,11.)+vec3(7.,2.,0.))-.5;
+ float strands=0.;
+ if(planetResolved(95.)>0.){
+  p.xz=rot(bank*.22)*p.xz;
+  strands=(noise(p*vec3(36.,95.,36.)+3.4*bank)-.5)*planetResolved(95.);
+ }
+ return first*bank+.66*strands;
 }
 float featureOval(vec3 n,float longitude,float latitude,vec2 spread){
  float lon=atan(n.z,n.x),lat=asin(clamp(n.y,-1.0,1.0));
@@ -22342,7 +22096,7 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
  vec3 base=vec3(.52,.49,.43)*(.65+.55*terrain);float atmosphere=0.0,ocean=0.0;
  bool mapped=uPlanetAtlasReady>.5&&planetMapAvailable(id)>.5;
  if(mapped){
-  vec3 map=mappedPlanet(n,id);
+  vec3 map=mappedPlanet(n,id,planetFrame(rd,profile));
   // Unobserved black areas in mission mosaics retain neutral illustrative
   // terrain instead of falsely presenting black holes in the surface.
   bool missingRegion=(id>9.5&&id<11.5)||(id>17.5&&id<18.5);
@@ -22355,8 +22109,13 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
    vec3 groundDay=pow(max(map,vec3(0)),vec3(.83))*(.93+.14*fine);
    base=mix(groundDay,oceanDay,ocean);atmosphere=1.0;
   }else if(id>2.5&&id<3.5){atmosphere=.14;}
+  else if(abs(id-2.)<.1||id>9.5){
+   // A small reflectance variation preserves the major mission features
+   // and avoids treating dark ice or basalt as a depression.
+   base*=.95+.12*fine;
+   if(id>9.5&&id<11.5)base*=vec3(1.015,.99,.975);
+  }
   else if(id>3.5&&id<4.5){atmosphere=.35;}
-  else if(id>9.5&&id<11.5){base=mix(base,base*vec3(1.06,.94,.85),.25);}
  }else if(id<1.5){
   // A lightweight blue-world fallback while the local geographic map loads.
   // Only the bundled map defines the actual continents.
@@ -22369,31 +22128,113 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
   float bands=.5+.5*sin(lat*33.0+flow*.35);
   if(id<4.5){
    base=mix(vec3(.44,.26,.14),vec3(.87,.78,.63),smoothstep(.1,.8,bands));
-   float red=featureOval(n,.45,-.38,vec2(.22,.10));base=mix(base,vec3(.63,.23,.10),red*.9);
+   float red=featureOval(n,.845,-.35,vec2(.213,.092));
+   base=mix(base,vec3(.62,.27,.14),smoothstep(.22,.70,red));
+   base+=vec3(.12,.09,.06)*(1.-smoothstep(.0,.13,abs(red-.30)));
   }else{
    // Saturn's haze softens its irregular latitude bands. Their unequal
    // widths and restrained contrast avoid a corrugated, carved appearance.
    float latitudeFlow=lat+noise(vec3(n.x*3.0,lat*10.0,n.z*3.0))*.012;
    float haze=.53+.105*sin(latitudeFlow*19.0+.7*sin(latitudeFlow*6.0))+.055*sin(latitudeFlow*43.0+1.6)+.025*sin(latitudeFlow*79.0+flow*.12);
-   base=mix(vec3(.63,.54,.39),vec3(.91,.82,.63),haze);
+   base=mix(vec3(.39,.32,.23),vec3(1.,.88,.65),haze);
+   base+=vec3(.050,.040,.021)*exp(-lat*lat/.051);
+   vec3 clouds=earthWeatherCurl(n,vec3(.743,.500,-.444),1.60,66.);
+   float threads=cloudFilaments(clouds,lat,terrain);
+   base*=1.+.29*threads;
+   base+=vec3(.033,.027,.020)*smoothstep(.18,.43,threads);
    // A six-sided jet centered at the north pole, around 78 degrees N.
    float theta=atan(n.z,n.x),sector=mod(theta+PI/6.0,PI/3.0)-PI/6.0;
    float hexRadius=.208/cos(sector),polarRadius=length(n.xz);
-   float polarMask=smoothstep(.92,.98,n.y),hexDistance=polarRadius-hexRadius;
-   float hexagon=exp(-pow(hexDistance/.019,2.0))*polarMask;
+   float polarMask=smoothstep(.92,.98,n.y),hexDistance=polarRadius-hexRadius+.005*threads;
+   float hexagon=exp(-hexDistance*hexDistance/.000361)*polarMask;
    float polarInterior=(1.0-smoothstep(-.014,.018,hexDistance))*polarMask;
-   base=mix(base,vec3(.47,.55,.48)*(.95+.1*terrain),polarInterior*.48);
-   base=mix(base,vec3(.31,.43,.41),hexagon*.38);
-   base=mix(base,vec3(.17,.25,.23),exp(-polarRadius*polarRadius/ .0015)*smoothstep(.95,.99,n.y));
+   vec3 polar=n;polar.xz=rot(2.1*exp(-29.*polarRadius*polarRadius))*polar.xz;
+   float polarWaves=cloudFilaments(polar,lat,terrain);
+   base=mix(base,vec3(.47,.52,.41)*(1.+.38*polarWaves),polarInterior*.83);
+   base=mix(base,vec3(.32,.39,.32)*(1.+.3*threads),hexagon*(.67+.16*threads));
+   float eye=exp(-polarRadius*polarRadius/.0008)*smoothstep(.95,.99,n.y);
+   base=mix(base,vec3(.12,.17,.15),eye);
+   base+=vec3(.10,.095,.062)*exp(-(polarRadius-.044)*(polarRadius-.044)/.000169)*polarMask;
   }atmosphere=.28;
  }else if(id>5.5&&id<6.5){
   float cloud=fbm(vec3(n.x*5.0,n.y*13.0,n.z*5.0)+vec3(sin(lon*4.0)*.3,0,0));
-  base=mix(vec3(.64,.52,.32),vec3(.96,.87,.67),.3+cloud*.65);atmosphere=.8;
+  float bow=abs(lat)-.72+.16*cos(lon+.7);
+  vec3 p=n;p.xz=rot(1.7*lat*lat)*p.xz;
+  float streak=cloudFilaments(p,lat,cloud);
+  base=mix(vec3(.74,.65,.47),vec3(1.,.946,.79),.62+.25*cloud+.13*streak);
+  base-=vec3(.051,.050,.039)*(1.-smoothstep(.0,.19,abs(bow+.19*(cloud-.5))));
+  atmosphere=.8;
  }else if(id>7.5&&id<9.5){
   float bands=.5+.5*sin(lat*37.0+noise(n*10.0)*.55);
   base=id<8.5?mix(vec3(.36,.66,.69),vec3(.61,.82,.82),bands*.25):mix(vec3(.13,.27,.56),vec3(.24,.47,.75),bands*.43);
-  if(id>8.5)base=mix(base,vec3(.055,.14,.32),featureOval(n,1.0,-.32,vec2(.21,.085))*.6);
+  float wind=cloudFilaments(n,lat,terrain);
+  if(id>8.5){
+   base=mix(vec3(.18,.40,.54),vec3(.41,.66,.79),.38+.19*bands+.16*wind);
+   float storm=featureOval(n,1.0,-.32,vec2(.21,.085));
+   float cirrus=featureOval(n,1.18,-.235,vec2(.34,.028))*smoothstep(-.16,.23,wind);
+   base=mix(base,vec3(.073,.20,.29),storm*.69);
+   base=mix(base,vec3(.82,.87,.86),cirrus*.49);
+  }else{
+   float cap=smoothstep(.65,.91,n.y)*(.73+.27*terrain);
+   base=mix(base,vec3(.72,.83,.80),cap*.59);
+   base*=1.+.095*wind;
+  }
   atmosphere=.4;
+ }else if(id>26.5&&id<30.5){
+  // Artist impressions on the unit sphere. Every field wraps continuously
+  // around the equator and poles, even in a tightly cropped surface view.
+  if(id<27.5){
+   float plate=fbm(n*2.65+vec3(2.7,-1.1,3.2));
+   float relief=.70*plate+.30*terrain;
+   float upland=smoothstep(.43,.57,relief);
+   vec3 plains=mix(vec3(.115,.116,.124),vec3(.285,.245,.232),terrain);
+   vec3 highlands=mix(vec3(.44,.25,.17),vec3(.83,.61,.40),smoothstep(.34,.72,relief));
+   float facet=noise(n*33.0+vec3(3.6*plate,1.7*terrain,0.0));
+   float ridge=1.0-smoothstep(.018,.17,abs(facet-.49));
+   base=mix(plains,highlands,upland)*(.81+.33*fine+.16*ridge*upland);
+   // Eroded chains gather along mineral province boundaries. A directional
+   // height difference lights their crests from the actual parent star.
+   float resolved=planetResolved(117.);
+   if(resolved>.0){
+    vec3 sun=planetFrame(lightDirection,profile),slope=sun-n*dot(n,sun);
+    vec3 strike=n*vec3(40.,57.,32.)+vec3(3.1*facet,7.6*terrain,4.8*plate);
+    float crest=1.-abs(2.*noise(strike)-1.);
+    float litCrest=1.-abs(2.*noise(strike+.24*slope)-1.);
+    float chains=smoothstep(.27,.66,relief)*(.42+.58*ridge);
+    base*=1.+resolved*chains*(1.55*(crest-litCrest)+.28*(fine-.5));
+    float paleRock=smoothstep(.66,.93,crest)*chains;
+    base=mix(base,vec3(.73,.57,.42),.32*resolved*paleRock);
+   }
+   base=mix(base,vec3(.78,.65,.51),smoothstep(.56,.70,terrain)*smoothstep(.50,.70,relief)*.61);
+   atmosphere=.22;
+  }else if(id<28.5){
+   float highland=smoothstep(.33,.62,.7*fbm(n*3.5)+.3*terrain);
+   float basin=featureOval(n,1.85,-.28,vec2(.39,.31));
+   float smaller=featureOval(n,-.72,.44,vec2(.23,.19));
+   float impact=max(basin,smaller);
+   float rimDistance=(impact-.40-.15*(terrain-.5))/.090;
+   float rim=exp(-rimDistance*rimDistance);
+   base=mix(vec3(.165,.161,.16),vec3(.60,.54,.46),highland);
+   base=mix(base,vec3(.20,.19,.195)*(.65+.7*terrain),smoothstep(.37,.70,impact)*.88);
+   vec3 sun=planetFrame(lightDirection,profile);
+   float relief=impactRelief(n,sun,12.,19.)+.78*impactRelief(n,sun,36.,5.);
+   base*=.78+.42*fine+relief;base+=vec3(.23,.22,.19)*rim*(.28+.72*terrain);
+  }else if(id<29.5){
+   float shelf=fbm(n*3.5+vec3(5,1,0)),fold=noise(n*13.0+vec3(2.4*terrain,shelf,0.0));
+   float fractures=1.0-smoothstep(.014,.090,abs(fold-.49));
+   base=mix(vec3(.26,.42,.49),vec3(.84,.90,.88),smoothstep(.32,.66,.60*shelf+.40*terrain));
+   base=mix(base,vec3(.21,.31,.37),fractures*(.26+.45*terrain)*planetResolved(49.));
+   base*=.88+.22*fine;
+  }else{
+   vec3 swirled=earthWeatherCurl(n,normalize(vec3(.47,-.28,.84)),2.8,31.0);
+   swirled=earthWeatherCurl(swirled,normalize(vec3(-.76,.32,-.56)),-2.15,48.0);
+   float deck=swirled.y+.021*(noise(n*12.0)-.5)+.043*sin(swirled.x*4.0+swirled.z*3.0);
+   float veils=noise(vec3(swirled.x*9.0,deck*75.0,swirled.z*9.0));
+   float band=.49+.24*sin(deck*24.0+1.4*sin(deck*7.0))+.18*(veils-.5)+.14*(terrain-.5);
+   base=mix(vec3(.31,.22,.18),vec3(.76,.57,.38),smoothstep(.21,.51,band));
+   base=mix(base,vec3(.93,.85,.68),smoothstep(.45,.77,band));
+   base*=.89+.20*fine+.20*cloudFilaments(swirled,lat,terrain);atmosphere=.36;
+  }
  }else if(abs(id-26.0)<.1){
   // Meridional shear and two localized rotating weather systems bend the
   // cloud deck. Longitude is wrapped to keep the anti-meridian seamless.
@@ -22425,19 +22266,62 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
   base*=.79+.34*fine+.13*(lee-.5);
   base=mix(base,vec3(.91,.69,.45),smoothstep(.55,.84,lee)*(.11+.19*basin));
  }else if(id>15.5&&id<16.5){
-  base=mix(vec3(.48,.30,.10),vec3(.83,.62,.29),.45+.35*fbm(n*6.0));atmosphere=.95;
+  float haze=terrain+.22*cloudFilaments(n,lat,terrain);
+  base=mix(vec3(.58,.37,.15),vec3(.88,.66,.32),.39+.28*haze+.08*n.y);atmosphere=.95;
  }else{
-  float crater=pow(max(0.0,1.0-abs(noise(n*23.0)-.48)*8.0),6.0);
-  base*=.85+.25*fine-crater*.18;
+  // Airless materials without a mapped surface: broad old basins carry
+  // a second generation of impact bowls. Pole and dateline stay seamless.
+  float seed=(id>=22.&&id<=24.)?properties.w*61.:id*.73;
+  vec3 localSun=planetFrame(lightDirection,profile);
+  float basins=.64*noise(n*4.+seed)+.36*noise(n.zxy*9.7+vec3(4.,9.,1.)+seed);
+  float impacts=impactRelief(n,localSun,7.5,seed)+impactRelief(n,localSun,24.,seed+8.1);
+  if(uDetail>1.5)impacts+=.75*impactRelief(n,localSun,61.,seed+19.);
+  base=mix(vec3(.33,.32,.30),vec3(.68,.65,.59),.54*basins+.46*terrain);
+  if(abs(id-7.)<.1){
+   float plains=smoothstep(.48,.72,basins);
+   base=mix(vec3(.39,.38,.37),vec3(.65,.63,.60),.53*plains+.47*terrain);
+   // In this illustrative Mercurian terrain, broken ejecta streaks fan
+   // away from a fresh impact rather than circling the body in UV space.
+   vec3 craterAxis=vec3(.431,.669,.605);
+   vec3 off=n-craterAxis*dot(craterAxis,n);
+   float r=length(off);
+   if(dot(n,craterAxis)>.70&&planetResolved(25.)>0.){
+    vec3 az=off/max(.005,r);
+    float rays=smoothstep(.48,.72,noise(az*9.+terrain))*planetResolved(35./max(.16,r));
+    base+=vec3(.15,.14,.12)*rays*exp(-4.3*r)*(.55+.45*fine);
+   }
+   impacts*=1.15-.44*plains;
+  }
   if(id>18.5&&id<19.5){base=vec3(.29,.29,.28)*(.7+.5*terrain);float bright=featureOval(n,4.2,.35,vec2(.015));base+=vec3(.6)*bright;}
   if(id>19.5&&id<20.5){base=vec3(.49,.45,.39)*(.65+.55*terrain);base*=1.0-.16*smoothstep(.6,.9,-n.y);}
-  if(id>22.5&&id<23.5){base=mix(vec3(.49,.59,.61),vec3(.86,.89,.85),terrain);float cracks=pow(1.0-abs(noise(n*17.0)-.5)*2.0,28.0);base*=1.0-cracks*.27;}
+  if(abs(id-23.)<.1){
+   base=mix(vec3(.51,.60,.62),vec3(.91,.93,.89),.56*basins+.44*terrain);
+   float seam=abs(noise(n*8.+seed+1.3*terrain)-.5);
+   base*=1.-.24*(1.-smoothstep(.007,.042,seam))*planetResolved(46.);
+  }
+  base*=1.+impacts+.16*(fine-.5);
+
+ }
+ if(abs(id-4.)<.1){
+  // The December 2000 Cassini mosaic places the oval at u≈.365,
+  // v≈.612. Its observed waves and cloud belts stay geographically fixed.
+  vec3 flow=earthWeatherCurl(n,vec3(.623,-.343,.703),2.15,69.);
+  float filaments=cloudFilaments(flow,lat,terrain);
+  base*=1.+filaments*(mapped?.14:.36);
+  if(mapped){
+   float luminance=dot(base,vec3(.299,.587,.114));
+   base=mix(vec3(luminance),base,1.14);
+  }
  }
  if(abs(id-1.0)<.1){
   vec2 weather=earthWeather(n);
   // The brightest cloud tops and thinner blue-gray cloud edges leave clear
   // surface windows in every hemisphere.
   vec3 cloud=mix(vec3(.49,.59,.68),vec3(1.06,1.085,1.12),smoothstep(.13,.91,weather.x)*.74+.26*weather.y);
+  // Within resolved banks, illuminate raised cumulus above the more
+  // translucent cloud margins. Coastlines stay in the underlying map.
+  float towers=(weather.y-.50)*planetResolved(85.);
+  cloud*=1.+.48*towers;
   base=mix(base*(1.0-.13*weather.x),cloud,weather.x);ocean*=1.0-weather.x;
  }
  // The maps define geography. Only subtle material grain is added below a
@@ -22468,12 +22352,15 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
 return {planetAtmosphereGLSL,planetMaterialGLSL};
 };
 __factories["planet-profiles.js"]=function(__modules){
-// Stable material identifiers shared by catalog, inspector, and GPU.
+
+const MAPPED_PLANET_IDS=Object.freeze([1,2,3,4,10,11,12,13,14,15,17,18,21]);
+
 const SURFACE_PROFILES = [
- [0,'Generic'],[1,'Earth'],[2,'Moon'],[3,'Mars'],[4,'Jupiter'],[5,'Saturn'],[6,'Venus'],[7,'Mercury'],[8,'Uranus'],[9,'Neptune'],[10,'Pluto'],[11,'Charon'],[12,'Io'],[13,'Europa'],[14,'Ganymede'],[15,'Callisto'],[16,'Titan'],[17,'Enceladus'],[18,'Triton'],[19,'Ceres'],[20,'Vesta'],[21,'Iapetus'],[22,'Asteroid'],[23,'Icy moon'],[24,'Rocky moon'],[25,'Vulcan · desert highlands'],[26,'Aster Vale · jade storm belts']
+ [0,'Generic'],[1,'Earth'],[2,'Moon'],[3,'Mars'],[4,'Jupiter'],[5,'Saturn'],[6,'Venus'],[7,'Mercury'],[8,'Uranus'],[9,'Neptune'],[10,'Pluto'],[11,'Charon'],[12,'Io'],[13,'Europa'],[14,'Ganymede'],[15,'Callisto'],[16,'Titan'],[17,'Enceladus'],[18,'Triton'],[19,'Ceres'],[20,'Vesta'],[21,'Iapetus'],[22,'Asteroid'],[23,'Icy moon'],[24,'Rocky moon'],[25,'Vulcan · desert highlands'],[26,'Aster Vale · jade storm belts'],
+ [27,'Proxima b · volcanic highlands (illustrative)'],[28,'Proxima d · basalt basins (illustrative)'],[29,'Proxima c candidate · fractured ice (illustrative)'],[30,'Alpha Cen A candidate · cloud decks (illustrative)']
 ].map(([id,label])=>Object.freeze({id,label}));
 
-// Illustrative optical scale heights, modestly enlarged to keep the limb
+
 // readable at interactive resolution. Airless bodies have no visible halo.
 const PLANET_ATMOSPHERES=Object.freeze({
  1:{height:.015,strength:1.22,color:[.21,.54,1]},
@@ -22487,14 +22374,16 @@ const PLANET_ATMOSPHERES=Object.freeze({
  16:{height:.014,strength:.85,color:[1,.56,.17]},
  18:{height:.002,strength:.025,color:[.30,.49,.72]},
  25:{height:.0035,strength:.19,color:[.96,.59,.33]},
- 26:{height:.0055,strength:.50,color:[.31,.86,.79]}
+ 26:{height:.0055,strength:.50,color:[.31,.86,.79]},
+ 27:{height:.004,strength:.27,color:[.78,.48,.33]},
+ 30:{height:.005,strength:.42,color:[.86,.68,.48]}
 });
 const GENERIC_ATMOSPHERES={gas:{height:.006,strength:.45,color:[.44,.64,.90]},ocean:{height:.0068,strength:.8,color:[.15,.43,1]}};
 function planetAtmosphereProfile(surfaceId=0,style='rocky'){
  return Number(surfaceId)>0?PLANET_ATMOSPHERES[Number(surfaceId)]||null:GENERIC_ATMOSPHERES[style]||null;
 }
 
-return {SURFACE_PROFILES,PLANET_ATMOSPHERES,planetAtmosphereProfile};
+return {MAPPED_PLANET_IDS,SURFACE_PROFILES,PLANET_ATMOSPHERES,planetAtmosphereProfile};
 };
 __factories["metric-glsl.js"]=function(__modules){
 // Diagnostic geometry is sampled on the same clipped, curved ray segments as
@@ -22788,7 +22677,7 @@ function pruneUnreachableGLSL(source){
 return {weakFieldMain,weakFieldHitGLSL,pruneUnreachableGLSL};
 };
 __factories["warp-thrusters.js"]=function(__modules){
-// Hull-frame propulsion commands for every NASA Warp Explorer. The visible
+
 // bubble can be a stationary protective shield, which consumes no cruise trim.
 const {warpYawCommand}=__modules["flight-dynamics.js"];
 const {bridgeJourney}=__modules["bridge-math.js"];
@@ -22813,15 +22702,15 @@ function explorerYawJet(r,craft){
   const field=r.objects.find(o=>o.type==='anomaly'),scale=field&&r.objectRadius(field)*.25;
   if(!(scale>0))return 0;
   const phase=r.warpTravelWorld/scale,rate=r.warpSpeedWorld()/scale;
-  // Yaw of the actual Lissajous flight tangent, differentiated in time.
+
   return angularDemand(t=>Math.atan2(.55*Math.sin(phase+t*rate),.70*Math.cos(2*(phase+t*rate))),0);
  }
  if(r.state.warpScenario==='excursion')return angularDemand(t=>Math.PI*.5*Math.tanh(8*Math.sin(t*.16)),r.time);
- // Straight cruise and a free circular parking orbit have no changing yaw rate.
+
  return 0;
 }
 
-// A straight tangent carries no hull yaw rate. At the circular segment its
+
 // rate is nonzero: the bow jets ease the hull into that turn, then counterfire
 // before the next tangent. Integrate a smoothstep rate envelope in actual arc
 // fraction (the onboard clock advances linearly with it, unlike video time).
@@ -22832,7 +22721,7 @@ function warpArcSteering(wait){
  // ∫smoothstep = u³ − u⁴/2. Normalize so heading meets both tangents exactly.
  const area=v<1?w*v*v*v*(1-v*.5):(out?1-x:x)-w/2;
  const f=area/(1-w),angle=out?1-f:f;
- // The tiny mean torque on a long arc is supplied by short normal firings:
+
  // show duty within the commanded spin-up/down rather than a glowing jet
  // throughout the middle of an orbit where the hull spins freely.
  const jet=v>=1?0:dir*(out?-1:1)*4*v*(1-v);
@@ -22842,7 +22731,7 @@ function warpArcSteering(wait){
 return {explorerYawJet,warpArcSteering};
 };
 __factories["compact-merger.js"]=function(__modules){
-// An explicitly fictional overlap-to-flat comparison, not a GR collision
+
 // solution. A white hole has positive mass; time reversal does not turn its
 // gravitational mass negative. Only the curated cancellation example uses
 // this rule. Ordinary binaries/black-hole mergers retain their usual masses.
@@ -22850,9 +22739,9 @@ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const positive=n=>Number.isFinite(n)?Math.max(0,n):0;
 const horizon=(mass,spin)=>mass*(1+Math.sqrt(Math.max(0,1-clamp(Number(spin)||0,-1,1)**2)));
 
-// Measure overlap against the ORIGINAL horizons. Using shrinking horizons
+
 // would remove the overlap which caused the fade, leaving a stalled remnant.
-// Equal masses lose the same fraction linearly with overlap. Edited unequal
+
 // masses retain their unmatched excess; no mass becomes negative.
 function cancellationMasses(primaryMass,secondaryMass,separation,contactSeparation){
  const a=positive(primaryMass),b=positive(secondaryMass),distance=positive(separation),contact=positive(contactSeparation);
@@ -22861,7 +22750,7 @@ function cancellationMasses(primaryMass,secondaryMass,separation,contactSeparati
  return {primary,secondary,overlap,removedEach,remainingFraction:a+b>0?(primary+secondary)/(a+b):0,flat:primary===0&&secondary===0};
 }
 
-// The two centers follow a prescribed smooth inspiral ending at coincidence.
+
 // separationRate is per unit progress, not per second; the caller divides it
 // by the configured duration when deriving displayed velocity vectors.
 function illustrativeCancellationPair({primaryMass=1,secondaryMass=1,primarySpin=0,secondarySpin=0,initialSeparation=24,progress=0}={}){
@@ -22874,8 +22763,8 @@ function illustrativeCancellationPair({primaryMass=1,secondaryMass=1,primarySpin
 return {cancellationMasses,illustrativeCancellationPair};
 };
 __factories["tidal-shape.js"]=function(__modules){
-// Stylized, one-sided displaced water cap over a spherical rocky core.
-// This is an illustrative composite surface, not an equilibrium tide prediction.
+
+
 function tidalShape(position,primary,basis,amount){
  const delta=primary.map((v,i)=>v-position[i]),length=Math.hypot(...delta)||1;
  const direction=delta.map(v=>v/length),local=basis.map(axis=>axis.reduce((s,v,i)=>s+v*direction[i],0));
@@ -23221,8 +23110,6 @@ return {inverse4,multiply4,composeEyeFrame,XRViewController};
 };
 __factories["planet-textures.js"]=function(__modules){
 const { PLANET_TEXTURE_DATA }=__modules["planet-texture-data.js"];
-// Two bounded GPU textures: a 1024-square overview atlas and one focused map.
-// The standalone edition embeds the JPEGs. The hosted edition supplies immutable image URLs.
 function dataBlob(uri){
  const comma=uri.indexOf(','),raw=atob(uri.slice(comma+1)),bytes=new Uint8Array(raw.length);
  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
@@ -23254,29 +23141,41 @@ async function decode(uri,maxSize,signal){
 }
 class PlanetTextureCache{
  constructor(gl){
-  this.gl=gl;this.atlas=null;this.focus=null;this.atlasReady=false;this.focusId=0;this.targetId=0;this.focusSize=0;this.pending=false;this.error=null;this.disposed=false;this.epoch=0;this.atlasPromise=null;this.focusPromise=null;
+  this.gl=gl;this.atlas=null;this.focus=null;this.atlasReady=false;this.focusId=0;this.targetId=0;this.focusSize=0;this.pending=false;this.error=null;this.disposed=false;this.epoch=0;this.atlasPromise=null;this.atlasSize=0;this.atlasTarget=0;this.focusPromise=null;
   this.maxTextureSize=Number(gl.getParameter(gl.MAX_TEXTURE_SIZE))||2048;
+  this.filter=gl.getExtension?.('EXT_texture_filter_anisotropic');
+  this.limbSamples=this.filter?Math.min(4,Number(gl.getParameter(this.filter.MAX_TEXTURE_MAX_ANISOTROPY_EXT))||1):1;
   this.atlasRequest=null;this.focusRequest=null;this.targetSize=0;this.arrival=null;
   this.unsupported=typeof createImageBitmap!=='function'&&typeof Image==='undefined';
   this.atlas=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.atlas);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([127,127,127]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  }
- ready(id=0,size=0){return this.unsupported||(this.atlasReady&&(!PLANET_TEXTURE_DATA.maps[id]||this.focusId===Number(id)&&this.focusSize>=size));}
- upload(image,old){
+ mapSize(id,size){return Math.min(size,this.maxTextureSize,PLANET_TEXTURE_DATA.meta[id]?.width||Infinity);}
+ ready(id=0,size=0){
+  if(this.unsupported)return true;
+  if(!this.atlasReady)return false;
+  if(!PLANET_TEXTURE_DATA.maps[id])return this.atlasSize>=Math.min(size,1024,this.maxTextureSize);
+  return this.focusId===Number(id)&&this.focusSize>=this.mapSize(id,size);
+ }
+ upload(image,old,globe=false){
   const g=this.gl,t=old||g.createTexture();
   try{
    g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
-   // Browser GL errors are numeric flags, not JavaScript exceptions.
+
    for(let i=0;i<4;i++){const error=g.getError?.();if(typeof error!=='number'||error===0)break;}
    g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,image);
    const error=g.getError?.();if(typeof error==='number'&&error!==0)throw new Error('The GPU could not upload an included planetary map (graphics error '+error+').');
-   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
    const power=n=>n>0&&(n&(n-1))===0,pot=power(image.width)&&power(image.height);
+
+   // textures stay clamped, including on older WebGL 1 implementations.
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,globe&&pot?g.REPEAT:g.CLAMP_TO_EDGE);
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+   if(globe&&pot&&this.limbSamples>1)g.texParameterf(g.TEXTURE_2D,this.filter.TEXTURE_MAX_ANISOTROPY_EXT,this.limbSamples);
    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,pot?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);if(pot){g.generateMipmap(g.TEXTURE_2D);const mipError=g.getError?.();if(typeof mipError==='number'&&mipError!==0)g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);}
    return t;
   }catch(error){if(!old)g.deleteTexture(t);throw error;}finally{image.close?.();}
  }
 
- // Keep one small, fully uploaded arrival map beside the current focused
+
  // map. No cold-start work is scheduled until the local atlas is usable.
  prepareArrival(id){
   if(this.arrival?.id===id)return;
@@ -23287,9 +23186,9 @@ class PlanetTextureCache{
   this.arrival=slot;
   slot.done=decode(PLANET_TEXTURE_DATA.maps[id],slot.size,slot.request.signal).then(bitmap=>{
    if(this.arrival!==slot||this.disposed){bitmap?.close?.();return;}
-   if(bitmap)slot.texture=this.upload(bitmap,null);
+   if(bitmap)slot.texture=this.upload(bitmap,null,true);
   }).catch(()=>{
-   // Refinement is optional. Keep a failed attempt bounded until the route
+
    // changes; the normal focused request can still fetch on arrival.
   });
  }
@@ -23308,9 +23207,10 @@ class PlanetTextureCache{
  ensure(id=0,options={}){
   if(!PLANET_TEXTURE_DATA.atlas)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
   id=PLANET_TEXTURE_DATA.maps[id]?Number(id):0;if(this.disposed)return Promise.reject(new Error('Planet textures were disposed.'));if(this.unsupported||!PLANET_TEXTURE_DATA.atlas)return Promise.resolve();
-  const size=Math.min(options.maxSize||(options.high?4096:2048),this.maxTextureSize);
+  const budget=Math.min(options.maxSize||(options.high?4096:2048),this.maxTextureSize);
+  const size=this.mapSize(id,budget);
   if(this.ready(id,size)){
-   // The observer may turn back to an already uploaded world while its
+
    // previous focus is waiting on a slow exit-map decode. Keep this world.
    if(this.focusPromise&&this.targetId!==id){
     this.epoch++;this.focusRequest?.abort();this.focusRequest=null;
@@ -23318,14 +23218,21 @@ class PlanetTextureCache{
    }
    return Promise.resolve();
   }
-  if(!this.atlasPromise){
+
+  // needs more detail. A ready atlas lets a focused map start immediately.
+  if(!this.atlasReady||!id)this.atlasTarget=Math.max(this.atlasTarget,Math.min(1024,budget));
+  if(!this.atlasPromise&&this.atlasSize<this.atlasTarget){
    this.atlasRequest=new AbortController();
-   this.atlasPromise=decode(PLANET_TEXTURE_DATA.atlas,Math.min(1024,size),this.atlasRequest.signal).then(bitmap=>{
-    if(this.disposed){bitmap?.close?.();return;}
-    if(bitmap){this.atlas=this.upload(bitmap,this.atlas);this.atlasReady=true;}
-   }).catch(error=>{this.atlasPromise=null;throw error;});
+   this.atlasPromise=(async()=>{
+    while(!this.disposed&&this.atlasSize<this.atlasTarget){
+     const width=this.atlasTarget;
+     const bitmap=await decode(PLANET_TEXTURE_DATA.atlas,width,this.atlasRequest.signal);
+     if(this.disposed||!bitmap){bitmap?.close?.();return;}
+     this.atlas=this.upload(bitmap,this.atlas);this.atlasReady=true;this.atlasSize=width;
+    }
+   })().finally(()=>{this.atlasPromise=null;});
   }
-  // Frames can arrive much faster than an image. Share the in-flight decode
+
   // and fold quality upgrades into one request for the newest required size.
   if(this.targetId===id&&this.focusPromise){
    this.targetSize=Math.max(this.targetSize,size);return this.focusPromise;
@@ -23348,7 +23255,7 @@ class PlanetTextureCache{
     const bitmap=await decode(PLANET_TEXTURE_DATA.maps[id],targetSize,request.signal);
     if(this.disposed||epoch!==this.epoch){bitmap?.close?.();return;}
     if(!bitmap)return;
-    this.focus=this.upload(bitmap,this.focus);this.focusId=id;this.focusSize=targetSize;
+    this.focus=this.upload(bitmap,this.focus,true);this.focusId=id;this.focusSize=targetSize;
    }
   })().catch(error=>{if(epoch===this.epoch){this.error=error;throw error;}}).finally(()=>{
    if(epoch===this.epoch){this.pending=false;this.focusPromise=null;this.focusRequest=null;}
@@ -23377,10 +23284,10 @@ const PLANET_TEXTURE_DATA=(function surfaceLocations(atlas, maps, meta) {
 return {PLANET_TEXTURE_DATA};
 };
 __factories["freefall.js"]=function(__modules){
-// Equatorial timelike Kerr geodesic (G=M=c=1 internally): an unpowered
+
 // particle released at rest relative to a locally nonrotating observer at r0.
-// Lz=Q=0, E=alpha(r0); dt/dtau=E/alpha² and dphi/dt is the ZAMO drag.
-// Local speed is relative to that observer, not the Boyer–Lindquist dr/dt.
+
+
 const c=299792458,bins=96,cache=new Map();
 const nodes=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363];
 const weights=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
@@ -23389,7 +23296,7 @@ function state(p,w){
  const {a,a2,x0,gap0,root,sep,E,k,H0}=p;
  const t=Math.tanh(w),delta=gap0/Math.cosh(w)**2,x=root+delta,inner=sep+delta;
  const H=x*x+a2+2*a2/x,D=delta*inner,alpha=Math.sqrt(D/H);
- // E²H−Δ vanishes at release. Factor it rather than subtracting nearly equal values.
+
  const B=k*x-4*a2/(x0*H0)+2*E*E*a2/(x*x0),diff=gap0*t*t*B;
  const uRadial=-Math.sqrt(diff)/x,omega=2*a/(x*H);
  const gamma=E/alpha,q=gamma/alpha;
@@ -23397,7 +23304,7 @@ function state(p,w){
  const gravExcess=(2*(x+a2/x)/H)/((1+alpha)*alpha);
  // dr/dw and dr/dtau both vanish at release; their ratio here is regular there.
  const tauW=2*delta*x/Math.sqrt(gap0*B);
- // Polar chart acceleration describes the plotted curve, never felt load.
+
  const Hp=2*x-2*a2/(x*x),logQp=Hp/H-2*(x-1)/D,vr=uRadial/q;
  const ur2=diff/(x*x),rTT=((1-k*x-E*E*a2/(x*x))/(x*x)-ur2/x-ur2*logQp)/(q*q);
  return {x,delta,alpha,gamma,q,uRadial,omega,tauW,kinExcess,gravExcess,
@@ -23417,7 +23324,7 @@ function integrals(p,lo,hi){
 function plan(rg,a,start,end){
  if(!(rg>0&&Number.isFinite(rg)&&Number.isFinite(a)&&Math.abs(a)<=1&&start>end&&Number.isFinite(start)&&Number.isFinite(end)))return null;
  const d=Math.sqrt((1-a)*(1+a)),root=1+d,x0=start/rg;
- // Keep the exterior gap as a difference in SI units before normalizing.
+
  const gap0=(start-root*rg)/rg,gap1=(end-root*rg)/rg;
  if(!(gap1>0&&gap0>gap1))return null;
  const a2=a*a,H0=x0*x0+a2+2*a2/x0,E=Math.sqrt(gap0*(gap0+2*d)/H0);
@@ -23429,14 +23336,14 @@ function plan(rg,a,start,end){
  return p;
 }
 
-// This angle is the camera guide's apparent-capture approximation, evaluated
+
 // with atan2 so its slope stays regular through the photon-sphere radius.
 function limb(r){return Math.atan2(Math.sqrt(27*r),(r-3)*Math.sqrt(r+6));}
 function visualPace(p,f){
  if(!p.visual){
   const theta0=limb(p.x0),thetaSpan=Math.max(1e-20,limb(state(p,p.W).x)-theta0),logSpan=2*Math.log(Math.cosh(p.W));
   const az=Math.abs(p.rows[bins][2]),azScale=Math.max(1,az),radSpan=p.gap0*(Math.tanh(p.W)**2),weight=.79+.21*az/azScale;
-  // Give the long radial approach, growth of the shadow, and near-horizon
+
   // sweep some screen time. None of the weights enter the geodesic or clocks.
   p.visual=p.rows.map((row,i)=>{
    const w=p.W*i/bins,y=state(p,w),x=y.x,t=Math.tanh(w);
@@ -23452,8 +23359,8 @@ function visualPace(p,f){
  const target=f<=.5?tail:1-tail,rate=end<ramp?top*(1-Math.cos(angle))/2:top;
  const table=p.visual;let low=0,high=bins;
  while(high-low>1){const mid=(low+high)>>1;if(table[mid][0]<target)low=mid;else high=mid;}
- // Invert a cubic with the physical derivatives at adjacent cached samples.
- // Its continuous slope avoids jumps in apparent speed at table boundaries.
+
+
  const step=p.W/bins,A=table[low][0],D=table[high][0]-A,b=table[low][1]*step,c=3*D-2*b-table[high][1]*step,d=b+table[high][1]*step-2*D;
  let u=Math.min(1,Math.max(0,(target-A)/D)),l=0,h=1;
  for(let i=0;i<20;i++){
@@ -23471,10 +23378,10 @@ function sampleEquatorialFreefall(rgMeters,spin,startRadiusMeters,endRadiusMeter
  if(!p){p=plan(rgMeters,spin,startRadiusMeters,endRadiusMeters);if(!p)return null;
   if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(key,p);}
  if(!Number.isFinite(fraction))return null;
- // Playback is a reparameterization, not coordinate or proper time. This
+
  // resolves the exterior approach while keeping the release and cutoff finite.
  const f=Math.min(1,Math.max(0,fraction));
- // Cosine ramps in the playback parameter leave zero camera velocity at the
+
  // freeze. Do not change the physical, incoming local speed or clock there.
  const up=.65,down=.08,top=1/(1-(up+down)/2);
  let s,ds;
@@ -23498,6 +23405,7 @@ function sampleEquatorialFreefall(rgMeters,spin,startRadiusMeters,endRadiusMeter
 return {sampleEquatorialFreefall};
 };
 __factories["cpu-renderer.js"]=function(__modules){
+const {NEARBY_MOUTH_SEPARATION}=__modules["bridge-math.js"];
 const {gateView}=__modules["gate-optics.js"];
 const {gateScreenBounds,gateSkyStages,paintGateThroat}=__modules["gate-canvas-optics.js"];
 const {rainbowDiscColor}=__modules["disc-rainbow.js"];
@@ -24053,15 +23961,15 @@ class CpuRenderer extends BlackHoleRenderer {
    const basis=cpuBodyBasis(body,this.configCache.primaryBasis,this.time),view=this.cameraFrame;
    const light=this.planetSunDirection(body);
    yield* earthCanvasStages(ctx,{r,basis,view,light,time:this.time,coarse:r<64||this.cpuGeometry===0,color:(c,a=1)=>cpuColor(c,s.spectrum,'surface',a)});
-  }else if(id===26){
-   const stripes=['#323f61','#558c92','#90cbbb','#397d78','#729f98'];
+  }else if(id===26||id===30){
+   const stripes=id===30?['#776453','#bdaa91','#d3c4a5','#937255','#b79f7e']:['#323f61','#558c92','#90cbbb','#397d78','#729f98'];
    for(let j=0;j<14;j++){
     const y=(-.91+j*.138)*r,x=Math.sqrt(Math.max(0,r*r-y*y));
     ctx.strokeStyle=cpuColor(stripes[j%stripes.length],s.spectrum,'surface',.69);ctx.lineWidth=r*(.038+.025*(1+Math.sin(j*3.2)));
     ctx.beginPath();ctx.moveTo(-x,y);ctx.bezierCurveTo(-x*.35,y+r*.027,x*.35,y-r*.049,x,y);ctx.stroke();
    }
-   ellipse(.31,.24,.17,.071,'#9bad92',.86,-.11);ellipse(.31,.24,.107,.04,'#385962',.89,-.11);yield;
-  }else if(id===25){
+   ellipse(.31,.24,.17,.071,id===30?'#dbcba6':'#9bad92',.86,-.11);ellipse(.31,.24,.107,.04,id===30?'#997952':'#385962',.89,-.11);yield;
+  }else if(id===25||id===27){
    // A bounded set of body-fixed mineral provinces and smaller mesas. Project
    // the irregular outlines onto the disk so they foreshorten at the limb.
    const b=cpuBodyBasis(body,this.configCache.primaryBasis,this.time),view=this.cameraFrame;
@@ -24071,7 +23979,7 @@ class CpuRenderer extends BlackHoleRenderer {
     const n=[cl*co,sl,cl*si],east=[-si,0,co],north=[-sl*co,cl,-sl*si];
     if(dot(world(n),view.forward)>-.16)continue;
     const dust=i%3!==0,w=dust?.30:.19,h=(.30+seeded(i+18)*.4)*w;
-    fill(dust?'#e3aa6c':'#843f2c',dust?.37:.45);
+    fill(id===27?(dust?'#bd8866':'#352f31'):(dust?'#e3aa6c':'#843f2c'),dust?.37:.45);
     ctx.beginPath();for(let k=0;k<16;k++){
      const a=k*TAU/16,edge=.87+.13*Math.sin(3*a+i)+.08*Math.sin(5*a-i);
      const p=world(unit(n.map((v,j)=>v+edge*(w*Math.cos(a)*east[j]+h*Math.sin(a)*north[j]))));
@@ -24089,11 +23997,12 @@ class CpuRenderer extends BlackHoleRenderer {
    if(id===9)ellipse(-.3,-.25,.16,.065,'#1d417c',.8,-.15);
   }else if(id===10){ellipse(.12,.2,.3,.32,'#e1d7bc',.9,.4);ellipse(.35,.13,.25,.25,'#ece3cc',.9,-.5);ellipse(-.45,-.1,.26,.2,'#75513f',.6);}
   else if(id===12){for(let j=0;j<7;j++){const x=Math.sin(j*2.3)*.62,y=Math.cos(j*1.9)*.59;ellipse(x,y,.06,.04,j%2?'#683e2a':'#e6a84c',.9);} }
-  else if(id===13||id===17){ctx.strokeStyle=cpuColor(id===13?'#ad8e74':'#668e9f',s.spectrum,'surface',.55);ctx.lineWidth=Math.max(.5,r*.012);for(let j=0;j<6;j++){ctx.beginPath();const y=-.65+j*.24;ctx.moveTo(-r*.6,y*r);ctx.lineTo(-r*.14,(y+.13)*r);ctx.lineTo(r*.36,(y-.14)*r);ctx.lineTo(r*.6,y*r);ctx.stroke();}}
+  else if(id===13||id===17||id===29){ctx.strokeStyle=cpuColor(id===13?'#ad8e74':'#668e9f',s.spectrum,'surface',.55);ctx.lineWidth=Math.max(.5,r*.012);for(let j=0;j<6;j++){ctx.beginPath();const y=-.65+j*.24;ctx.moveTo(-r*.6,y*r);ctx.lineTo(-r*.14,(y+.13)*r);ctx.lineTo(r*.36,(y-.14)*r);ctx.lineTo(r*.6,y*r);ctx.stroke();}}
   else if(id===16||id===6){for(let j=0;j<6;j++)ellipse(Math.sin(j*1.7)*.4,-.6+j*.22,.4,.035,id===16?'#b88745':'#e6c893',.5,j*.11);}
   else {
    if(id===2){for(const[x,y,a,b]of [[-.35,-.15,.27,.24],[.1,-.42,.22,.15],[.39,-.13,.24,.18],[-.15,.34,.13,.17]])ellipse(x,y,a,b,'#5f656a',.65);yield;}
    if(id===21)ellipse(-.3,0,.48,.75,'#46362b',.8);
+   if(id===28){ellipse(.29,-.17,.27,.22,'#493f3c',.62);ellipse(-.42,.32,.15,.10,'#514743',.61);}
    const count=Math.min(this.cpuProfile.craters,Math.floor(r*.6));
    for(let j=0;j<count;j++){const a=seeded(j+340)*TAU,rho=Math.sqrt(seeded(j+781))*.78,size=.015+.045*seeded(j+989),x=Math.cos(a)*rho,y=Math.sin(a)*rho;ellipse(x,y,size,size*.85,'#555253',.35);ctx.strokeStyle=cpuColor('#c7c3b7',s.spectrum,'surface',.4);ctx.lineWidth=Math.max(.5,r*.006);ctx.beginPath();ctx.ellipse(x*r,y*r,size*r,size*r*.85,0,0,TAU);ctx.stroke();if(j%8===7)yield;}
   }
@@ -24134,6 +24043,26 @@ class CpuRenderer extends BlackHoleRenderer {
    flush(width);yield;
   }
   ctx.restore();
+ }
+ nearbyMouthLayers(){
+  const frame=this.cameraFrame,b=this.configCache.bridgeRadius,axis=this.configCache.primaryBasis[2],layers=[];
+  for(const k of [0,NEARBY_MOUTH_SEPARATION]){
+   const center=scale(axis,k*b),rel=center.map((v,i)=>v-frame.observer[i]),range=Math.hypot(...rel);
+   const bounds=gateScreenBounds(rel,8*b,frame,this.canvas.width,this.canvas.height);
+   if(!bounds)continue;
+   if(this.state.spectrum==='geometry'){
+    this.geometryOutline(center,.5*b,'#a8dcf8');continue;
+   }
+   // The Canvas ray lookup accepts proper radial distance. Orient its
+   // local polar chart toward the camera, then reflect transmitted rays
+   // about the common mouth axis to place them on the same sky.
+   const radial=range?scale(rel,-1/range):axis;
+   const origin=scale(radial,Math.max(0,range-.25*b*b/Math.max(range,b*.5)));
+   const lens={origin,radius:b,bounds,view:{axis:radial,exitAxis:axis,skyRotation:0,exitSky:0},transmitted:[]};
+   const depth=Math.max(0,dot(rel,frame.forward));
+   layers.push({type:'gate-sky',lens,gateDepth:depth+b},{type:'gate-throat',lens,gateDepth:depth});
+  }
+  return layers;
  }
  networkGateLayers(body){
   const f=this.cameraFrame,w=this.canvas.width,h=this.canvas.height,rel=cameraRelative(body.position,f),z=dot(rel,f.forward);
@@ -24260,10 +24189,35 @@ class CpuRenderer extends BlackHoleRenderer {
    ctx.fillRect(-r*.5,-r*.08,r,r*.16);ctx.fillRect(-r*.08,-r*.37,r*.16,r*.74);ctx.fillStyle=cpuColor('#a89250',s.spectrum);for(const x of [-.78,.48])for(const y of [-.65,.08])ctx.fillRect(r*x,r*y,r*.3,r*.55);
   }else if(type==='astronaut'){
    ctx.beginPath();ctx.arc(0,-r*.46,r*.22,0,TAU);ctx.fill();ctx.fillRect(-r*.22,-r*.2,r*.44,r*.55);ctx.fillRect(-r*.18,r*.3,r*.13,r*.48);ctx.fillRect(r*.05,r*.3,r*.13,r*.48);ctx.fillRect(-r*.42,-r*.14,r*.22,r*.17);ctx.fillRect(r*.2,-r*.14,r*.22,r*.17);ctx.fillStyle=cpuColor('#dbad46',s.spectrum);ctx.beginPath();ctx.ellipse(0,-r*.46,r*.17,r*.12,0,0,TAU);ctx.fill();
+  }else if(type==='star'&&r>=12&&s.spectrum==='visible'){
+   const disc=ctx.createRadialGradient(0,0,0,0,0,r);disc.addColorStop(0,c);
+   for(const [stop,mu] of [[.67,.74],[.91,.41],[1,0]])disc.addColorStop(stop,cpuColor(stellarTint,s.spectrum,starKind,1,1,starFade*(.44+.56*mu)));
+   ctx.fillStyle=disc;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();
+   ctx.save();ctx.clip();
+   // A bounded projected spot/plume field for the low-cost canvas renderer.
+   const giant=['redgiant','tzo'].includes(body.starStyle),compact=['neutron','whitedwarf'].includes(body.starStyle);
+   const count=compact?2:giant?30:74,phase=this.time*.07*(body.bodyParams?.[3]??body.rotation??1);
+   const f=this.cameraFrame;
+   for(let i=0;i<count;i++){
+    const z=compact?(i?-.66:.66):2*(i+.20+.6*seeded(i+67))/count-1,ring=Math.sqrt(1-z*z);
+    const angle=phase+(compact?i*Math.PI:i*2.4+seeded(i+72));
+    const n=[ring*Math.cos(angle),z,ring*Math.sin(angle)],mu=-dot(n,f.forward);
+    if(mu<=.04)continue;
+    const x=dot(n,f.right)*r,y=-dot(n,f.up)*r,spot=!giant&&!compact&&seeded(i+90)<(body.spots??.25)*.35;
+    const width=r*(compact?.25:giant?.22+.14*seeded(i):spot?.057:.048);
+    if(width<1)continue;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y,x));ctx.scale(Math.max(.12,mu),1);
+    const glow=ctx.createRadialGradient(0,0,0,0,0,width);
+    const alpha=compact?.35:spot?.76:giant?.26:.13;
+    const shade=spot?'39,16,9':!compact&&seeded(i+23)<.42?'87,43,20':'255,241,214';
+    glow.addColorStop(0,'rgba('+shade+','+alpha+')');glow.addColorStop(.55,'rgba('+shade+','+(spot?.68:.41)*alpha+')');glow.addColorStop(1,'rgba('+shade+',0)');
+    ctx.fillStyle=glow;ctx.fillRect(-width,-width,2*width,2*width);ctx.restore();
+   }
+   ctx.restore();
   }else{const g=ctx.createRadialGradient(-r*.3,-r*.3,0,0,0,r);g.addColorStop(0,c);g.addColorStop(1,type==='star'?cpuColor(body.starStyle==='tzo'?'#763719':'#a74413',s.spectrum,starKind,1,1,starFade):cpuColor('#020710',s.spectrum));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();}
   if(type==='star'&&(body.corona??.35)>0){
    const strength=body.corona??.35,halo=ctx.createRadialGradient(0,0,r,0,0,r*2.2);halo.addColorStop(0,cpuColor(stellarTint,s.spectrum,body.starStyle==='tzo'?'tzo-wind':'hot',Math.min(.8,strength*.35),1,starFade));halo.addColorStop(1,'transparent');ctx.fillStyle=halo;ctx.fillRect(-r*2.2,-r*2.2,r*4.4,r*4.4);
-   ctx.fillStyle=cpuColor('#402315',s.spectrum,starKind,Math.min(.8,body.spots??.35),1,starFade);for(let n=0;n<8;n++){const a=seeded(n+39)*TAU+this.time*.07*(this.sceneId==='thorne-zytkow'?(body.bodyParams?.[3]||0):(body.rotation??1)),rho=r*Math.sqrt(seeded(n+98))*.82;ctx.beginPath();ctx.ellipse(Math.cos(a)*rho,Math.sin(a)*rho,r*(.035+.04*seeded(n+7)),r*.035,0,0,TAU);ctx.fill();}
+   ctx.fillStyle=cpuColor('#402315',s.spectrum,starKind,Math.min(.8,body.spots??.35),1,starFade);if(s.spectrum!=='visible'||r<12)for(let n=0;n<8;n++){const a=seeded(n+39)*TAU+this.time*.07*(this.sceneId==='thorne-zytkow'?(body.bodyParams?.[3]||0):(body.rotation??1)),rho=r*Math.sqrt(seeded(n+98))*.82;ctx.beginPath();ctx.ellipse(Math.cos(a)*rho,Math.sin(a)*rho,r*(.035+.04*seeded(n+7)),r*.035,0,0,TAU);ctx.fill();}
   }
   if(['planet','moon','planetoid','asteroid'].includes(type)&&!body.surfaceId&&body.planetStyle==='gas'){
    ctx.strokeStyle=cpuColor(body.color||s.planetColor,s.spectrum,'surface',.28);ctx.lineWidth=Math.max(.5,r*.06);
@@ -24528,7 +24482,8 @@ else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
   const bridgeStage=this.state.bridge&&this.getBridgeStage();
   const gate=bridgeStage?.hardware?gateCanvasLayers(this.cameraFrame,this.configCache.bridgeRadius,this.configCache.primaryBasis,bridgeStage,this.canvas.width,this.canvas.height,this.cpuGeometry,
    (hex,lit,light)=>geometry?(lit?'#92d9f5':'#477a97'):cpuColor(hex,this.state.spectrum,lit?'source':'surface',1,1,light)):null;
-  if(!gate)this.bridge();this.bridgeBubble();yield;
+  const nearby=this.state.bridge&&this.sceneId==='nearby-wormhole-loop';
+  if(!gate&&!nearby)this.bridge();this.bridgeBubble();yield;
   const display=this.displayState(),sceneBodies=this.isDriveOpenSpace()?this.objectFrames.filter(b=>b.id===this.driveId):this.hasWaypoints?this.objectFrames.filter(b=>b.type!=='waypoint'):[...this.objectFrames];
   // Geometry masks are painted in depth order with bodies, preserving the
   // schematic foreground/behind relationship for black and white boundaries.
@@ -24557,6 +24512,7 @@ else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
   const layers=[...bodies.flatMap(body=>body.type==='gate'?this.networkGateLayers(body):body.catalogId===K2_GRID?solarNetworkLayers(body,this.cameraFrame.observer):body.catalogId==='earth-elevator-network'?earthNetworkLayers(body,this.cameraFrame.observer):body.catalogId===TOROID_ID?toroidLayers(body,this.cameraFrame.observer,this.canvas.height):body.catalogId==='dyson-collectors'?swarmLayers(body,this.cameraFrame.observer):body.catalogId==='swarm-aster'?[]:brainTier(body.catalogId)?brainLayers(body,this.cameraFrame.observer):[body]),...this.nebulaClouds()];
   // Keep primary horizons/discs in the same depth ordering as nearby clouds.
   if(display.blackHole&&!geometry)for(let k=0;k<(this.state.binary&&this.holeData[7]>0?2:1);k++)layers.push({type:'hole',holeIndex:k,position:Array.from(this.holeData.slice(k*4,k*4+3))});
+  if(nearby)layers.push(...this.nearbyMouthLayers());
   if(gate)layers.push(...gate.layers,{type:'gate-aperture',gateDepth:gate.portalDepth});
   const depth=body=>body.gateDepth??dot(cameraRelative(body.position,this.cameraFrame),this.cameraFrame.forward);
   layers.sort((a,b)=>depth(b)-depth(a));
@@ -24621,8 +24577,8 @@ const unit=v=>{const s=1/(length(v)||1);return [v[0]*s,v[1]*s,v[2]*s];};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const background='#02050b';
 
-// A conservative screen rectangle for rays entering the finite lensing region.
-// The exact tangent extrema include an off-axis sphere and the near plane.
+
+
 function gateScreenBounds(center,range,frame,w,h){
  const z=dot(center,frame.forward),pixels=h/(.83*Math.max(1,1.35*h/w));
  if(z<=-range)return null;
@@ -24639,7 +24595,7 @@ function gateScreenBounds(center,range,frame,w,h){
  return right>left&&bottom>top?{left,right,top,bottom,pixels}:null;
 }
 
-// Index the same stars that the ordinary Canvas sky draws. A cube map keeps
+
 // rays at the poles and the meridian continuous. It contains no image bytes.
 function starCell(v){
  const a=Math.abs(v[0]),b=Math.abs(v[1]),c=Math.abs(v[2]);
@@ -24680,7 +24636,7 @@ function surfaceSampler(world,makeColor,basis){
  };
 }
 
-// Rasterize only the affected rectangle. Adjacent sky and planet samples
+
 // of the same shade become one command; yield between rows for responsive
 // cancellation and retain only transmitted runs for the depth-sorted throat.
 function* gateSkyStages(ctx,layer,frame,w,h,settings){
@@ -24717,9 +24673,9 @@ function* gateSkyStages(ctx,layer,frame,w,h,settings){
    let shade=null,peer=false;
    const toward=-dot(origin,ray);
    if(distance<=limit||(toward>0&&length(origin.map((v,i)=>v+toward*ray[i]))<limit)){
-    const bent=gateRay(origin,ray,radius,view.axis);
+    const bent=gateRay(origin,ray,radius,view.axis,view.exitAxis);
     peer=bent.peer;
-    // Leave the ordinary sky untouched wherever the mapped ray occupies
+
     // the same pixel. This also retains distant minor moons and stations.
     if(peer||distance<=radius||length(bent.direction.map((v,i)=>v-ray[i]))>.45/pixels){
      shade=(peer?farSurface:nearSurface)(bent.direction);
@@ -24745,7 +24701,6 @@ return {gateScreenBounds,gateSkyStages,paintGateThroat};
 };
 __factories["earth-canvas.js"]=function(__modules){
 const {EARTH_OUTLINES}=__modules["earth-outlines.js"];
-// Bounded vector geography for the worker's Canvas fallback: no texture
 // decoding, per-pixel pass or screen-fixed continent shapes.
 const tau=2*Math.PI;
 const clamp=v=>Math.min(1,Math.max(0,v));
@@ -24785,7 +24740,7 @@ function* earthCanvasStages(ctx,{r,basis,view,light,time,color,coarse}){
   }
   ctx.fill('evenodd');yield;
  }
- // Interrupted fronts and spiral arms follow rotating, body-fixed latitudes.
+
  const drift=.09*Math.sin(time*.0016);
  function cloudStroke(fn,steps){
   ctx.beginPath();let pen=false;
@@ -24809,8 +24764,8 @@ function* earthCanvasStages(ctx,{r,basis,view,light,time,color,coarse}){
  }
  yield;
  const lx=dot(light,view.right),ly=-dot(light,view.up),lz=-dot(light,view.forward);
- // At projected latitude y, the terminator lies at x=-lz*sqrt(1-y²).
- // Concentric optical bands shade the map and clouds together at every phase.
+
+
  ctx.rotate(Math.atan2(ly,lx));
  ctx.fillStyle='rgba(1,8,20,.37)';
  for(let k=0;k<6;k++){
@@ -24823,7 +24778,6 @@ function* earthCanvasStages(ctx,{r,basis,view,light,time,color,coarse}){
  ctx.restore();
 }
 
-// Sample the same vector coastline through a lensed ray. A small
 // equirectangular mask is built only when an Earth-facing gate is open.
 let surfaceClasses;
 function earthSurfaceClass(normal){
@@ -24861,8 +24815,8 @@ function earthSurfaceClass(normal){
 return {earthSurfaceClass,earthCanvasStages};
 };
 __factories["earth-outlines.js"]=function(__modules){
-// Generated from the bundled NASA Blue Marble map by scripts/generate-earth-outlines.py.
-// Each integer packs a half-texel x and y from a 240 x 120 equirectangular grid.
+
+
 const EARTH_OUTLINES=[[[10260,[[13334,12312,12318,12328,16424,20520,19494,20516,20514,20507,20500,19474,18449,17426,16400,15378,15379,14354,13332,13334],[17432,17431,17432],[14336,13312,14338,14340,14854,15367,15368,16394,17416,17414,16388,16384,14336]]],[10300,[[10316,10320,12368,12362,11336,10314,10316],[13352,12328,12844,13358,13359,12848,13361,13362,13369,12858,13376,13378,12868,13381,13382,13392,16464,15438,16460,16464,20560,20554,20552,20542,20532,20526,19500,19498,20520,16936,13352]]],[10340,[[6254,5232,5234,5240,8312,8308,7282,7280,6254],[8303,7280,8305,9329,9842,10355,11381,11892,12404,13430,13432,17528,18550,18548,19570,20594,20582,20571,20560,16464,13392,13394,13395,13394,12368,10320,10324,10326,11352,11358,10336,10338,11364,12388,12390,13416,14438,14437,14438,14442,13420,13422,12398,11375,10352,9327,8303],[18518,19540,19542,19544,18518],[14424,14423,14424,14425,14424],[14430,14428,14430],[9298,8276,8278,8280,9306,10328,10326,10324,9298],[9308,8286,8800,9313,9824,10334,9308],[9320,8298,8300,9326,10348,10346,9320],[9332,8310,8312,10360,10359,10358,10357,9332],[11368,10346,10348,11374,12396,12394,11368]]],[10380,[[5242,4220,4226,4236,4246,4248,5274,5279,4768,9376,9372,9362,8336,7314,7315,6804,6295,6294,6290,6800,7308,8330,8328,9350,9348,10370,9856,9854,10365,11390,10368,10370,10884,10374,10376,11402,11404,12430,12434,12948,13461,14486,14488,14490,15516,16540,18584,18580,18579,18576,17550,17548,16522,15501,14988,15498,14472,13960,13446,13444,14466,15490,16512,17024,17537,18048,18558,17532,17020,17530,17528,13432,14458,14460,13436,13432,11384,10362,9850,10360,8312,8314,8312,5240,5242],[9340,9339,9340],[16534,16536,16534],[10876,11388,11390,10876],[19590,18568,18574,18576,20628,20621,20614,19590]]],[10420,[[4283,3772,3774,3780,4293,4294,4296,9416,14536,14535,15046,15554,16576,16571,17082,17594,20660,20144,19631,19630,16552,16040,15527,15016,14506,13482,13481,13992,13479,12968,12456,12454,10402,9376,4768,4258,4260,4774,4268,4274,4280,4283]]],[10460,[[5320,4296,4298,4300,4302,5328,5334,6360,7382,7380,8404,9429,11474,11470,11472,12498,13520,13006,13518,14540,14536,9928,5320],[16592,16082,16596,15574,15576,15578,16604,17626,17624,18134,18130,17617,16592]]],[10500,[[7422,6400,6402,6916,6406,6408,7434,8966,8452,8448,7422],[13576,13577,13580,13070,12560,12566,13592,15640,15639,16150,15636,16659,16660,16662,16663,16152,19736,18711,18710,18192,18703,19727,20240,20242,20244,20758,20749,19723,19212,18701,17676,18186,18696,19718,20232,20745,20735,20725,19702,18680,18170,17660,17662,15618,14595,14084,14597,14598,13576],[16142,17677,17678,16655,16142],[16646,17667,18690,19715,19716,19717,18694,18182,17671,16647,16646]]],[10540,[[10552,9530,9532,10558,11580,11578,12602,13624,13622,12596,11573,11062,10552],[14616,13592,13600,14626,14628,15654,16676,16674,16160,15646,15644,16669,17693,18204,18716,19742,18718,17696,17698,16676,16678,16680,16168,15655,14635,14636,15659,15660,15662,14640,14644,14134,14136,13626,13632,17728,17727,18752,20800,20792,20785,20784,20782,20772,20762,19738,19736,16152,15641,15640,14616],[17708,18222,17711,17710,17708],[18750,18752,18750]]],[10580,[[10593,10082,9572,9576,15208,20840,20830,20820,20810,20800,18752,17729,17728,13632,13638,13128,12616,11594,11595,11084,10574,11600,11602,11092,11094,11608,11610,10588,10593]]],[10620,[[6506,5484,5486,5488,6514,7026,7539,8050,7537,7536,7534,7532,6506],[7542,7032,8572,8578,8580,9094,9607,10118,10629,10630,10638,11152,16272,20880,20870,20860,20850,20840,15208,9576,9579,9068,8558,8562,8566,7542],[17802,18825,18826,18827,17803,17802]]],[10660,[[9638,8616,9642,10666,11182,10671,10672,10674,11188,10678,11703,11704,16312,20920,20909,20898,20889,20880,16272,11152,11666,10644,10646,10650,11164,11677,12700,12702,11680,12706,12196,11688,11690,10665,10664,9638]]],[10700,[[12728,11704,12734,12740,13254,13769,13778,13779,13780,13781,13784,13790,13792,16864,18908,18906,19928,19924,20946,20944,20938,20932,20422,19912,19904,20926,20925,20920,16824,12728]]],[30740,[[20501,20507,20514,22558,22044,21532,21530,21528,20502,20501]]],[30780,[[20533,20541,20548,20552,21578,23622,23620,23618,23617,24638,23613,22587,22076,21564,21560,20533],[20554,20560,21584,21070,21580,20554],[22604,22094,21584,27216,32848,38480,35915,34378,33865,28745,27719,26693,25667,25156,25670,24647,23624,24138,24651,25164,24652,23630,23631,23630,22604],[25678,25677,25678]]],[30820,[[20560,20571,20583,20594,21620,22136,26232,26743,27256,31864,36472,41080,41068,41056,41044,40019,38994,38480,32848,27216,21584,21586,21584,20560],[22102,22613,23638,23128,22618,22102],[23132,23643,23644,23645,23132],[23648,23647,23650,23652,23653,23652,23648],[22118,22630,23142,22630,22118],[24168,24680,24682,24168],[25202,25714,26740,25717,25716,25202]]],[30860,[[20614,20621,20628,20630,20631,20634,23712,26784,26780,26776,26773,27795,28308,27799,27288,27801,28824,29338,29342,29855,30366,30364,31386,31384,30870,31380,31378,31889,32913,33424,33422,34444,34955,35979,37003,37514,38536,38534,39556,40067,41091,41085,40572,40570,41081,41080,34936,28792,29306,28796,28284,27773,27772,27770,28792,27256,26745,26232,22136,22650,22652,23166,23168,23681,24707,25220,24708,22664,22152,21639,20614],[24734,25246,24734],[30338,30849,31362,30851,30338]]],[30900,[[24736,23712,23714,24740,25764,26786,26784,24736],[27809,27298,26788,27815,28328,28841,29352,28838,28834,27809]]],[30940,[[21733,21222,21226,21228,21741,22765,23790,24304,29424,34032,35056,36077,36590,36080,41200,41192,41184,40161,37095,36582,36580,36067,35042,32995,31971,31460,31468,30957,29932,29420,29418,28905,27881,25832,24809,24296,24808,25831,26342,26340,26338,25825,24801,23268,23270,22759,22246,21733],[37098,37100,37101,36588,37098]]],[30980,[[20725,20732,21755,21756,21757,20732,20739,20745,21769,22280,22278,23300,23298,23809,24322,24324,23814,23306,22795,21771,20749,20758,20760,22808,22807,22808,26904,30488,32021,33045,33558,33048,36632,37142,36628,36115,34065,33552,34063,35087,36111,36622,36620,36107,35083,34057,33033,32520,32518,33029,33542,34055,34566,35076,33538,33536,31484,31482,32502,32500,33522,34032,29424,24304,25330,25332,24310,24312,23801,22777,22264,20725],[22270,22782,23294,22783,22270],[30466,30977,32002,32516,32005,31492,30466],[36088,36090,35580,37119,38143,38144,38658,39172,39686,40200,39178,38156,38670,39183,39184,39700,39702,39704,41240,41230,41220,41210,41200,36080,36088]]],[31020,[[20762,20772,20781,20791,20800,25920,31040,36160,41280,41270,41260,41250,41240,39704,39708,38174,37150,36638,37148,37147,36632,33048,33050,32540,32542,33056,33058,33062,32037,31524,31522,31008,31006,31516,30490,30488,26904,22808,22810,20762],[31024,31023,32047,32560,34099,34610,35121,35634,36148,35125,34101,33077,32564,32051,31538,31025,31024]]],[31060,[[20800,20810,20820,20830,20840,25960,31080,36200,41320,41310,41300,41290,41280,36160,31040,25920,20800]]],[31100,[[20840,20850,20860,20870,20880,26000,31120,36240,41360,41350,41340,41330,41320,36200,31080,25960,20840],[23916,24428,23916],[23920,23922,23920],[21876,22900,22902,23928,23929,22906,23932,23422,22910,22908,22906,22904,21876],[23936,23935,24446,24957,25470,25472,23937,23936],[24942,24940,25454,24942]]],[31140,[[20880,20890,20900,20910,21932,21930,22952,23974,23972,24486,25000,25002,24492,25005,26030,28078,28590,28078,27054,26540,27051,28075,28586,29097,32674,32670,34203,35226,36252,37276,38297,38808,38295,36246,34708,35219,36243,37265,38290,39315,40340,41363,41360,36240,31120,26000,20880],[32171,31660,31150,32176,32686,32172,32171],[33194,32682,33195,33708,34221,35245,35756,36267,37291,37802,37798,38309,38820,38816,39838,39836,39323,37790,37792,37281,36770,36772,35241,34217,33194]]],[31180,[[21954,20932,20938,21960,22984,24007,24518,25028,27072,26047,25022,22974,21952,21954]]],[51300,[[41044,41056,41068,41080,41592,41590,41584,42095,43118,44142,45165,46189,47214,48240,48244,48245,46712,49784,52856,52342,51828,50802,50800,50798,50796,50283,50282,49768,49254,48740,48227,47202,45152,44638,45149,45660,45146,43608,43094,42582,42069,41044],[43100,43099,44636,44125,43100]]],[51340,[[41085,41091,42116,43141,44165,44676,44162,43137,42112,41600,41598,41085],[46207,45696,45698,45700,45702,46728,46730,47243,47754,47752,47238,46722,46720,46207],[47224,46712,46714,47227,48251,49274,50297,50810,50302,51328,52352,53376,53888,54401,54914,54918,55432,52878,52880,52882,53395,53908,53912,53914,53916,55968,61600,61590,61581,61571,59527,58503,57479,56455,55942,56964,56962,56449,55936,52858,52856,47224],[48269,47758,47760,47762,48275,48786,49808,49294,48269]]],[51380,[[56480,55968,56482,56996,56998,57000,57513,58026,60592,61616,61608,61600,56480]]],[51420,[[42205,41694,41184,41192,41200,46832,52464,58096,58094,58600,58599,59110,59108,58595,58082,57056,57054,56541,55004,53978,53464,52952,52439,51415,50904,50392,48344,47832,47319,45273,44250,43228,42205]]],[51460,[[41200,41210,41220,41230,41240,46360,51480,56600,61720,61710,61701,61691,59643,59130,59128,57588,57586,58096,52464,46832,41200]]],[51500,[[41240,41250,41260,41270,41280,44864,44862,45373,45374,46400,47423,49978,50487,50998,52018,52527,53038,53036,53546,54058,53553,53042,53555,54580,55604,56626,57650,61737,61729,61720,56600,51480,46360,41240],[43294,43293,44318,44320,43294],[44320,45343,45856,45345,44320],[45858,46369,47394,48418,49444,49956,50982,50471,49446,47908,47395,46370,45858],[41778,42289,42802,42290,41778],[43316,43315,43828,43317,43316],[43830,44341,44342,44343,43830],[44348,44349,44348]]],[51540,[[41280,41290,41300,41310,41320,47464,47462,47461,47972,48481,51547,52571,54618,56156,56669,57180,57690,56665,56152,56150,55637,54612,54100,53587,52562,52050,51537,50512,50000,49487,48463,47950,47948,47435,46410,45384,44870,44864,41280]]],[51580,[[41320,41330,41340,41350,41360,43408,44431,44944,46480,44942,45964,46473,46984,47494,47492,47491,48515,49026,48512,48000,47488,47487,47998,48509,49533,51585,52609,53633,55166,55677,56188,55674,54136,53110,53621,54644,55669,56694,57720,58745,59770,60282,60795,61819,61811,60786,59248,58735,58224,58226,59252,58741,58228,57715,56691,56178,55665,53617,52593,51569,51568,51566,50540,49516,49004,47464,41320],[49551,49040,52624,51599,50575,49551],[57737,57226,57228,57741,58765,59789,60813,61837,61830,61823,60800,59268,59270,57737]]],[51620,[[41360,41363,42386,43408,41360],[49552,49040,49042,49555,50578,51601,52114,52628,53655,54166,54677,55703,56728,57751,58262,57749,57236,56723,55699,54673,53651,53138,52624,49552]]],[71820,[[61571,61581,61590,61600,66720,71840,76960,82080,82071,82063,81039,80016,77968,75921,74896,74384,73871,73358,72844,72330,71817,70280,69767,68742,68230,67717,66692,65666,64642,63619,62594,61571]]],[71860,[[61600,61608,61616,62130,62644,63158,63162,63675,63676,64702,65216,65729,66753,67777,69310,70844,73916,74939,75450,75962,76985,77496,78006,78004,78003,78514,79024,79023,81071,82093,82087,82080,76960,71840,66720,61600]]],[71940,[[61691,61701,61710,61720,66840,71960,77080,82200,82190,82180,81668,81155,79618,79105,78081,76032,75520,75007,73982,72958,70911,69889,68864,67840,66815,64766,63228,62715,61691]]],[71980,[[61720,61729,61737,63782,64805,65316,65828,66852,67877,68901,71974,72997,73508,74018,74017,75039,76063,77087,78111,80156,81179,82201,82200,77080,71960,66840,61720],[62234,62746,62747,62234],[70959,70448,70450,70963,71987,72498,73010,75057,76080,77104,78127,79660,79658,79145,78120,77096,75049,74024,73001,72490,71981,70959]]],[72060,[[61811,61819,62844,63869,64893,65406,65920,66434,65924,66438,66952,67464,67462,67458,67454,65915,65914,64888,63862,62837,62324,61811],[61823,61830,61837,62348,62859,63883,64394,64904,64390,64388,64386,63873,62849,62336,61823],[62862,62352,65424,65422,64909,63885,62862],[75151,74640,78224,82320,82311,80262,79237,78213,77702,77190,75658,75151]]],[72100,[[61842,63891,64915,65426,65424,62352,61842],[62877,62366,62368,63396,62886,62887,62888,63402,63404,63917,63918,64432,65971,66996,68023,69047,69558,69045,68532,67506,67504,68015,68526,68524,68010,68008,68006,66981,66470,65959,65446,65444,64418,64416,62877],[67988,67478,67992,68502,69012,67988],[70045,69534,69536,69538,69540,70053,71078,72101,73128,73130,70059,69548,69550,70063,71087,71600,72113,73650,74163,76214,77240,82360,82350,82340,82330,82320,78224,74640,74129,71574,71064,71066,71067,70045]]],[72140,[[78264,77240,78778,79291,80316,80828,81341,81852,82364,82360,78264]]],[92300,[[82063,82071,82080,85664,88736,89246,90778,91290,92313,92824,93335,94360,95383,96405,97428,99479,99990,99988,99474,98958,97419,96395,95371,93323,92301,91277,90252,88205,87181,86157,85646,85135,84111,82063]]],[92340,[[82080,82087,82093,83116,84138,85161,85672,86182,86181,86692,88738,88736,85664,82080]]],[92420,[[82180,82190,82200,82712,83224,84756,85266,85776,85772,86282,85768,85255,83718,83205,82180]]],[92540,[[82311,82320,85904,85902,86412,86410,85384,83336,82824,82311]]],[92580,[[82320,82330,82340,82350,82360,85944,86456,87479,87990,87988,88499,89010,89008,89006,88492,87978,87465,86952,86438,85924,84384,84380,84378,84377,84888,85396,85906,85904,82320],[90544,90034,90036,90549,91573,92084,92082,91569,90544]]],[92620,[[82360,82364,83387,84411,84922,85433,85944,82360],[86485,85974,85976,87515,88028,88541,90586,90584,91607,92118,93140,94162,94672,94158,93645,92622,92112,91602,90579,90068,90070,89559,87511,86998,86485]]],[112660,[[113701,113190,112680,117800,122920,122910,122900,122890,122880,118784,114688,114699,114710,114716,113694,113698,113701]]],[112700,[[112707,112708,111686,111696,117328,122960,122950,122940,122930,122920,117800,112680,112690,112697,112704,112707]]],[112740,[[111717,111206,110696,110704,111220,111224,116856,123000,122990,122980,122970,122960,117328,111696,112216,112730,112732,112222,112736,112738,111716,111717]]],[112780,[[106650,105628,106654,107166,107679,109728,111776,112798,112800,117920,123040,123030,123020,123010,123000,116856,111224,111738,111746,111750,111240,111754,111756,110732,109708,108686,108688,109202,108692,106648,106650]]],[112820,[[113824,112800,113826,113836,114862,114872,114882,113860,113864,118472,123080,123070,123060,123050,123040,118432,113824]]],[112860,[[109805,109294,109296,113904,118512,123120,123110,123100,123090,123080,118472,113864,113866,112334,111824,112338,111829,111318,110814,109794,109805]]],[112900,[[109808,109296,109809,109812,109818,109824,108802,108804,108806,109832,109836,109844,108822,108824,113432,118552,123160,123150,123140,123130,123120,118512,114416,109808]]],[112940,[[107826,106804,106810,106812,107838,107840,112960,118080,123200,123190,123180,123170,123160,118552,113432,108824,108836,108839,108328,107818,107822,107826]]],[112980,[[107869,107358,107360,106850,106852,107366,107368,112488,118120,123240,123230,123220,123210,123200,118080,112960,107840,107850,108364,108877,108878,108882,109396,108886,108888,107866,107869]]],[113020,[[106862,105840,105842,106868,106872,106873,106362,106875,106876,106878,107904,107394,106884,106890,107404,107917,107918,107920,113040,118160,123280,123270,123260,123250,123240,118120,112488,107368,106858,107372,106862]]],[113060,[[106915,106404,106917,106918,106920,107434,107948,107956,107958,107960,113080,118200,123320,123310,123300,123290,123280,118160,113040,107920,106898,106906,106914,106915]]],[113100,[[108984,107960,108986,108988,108992,108994,108996,110022,110023,109512,110025,110026,110030,111058,111570,112081,112592,113099,113610,114122,114634,115148,115150,114128,115155,115158,115168,119264,123360,123350,123340,123330,123320,118712,113592,108984]]]],[[30780,[[28751,28240,30800,31312,35408,34896,32846,32334,31823,31822,30798,29774,28751]]],[30820,[[26711,26200,27226,27228,27230,27744,28770,29794,30820,29797,28774,28264,28266,28780,29294,28783,27760,29814,30328,33912,37496,38518,38005,36980,35954,36978,38001,39025,39536,40047,41071,41060,41049,40536,41046,40020,38996,37970,37969,36944,35921,35408,31312,30802,31316,31830,32340,32338,32849,33362,33875,34388,33878,33879,32856,33882,33884,32861,31838,30813,30300,30298,30809,31832,32344,31831,29784,28760,28248,27735,26711],[31840,32862,33887,34911,35936,34914,33890,32867,32354,31840],[28752,28240,28754,29779,30802,30800,28752]]],[30860,[[30840,30328,30330,30842,31865,32890,32380,31869,30846,31871,32896,33410,32390,31880,30856,30346,30864,31376,31888,32910,34952,35974,36999,36998,36996,36994,36480,35967,34943,34942,34941,35452,35962,36990,37500,37498,37496,34424,30840]]],[30940,[[32999,31976,32490,32494,33008,34030,35054,36076,36072,35049,34025,33512,32999],[37103,37104,41200,41193,41185,40162,39140,38120,37610,37612,37103]]],[30980,[[25872,25874,25876,26897,27408,27406,26892,26382,26384,25872],[28946,28434,27924,28438,28952,29462,29973,30996,32018,33044,33554,33040,32528,33039,33038,34060,33034,32008,30986,29964,28942,29456,28946],[34070,34072,36120,36118,35092,34070],[37104,36596,36602,36604,37117,38141,38654,39170,39684,40198,40712,38668,39696,40212,40728,41240,41230,41220,41210,41200,37104]]],[31020,[[27930,27420,27933,28956,28955,28954,28952,27930],[29995,29996,29486,30000,30510,31020,32046,33070,34094,35119,36658,37172,36662,36152,34103,33080,32566,32052,31540,31030,31032,30524,31037,31550,31040,36160,41280,41273,41267,40754,40752,41263,41251,41240,40728,40730,40220,39198,38175,37151,36126,35616,34594,35108,35110,35624,36140,36141,35628,35115,34090,31019,29995],[34072,33562,33052,33054,34079,35102,36126,36636,36120,34072]]],[31060,[[30016,29506,29512,29514,29516,30030,30544,31058,30548,31062,32084,32082,32590,33101,34127,34126,34636,35147,35660,36173,37196,37710,38224,38226,39251,39250,40272,40786,41299,41290,41280,36160,31040,30016],[37192,38214,38728,38218,37192],[32098,32100,32102,32104,36712,41320,41314,41307,41306,40279,39255,37207,36180,35155,34132,33622,33112,33114,32608,32098],[35684,36195,36196,36197,35684]]],[31100,[[25988,25478,25992,27014,27524,27010,25988],[26997,26998,27512,27002,27514,28026,28538,29052,28542,29568,30082,30596,30598,30600,30090,31116,30094,29071,28560,33680,34702,35212,36238,36239,37774,38284,38282,38281,38794,38284,38798,39312,41360,40335,39822,40844,41354,41352,40838,40326,39812,39298,39296,38782,39290,40311,41335,41328,40814,40812,41323,41320,36712,32104,31594,30572,30061,29033,28520,27496,28012,28526,29039,30064,29554,29043,28019,26996,26997],[38792,39304,39305,38792],[30064,31087,31600,31089,30064],[34672,35182,35696,35185,34672]]],[31140,[[27025,27026,27028,28051,29075,29588,30101,30614,31128,30105,29081,28058,28060,27038,27040,27554,28067,28580,29094,30117,30628,31139,32160,32158,34201,35225,36250,37274,37273,36248,34710,34708,34194,33680,28560,28049,27025]]],[51300,[[41049,41060,41071,42093,44652,44138,45162,46186,47211,48237,49261,49772,49259,48746,48744,47204,46180,44642,44129,43104,42079,41054,42077,42076,41562,41049]]],[51420,[[42207,41696,41185,41193,41200,45808,50928,55536,56046,55531,55018,55528,54498,53470,52442,51416,50393,48345,47321,46297,45274,42718,42207]]],[51460,[[41200,41210,41220,41230,41240,46360,50968,56088,56600,57112,58136,57620,57106,57104,56078,56076,56074,56072,56582,57088,56574,56572,56570,55544,55536,50928,45808,41200]]],[51500,[[41240,41251,41263,42287,44852,45366,44346,43834,44346,45372,46399,46910,47421,48444,49466,49976,49974,50996,51506,52016,52014,52524,52522,53545,54570,54064,53554,54579,55603,56625,57649,59182,59692,59690,60200,60710,61734,61731,61218,61216,60702,58649,58136,57112,56601,56088,50968,46360,41240],[42782,43292,44317,45342,46367,47392,48417,49442,50467,50980,52006,52520,51497,49447,47396,46372,45346,44321,42782],[55070,55581,56604,57628,58142,58144,58146,58148,57637,57124,57122,56609,55584,55070],[41267,41273,41280,43840,43323,42810,43320,43318,42292,41267]]],[51540,[[41280,41290,41299,41300,43350,44376,45397,46421,46934,46936,47449,48473,49497,51544,52568,53590,52564,50514,49489,48465,47440,46928,46926,46412,45900,44874,43846,43844,43842,43840,41280],[41307,41314,41320,42856,42854,42850,42336,42334,41307]]],[51580,[[41320,41323,42347,42858,42856,41320],[41328,41335,42358,42356,41842,41328],[42358,42360,42874,43388,44410,45434,45433,44408,43382,42358],[49528,49530,50555,51579,52090,52600,52086,51573,50549,50550,49528]]],[71820,[[69769,69258,70284,71310,71312,71826,72852,73880,74905,76953,77976,80023,81047,82072,82074,82064,81040,80017,74897,73873,73360,72846,71819,70794,69769]]],[71860,[[64695,64184,64186,65727,66751,67775,68798,69820,69818,70328,68791,67768,66743,64695]]],[71940,[[71936,71424,72450,72452,72967,72968,73994,73996,74000,73490,74006,74008,78616,79126,80150,81174,82197,82189,82181,81156,80131,78082,77058,75520,75008,73983,72959,71936]]],[71980,[[62751,62240,63266,62755,61731,61734,62757,63780,64802,66336,67358,66845,65821,64795,64284,62751],[73004,72494,73008,74031,76077,78125,79148,78634,78122,77098,76075,75052,74026,73004],[75032,74008,74010,75035,76058,77084,78108,78616,75032]]],[72060,[[76170,75658,75152,78736,82320,82312,81800,81287,79238,78214,77191,76680,76170]]],[72100,[[71071,71072,70562,71075,72099,72612,73126,73640,74154,74155,73132,72109,71598,72111,73136,74160,76212,77750,78263,79286,79800,82360,82350,82340,82330,82320,78736,75152,74130,73109,72087,72088,72092,72093,71582,71071]]],[92300,[[82064,82074,83096,84632,85144,86167,86680,88220,89243,90265,91289,92311,93333,94359,94870,96403,96914,96912,96399,93328,92304,91280,90256,89233,88209,87184,85136,84112,83088,82064]]],[92420,[[82181,82189,82197,84243,84752,84750,85260,85258,85257,85256,83207,82181]]],[92540,[[82312,82320,84880,85390,85900,85386,83337,82312]]],[92580,[[82320,82330,82340,82350,82360,83896,84407,85431,86454,87474,87982,87980,87466,86441,85414,85412,84386,83872,83870,83868,83864,84374,84882,84880,82320]]]],[[10260,[[13336,13338,14364,14362,15384,14356,14358,13336],[13341,13344,13352,13862,14372,14370,14368,14366,14364,13341]]],[10300,[[11338,10316,11342,11344,11342,11852,11338]]],[10340,[[6256,6264,7288,7284,6258,6256],[10354,11380,12402,14454,14456,16504,17014,17526,17524,19568,20592,19567,18543,18030,18540,18026,18536,19046,18532,17509,16486,16488,15462,15465,15978,15980,15469,14445,14446,15472,14450,13424,11888,11377,10354],[16498,16497,16498,16500,16498],[11344,11348,11350,12376,12380,12382,11360,11362,12386,13412,13414,14436,14434,13406,14428,14426,13400,13908,13396,11344]]],[10380,[[5242,5254,5266,5272,5786,6300,5280,8864,8350,8346,8344,8340,8339,7828,7830,7319,6296,5270,5266,6288,6284,7306,7305,7304,7814,8836,8834,8832,8318,8316,8315,7802,7288,6264,5242],[11392,11394,11908,12422,12932,13441,15488,16510,17536,17533,16508,16506,16504,14456,15482,15484,14462,12926,12414,11392],[12422,11912,12426,12427,12428,12942,13456,13458,14484,15505,16528,16526,16525,16014,15503,14479,13966,13964,13450,12936,12422],[19592,19600,20625,20622,20110,20621,20616,19592]]],[10420,[[4286,4292,4806,4808,8904,12488,12486,11972,12482,12480,12478,12477,13501,14526,15550,15548,16058,17080,18613,19636,19122,19633,19632,18606,16556,15533,13485,12459,11946,11944,11430,10404,9378,9377,8864,5280,5289,5297,5306,4284,4286],[17076,17587,17588,17076],[13504,12482,12484,12486,13512,14534,14020,14531,14530,15552,15551,14526,13504]]],[10460,[[5320,4808,5326,6352,6354,6358,7379,8403,8916,9428,9426,10451,10450,10958,10956,12488,8904,5320]]],[10540,[[18740,18742,18745,19768,19766,20276,20786,20272,20782,19758,18738,18740],[19751,19752,19242,19756,20778,20774,19751],[19770,19260,19262,19776,20800,20797,20284,20795,20793,19770]]],[10580,[[10594,10597,11110,10598,10600,11624,11622,12132,12130,13662,13148,12635,11612,11616,10594],[11596,11598,13646,14160,14672,15184,15694,16206,15692,14668,15178,14665,13642,12618,11596],[12626,12628,12632,13653,14680,15190,15700,14676,13649,12626],[19776,19266,19781,20292,20803,20800,19776]]],[10620,[[8568,7544,8569,9598,9600,10114,9602,9605,10628,11652,12162,12674,13696,13694,13692,11645,10620,10618,10616,10615,11126,9586,9590,8568],[10600,10602,9580,9582,11634,11632,11118,11624,10600],[19821,19822,19823,20336,20338,20852,20342,20856,20845,19821]]],[10660,[[11667,11674,12698,13724,14234,13722,13208,12694,13204,13714,12689,11667],[12704,12714,13224,13734,12704],[12721,12728,13752,13750,13748,13234,12721]]],[10700,[[13755,13764,14788,14274,14270,13755],[14802,14292,14806,14810,15834,15320,15829,16340,15826,14802],[15836,15840,17884,18394,17880,16855,16344,15834,15836]]],[30820,[[22608,22610,22100,22612,23636,23634,24656,22608],[23654,23655,24679,25192,25704,26218,26732,26222,26735,27758,28782,28780,28779,28266,27752,28775,29798,30308,30306,29794,28769,28256,27741,27228,27226,26711,25685,24662,23638,23640,24154,24156,24158,24160,24162,24164,23654],[30809,30810,30812,31838,31328,31842,32867,33378,33889,34913,34912,33888,32862,33884,33370,33368,33879,34390,34388,33362,32848,32338,32852,31830,31320,30809]]],[30860,[[20616,20621,21644,22154,21640,20616],[24710,23688,24202,24715,25738,25736,24710],[26755,26758,26248,27274,27276,26765,26254,26767,26768,26770,27794,27792,27790,27788,27786,28808,27782,27780,27779,26755]]],[30940,[[40174,39664,41200,41196,40174]]],[30980,[[21779,21780,20758,21272,22296,21782,22804,22802,21779],[22799,22800,22802,23314,24338,24336,24334,23820,23308,23310,22799],[38133,38134,38136,38138,38139,39165,39678,40192,40194,40195,40708,40710,41224,40714,40203,39692,40208,40724,40726,41240,41229,41217,40704,40702,41213,41207,41200,39664,39154,39156,38133]]],[31020,[[20774,20778,22829,23340,22826,22824,21799,20774],[20797,20800,22336,22334,21820,20797],[23832,23320,23834,23836,23838,23328,23841,24866,25890,24868,23845,23334,22824,23850,24874,25898,24876,24878,24879,23855,23344,23346,23859,24882,24884,23861,23352,23865,24889,25402,24892,23870,24896,29504,30014,30524,31036,32059,32570,32057,31544,31542,31029,30006,28980,29482,28968,28454,27939,27426,27937,27936,27935,27422,26908,25886,25372,24858,24856,23832],[27434,27945,28458,27947,27434],[32040,33065,33578,34091,35115,35626,35112,35110,35109,34596,34594,35106,35102,35100,34590,34079,34080,34084,34086,33064,32040],[39207,38696,39208,40235,40748,41262,41251,40740,40229,39207]]],[31060,[[21858,21348,20837,20840,22376,22887,23400,28008,32616,33126,32101,31588,31586,32097,33121,33634,33636,33126,33640,37736,37222,37732,37730,37728,37214,36702,37214,37212,37211,36186,35672,35159,34648,34139,33626,33624,34134,34644,35155,36180,37207,38232,39255,39254,38228,37202,37196,36174,35150,34128,33102,32590,32592,33106,32084,31061,30548,29522,30033,30032,30542,30029,29004,29000,30023,30022,29508,29504,24896,24900,23878,23884,24910,25932,25930,26444,26958,25935,24911,23888,23892,23382,23384,23898,24924,25946,25948,24926,25440,24930,25955,26468,26470,25959,24934,23396,22883,21858],[37190,36680,37193,37706,38219,38730,38216,38726,38213,37190]]],[31100,[[20840,20841,21865,22378,21867,21356,20845,20856,21879,21878,20852,21874,21872,21870,22892,23914,24939,24938,25961,26474,25963,24940,25966,26480,25972,26997,27508,28018,29556,31096,31606,32116,32626,32113,31600,31598,30572,31083,32107,32616,28008,28009,28008,23400,22889,22376,20840],[23924,23925,24438,24952,24955,25978,25976,25974,24948,23924],[24972,24460,25996,27022,27023,27024,28048,29070,30094,30606,31628,32139,32138,32137,31624,31622,31620,31106,30592,30078,29564,29562,29049,28025,28026,27004,27006,27518,28028,29054,29056,29058,28035,28036,28038,25993,25482,24972],[34152,33640,34154,34156,33646,34160,35185,36210,37235,37746,37233,36720,36206,37228,37226,37736,34152]]],[31140,[[23966,22944,22946,23970,24996,25508,26018,26017,24992,26016,26014,27036,27034,28057,29080,30104,31128,31638,31126,30099,29076,28052,27540,26008,25496,24985,24474,23966]]],[51420,[[42213,42214,41704,41706,41708,41196,41200,41712,42223,42736,46320,49904,50414,50920,50406,49890,49376,49374,49884,48346,47322,46298,45275,44252,43230,43231,44256,43746,43235,42212,42213],[42728,43239,44263,45286,45285,46310,46824,46826,46315,45802,45288,44778,44266,43243,42730,42728]]],[51460,[[41202,41213,41726,41728,41217,41229,41240,46360,51480,51478,51988,50962,51470,51468,52488,52484,51970,52480,52478,51964,52474,51960,50934,51956,51442,50419,49904,46320,42736,43251,43250,44272,45298,44788,45302,45814,46328,45305,44794,44796,44798,44287,43262,42237,42236,42746,42744,42742,42229,41716,41202],[42246,42244,43269,43782,43271,42246],[45832,46342,47364,48391,48904,48393,46345,45832],[47866,48377,49399,50424,49914,49403,48378,47866]]],[51500,[[42264,41240,41754,43290,44315,45339,46361,46362,48414,49437,49434,50456,51480,46872,42264],[41251,41262,42287,43313,45364,45878,45367,45368,45369,46394,46396,47420,48954,49464,49462,50482,50480,51503,51502,51501,50988,50475,49451,47401,46375,44328,43305,42792,42790,43300,42274,41251]]],[72100,[[80294,79784,80297,81321,81320,81830,81317,80294]]],[112660,[[113702,113704,118312,122920,122910,122900,122890,122880,119296,115712,115724,115736,115738,115228,114717,114718,114724,113702],[119330,119841,120354,120867,121380,120869,119844,119330]]],[112700,[[112708,112712,112720,117840,122960,122950,122940,122930,122920,118312,113704,113711,113718,113208,113722,113214,113216,113730,112708]]],[112740,[[111719,111720,111728,111736,117368,123000,122990,122980,122970,122960,117840,112720,112729,112730,113244,112733,112734,113760,113762,112740,112230,111719]]],[112780,[[109719,109208,110234,111260,111262,111774,112796,113822,113824,118432,123040,123030,123020,123010,123000,117368,111736,112762,112768,112772,112774,111752,112266,112780,111758,110732,110222,110736,111248,111250,111764,110740,109719],[120462,120973,121486,121488,121490,120980,120466,119952,120462]]],[112820,[[113824,113825,113826,114852,114856,114860,115374,115888,115896,115904,115394,114883,114886,114888,118984,123080,123070,123060,123050,123040,118432,113824],[117942,118966,118456,117946,117432,117942]]],[112860,[[110823,110826,110829,111852,111854,111856,117488,123120,123110,123100,123090,123080,118984,114888,114890,113869,112846,112847,113360,113362,112852,112342,113368,113374,112864,112866,112356,112358,111847,110823]]],[112900,[[110853,110342,110858,111882,112396,112398,112400,111890,111382,111894,112408,118040,123160,123150,123140,123130,123120,117488,111856,111858,112372,111862,111352,111354,111356,111869,111870,111360,111362,111364,110853]]],[112940,[[107831,107833,108858,108348,108862,108864,113472,118592,123200,123190,123180,123170,123160,118040,112408,112924,112926,112928,112420,112934,112430,111920,110899,110900,109366,108855,107831],[108844,108847,109360,109874,110384,109870,108844]]],[112980,[[109888,108864,108866,108868,109382,109384,109898,110918,111428,111937,112964,113992,113482,112970,112460,112974,112976,114002,114004,114006,114520,114522,115036,115038,114016,112992,111972,111974,113000,118120,123240,123230,123220,123210,123200,118592,114496,109888],[113996,114504,115014,115016,115530,115532,115536,115026,114512,113996],[111963,111964,111966,112992,112990,112988,113498,112985,112474,111963]]],[113020,[[111978,111468,110962,111476,111478,111994,112508,111998,112514,113028,114054,113032,113034,113036,112526,112016,117648,123280,123270,123260,123250,123240,118120,113000,111978]]],[113060,[[112016,111506,111510,111512,112026,111516,112029,112542,112032,112546,112548,113574,113063,113064,113066,112560,112052,112566,112056,117176,117174,117173,117684,118194,118192,118191,119216,118194,118710,118712,123320,123310,123300,123290,123280,117648,112016],[113562,114073,115098,116124,117147,117660,117149,116126,117151,118175,118688,119202,118181,117156,116129,115104,116126,115101,114077,113564,113562],[117672,118183,119206,119208,119210,118700,118189,117676,117674,117672]]],[113100,[[110008,109498,109500,110014,110016,110020,111046,110536,111050,111054,112080,112076,114120,115145,115658,116172,115662,115151,115152,115153,116178,116184,116192,119776,123360,123350,123340,123330,123320,118712,118714,119740,120256,119236,118722,119232,119744,119232,117181,116668,117178,117176,112056,111036,111038,111036,110522,110008],[119758,120268,120782,120784,120786,120275,119250,119760,119758],[113598,114109,114622,114624,114116,115141,115654,115143,114118,114114,113598],[116676,117187,117700,117702,117191,116678,116676]]]]];
 
 return {EARTH_OUTLINES};
@@ -24871,7 +24825,7 @@ __factories["janus-mesh.js"]=function(__modules){
 const {JANUS_RADIUS,JANUS_WINDOW,JANUS_PORT,JANUS_SEAT_X,JANUS_SEAT_PARTS,JANUS_DASH,janusDashPoint,JANUS_COLORS}=__modules["janus-hull.js"];
 const R=JANUS_RADIUS, W=JANUS_WINDOW;
 
-// Canvas companion to the analytic Janus hull. Actual openings, seats, separate
+
 // depth-sorted glazing and flush thruster ports share the +Z bow chart.
 const cache=new Map(),tau=2*Math.PI;
 const sub=(a,b)=>a.map((v,k)=>v-b[k]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
@@ -24938,7 +24892,7 @@ function janusMesh(detailed=true){
    face(pts.map(([x,y])=>onShell(x,y)), 'janusGlass',[0,0,0],{alpha:.13});
   }
  }
- // Every port disk is inscribed on the same outer sphere. Fourfold
+
  // rotational symmetry leaves the bow and both side banks identical.
  const {across,height,axial,inner,outer}=JANUS_PORT;
  for(const x of [-1,1])for(const y of [-1,1])for(const zSign of [-1,1])for(const side of [false,true]){
@@ -25026,8 +24980,9 @@ function janusExhaust(power,yaw){
  const {across:x,height:y,axial:a,inner}=JANUS_PORT;
  for(const sy of [-1,1])for(const s of [-1,1]){
   if(p>0)plume([s*x,sy*y,-a],[0,0,-1],inner,.07+.13*p,Math.sqrt(p));
-  if(Math.abs(yaw)>.01){
-   const sign=s*Math.sign(yaw);plume([sign*a,sy*y,s*x],[sign,0,0],inner,.105,Math.sqrt(Math.abs(yaw)));
+  if(Math.abs(yaw)>.000001){
+   // +Y torque is a +X reaction at the bow and a −X reaction aft.
+   const sign=-s*Math.sign(yaw);plume([sign*a,sy*y,s*x],[sign,0,0],inner,.105,Math.sqrt(Math.abs(yaw)));
   }
  }
  return {vertices:g.vertices,faces:g.faces};
@@ -25036,7 +24991,7 @@ function janusExhaust(power,yaw){
 return {janusMesh,janusInterior,janusExhaust};
 };
 __factories["cpu-commands.js"]=function(__modules){
-// Old browsers can run Workers without OffscreenCanvas. In that case the
+
 // worker records projected Canvas primitives; the UI paints bounded batches
 // into a back buffer and presents only a complete frame.
 const METHODS=['beginPath','closePath','moveTo','lineTo','bezierCurveTo','arc','ellipse','rect','clip','fill','stroke','fillRect','clearRect','save','restore','translate','rotate','scale','setTransform'];
@@ -25048,13 +25003,13 @@ const assertFrame=frame=>{if(!frame||!Number.isInteger(frame.width)||!Number.isI
 const PROPERTIES=['fillStyle','strokeStyle','lineWidth','globalAlpha','globalCompositeOperation','lineCap','lineJoin'];
 function createCpuTaskScheduler(){
  if(typeof MessageChannel!=='function')return {post:fn=>setTimeout(fn,0),cancel:id=>clearTimeout(id),dispose(){}};
- // MessageChannel yields to the browser without nested timer's 4 ms clamp.
- // There is still only one outstanding slice per producer/presenter.
+
+
  const channel=new MessageChannel(),pending=new Map();let serial=0;
  channel.port1.onmessage=event=>{const fn=pending.get(event.data);pending.delete(event.data);fn?.();};
  return {post(fn){const id=++serial;pending.set(id,fn);channel.port2.postMessage(id);return id;},cancel(id){pending.delete(id);},dispose(){pending.clear();channel.port1.close();channel.port2.close();}};
 }
-// Direct Canvas and command replay build the same closed path. Choose the
+
 // painter once per group of faces, keeping the recorded version compact.
 function polygonFiller(ctx){
  if(Object.hasOwn(ctx,'fillMeshPolygon'))return ctx.fillMeshPolygon;
@@ -25070,7 +25025,7 @@ class CpuCommandCanvas {
   const addGradient=(kind,args)=>{const gradient={id:this.gradients.length,kind,args,stops:[],addColorStop(offset,color){this.stops.push([offset,color]);}};this.gradients.push(gradient);return gradient;};
   const context={createRadialGradient:(...args)=>addGradient('radial',args),createLinearGradient:(...args)=>addGradient('linear',args)};
   const record=command=>{if(this.commands.length>=20000)throw new Error('CPU frame exceeded its bounded command budget.');this.commands.push(command);};
-  // A mesh face is one bounded transfer record. Replay preserves its path,
+
   // fill rule, color, transparency and painter's order.
   context.fillMeshPolygon=points=>{
    if(points.length>MAX_POLYGON_VERTICES){
@@ -25100,7 +25055,7 @@ class CpuCommandPlayer {
  }
  present(frame,onDone=()=>{}){
   if(this.disposed){onDone({cancelled:true,costMs:0});return;}
-  // Producer backpressure normally guarantees this. Keep only the newest frame
+
   // if a transport retry races presentation; never accumulate a render queue.
   if(this.busy){this.pending?.onDone({cancelled:true,costMs:0});this.pending={frame,onDone};return;}
   const generation=++this.generation,start=this.now();this.busy=true;this.currentCompletion=onDone;this.lastError=null;
@@ -25156,7 +25111,7 @@ class CpuCommandPlayer {
    for(const resolve of this.waiters.splice(0))resolve();
    onDone(result);const pending=this.pending;this.pending=null;if(pending)this.present(pending.frame,pending.onDone);
   };
-  // Never begin a long paint inside the incoming worker message event.
+
   this.timer=this.schedule(step);
  }
  cancelFrame(){if(!this.busy)return;this.generation++;this.cancel(this.timer);this.timer=null;this.busy=false;this.pending?.onDone({cancelled:true,costMs:0});this.pending=null;this.back.width=this.back.width;const done=this.currentCompletion;this.currentCompletion=null;done?.({cancelled:true,costMs:0});for(const resolve of this.waiters.splice(0))resolve();}
@@ -25173,7 +25128,7 @@ const {pelagiaSurface,CREST_GAIN,CREST_DATUM_METERS,CREST_BLEND_METERS}=__module
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=v=>{const d=Math.hypot(...v)||1;return v.map(x=>x/d);};
 const clip01=x=>Math.max(0,Math.min(1,x)),blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*clip01(t));
 const hex=rgb=>'#'+rgb.map(v=>Math.min(255,Math.max(0,Math.round(v))).toString(16).padStart(2,'0')).join('');
-// Clip in the tangent patch before projection: mixed cells get an interpolated
+
 // coastline, rather than toggling a whole polygon from rock to water.
 function splitFace(poly,field){
  const positive=[],negative=[];
@@ -25187,7 +25142,7 @@ function splitFace(poly,field){
  return [positive,negative];
 }
 
-// Screen-facing tessellation avoids wasting the Canvas command budget on the
+
 // far hemisphere. Each vertex uses the same solid and free-surface radii as
 // the ray tracer. All projection uses centre-relative doubles (also for zoom).
 const pelagiaCanvasStages=function*(renderer,body,cpuColor){
@@ -25212,7 +25167,7 @@ const pelagiaCanvasStages=function*(renderer,body,cpuColor){
  }
  const light=unit(local(source||(renderer.holeData?Array.from(renderer.holeData.slice(0,3),(v,i)=>v-body.position[i]+(i===1?1.7*(renderer.massScale||1):0)):[0,1,.5])));
  const geom=state.spectrum==='geometry';
- // Packed patch vertex: depth, camera x/y/z, relief, and radial normal.
+
  const vertex=(n)=>{
   const {depth,bed,drawMeters}=pelagiaSurface(tide,n),q=n.map((x,i)=>x*drawMeters-eye[i]);
   const x=n[0],head=tide.levelMeters+tide.relativeMeters*(1.5*x*x-.5),slope=3*x*tide.relativeMeters*(CREST_GAIN-1)*clip01((head-CREST_DATUM_METERS)/CREST_BLEND_METERS)/drawMeters;
@@ -25253,7 +25208,7 @@ const pelagiaCanvasStages=function*(renderer,body,cpuColor){
   if(face.every(v=>v[0]<0)){paint(face,false);return;}
   const [water,land]=splitFace(face,0);paint(water,true);paint(land,false);
  };
- // A tall ocean crest can hide part of the rocky limb. Depth sort the strips
+
  // rather than painting the back edge of the sphere over a nearer crest.
  const visible=[],schedule=face=>visible.push([face,face.reduce((z,v)=>z+v[3],0)/face.length]);
  let prev=[vertex(pole)];
@@ -25284,7 +25239,6 @@ const {janusMesh,janusExhaust}=__modules["janus-mesh.js"];
 const {WARP_MAIN_PORTS,WARP_STERN_PORT}=__modules["warp-plumes.js"];
 const {meridianMesh,meridianDockPort,meridianExhaust,meridianIris}=__modules["meridian-mesh.js"];
 const {habitatMesh,stabilizeHabitatHub}=__modules["habitat-mesh.js"];
-// The Canvas preview uses the same hull units and +Z bow as the ray-traced
 // craft. Explicit openings, rather than painted dark discs, show the sky and
 // the other ring when the viewpoint moves alongside or behind the ship.
 const palettes={
@@ -25325,7 +25279,7 @@ function warpShipMesh(sectors=24){
    face(p,typeof mat==='function'?mat(j,sectorCount):mat);
   }
  }
- // Collar skin with four small blind bores. Each half opening shares its
+
  // outside edges with the neighboring skin panels; there are no external pods.
  function collar(n){
   const rx=WARP_STERN_PORT[0],ry=.151,z=WARP_STERN_PORT[2],half=.016,step=TAU/n;
@@ -25351,7 +25305,7 @@ function warpShipMesh(sectors=24){
   lathe([...profile.slice(0,mid),[-.657,.174,.151,'silver']],n);collar(n);
   lathe([[-.625,.174,.151,'silver'],...profile.slice(mid).filter(row=>row[0]>-.625)],n);
  }
- // Untracked background vehicles still have two open rings but need no
+
  // separate emitter tiles, lettering, or nozzle walls at preview resolution.
  if(sectors<=6){
   for(const z of [-.43,.43])lathe([[-.086,.53,'tile'],[.086,.53,'rim'],[.086,.415,'cyan'],[-.086,.415,'panel'],[-.086,.53]].map(([dz,r,m])=>[z+dz,r,r,m]),8);
@@ -25359,7 +25313,7 @@ function warpShipMesh(sectors=24){
   for(const [x,y] of WARP_MAIN_PORTS)lathe([[-.920,.067,.067,'rim'],[-.915,.055,.055,'engine'],[-.865,.026,.026,'well'],[-.865,.001,.001,'well']],8,x,y);
   const mesh={vertices,faces};cache.set(sectors,mesh);return mesh;
  }
- // Bevels on both rims, segmented ceramic cladding, a graphite inset and
+
  // alternating active emitter tiles on the inner lining.
  for(const z of [-.43,.43]){
   const active=j=>j%6===0?'seam':'cyan';
@@ -25370,7 +25324,7 @@ function warpShipMesh(sectors=24){
    [-.086,.436,'rim'],[-.086,.492]
   ]:[[-.086,.493,'tile'],[-.055,.53,tile],[.055,.53,'warm'],[.086,.493,'rim'],[.086,.415,active],[-.086,.415,'panel'],[-.086,.493]];
   lathe(section.map(([dz,r,m])=>[z+dz,r,r,m]));
-  // Four splayed, rectangular load-bearing spokes join each ring to the bus.
+
   for(let j=0;j<4;j++){
    const a=(j+.5)*TAU/4,u=[Math.cos(a),Math.sin(a)],v=[-u[1],u[0]];
    const points=[];
@@ -25382,7 +25336,7 @@ function warpShipMesh(sectors=24){
    for(const [ids,mat] of [[[0,1,3,2],'silver'],[[4,6,7,5],'panel'],[[0,4,5,1],'silver'],[[2,3,7,6],'warm'],[[0,2,6,4],'panel'],[[1,5,7,3],'tile']])face(ids.map(i=>points[i]),mat,null,middle);
   }
  }
- // Hull, double shoulder collars, navigation deck and tapered command bow.
+
  const glass=(j,n)=>Math.sin((j+.5)*TAU/n)>.08&&j%5!==0?'glass':'blue';
  const spine=[
   [-.805,.13,.11,'engine'],[-.758,.17,.137,'silver'],[-.687,.17,.137,'well'],
@@ -25402,11 +25356,11 @@ function warpShipMesh(sectors=24){
  for(const [dx,dy] of WARP_MAIN_PORTS){
   lathe([[-.920,.067,.067,'copper'],[-.88,.036,.035,'engine'],[-.805,.05,.047,'silver'],[-.78,.046,.042,'silver']],detailed?10:6,dx,dy);
   cap(-.868,.022,.022,dx,dy,detailed?10:6,'well',-1);
-  // Inward-facing nozzle and a closed, recessed throat.
+
   lathe([[-.868,.001,.001,'well'],[-.868,.022,.022,'engine'],[-.920,.058,.058,'gold'],[-.920,.067,.067,'gold']],detailed?10:6,dx,dy);
  }
  if(detailed)for(const sign of [-1,1]){
-  // Flush identity plates on both flanks. The vector markings are emitted
+
   // with the owning plate so they obey its orientation and occlusion.
   const decal={sign,x:sign*.168};
   face([[-.208,-.052],[.208,-.052],[.208,.056],[-.208,.056]].map(([z,y])=>[decal.x,y,z]),'rim',decal,[0,0,0]);
@@ -25415,7 +25369,7 @@ function warpShipMesh(sectors=24){
  cache.set(sectors,mesh);return mesh;
 }
 
-// A custom vector stencil, independent of fonts and DOM/OffscreenCanvas.
+
 const letters=[
  [[0,0],[0,1],[.19,1],[.56,.35],[.56,1],[.75,1],[.75,0],[.55,0],[.19,.66],[.19,0]],
  [[0,0],[.31,1],[.54,1],[.85,0],[.63,0],[.55,.25],[.29,.25],[.21,0]],
@@ -25423,7 +25377,7 @@ const letters=[
  [[0,0],[.31,1],[.54,1],[.85,0],[.63,0],[.55,.25],[.29,.25],[.21,0]]
 ];
 
-// Two nested low-opacity flame envelopes, depth sorted with the hull (never a
+
 // screen-space halo painted on top of the rings). Cache the small canvas meshes.
 const plumeMeshes=new Map();
 function warpExhaustMesh(impulse,yaw){
@@ -25461,7 +25415,7 @@ function* paintShip(ctx,{radiusPixels:r,relativeCenter,frame,basis,bodyRadius,ce
  }
  if(meridian&&irisClosure>0){
   const shield=meridianIris(irisClosure,featured&&r>=30),offset=mesh.vertices.length;
-  // With a sealed roof no interior surface can be seen from outside.
+
   const base=irisClosure>=1?mesh.faces.filter(f=>!f.interior):mesh.faces;
   mesh={vertices:mesh.vertices.concat(shield.vertices),faces:base.concat(shield.faces.map(f=>({...f,ids:f.ids.map(i=>i+offset)})))};
  }
@@ -25486,7 +25440,7 @@ function* paintShip(ctx,{radiusPixels:r,relativeCenter,frame,basis,bodyRadius,ce
  const projected=mesh.vertices.map(project);
  const faces=mesh.faces.filter(f=>dot(f.normal,sub(eye,f.center))>0&&f.ids.every(i=>projected[i]));
  if(meridian&&irisClosure>0){
-  // Centroid sorting lets an inner pane paint across a closer metal leaf,
+
   // because their facets have different widths. Use the near edge of the
   // shield and far edge of glazing on this pair of nested convex surfaces.
   const keys=new Map(faces.map(f=>[f,f.iris||f.interior?
@@ -25512,7 +25466,7 @@ function* paintShip(ctx,{radiusPixels:r,relativeCenter,frame,basis,bodyRadius,ce
    const {sign,x}=f.decal,point=(z,y)=>project([x,y,z]);
    ctx.fillStyle=swatch('red',shade);
    const mark=f.decal.map;
-   // Optional per-facet clipping for wide nameplates that curve around a drum.
+
    function stamp(shape,j,glyph){
     if(f.decal.left==null){fill(shape.map(([s,t])=>glyph(s,t)));return;}
     let polygon=shape.map(([s,t])=>[.07+(j*.90+s)*.245,.12+t*.76]);
@@ -25541,7 +25495,7 @@ const drawNasaMeridian=(ctx,options)=>paintShip(ctx,{...options,meridian:true});
 function meridianInterior(pane,irisClosure=0){
  const mesh=meridianMesh(24);
  for(const f of mesh.faces)if(f.interior)pane(f.ids.map(i=>mesh.vertices[i]),palettes[f.material],f.alpha??1);
- // Only the fixed underside is visible from the lounge. Reuse the same
+
  // pressure hatch and mounting lip as the exterior, independent of stroke.
  const port=meridianDockPort(0);
  for(const f of port.faces)if(f.normal[2]<-.99)pane(f.ids.map(i=>port.vertices[i]),palettes[f.material],1);
@@ -25552,7 +25506,7 @@ function meridianInterior(pane,irisClosure=0){
 }
 const drawNasaHabitat=(ctx,options)=>paintShip(ctx,{...options,habitat:true});
 
-// Original Enterprise drawing for the separately selectable classic vessel.
+
 function drawLegacyEnterprise(ctx,r,spectrum,cpuColor){
  const tau=Math.PI*2;
  ctx.beginPath();ctx.ellipse(r*.25,-r*.13,r*.57,r*.15,0,0,tau);ctx.fill();ctx.fillRect(-r*.15,0,r*.16,r*.27);ctx.fillRect(-r*.48,r*.2,r*.72,r*.15);ctx.fillRect(-r*.7,-r*.35,r*.73,r*.12);ctx.fillRect(-r*.45,-r*.28,r*.07,r*.5);ctx.fillStyle=cpuColor('#d7723e',spectrum);ctx.fillRect(-r*.02,-r*.35,r*.06,r*.12);
@@ -25595,14 +25549,14 @@ function meridianMesh(n=36){
  if(cache.has(n))return cache.get(n);
  const {vertices,faces,add,surface,lathe}=assembler(),detail=n>=18;
  const tile=i=>i%9===1?'warm':'tile';
- // Utility bus, engine plate, four pressure tanks and four deep copper nozzles.
+
  lathe([[-.675,.005,'engine'],[-.675,.206,'silver'],[-.64,.235,'well'],[-.58,.235,'panel'],[-.52,.164,'silver'],[-.47,.142,'well'],[.115,.142,'panel'],[.18,.19,'tile']],n);
  for(let j=0;j<4;j++){
   const a=j*tau/4,b=a+Math.PI/4,tx=.145*Math.cos(a),ty=.145*Math.sin(a),dx=.13*Math.sign(Math.cos(b)),dy=.13*Math.sign(Math.sin(b));
   lathe([[-.55,.019,'gold'],[-.515,.072,'warm'],[-.475,.083,'tile'],[-.37,.083,'silver'],[-.353,.084,'tile'],[-.03,.083,'silver'],[-.014,.083,'warm'],[.094,.080,'panel'],[.135,.051,'tile'],[.145,.012,'warm']],detail?12:6,tx,ty);
   lathe([[-.86,.082,'engine'],[-.842,.087,'copper'],[-.725,.05,'silver'],[-.70,.054,'engine'],[-.659,.046,'silver'],[-.63,.052,'panel']],detail?14:6,dx,dy);
   lathe([[-.739,.001,'well'],[-.743,.033,'engine'],[-.86,.075,'copper'],[-.86,.082,'copper']],detail?14:6,dx,dy);
-  // Inclined outriggers carry the garden load to the service trunk.
+
   for(const s of [-1,1]){
    const ang=b+.095*s,ang2=b+.17*s;
    const ps=[...[-1,1].flatMap(t=>[-1,1].map(u=>ver(ang+t*.047,.154+u*.018,-.31))),
@@ -25610,18 +25564,18 @@ function meridianMesh(n=36){
    for(const ix of [[0,1,5,4],[1,3,7,5],[3,2,6,7],[2,0,4,6]]){const vs=ix.map(i=>ps[i]);add(vs,'silver',mean(vs).map((x,i)=>x-c[i]));}
   }
  }
- // Three occupied deck belts and projecting eaves. Curved glass alternates
+
  // with ceramic mullions; the largest belt carries the identity plates.
  const profile=[[.18,.19,'warm'],[.31,.40,'silver'],[.35,.46,'rim'],[.364,.462,'glass'],[.401,.469,'silver'],[.416,.471,'tile'],[.429,.467,'well'],[.449,.489,'rim'],[.468,.49,'glass'],[.482,.49,'tile'],[.546,.49,'seam'],[.558,.488,'rim'],[.59,.459,'silver'],[.601,.455,'blue'],[.645,.45,'tile'],[.665,.446,'rim'],[.682,.405,'warm']];
  lathe(profile,n);
- // Elevated command deck with an observation band around the bridge. The
+
  // opaque grey pressure lift has raised ribs and structural tracks.
  const inDeck={interior:true},bridgeSectors=detail?24:12;
  lathe([[.683,.117,'silver'],[.690,.115,'tile'],[.704,.106,'well'],[.711,.104,i=>i%3===0?'silver':'glass'],[.727,.099,'rim'],[.735,.088,'tile'],[.750,.071,'warm'],[.762,.050,'tile'],[.772,.027,'silver'],[.773,.001,'rim']],bridgeSectors,0,0,inDeck);
  lathe([[.765,.036,'silver'],[.776,.036,'panel'],[.778,.033,'lift'],[.846,.033,'panel'],[.853,.039,'silver']],bridgeSectors,0,0,inDeck);
  for(const z of [.779,.815,.845])lathe([[z-.0015,.034,'panel'],[z+.0015,.034,'panel']],bridgeSectors,0,0,inDeck);
  for(let i=0;i<6;i++){const a=tau*i/6;surface(a,a+.075,.0334,.778,.0334,.846,0,0,'silver',inDeck);}
- // Eight paired axial/lateral cold-gas pods. Axial outlets are opposed
+
  // on the two ends of the drum; lateral black ceramic throats face out.
  for(let i=0;i<4;i++){
   const a=tau*i/4,axis=[Math.cos(a),Math.sin(a),0],tan=[-axis[1],axis[0],0];
@@ -25647,7 +25601,7 @@ function meridianMesh(n=36){
    };
    disk(.014,.009,true,'copper');disk(.009,.0001,true,'well');
    disk(.014,.009,false,'silver');disk(.009,.0001,false,'well');
-   // A small double-ended roll nozzle faces tangentially along each deck rim.
+
    for(const side of [-1,1])for(let k=0;k<8;k++){
     const at=(rad,angle)=>pt(r+rad*Math.cos(angle),side*.030,rad*Math.sin(angle));
     const A=tau*k/8,B=tau*(k+1)/8,out=tan.map(v=>v*side);
@@ -25661,7 +25615,7 @@ function meridianMesh(n=36){
   const a=tau*j/n,b=tau*(j+1)/n,m=(a+b)/2,norm=[Math.cos(m),Math.sin(m),0];
   for(const [z,r,Z,R] of [[.364,.463,.401,.470],[.468,.491,.482,.491],[.601,.456,.645,.451]])surface(a,a+(b-a)*.09,r,z,R,Z,0,0,'silver');
   if(detail){
-   // Subdivide each curved nameplate on the same facet boundaries as the
+
    // hull. Occluding panels never saw through an adjacent letter.
    const center=Math.round(m/(tau/3))*(tau/3),lo=center-.34,hi=center+.34;
    if(b>lo&&a<hi){
@@ -25676,7 +25630,7 @@ function meridianMesh(n=36){
   if(j%3===0)top(a,a+(b-a)*.23,.063,.365,.687,'path');
   if(detail){
    top(a+.13*(b-a),b-(b-a)*.10,.228,.31,.688,j%4===0?'crops':'meadow');
-   // Low rounded crowns in groves, staggered so the central observation aisle stays clear.
+
    const tree=(r,z=.692)=>{const x=r*Math.cos(m),y=r*Math.sin(m),h=.028+.009*(j%3),w=.016+.004*(j%2);
     for(let k=0;k<6;k++){
      const A=tau*k/6,B=tau*(k+1)/6;
@@ -25696,7 +25650,7 @@ function meridianMesh(n=36){
  }
  cache.set(n,{vertices,faces});return cache.get(n);
 }
-// The shield runs on the outside of the glazing. Parameterize its panels by
+
 // latitude above the rim and a helical blade coordinate. A slight rake on
 // the advancing ends exposes the overlapping leaves around the aperture.
 const irisCache=new Map();
@@ -25724,11 +25678,11 @@ function meridianIris(closure,detail=true){
   }
  }
  const mesh={vertices,faces};
- // Reuse settled, paused and repeated passes without retaining an animation's history.
+
  if(irisCache.size>=5)irisCache.delete(irisCache.keys().next().value);
  irisCache.set(key,mesh);return mesh;
 }
-// The rigid rim stays flush when stowed; concentric bellows telescope only
+
 // in the direction of the approach axis. All strokes remain inside r = 1.
 const portCache=new Map();
 function meridianDockPort(extension=0){
@@ -25744,7 +25698,7 @@ function meridianDockPort(extension=0){
  }
  sleeve.push([tip-.007,R,'warm'],[tip-.0055,R,i=>i%6<2?'dockAmber':'warm'],[tip-.0035,R,'warm'],[tip,R,'rim'],[tip,r,'well'],[.845,r,'well']);
  mesh.lathe(sleeve,sectors);
- // Pressure bulkhead is fixed to the canopy, below the sliding cup. Its face
+
  // is fully closed on both sides; no imaginary sky or glass in the bore.
  for(let i=0;i<sectors;i++){
   const a=tau*i/sectors,b=tau*(i+1)/sectors;
@@ -25757,7 +25711,7 @@ function meridianDockPort(extension=0){
  if(e===0||e===1)portCache.set(e,mesh);
  return mesh;
 }
-// Axial engine jets during burns; the short tangential correction jet appears
+
 // while turning. Each plume uses model coordinates and sorts with the hull.
 function meridianExhaust(power,steer,rcs=null,torque=null){
  const mesh=assembler();
@@ -25797,7 +25751,6 @@ return {meridianMesh,meridianIris,meridianDockPort,meridianExhaust};
 };
 __factories["habitat-mesh.js"]=function(__modules){
 const {HABITAT_HUB_RADIUS_UNITS,HABITAT_FLOOR_UNITS,HABITAT_AIRLOCK_RADIUS_UNITS,HABITAT_DOCK_FACE_UNITS,HABITAT_DOCK_RING_UNITS,HABITAT_DOCK_BORE_UNITS,HABITAT_HATCH_DEPTH_UNITS}=__modules["habitat-spin.js"];
-// Wheel in XZ; lengths in render bounds, including the 0.92-radius walking deck.
 const tau=2*Math.PI, cache=new Map();
 const at=(a,r,y)=>[r*Math.cos(a),y,r*Math.sin(a)];
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
@@ -25820,26 +25773,26 @@ function habitatMesh(sectors=48){
  for(let j=0;j<sectors;j++){
   const a=tau*j/sectors,b=tau*(j+1)/sectors,m=(a+b)/2,radial=at(m,1,0),inward=at(m,-1,0);
   const tile=j%6===0?'panel':j%5===2?'warm':'tile';
-  // Ablative outer band, dual collar, broadside armour, and a recessed green deck.
+
   sweep(a,b,.97,-.027,.97,.027,'well',radial);
   for(const s of [-1,1]){
    sweep(a,b,.97,s*.027,.968,s*.05,tile,radial);
    sweep(a,b,.968,s*.05,.95,s*.072,'rim',[radial[0],s,radial[2]]);
    sweep(a,b,.95,s*.072,.86,s*.082,tile,axial(s));
    sweep(a,b,.86,s*.082,.854,s*.079,'well',axial(s));
-   // Glazing sweeps inboard toward the open center; each actual deck lies below it.
+
    sweep(a,b,.854,s*.079,.777,s*.044,'glazing',[inward[0],s,inward[2]],{alpha:.16});
    if(detail){
     const split=a+(b-a)*.055;
     sweep(a,split,.854,s*.08,.777,s*.045,'silver',[inward[0],s,inward[2]]);
     sweep(a+.13*(b-a),a+.78*(b-a),.971,s*.005,.971,s*.017,j%4===0?'gold':'lit',radial);
-    // The cutaway shoulder is glazed. Banked terraces remain visible looking down on the wheel.
+
     sweep(a,b,.858,s*.065,.919,s*.058,j%3===1?'garden':'meadow',axial(s));
     sweep(a,b,.866,s*.066,.871,s*.066,'path',axial(s));
     sweep(a+.14*(b-a),b-.12*(b-a),.881,s*.066,.897,s*.066,j%4===0?'roof':'forest',axial(s));
    }
   }
-  // Seal the glass to the corridor collar; no continuous pane across a lift shaft.
+
   let start=a;
   const roof=(lo,hi)=>{
    if(hi>lo+1e-8)sweep(lo,hi,.777,-.044,.777,.044,'glazing',inward,{alpha:.12});
@@ -25854,7 +25807,7 @@ function habitatMesh(sectors=48){
   sweep(a,b,.92,-.061,.92,.061,j%3===0?'garden':'meadow',inward);
   if(detail){
    sweep(a,b,.919,-.01,.919,.002,'path',inward);
-   // Different farm plots and recessed neighbourhoods lining the walking surface.
+
    for(const s of [-1,1]){
     const A=a+(b-a)*.09,B=b-(b-a)*.13;
     sweep(A,B,.915,s*.015,.915,s*.05,j%3===0?'forest':'crops',inward);
@@ -25865,9 +25818,9 @@ function habitatMesh(sectors=48){
      add([at(A,.893,s*.02),at(A,.893,s*.044),at(A,.916,s*.044),at(A,.916,s*.02)],'wall',[Math.sin(A),0,-Math.cos(A)]);
     }
    }
-   // Ceramic identity plaques, one at each spoke on each axial face.
+
    if(j%Math.round(sectors/3)===0){
-    // Keep the nameplate within one armour facet. A decal spanning two
+
     // neighbouring faces without a depth buffer can be partially overpainted.
     const start=a+(b-a)*.025,end=b-(b-a)*.025;
     for(const s of [-1,1]){
@@ -25877,7 +25830,7 @@ function habitatMesh(sectors=48){
    }
   }
  }
- // Each pressurized radial shaft carries a restrained lift from the spherical
+
  // hub, through a gasket in the greenhouse, to a lobby built into the floor.
  const floor=HABITAT_FLOOR_UNITS;
  for(let j=0;j<3;j++){
@@ -25900,13 +25853,13 @@ function habitatMesh(sectors=48){
   };
   collar(.155,.211,.043,'tile',{transferVestibule:j});
   collar(.854,floor+.002,.055,'panel',{liftLobby:j});
-  // Fit door skins and windows to the tangent facet on either side.
+
   const tangent=r=>r*Math.cos(Math.PI/n)+.00015;
   if(detail)for(const sign of [-1,1]){
    const w=sign*tangent(.043,.012);
    add([p(.179,w,-.012),p(.200,w,-.012),p(.200,w,.012),p(.179,w,.012)],'glass',p(0,sign,0));
   }
-  // Side-facing doors have a level threshold at the rotating deck: no
+
   // unprotected exit at canopy height. Narrow lights mark each jamb.
   for(const side of [-1,1]){
    const w=side*tangent(.055,.019),norm=p(0,side,0),low=.884;
@@ -25919,7 +25872,7 @@ function habitatMesh(sectors=48){
  const S=HABITAT_HUB_RADIUS_UNITS,R=HABITAT_AIRLOCK_RADIUS_UNITS,face=HABITAT_DOCK_FACE_UNITS,ring=HABITAT_DOCK_RING_UNITS,bore=HABITAT_DOCK_BORE_UNITS,hatch=face-HABITAT_HATCH_DEPTH_UNITS;
  const n=detail?36:18,capLat=Math.atan2(face,R);
  const shellR=y=>Math.sqrt(Math.max(0,S*S-y*y));
- // The collar revolves with the three shafts. Floating vessels, polar locks,
+
  // and the pressure shell itself need not share that angular velocity.
  const bearingLat=Math.asin(.042/S),halfBand=S*Math.sin(bearingLat),beltR=shellR(halfBand);
  for(let j=0;j<n;j++){
@@ -25944,7 +25897,7 @@ function habitatMesh(sectors=48){
    }
   }
  }
- // Short runs of white guidance paint follow the sphere. The stationary
+
  // perimeter belongs to the shell; the inset hatch markings turn independently.
  for(const side of [-1,1])for(let i=0;i<4;i++)for(const tip of [.021,.039,.057]){
   const a=i*tau/4,to=(angle,r)=>at(angle,r,side*shellR(r)*1.00004);
@@ -25970,7 +25923,7 @@ function habitatMesh(sectors=48){
  const mesh={vertices,faces,coreStart,coreFace,fixedStart,fixedFace};cache.set(sectors,mesh);return mesh;
 }
 
-// Compose three coaxial frames in wheel-local coordinates for shared shading
+
 // and depth sorting. Vertex and normal rotations are independent of the eye.
 function stabilizeHabitatHub(mesh,wheel,drum,core){
  if(!wheel||!drum)return mesh;
@@ -26109,7 +26062,7 @@ class CpuQualityBudget{
 return {CPU_QUALITY_PROFILES,CPU_STARTUP_PROFILE,CPU_LIVE_FLOOR,CPU_ADAPTIVE_PROFILES,CpuQualityBudget};
 };
 __factories["cpu-shadow.js"]=function(__modules){
-// Screen-space intersection with an analytical capture cone. This cheap CPU
+
 // preview mask stays valid even when a near-horizon observer looks more than
 // 90° from the hole's coordinate center. It is not GPU ray integration.
 function captureSpans(direction,cosine,width,height,pixelY){
@@ -26131,7 +26084,6 @@ return {captureSpans};
 __factories["bridge-gate-canvas.js"]=function(__modules){
 const {polygonFiller}=__modules["cpu-commands.js"];
 const {GATE_VERTICES,GATE_EDGES,GATE_RAIL_SCALE,GATE_NODE_SCALE}=__modules["bridge-gate-layout.js"];
-// Local chart hardware, projected cheaply by the CPU renderer. The reciprocal
 // cage is drawn in the open aperture, without drawing any fictitious face panels.
 const TAU=2*Math.PI,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cache=new Map();
 const unit=a=>{const n=Math.hypot(...a);return a.map(x=>x/n);};
@@ -26157,7 +26109,7 @@ function gateMesh(level){
   normalRef=mid;const n=level>0?8:4;
   const ring=(t,r,travel=0)=>Array.from({length:n},(_,k)=>p(t,r*Math.cos(TAU*(k+.5)/n),r*Math.sin(TAU*(k+.5)/n),travel));
   const end=length/2-.13;
-  // Unclad magnet train, with spaced winding packs and an open triangular
+
   // equipment rack on its outer spine. The return pipes bridge the gaps.
   if(level<0){band(ring(-end,.094),ring(end,.094),'winding');continue;}
   band(ring(-.09,.066),ring(.09,.066),'steel');
@@ -26179,7 +26131,7 @@ function gateMesh(level){
    rail(p(-end,.17,f*.081),p(end,.17,f*.081),f<0?'saddle':'coolant',.026);
    for(let k=-1;k<=1;k++){const t=k*.49;rail(p(t-.21,.06,f*.13),p(t+.21,.17,f*.081),'panel',.018);}
   }
-  // External RF pickup leads and a pair of ceramic feedthrough supports.
+
   for(const t of [-.33,.33]){
    rail(p(t,.12,.08),p(t,.25,.08),'shell',.037);
    rail(p(t,.25,.08),p(t+.08,.25,.08),'coolant',.025);
@@ -26189,7 +26141,7 @@ function gateMesh(level){
    facet([p(-.256,.217,-.17),p(.256,.217,-.17),p(.256,.217,.17),p(-.256,.217,.17)],'shell');
    const strokes=[];faces[faces.length-1][5]=strokes;
    const mark=(a,b)=>strokes.push([index(a),index(b)]);
-   // Single-stroke letters applied to the panel in its own 3-D plane.
+
    const letters=[[[0,0],[0,1],[.65,0],[.65,1]],[[0,0],[.33,1],[.68,0]],[[.67,1],[0,1],[0,.55],[.67,.45],[.67,0],[0,0]],[[0,0],[.33,1],[.68,0]]];
    for(let k=0;k<4;k++){
     const glyph=letters[k],pos=xy=>p(.8*(-.237+k*.127+xy[0]*.127),.22,.082-xy[1]*.164);
@@ -26201,7 +26153,7 @@ function gateMesh(level){
  for(const center of GATE_VERTICES){
   normalRef=center;const d=unit(center),u=unit(cross(d,[0,0,1])),v=cross(d,u),n=level>0?8:6;
   const rim=(t,r)=>Array.from({length:n},(_,k)=>center.map((m,j)=>m+GATE_NODE_SCALE*(d[j]*t+r*(u[j]*Math.cos(k*TAU/n)+v[j]*Math.sin(k*TAU/n)))));
-  // Three beams meet inside a faceted junction with a sealed diagnostic head.
+
   const lower=rim(-.14,.15),shoulder=rim(-.075,.217),seam=rim(.065,.217),upper=rim(.135,.159),cap=rim(.14,.099);
   if(level<0){band(lower,shoulder,'winding');band(shoulder,upper,'steel');facet(upper,'field');continue;}
   const nozzle=rim(-.24,.130),lip=rim(-.270,.116),optic=rim(-.274,.096);
@@ -26219,7 +26171,7 @@ function gateChart(frame,throat,stage){
  const origin=far?obs.map(x=>2*x):[0,0,0];
  return {far,origin,scale:far?throat/f:throat,axis:v=>far?reflect(v):v};
 }
-// Depths are expressed in scene units and can be sorted with planets and
+
 // the ship. Near clipping prevents a passing gantry from filling the canvas.
 function gateCanvasLayers(frame,throat,basis,stage,width,height,detail,color,localOffset=null){
  const chart=localOffset?{origin:frame.observer,scale:throat,axis:v=>v}:gateChart(frame,throat,stage),fov=.83*Math.max(1,1.35/(width/height)),f=height/fov;
@@ -26254,11 +26206,11 @@ function gateCanvasLayers(frame,throat,basis,stage,width,height,detail,color,loc
    if(screen.every(p=>p[0]<-2)||screen.every(p=>p[0]>width+2)||screen.every(p=>p[1]<-2)||screen.every(p=>p[1]>height+2))continue;
    const z=ps.reduce((s,p)=>s+p[2],0)/ps.length;
    if(!w){let a=0;for(let i=0;i<screen.length;i++){const p=screen[i],q=screen[(i+1)%screen.length];a+=p[0]*q[1]-q[0]*p[1];}if(Math.abs(a)<.25)continue;}
-   // Paint the decal with the panel. Sorting each glyph segment would let
+
    // the nearer half of its own tilted panel cover the distant letters.
    const mark=strokes&&z>near&&strokes.every(pair=>pair.every(i=>verts[i][2]>near))?strokes.map(pair=>pair.map(i=>[width*.5+f*verts[i][0]/verts[i][2],height*.5-f*verts[i][1]/verts[i][2]])):null;
    layers.push({type:'gate-face',screen,mark,ink:mark?colors.wordmark[light]:null,pen:mark?Math.max(.45,.015*f/z):0,color:colors[mat][light],width:w?Math.max(.45,Math.min(28,w*f/z*(through?.03:1))):0,
-    // Reciprocal geometry lies inside the (transparent) aperture and must
+
     // overlay its sky, not be painted behind the portal's schematic disc.
     gateDepth:chart.scale*(through?off[2]*.99999+(z-off[2])*1e-5:z)});
   }
@@ -26297,9 +26249,9 @@ __factories["photo-renderer.js"]=function studioProxy(modules){
  return {PHOTO_PRESETS,createPhotoRender};
 };
 __factories["photo-presets.js"]=function(__modules){
-// Picture mode resolves procedural structure unavailable to live variants,
+
 // with progressively finer ray integration and genuinely distinct subpixel rays.
-// It does not wait out a timer or change the interactive quality preset.
+
 const PHOTO_PRESETS = Object.freeze([
  Object.freeze({id:'quick',label:'Quick · current frame',width:0,samples:1,steps:0,detail:0,budgetMs:0}),
  Object.freeze({id:'high',label:'Studio · up to 4K · 8 samples',width:3840,samples:8,steps:1536,detail:2,budgetMs:Infinity}),
@@ -26309,7 +26261,7 @@ const PHOTO_PRESETS = Object.freeze([
 return {PHOTO_PRESETS};
 };
 __factories["frame-presentation.js"]=function(__modules){
-// Yield a painted handoff before graphics work. Browsers may suspend rAF in a
+
 // visible embedded viewport or between callbacks when a tab goes to sleep.
 function waitForScenePaint(clock=globalThis){
  return new Promise(resolve=>{
@@ -26325,9 +26277,9 @@ function waitForScenePaint(clock=globalThis){
  });
 }
 
-// Only diagnostic frames use this explicit presentation path. Transferred
-// ImageBitmaps move GPU-backed storage; there is no readPixels / CPU pixel copy.
-// The scene bitmap and its SVG diagnostics are installed in one main-thread task.
+
+
+
 class DiagnosticFramePresenter {
  constructor(canvas){this.canvas=canvas;this.surface=null;this.context=null;this.kind=null;this.serial=0;this.active=false;}
  ensure(){
@@ -26342,7 +26294,7 @@ class DiagnosticFramePresenter {
   if(serial<=this.serial){bitmap.close?.();return false;}
   try{this.ensure();const s=this.surface;if(s.width!==bitmap.width)s.width=bitmap.width;if(s.height!==bitmap.height)s.height=bitmap.height;
    if(this.kind==='bitmaprenderer')this.context.transferFromImageBitmap(bitmap);else this.context.drawImage(bitmap,0,0);
-   // No animation-frame callback or throttled telemetry can split this pair.
+
    update?.();s.style.display='block';this.active=true;this.serial=serial;return true;
   }finally{bitmap.close?.();}
  }
@@ -26355,8 +26307,8 @@ class DiagnosticFramePresenter {
   const started=performance.now(),deadline=started+Math.max(1,Number.isFinite(timeoutMs)?timeoutMs:8000);
   let warning=null;
   const report=phase=>onProgress({phase,indeterminate:true,elapsedMs:performance.now()-started,...(warning?{warning}:{})});
-  // Keep the deadline active through asynchronous SVG loading and PNG encoding.
-  // A browser may never invoke either callback; cancellation still owns cleanup.
+
+
   const bounded=(start,message,stageDeadline=deadline)=>new Promise((resolve,reject)=>{
    let settled=false,timer;
    const finish=(error,value)=>{if(settled)return;settled=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);error?reject(error):resolve(value);};
@@ -26372,9 +26324,9 @@ class DiagnosticFramePresenter {
   try{
    const context=canvas.getContext('2d');if(!context)throw Error('The browser could not allocate a picture canvas.');
    report('Copying the displayed frame…');context.drawImage(this.surface,0,0);
-   // Snapshot both layers before yielding, so moving cameras cannot mix frames.
+
    if(overlay&&overlay.style.display!=='none'&&typeof XMLSerializer==='function'){
-    // Labels are optional. Keep most of the total deadline available for the
+
     // complete base image instead of losing it to an unsupported SVG decoder.
     try{
      const svg=overlay.cloneNode(true);svg.setAttribute('width',String(canvas.width));svg.setAttribute('height',String(canvas.height));svg.removeAttribute('style');
@@ -26647,7 +26599,8 @@ function installViewportUI(api){
  const isEnterprise=id=>api.objects().some(o=>o.id===id&&o.type==='enterprise');
  const isPilotable=id=>isShuttle(id)||isEnterprise(id);
  function setDriveAvailability(button,id,base=true){button.disabled=!base||!isPilotable(id);const fleet=renderer()?.sceneId==='shuttle-space';button.textContent=fleet?'Take the helm':'Flight controls';button.title=fleet?'Drive this vehicle':'Show the vehicle’s Auto and Drive controls';}
- function drive(id){if(!isPilotable(id))return;if(renderer()?.sceneId==='shuttle-space'&&api.takeLineupHelm?.(id))return;api.selectObject(id);setPanel(null);api.refresh();$('pilotModeAuto')?.focus?.({preventScroll:true});}
+ function focusHelm(id){if(renderer()?.focusId!==id)focus(id,'track');api.selectObject(id);}
+ function drive(id){if(!isPilotable(id))return;if(renderer()?.sceneId==='shuttle-space'&&api.takeLineupHelm?.(id))return;focusHelm(id);setPanel(null);api.refresh();$('pilotModeAuto')?.focus?.({preventScroll:true});}
 
  const selectedTarget=()=>{const id=selection==='space'?null:selection==='binary'?'secondary':selection==='warp'?renderer()?.getState().warpObjectId:selection==='bridge'?(renderer()?.getState().bridgeObjectId||'bridge'):selection;return targets().find(t=>t.id===id);};
  function setPanel(next,focus=false){
@@ -26981,145 +26934,6 @@ function renderOrbitMap(model,{logDistance=true,logSize=true,amplification=6,gri
 
 return {mapRadius,mapPotential,mapProjectedVelocity,orbitSliderRadius,orbitSliderValue,mapModel,renderOrbitMap};
 };
-__factories["warp-math.js"]=function(__modules){
-const {renderNotebookEquation}=__modules["math-typeset.js"];
-/* Alcubierre field notes: offline typeset equations and original SVG diagrams. */
-const v=s=>`<mi>${s}</mi>`,n=s=>`<mn>${s}</mn>`,o=s=>`<mo>${s}</mo>`,t=s=>`<mtext>${s}</mtext>`;
-const r=(...parts)=>`<mrow>${parts.join('')}</mrow>`;
-const sub=(a,b)=>`<msub>${a}${b}</msub>`,pow=(a,b)=>`<msup>${a}${b}</msup>`;
-const frac=(a,b)=>`<mfrac>${a}${b}</mfrac>`,sqrt=a=>`<msqrt><mrow>${a}</mrow></msqrt>`;
-const sq=a=>pow(a,n(2)),d=a=>r(v('d'),a),partial=(a,b)=>frac(r(o('∂'),a),r(o('∂'),b));
-const bold=s=>`<mi mathvariant="bold">${s}</mi>`,hat=s=>`<mover>${bold(s)}<mo>^</mo></mover>`;
-const par=a=>r('<mo stretchy="true">(</mo>',r(a),'<mo stretchy="true">)</mo>');
-const bracket=a=>r('<mo stretchy="true">[</mo>',r(a),'<mo stretchy="true">]</mo>');
-const norm=a=>r('<mo stretchy="true">∥</mo>',r(a),'<mo stretchy="true">∥</mo>');
-const fn=(name,a)=>r(`<mi mathvariant="normal">${name}</mi>`,o('&#x2061;'),par(a));
-const eq=(source,label='')=>renderNotebookEquation(source,label,'warp-equation');
-const rows=(...lines)=>`<mtable columnalign="left" rowspacing=".7em">${lines.map(line=>`<mtr><mtd>${line}</mtd></mtr>`).join('')}</mtable>`;
-const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
-const section=(id,title,body,open=false)=>`<details class="warp-section" id="warp-guide-${id}"${open?' open':''}><summary><span>${title}</span><span aria-hidden="true">＋</span></summary><div class="warp-section-body">${body}</div></details>`;
-const x=v('x'),y=v('y'),z=v('z'),time=v('t'),c=v('c'),G=v('G'),R=v('R'),sigma=v('σ'),f=v('f'),xi=v('ξ'),rs=sub(v('r'),v('s')),xs=sub(x,v('s')),vs=sub(v('v'),v('s')),beta=sub(v('β'),v('s')),theta=v('Θ');
-const shape=(u,k)=>(Math.tanh(k*(u+1))-Math.tanh(k*(u-1)))/(2*Math.tanh(k));
-const derivative=(u,k)=>k*((1-Math.tanh(k*(u+1))**2)-(1-Math.tanh(k*(u-1))**2))/(2*Math.tanh(k));
-function bubbleDiagram(k=4){
- const point=(u,value,baseline,height)=>[360+u*139,baseline-value*height];
- const curve=(value,baseline,height)=>Array.from({length:241},(_,i)=>{const u=-2.1+i*4.2/240,[px,py]=point(u,value(u),baseline,height);return `${i?'L':'M'}${px.toFixed(2)} ${py.toFixed(2)}`;}).join(' ');
- const fpath=curve(u=>shape(Math.abs(u),k),145,74);
- const expansion=u=>{const rr=Math.sqrt(u*u+.16);return u/rr*derivative(rr,k)/Math.max(k,1);};
- const epath=curve(expansion,278,72);
- const fill=(lo,hi)=>{const a=[];for(let i=0;i<=100;i++){const u=lo+(hi-lo)*i/100,[px,py]=point(u,expansion(u),278,72);a.push(`${i?'L':'M'}${px.toFixed(2)} ${py.toFixed(2)}`);}return `${a.join(' ')} L${point(hi,0,278,72).join(' ')} L${point(lo,0,278,72).join(' ')} Z`;};
- return `<svg class="warp-diagram" font-family="system-ui, sans-serif" viewBox="0 0 720 345" role="img" aria-labelledby="warp-profile-title warp-profile-desc"><title id="warp-profile-title">Alcubierre shape and volume expansion profiles</title><desc id="warp-profile-desc">The shape function is one at the ship and tends to zero outside the bubble. For motion to the right, the volume expansion is positive behind the ship and negative ahead. The lower curve samples a line offset by 0.4 bubble radii from the axis.</desc>
- <rect x="221" y="40" width="278" height="273" fill="#75b8ec" fill-opacity=".032"/>
- <path d="M68 145H658M68 278H658M221 40V313M499 40V313" stroke="#29384a" stroke-dasharray="4 5" fill="none"/>
- <path d="M360 40V313" stroke="#3e5269" stroke-dasharray="3 5"/>
- <text x="35" y="34" fill="#eaf4ff" font-size="14">Shape function f</text><text x="35" y="210" fill="#eaf4ff" font-size="14">Volume expansion Θ</text>
- <text x="69" y="76" fill="#8fa5bc" font-size="11">1</text><text x="69" y="140" fill="#8fa5bc" font-size="11">0</text>
- <path d="${fpath}" stroke="#a9d2ff" stroke-width="2.4" fill="none"/>
- <path d="${fill(-2.1,0)}" fill="#ffbb6e" fill-opacity=".21"/><path d="${fill(0,2.1)}" fill="#7ed8ff" fill-opacity=".21"/><path d="${epath}" stroke="#d2e8fa" stroke-width="1.5" fill="none"/>
- <text x="161" y="241" fill="#ffc583" font-size="12">Expansion · behind</text><text x="455" y="247" fill="#8cddfa" font-size="12">Contraction · ahead</text>
- <text x="273" y="58" fill="#a6b9ca" font-size="11">Nearly uniform interior</text><text x="493" y="34" fill="#8fa5bc" font-size="11">Wall sharpness σR = ${k.toFixed(1)}</text>
- <path d="M327 172H391m-9-5 9 5-9 5" stroke="#e5bd81" stroke-width="1.4" fill="none"/><text x="307" y="191" fill="#e5bd81" font-size="11">Ship motion +x</text>
- <text x="221" y="332" fill="#8fa5bc" font-size="11" text-anchor="middle">−R</text><text x="360" y="332" fill="#c6d8e9" font-size="11" text-anchor="middle">Ship · ξ = 0</text><text x="499" y="332" fill="#8fa5bc" font-size="11" text-anchor="middle">+R</text><text x="639" y="332" fill="#8fa5bc" font-size="11">ξ / R</text></svg>`;
-}
-function warpScaleDiagram(){
- const px=w=>72+w*56,py=speed=>270-Math.log10(Math.max(1,speed))*59;
- const path=Array.from({length:161},(_,i)=>{const w=1+i*8/160;return `${i?'L':'M'}${px(w).toFixed(2)} ${py(w**(10/3)).toFixed(2)}`;}).join(' ');
- const ticks=[1,10,100,1000].map(speed=>`<path d="M72 ${py(speed)}H632" stroke="#263343"/><text x="60" y="${py(speed)+4}" fill="#8fa5bc" text-anchor="end" font-size="11">${speed.toLocaleString('en-US')}c</text>`).join('');
- const dots=Array.from({length:9},(_,i)=>i+1).map(w=>`<circle cx="${px(w)}" cy="${py(w**(10/3))}" r="3" fill="#a9d2ff"/><text x="${px(w)}" y="291" fill="#a8bbce" text-anchor="middle" font-size="11">${w}</text>`).join('');
- return `<svg class="warp-diagram" font-family="system-ui, sans-serif" viewBox="0 0 720 340" role="img" aria-labelledby="warp-scale-title warp-scale-desc"><title id="warp-scale-title">TNG reference warp factor scale</title><desc id="warp-scale-desc">The blue curve gives factor to the power ten thirds from warp one through nine on a logarithmic speed axis. The interval above nine is deliberately not assigned a unique formula. Warp ten is labelled infinite velocity, not a finite simulated speed.</desc>
- ${ticks}<rect x="576" y="45" width="56" height="225" fill="#d9a96b" fill-opacity=".075"/><path d="M72 45V270H643" stroke="#61788f" fill="none"/>
- <path d="${path}" stroke="#a9d2ff" stroke-width="2.5" fill="none"/>${dots}
- <path d="M632 270V37m-5 8 5-8 5 8" stroke="#e3b578" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
- <text x="632" y="291" fill="#e3b578" font-size="11" text-anchor="middle">10</text><text x="635" y="27" fill="#f0cd98" font-size="20" text-anchor="middle">∞</text>
- <text x="81" y="29" fill="#dbeafb" font-size="13">Nominal TNG reference convention</text><text x="93" y="91" fill="#90a7be" font-size="12">v / c = W^(10/3), 1 ≤ W ≤ 9</text>
- <path d="M512 54H604V119" stroke="#a78c6d" fill="none"/><text x="356" y="49" fill="#e3b578" font-size="11">Above 9: no unique canonical formula</text>
- <text x="310" y="320" fill="#9cb2c8" font-size="12">Warp factor W · speed axis is logarithmic</text></svg>`;
-}
-function renderWarpGuide(container){
- const dxi=frac(d(xi),d(time)),df=frac(d(f),d(rs));
- const q=bold('q'),nhat=hat('n'),dhat=hat('d'),ehat=hat('e'),kappa=sub(v('κ'),t('lens')),mu=v('μ'),dot=o('·');
- const transverse=a=>par(r(a,o('−'),par(r(a,dot,dhat)),dhat));
- const radialOffset=par(r(v('r'),o('−'),n(1)));
- const gridEnvelope=fn('exp',r(o('−'),sq(par(r(n('.70'),v('S'),radialOffset)))));
- const gridHeight=fn('h',r(v('X'),o(','),v('Z')));
- const sheetEquations=rows(
-  r(v('r'),o('='),sqrt(r(sq(v('X')),o('+'),sq(v('Z'))))),
-  r(gridHeight,o('='),o('−'),n('.34'),kappa,v('X'),gridEnvelope),
-  r(v('Y'),o('='),o('−'),n('.35'),o('+'),gridHeight),
-  r(pow(v('X'),o('′')),o('='),v('X'),o('+'),n('.20'),kappa,v('X'),fn('f',v('r')))
- );
- const values=Array.from({length:9},(_,i)=>i+1).map(w=>`<tr><td>${w}</td><td>${(w**(10/3)).toLocaleString('en-US',{maximumFractionDigits:2})}c</td><td>${(w**3).toLocaleString('en-US')}c</td></tr>`).join('');
- container.innerHTML=`<article class="warp-guide">
- <style>
- .warp-guide{color:#a8b9ca;font-size:13px;line-height:1.75}.warp-guide *{box-sizing:border-box}.warp-guide p{margin:12px 0}.warp-guide strong,.warp-guide h3{color:#e9f4ff}.warp-guide h3{font-size:15px;font-weight:500;margin:24px 0 10px}.warp-guide a{color:#a9d2ff;text-decoration:none}.warp-guide a:hover{text-decoration:underline}.warp-guide .warp-intro{border-bottom:1px solid #28374a;padding-bottom:20px}.warp-guide .warp-kicker{color:#9dc5f2;font-size:9px;letter-spacing:2px;text-transform:uppercase}.warp-guide .warp-section{border:1px solid #293849;background:#080c12;border-radius:7px;margin:14px 0}.warp-guide .warp-section>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;padding:18px;color:#e7f2fc;font-size:14px}.warp-guide summary::-webkit-details-marker{display:none}.warp-guide .warp-section>summary:after{display:none}.warp-guide summary>span:last-child{color:#a9d2ff}.warp-guide details[open]>summary>span:last-child{transform:rotate(45deg)}.warp-guide summary:focus-visible{outline:2px solid #a9d2ff;outline-offset:3px}.warp-guide .warp-section-body{padding:0 18px 20px}.warp-guide .warp-equation{padding:19px 14px;background:#000;color:#fff;border:1px solid #233141;border-radius:6px;margin:17px 0;overflow-x:auto;overflow-y:hidden}.warp-guide math{color:#fff;font-size:18px;min-width:max-content;font-family:"STIX Two Math","Cambria Math",math}.warp-guide .warp-note{background:#101d2b;border-left:2px solid #91bce6;padding:13px 15px;margin:17px 0;font-size:12px}.warp-guide .warp-lore{border-left-color:#ddb278;background:#211b13}.warp-guide .warp-diagram{display:block;width:100%;height:auto;min-width:540px;background:#020509;border:1px solid #29384a;border-radius:7px;font-family:system-ui,sans-serif}.warp-guide .warp-figure-scroll,.warp-guide .warp-table-scroll{overflow-x:auto}.warp-guide figure{margin:18px 0}.warp-guide figcaption,.warp-guide .warp-small{font-size:11px;color:#91a7bc;line-height:1.7;margin:9px 0}.warp-guide table{border-collapse:collapse;width:100%;min-width:330px;font-size:12px}.warp-guide th,.warp-guide td{border:1px solid #29384a;text-align:left;padding:9px 11px}.warp-guide th{color:#e3eff9;font-weight:500;background:#101923}.warp-guide .warp-control{display:flex;align-items:center;gap:12px;font-size:12px;margin:15px 0}.warp-guide input[type=range]{min-width:70px;flex:1;accent-color:#a9d2ff}.warp-guide output{color:#e4f1fd;min-width:42px;font-variant-numeric:tabular-nums}.warp-guide .warp-sources{padding-left:19px;display:grid;gap:9px;font-size:12px}@media(max-width:600px){.warp-guide .warp-section-body{padding:0 12px 16px}.warp-guide .warp-section>summary{padding:16px 12px;font-size:13px}.warp-guide math{font-size:16px}.warp-guide .warp-equation{padding:17px 11px}.warp-guide .warp-control{font-size:11px;gap:8px}}
- </style>
- <div class="warp-intro"><p>Could a cabin follow a timelike path while its center crosses a distant coordinate grid faster than light? Start with a flat-space ruler and clock, prescribe a position-dependent shift, then use the resulting metric to follow a light signal. Finally ask what matter would produce that metric.</p><p><strong>Speculative spacetime.</strong> The original Alcubierre bubble requires observers in its wall to measure negative energy density. No macroscopic source capable of supporting the prescribed wall has been demonstrated. The final sections describe fictional navigation and the observatory’s display conventions.</p><p class="warp-small">Conventions: metric signature (−,+,+,+); x, y, z, R in metres; t in seconds; v<sub>s</sub> in m/s; β<sub>s</sub> = v<sub>s</sub>/c. The ship moves along +x in the equations. The live scene rotates this axis with the ship.</p></div>
- ${section('metric','01 · The Alcubierre metric',`
- <p>In flat spacetime a ruler records dx. Prescribe instead a local displacement dx − v<sub>s</sub>f dt along the direction of motion, keeping ordinary measurements of transverse distance and the same unit lapse. Substituting this displacement into the Minkowski interval defines the following choice of geometry.</p>
- ${eq(r(sq(d(v('s'))),o('='),o('−'),sq(c),sq(d(time)),o('+'),sq(bracket(r(d(x),o('−'),vs,fn('f',rs),d(time)))),o('+'),sq(d(y)),o('+'),sq(d(z))),'Alcubierre metric with explicit speed of light')}
- ${eq(rows(r(xi,o('='),x,o('−'),r(xs,o('&#x2061;'),par(time)),o(','),rs,o('='),sqrt(r(sq(xi),o('+'),sq(y),o('+'),sq(z)))),r(vs,o('='),frac(d(xs),d(time)),o(','),beta,o('='),frac(vs,c))),'Bubble position, radius, and speed')}
- <p>Check two clocks. Far from the bubble f tends to zero. A stationary clock there has dx = dy = dz = 0, so ds² = −c²dt². At the bubble center f = 1, and the cabin moves with dx = v<sub>s</sub>dt. The displacement in square brackets again vanishes. Both clocks therefore accumulate dτ = dt, even when the prescribed v<sub>s</sub> exceeds c. A local observer still measures light traveling at c.</p>
- <p class="warp-small">Source: ${link('https://arxiv.org/abs/gr-qc/0009013','Alcubierre (1994), original metric')}.</p>`,true)}
- ${section('shape','02 · Bubble wall, expansion, and the grid',`
- ${eq(r(fn('f',rs),o('='),frac(r(fn('tanh',r(sigma,par(r(rs,o('+'),R)))),o('−'),fn('tanh',r(sigma,par(r(rs,o('−'),R))))),r(n(2),fn('tanh',r(sigma,R))))),'Normalized Alcubierre shape function')}
- ${eq(r(theta,o('='),vs,partial(f,x),o('='),vs,frac(xi,rs),df,o(','),sub(v('ℓ'),t('wall')),o('∼'),frac(n(1),sigma)),'Eulerian volume expansion and wall thickness')}
- <p>R sets the bubble radius; σ controls wall sharpness. At fixed R, increasing σ narrows the wall. For positive v<sub>s</sub>, f′ is negative through the wall: Θ is positive behind the ship and negative ahead.</p>
- <p>In warp scenes the visible wall has two sources. Propulsion follows the selected warp factor. A separate fictional shield responds to the tidal field at the ship, estimated from each black hole’s mass and distance (M/r³). It can light the wall and bend the local grid while the ship is parked. The speed and warp readouts show propulsion only.</p>
- <label class="warp-control" for="warpMathSharpness">Wall sharpness σR <input id="warpMathSharpness" type="range" min="1" max="10" step=".1" value="4"><output id="warpMathSharpnessValue" for="warpMathSharpness">4.0</output></label>
- <figure><div class="warp-figure-scroll" id="warpProfileDiagram">${bubbleDiagram()}</div><figcaption>Top: the exact shape function along the axis. Bottom: ΘR/v<sub>s</sub>, divided by σR for display, on a line 0.4R off-axis. Orange is expansion, blue is contraction; the vertical axis is not a spatial height.</figcaption></figure>
- <div class="warp-note">The constant-t spatial metric is γ<sub>ij</sub> = δ<sub>ij</sub>: these slices are intrinsically flat. Curvature resides in how slices fit together through the varying shift. The mesh marks a reference chart sampled along bent rays; its raised and lowered shape illustrates the shift rather than spatial curvature. Neither is a literal spatial embedding or a solid bubble wall.</div>`)}
- ${section('light','03 · Light cones, lensing, and horizons',`
- ${eq(rows(r(frac(d(x),d(time)),o('='),vs,fn('f',rs),o('±'),c),r(dxi,o('='),o('±'),c,o('−'),vs,par(r(n(1),o('−'),fn('f',rs))))),'Axial null rays in fixed and comoving coordinates')}
- ${eq(r(fn('f',sub(rs,v('H'))),o('='),n(1),o('−'),frac(c,vs),o(','),vs,o('>'),c),'Axial forward-ray horizon condition for a constant superluminal bubble')}
- <p>Set ds² = dy² = dz² = 0 in the metric and take the two square roots. The plus sign gives forward light. Subtract the speed of the center to obtain its comoving velocity dξ/dt. At the center this is c. Far ahead it approaches c − v<sub>s</sub>. If the bubble moves steadily faster than light, continuity forces a zero between these locations. Rays leaving the cabin approach that forward boundary and cannot signal beyond it. Compare the slopes of the light tracks at v<sub>s</sub>/c = 0.8 and 1.6.</p>
- ${eq(rows(r(frac(r(sq(v('d')),pow(x,v('μ'))),r(v('d'),sq(v('λ')))),o('+'),'<msubsup><mi>Γ</mi><mrow><mi>α</mi><mi>β</mi></mrow><mi>μ</mi></msubsup>',frac(d(pow(x,v('α'))),d(v('λ'))),frac(d(pow(x,v('β'))),d(v('λ'))),o('='),n(0)),r(sub(v('g'),r(v('μ'),v('ν'))),pow(v('k'),v('μ')),pow(v('k'),v('ν')),o('='),n(0))),'Null geodesic equation and null constraint')}
- <p>Accurate images require integrating null geodesics through the time-dependent metric and evaluating photons in the observer’s local frame. Deflection, magnification, aberration, and frequency shifts depend on that frame and the complete ray history. A glowing outline or spatial grid is a visualization aid, not a predicted visible surface.</p>
- <p class="warp-small">Studies: ${link('https://arxiv.org/abs/gr-qc/9907019','Clark, Hiscock & Larson: view from the bridge')}; ${link('https://arxiv.org/abs/1107.5650','Müller & Weiskopf: geodesics and optical effects')}.</p>`)}
- ${section('energy','04 · The matter required by the wall',`
- ${eq(r(sub(v('ε'),t('Eulerian')),o('='),o('−'),frac(r(pow(c,n(4)),sq(beta)),r(n(32),v('π'),G)),frac(r(sq(y),o('+'),sq(z)),sq(rs)),sq(par(df))),'Eulerian energy density in SI units')}
- ${eq(r(sub(v('E'),t('wall')),o('='),o('−'),frac(r(pow(c,n(4)),sq(beta)),r(n(12),G)),'<msubsup><mo>∫</mo><mn>0</mn><mo>∞</mo></msubsup>',sq(rs),sq(par(df)),d(rs)),'Spatial integral of Eulerian negative energy density')}
- <p>Here ε is the local energy per cubic metre measured by observers moving perpendicular to the time slices. The squared factors make its sign easy to check. Where the transverse gradient of f is nonzero, ε is negative. On the travel axis y = z = 0, it vanishes. For the spatial integral, add spherical shells of area 4πr². The angular average of (y² + z²)/r² is 2/3, giving the factor 1/12 in the integral. This integral measures the wall energy on a chosen slice. The total ADM mass has a different definition.</p><p>Within a thin wall the derivative is of order σ and the thickness is of order 1/σ. Multiplying energy density by wall volume therefore gives |E<sub>wall</sub>| proportional to β<sub>s</sub>²R²σ. Doubling the speed at fixed geometry quadruples the energy magnitude.</p>
- <div class="warp-note">Writing down a metric specifies the stress–energy it would require; it does not demonstrate how to create or sustain it. Localized negative quantum energy is subject to bounds on magnitude and duration. Applying such bounds under a short-sampling-time approximation places severe restrictions on this wall. A controllable, stable macroscopic source remains unknown. ${link('https://arxiv.org/abs/gr-qc/9702026','Pfenning & Ford · quantum inequalities for this profile')}.</div>
- <p class="warp-small">Review: ${link('https://arxiv.org/abs/2103.05610','Alcubierre & Lobo (2021), Warp drive basics')}.</p>`)}
- ${section('lore','05 · Fictional speed conventions',`
- <p>The NASA Warp Explorer uses a <strong>TNG-style 0–10 dial</strong> as a familiar way to set its speed. A factor is a fictional scale label, not an SI speed or a universal parameter of the Alcubierre metric.</p>
- ${eq(rows(r(frac(v('v'),c),o('≈'),pow(v('W'),frac(n(10),n(3))),o(','),n(1),o('≤'),v('W'),o('≤'),n(9),t('  (TNG reference convention)')),r(frac(v('v'),c),o('≈'),pow(v('W'),n(3)),t('  (legacy cubic comparison)'))),'TNG nominal and legacy cubic warp-factor conventions')}
- <figure><div class="warp-figure-scroll">${warpScaleDiagram()}</div><figcaption>Blue values are calculated from the nominal exponent, not measured travel speeds. The shaded 9–10 interval is intentionally left without a unique conversion curve. With the tidal shield inactive, warp zero removes the shift and optical deflection. An enabled faint bubble boundary is only a radius guide.</figcaption></figure>
- <div class="warp-table-scroll"><table><thead><tr><th>Factor W</th><th>TNG nominal speed</th><th>Legacy cubic speed</th></tr></thead><tbody><tr><td>0</td><td>Field off</td><td>Field off</td></tr>${values}<tr><td>9 &lt; W &lt; 10</td><td>No unique canonical formula</td><td>Different historical scale</td></tr><tr><td>10</td><td>∞ · theoretical limit</td><td>1,000c in the cubic convention</td></tr></tbody></table></div>
- <p>Michael Okuda’s first-person account describes an exponent near 3⅓ below 9 and a hand-drawn, steepening curve between 9 and 10. Licensed manuals supply reference values, but screen dialogue, journey times, eras, and exceptional technologies do not form a single exact conversion law. The classic cubic comparison is a reference-book convention, not a universal on-screen rule.</p>
- <p>In <em>Voyager</em>’s “Threshold,” warp 10 is explicitly treated as infinite velocity, with extraordinary fictional consequences. It is not an ordinary next cruise setting. The power peaks in the familiar Trek speed-and-power chart represent fictional warp-field transition thresholds; they cannot be converted into the energy density above or used as validated engineering power requirements.</p>
- <div class="warp-note warp-lore">At W = 10 the readout shows the theoretical limit. The live field stays finite so rendering remains well-defined. Above W = 9, any continuous visual ramp is an artistic interpolation, not a newly discovered canonical warp formula. Automatic scene cruises use a slow display trajectory; manual Drive uses the displayed finite SI speed.</div>
- <p class="warp-small">Fictional convention: ${link('https://www.simonandschuster.com/books/Technical-Manual/Rick-Sternbach/Star-Trek-The-Next-Generation/9780671704278','Sternbach & Okuda, licensed TNG Technical Manual')}; ${link('https://www.calormen.com/star_trek/FAQs/warp_velocities-faq.htm','archived Okuda correspondence (1995), reproduced in Warp Velocities FAQ')}; ${link('https://www.startrek.com/news/threshold-reaching-for-success-with-star-trek','official StarTrek.com discussion of Threshold')}.</p>`)}
- ${section('flight','06 · Planar flight controls',`
- <p><strong>Simulation kinematics.</strong> Constant planar curvature κ means that the tangent turns by κ ds over an arc of length ds. Moving at speed v therefore gives heading rate ω = vκ and a turning radius 1/|κ|. In the figure, compare the tangent arrow with the curve as κ changes.</p><p>The observatory supplies a fictional travel speed and a steering law. The controls turn within one plane, with no torsion input. Stop motion brakes the NASA Warp Explorer’s warp motion and turning. For the thruster-driven Shuttle, turning redirects the next burn while the existing velocity carries forward. The pose and the path are separate quantities.</p>
- ${eq(rows(r(frac(d(bold('x')),d(time)),o('='),v('v'),bold('T')),r(frac(d(bold('T')),d(time)),o('='),v('ω'),bold('N')),r(frac(d(bold('N')),d(time)),o('='),o('−'),v('ω'),bold('T'))),'Planar position and heading equations')}
- <p>On the NASA Warp Explorer the stern engines glow steadily whenever warp is engaged. The programmed local drive is capped at 12 m/s. The simulated bubble supplies the remaining chart motion. These speeds are not added a second time to the route or the onboard clock. A stern steering jet exhausts to starboard to swing the bow to starboard; the opposite jet brakes the turn. This is the fictional ship’s control scheme. In ordinary free flight, steady velocity requires no net force. See ${link('https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/','NASA: Newton’s laws of motion')}.</p>
- <p>The programmed bubble size grows with warp factor W. Here is the display rule, using the model’s fixed bounding radius R<sub>ship</sub>.</p>
- ${eq(r(frac(R,sub(R,t('ship'))),o('='),n('2.4'),o('+'),n('.18'),v('W'),o('+'),n('.025'),sq(v('W')),o(','),n(0),o('≤'),v('W'),o('≤'),n(10)),'Automatic illustrative bubble radius in ship bounding radii')}
- <p>R<sub>ship</sub> is the ship model’s fixed bounding radius. Thus the bubble grows from 2.4 ship radii at W = 0 to 6.7 at W = 10. Away from tidal sources, warp zero removes optical force and field emission; its radius still defines the reference chart. The field center remains attached to the ship.</p>
- ${eq(rows(r(sq(d(v('s'))),o('='),o('−'),sq(c),sq(d(time)),o('+'),sq(norm(r(d(bold('x')),o('−'),sub(bold('v'),v('s')),par(time),fn('f',rs),d(time)))))),'Alcubierre vector-shift metric for the prescribed planar path')}
- <p>The spherical profile f stays centered on the ship and its shift points along the instantaneous heading. With zero turn rate this reduces to the original straight-line metric. The raised and lowered grid is the restored illustrative contraction/expansion diagram; constant-time spatial slices of this metric are flat. Our ray effect is an optical approximation, not a full time-dependent null-geodesic solution.</p>`)}
- ${section('implementation','07 · Simulation optics and display conventions',`
- <h3>The implemented compact lens</h3>
- <p>The renderer works in bubble-radius coordinates q = (x − x<sub>s</sub>)/R. Let r = |q|, n̂ = q/r, d̂ be the ray direction, ê the travel axis, and μ = n̂·ê. The shape f uses unit radius and dimensionless sharpness S = σR.</p>
- ${eq(rows(r(kappa,o('='),frac(r(n(3),fn('ln',r(n(1),o('+'),v('β')))),fn('ln',r(n(1),o('+'),sub(v('β'),t('max'))))),o(','),mu,o('='),nhat,dot,ehat),r(bold('A'),o('='),kappa,pow(f,o('′')),par(v('r')),par(r(n('.24'),o('+'),n('.12'),mu)),transverse(nhat))),'Implemented compact optical deflection, not the geodesic equation')}
- <p>β<sub>max</sub> sets the simulation’s finite upper speed. Its logarithm compresses the apparent lens strength into the range 0–3. The <strong>artistic transverse-deflection law</strong> projects n̂ perpendicular to the ray direction d̂. Rays aimed exactly at the center have zero transverse component, so no artificial axial bias displaces the ship. In the figure, raise the strength and compare the central ray with the rays above and below it.</p>
- <h3>Global and local reference grids</h3>
- <p><strong>Grid</strong> shows both reference charts; <strong>Warp grid only</strong> shows just the local sheet carried by the warp ship. A coordinate chart does not emit light by itself; the live view gives its marks virtual emission and samples them along the same approximate bent rays as the ship and sky. Lensing therefore changes the visible lines. The sheet is a diagnostic display, not a predicted material or an exact embedding of the spatial metric.</p>
- ${eq(sheetEquations,'Implemented illustrative raised and lowered sheet and longitudinal grid label')}
- <p>X points along the travel axis and Z across it. The display draws Y above the reference plane behind the ship and below it ahead. Compare this convention with the expansion plotted in section 2. The actual spatial metric on a constant-time slice is flat. Grid height has no direct ruler interpretation.</p>
- <p>In mixed black-hole scenes the renderer layers this effect over its black-hole lens. Predicting whether a path can leave a horizon would require one spacetime solving the field equations with both sources. These layers do not supply that solution.</p>
- <div class="warp-note">The metric, shape function, and stress–energy equations describe the ideal mathematical model. The real-time bubble lens, glowing field, mesh, motion, and mixed black-hole scene are finite visual approximations. They are not a numerical-relativity prediction or evidence of a working warp drive.</div>`)}
- ${section('sources','08 · Primary sources and provenance',`
- <ul class="warp-sources"><li>${link('https://arxiv.org/abs/gr-qc/0009013','M. Alcubierre (1994), The warp drive: hyper-fast travel within general relativity')} — original metric; arXiv upload is dated 2000.</li><li>${link('https://arxiv.org/abs/2103.05610','M. Alcubierre & F. S. N. Lobo (2021), Warp drive basics')} — energy conditions and causal limitations.</li><li>${link('https://arxiv.org/abs/gr-qc/9907019','C. Clark, W. A. Hiscock & S. L. Larson (1999), Null geodesics … the view from the bridge')} — photon deflection and frequency shifts.</li><li>${link('https://arxiv.org/abs/1107.5650','T. Müller & D. Weiskopf (2011/2012), Detailed study of null and timelike geodesics')} — optical and observer-dependent effects.</li><li>${link('https://www.simonandschuster.com/books/Technical-Manual/Rick-Sternbach/Star-Trek-The-Next-Generation/9780671704278','Rick Sternbach & Michael Okuda (1991), TNG Technical Manual')} — licensed fictional engineering reference, distinct from screen canon.</li><li>${link('https://www.calormen.com/star_trek/FAQs/warp_velocities-faq.htm','Michael Okuda’s 1995 correspondence, archived by Joshua Bell')} — first-person explanation of the reference curve; this archive is fan maintained.</li><li>${link('https://www.startrek.com/news/threshold-reaching-for-success-with-star-trek','StarTrek.com: Threshold and the Overlooked Message of Reaching for Success')} — official account of the warp-10 episode.</li></ul>
- <p class="warp-small">Equations, diagrams, and explanatory text were independently composed for this explorer. Star Trek concepts are fictional; this project is unaffiliated with the rights holders. Reference links are optional and are the only parts of this guide that need a connection.</p>`)}
- </article>`;
- const control=container.querySelector('#warpMathSharpness');
- control.addEventListener('input',()=>{const k=Number(control.value);container.querySelector('#warpMathSharpnessValue').textContent=k.toFixed(1);container.querySelector('#warpProfileDiagram').innerHTML=bubbleDiagram(k);});
-}
-
-return {renderWarpGuide};
-};
 __factories["render-worker.js"]=function(__modules){
 const { BlackHoleRenderer }=__modules["renderer.js"];
 const { CpuRenderer }=__modules["cpu-renderer.js"];
@@ -27128,7 +26942,6 @@ const { restoreRenderer }=__modules["render-state.js"];
 const { CpuCommandCanvas }=__modules["cpu-commands.js"];
 const { PLANET_TEXTURE_DATA }=__modules["planet-texture-data.js"];
 const { captureAnnotationFrame }=__modules["annotations.js"];
-// Bundled into a local Blob. No imports, network, DOM, or external worker URL
 // remain in the generated worker. UI actions are never executed on this thread.
 function installRenderWorker(scope,dependencies={}){
  const Gpu=dependencies.GpuRenderer||BlackHoleRenderer,Cpu=dependencies.CpuRenderer||CpuRenderer,photo=dependencies.createPhotoRender||createPhotoRender;
@@ -27142,7 +26955,7 @@ function installRenderWorker(scope,dependencies={}){
   const key=JSON.stringify([signature,renderer.sceneRevision,stage]);if(key===lastPhaseKey)return;lastPhaseKey=key;
   send({type:'render-phase',phase:stage,signature,sceneRevision:renderer.sceneRevision});
  };
- // The rendering core shares lightweight event interfaces with the Window
+
  // version; graphics and Canvas APIs still come from the actual worker.
  globalThis.window={...eventTarget,devicePixelRatio:1};globalThis.document={...eventTarget,hidden:false};
  if(typeof globalThis.requestAnimationFrame!=='function'){
@@ -27169,7 +26982,7 @@ function installRenderWorker(scope,dependencies={}){
   render(now=this.now(),fromFrame=false,...rest){
    lastRenderAttempt=now;
    if(commandCanvas&&commandFrame||bitmapFrame)return false;
-   // Send a real stage before entering a driver call that may be slow. The
+
    // loading UI never infers shader progress from elapsed time or warmup flags.
    if(!this.presentationPaused&&!document.hidden&&!this.photoActive){
     if(!this.cpu&&(this.pendingProgram||!this.programSupports(this.shaderFeatures())))phase('compiling');
@@ -27178,7 +26991,7 @@ function installRenderWorker(scope,dependencies={}){
    if(commandCanvas)commandCanvas.beginFrame();
    const capturing=!!this.captureRequest;
    let drawn;try{drawn=super.render(now,fromFrame,...rest);}catch(error){if(capturing){this.cancelCapture(error);return false;}this.setPresentationPaused(true);send({type:'render-error',signature,sceneRevision:this.sceneRevision,message:'This scene could not render: '+(error?.message||error)});return false;}
-   // Encoding owns this freshly drawn buffer until it settles. It must not be
+
    // transferred to a diagnostic ImageBitmap in the same task.
    if(capturing)return drawn;
    if(drawn&&commandCanvas){commandFrame={serial:++commandSerial,signature,sceneRevision:this.sceneRevision,startedAt:now};phase('presenting');send({type:'cpu-frame',serial:commandSerial,signature,sceneRevision:this.sceneRevision,frame:commandCanvas.takeFrame(),annotationFrame:captureAnnotationFrame(this)});return true;}
@@ -27189,7 +27002,7 @@ function installRenderWorker(scope,dependencies={}){
  };
  function apply(snapshot,nextViewport){
   if(!renderer)return;
-  // Publish new CSS dimensions before restoring its camera, but leave buffer
+
   // allocation to the next draw. Scene and Drive changes retain fidelity;
   // completed-frame measurements adjust it to the new view's workload.
   if(nextViewport){const changed=viewport.width!==nextViewport.width||viewport.height!==nextViewport.height||viewport.dpr!==nextViewport.dpr;viewport=nextViewport;window.devicePixelRatio=viewport.dpr;window.innerWidth=viewport.cssWidth||viewport.width;window.innerHeight=viewport.cssHeight||viewport.height;if(changed){renderer.resizeMeasurePending=true;renderer.resizePending=true;}}
@@ -27198,7 +27011,7 @@ function installRenderWorker(scope,dependencies={}){
  async function handle(message){
   try{
    if(message.type==='init'){
-    // The standalone bundle retains the compressed maps once. GPU workers get
+
     // one initial structured clone; CPU workers do not receive texture bytes.
     if(!message.cpu&&message.assets)Object.assign(PLANET_TEXTURE_DATA,message.assets);
     signature=message.signature||'';
@@ -27209,7 +27022,7 @@ function installRenderWorker(scope,dependencies={}){
     if(!canvas.toBlob&&canvas.convertToBlob)canvas.toBlob=(callback,type='image/png')=>canvas.convertToBlob({type}).then(callback,()=>callback(null));
     const Class=makeClass(message.cpu?Cpu:Gpu);
     renderer=new Class(canvas,{bindControls:false,deferProgram:true,onError:error=>send({type:'render-error',signature,sceneRevision:renderer?.sceneRevision,message:String(error||'')}),onStats:sample=>status({},sample)});
-    // Allow the browser to restore a transient context loss. The host still
+
     // enforces its completed-frame deadline if the context never recovers.
     canvas.addEventListener?.('webglcontextlost',event=>{event.preventDefault?.();renderer.ready=false;renderer.contextLost=true;renderer.gpuFence=null;photoAbort?.abort();renderer.cancelCapture('The GPU context was lost.');frameReported=false;status();});
     canvas.addEventListener?.('webglcontextrestored',()=>{renderer.initGL();renderer.resize();frameReported=false;status();});
@@ -27223,8 +27036,8 @@ function installRenderWorker(scope,dependencies={}){
    if(!renderer)return;
    if(message.type==='frame-probe'){
     send({type:'probe-reply',id:message.id});
-    // Worker rAF can be throttled independently of the visible page.
-    // Drive at most one overdue draw, without advancing the simulation or
+
+
     // starting another animation loop. Respect capture and gallery ownership.
     const now=renderer.now();
     if(now-lastRenderAttempt>=500&&message.signature===signature&&message.sceneRevision===renderer.sceneRevision&&
@@ -27232,7 +27045,7 @@ function installRenderWorker(scope,dependencies={}){
     return;
    }
    if(message.type==='state'){
-    // Controls may change while an explicitly requested picture is finishing
+
     // a bounded tile. Keep the latest state, abort it, and restore only
     // after its GL cleanup; never mutate its captured uniforms mid-picture.
     if(photoAbort||captureAbort){photoAbort?.abort();captureAbort?.abort();deferredState=message;return;}
@@ -27275,7 +27088,7 @@ function installRenderWorker(scope,dependencies={}){
 return {installRenderWorker};
 };
 __factories["scene-file-worker.js"]=function(__modules){
-// Separate from the renderer: a slow GPU driver cannot delay file validation.
+
 const { parseScene, serializeSceneData }=__modules["scene-file.js"];
 function installSceneFileWorker(scope){
  scope.addEventListener('message',event=>{
@@ -27302,20 +27115,11 @@ function __workerBlob(order,main,setup) {
   return new Blob(parts,{type:'text/javascript'});
 }
 
+// Module: notebook-loader.js
+__modules["notebook-loader.js"]=__factories["notebook-loader.js"](__modules);
+
 // Module: math-curriculum.js
 __modules["math-curriculum.js"]=__factories["math-curriculum.js"](__modules);
-
-// Module: math-typeset.js
-__modules["math-typeset.js"]=__factories["math-typeset.js"](__modules);
-
-// Module: math.js
-__modules["math.js"]=__factories["math.js"](__modules);
-
-// Module: relativity-math.js
-__modules["relativity-math.js"]=__factories["relativity-math.js"](__modules);
-
-// Module: math-partitions.js
-__modules["math-partitions.js"]=__factories["math-partitions.js"](__modules);
 
 // Module: warp-studies.js
 __modules["warp-studies.js"]=__factories["warp-studies.js"](__modules);
@@ -27656,6 +27460,9 @@ __modules["nebula-volume-glsl.js"]=__factories["nebula-volume-glsl.js"](__module
 // Module: cluster-glsl.js
 __modules["cluster-glsl.js"]=__factories["cluster-glsl.js"](__modules);
 
+// Module: stellar-surface.js
+__modules["stellar-surface.js"]=__factories["stellar-surface.js"](__modules);
+
 // Module: planet-profiles.js
 __modules["planet-profiles.js"]=__factories["planet-profiles.js"](__modules);
 
@@ -27744,7 +27551,7 @@ __modules["photo-presets.js"]=__factories["photo-presets.js"](__modules);
 __modules["photo-renderer.js"]=__factories["photo-renderer.js"](__modules);
 
 // Module: render-worker-bundle.js
-__modules["render-worker-bundle.js"]=(()=>{let blob;return {renderWorkerBlob(){return blob||(blob=__workerBlob(["janus-gate-lane.js","flight-attitude.js","objects.js","bridge-gate-layout.js","flight-dynamics.js","gate-transit.js","janus-aperture.js","gate-optics.js","proxima-gate-layout.js","janus-hull.js","dyson-swarm.js","toroid-swarm.js","warp-studies.js","janus-local.js","kerr-transfer.js","metric-units.js","crew-load.js","object-clocks.js","orbit-clearance.js","janus-maneuver.js","janus-charts.js","janus-exchange.js","kardashev-earth.js","solar-catalog.js","kardashev-solar.js","matrioshka.js","warp-physics.js","camera-framing.js","orbit-path.js","stellar-physics.js","docking-camera.js","habitat-spin.js","geometry-rain.js","geometry-tracer.js","contact-playback.js","meridian-rcs.js","meridian-port.js","docking-flight.js","station-docking.js","meridian-radiation.js","scene-origin.js","bridge-math.js","travel-math.js","fixed-janus-gate.js","janus-gate-stations.js","janus-scene.js","janus-solar-tour.js","scene-catalog.js","config.js","travel-routes.js","proximity-orbits.js","paired-gate-flight.js","orbit-laps.js","flight-sequence.js","autopilot.js","object-taxonomy.js","bridge-gate-glsl.js","disc-rainbow.js","janus-aperture-glsl.js","cockpit-glsl.js","anomaly-glsl.js","oneill-cylinder-glsl.js","pelagia-geography.js","pelagia-tide.js","pelagia-glsl.js","shkadov.js","garden-waters.js","dyson-glsl.js","warp-plumes.js","janus-pod-glsl.js","meridian-glsl.js","heritage-shuttle-glsl.js","habitat-glsl.js","legacy-enterprise-glsl.js","craft-glsl.js","warp-grid-profile.js","warp-glsl.js","grid-glsl.js","gate-ray.js","bridge-glsl.js","tidal-stream.js","nebula-volume-glsl.js","cluster-glsl.js","planet-profiles.js","planet-glsl.js","metric-glsl.js","weak-field-glsl.js","shaders.js","oneill-cylinder.js","dyson.js","warp-thrusters.js","compact-merger.js","tidal-shape.js","performance-controller.js","xr-view.js","planet-texture-data.js","planet-textures.js","freefall.js","renderer.js","earth-outlines.js","earth-canvas.js","gate-canvas-optics.js","janus-mesh.js","cpu-commands.js","pelagia-canvas.js","planet-surface-basis.js","meridian-mesh.js","habitat-mesh.js","nasa-warp-mesh.js","anomaly.js","dyson-preview.js","cpu-quality.js","cpu-shadow.js","bridge-gate-canvas.js","cpu-renderer.js","photo-presets.js","photo-renderer.js","render-state.js","optical-projection.js","scene-picking.js","transfer-path.js","velocity-arrows.js","study-replay.js","annotations.js","render-worker.js"],"__modules[\"render-worker.js\"].installRenderWorker(globalThis);","globalThis.__EVENT_HORIZON_SURFACE_BLOB = async function loadSurfaceBlob(url, signal) {\n  for (let attempt = 0; attempt < 2; attempt++) {\n    const request = new AbortController();\n    const cancel = () => request.abort();\n    if (signal?.aborted) cancel();\n    signal?.addEventListener('abort', cancel, {once: true});\n    const timeout = setTimeout(cancel, 12000);\n    let permanentFailure = false;\n    try {\n      const response = await fetch(url, {signal: request.signal, cache: attempt ? 'reload' : 'force-cache'});\n      if (!response.ok) {\n        permanentFailure = response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429;\n        throw new Error('Surface image returned HTTP ' + response.status);\n      }\n      return await response.blob();\n    } catch (error) {\n      if (attempt || signal?.aborted || permanentFailure) throw error;\n    } finally {\n      clearTimeout(timeout);\n      signal?.removeEventListener('abort', cancel);\n    }\n  }\n};"));}};})();
+__modules["render-worker-bundle.js"]=(()=>{let blob;return {renderWorkerBlob(){return blob||(blob=__workerBlob(["janus-gate-lane.js","flight-attitude.js","objects.js","bridge-gate-layout.js","flight-dynamics.js","gate-transit.js","janus-aperture.js","gate-optics.js","proxima-gate-layout.js","janus-hull.js","dyson-swarm.js","toroid-swarm.js","warp-studies.js","janus-local.js","kerr-transfer.js","metric-units.js","crew-load.js","object-clocks.js","orbit-clearance.js","janus-maneuver.js","janus-charts.js","janus-exchange.js","kardashev-earth.js","solar-catalog.js","kardashev-solar.js","matrioshka.js","warp-physics.js","camera-framing.js","orbit-path.js","stellar-physics.js","docking-camera.js","habitat-spin.js","geometry-rain.js","geometry-tracer.js","contact-playback.js","meridian-rcs.js","meridian-port.js","docking-flight.js","station-docking.js","meridian-radiation.js","scene-origin.js","bridge-math.js","travel-math.js","fixed-janus-gate.js","janus-gate-stations.js","janus-scene.js","janus-solar-tour.js","scene-catalog.js","config.js","travel-routes.js","proximity-orbits.js","paired-gate-flight.js","orbit-laps.js","flight-sequence.js","autopilot.js","object-taxonomy.js","bridge-gate-glsl.js","disc-rainbow.js","janus-aperture-glsl.js","cockpit-glsl.js","anomaly-glsl.js","oneill-cylinder-glsl.js","pelagia-geography.js","pelagia-tide.js","pelagia-glsl.js","shkadov.js","garden-waters.js","dyson-glsl.js","warp-plumes.js","janus-pod-glsl.js","meridian-glsl.js","heritage-shuttle-glsl.js","habitat-glsl.js","legacy-enterprise-glsl.js","craft-glsl.js","warp-grid-profile.js","warp-glsl.js","grid-glsl.js","gate-ray.js","bridge-glsl.js","tidal-stream.js","nebula-volume-glsl.js","cluster-glsl.js","stellar-surface.js","planet-profiles.js","planet-glsl.js","metric-glsl.js","weak-field-glsl.js","shaders.js","oneill-cylinder.js","dyson.js","warp-thrusters.js","compact-merger.js","tidal-shape.js","performance-controller.js","xr-view.js","planet-texture-data.js","planet-textures.js","freefall.js","renderer.js","earth-outlines.js","earth-canvas.js","gate-canvas-optics.js","janus-mesh.js","cpu-commands.js","pelagia-canvas.js","planet-surface-basis.js","meridian-mesh.js","habitat-mesh.js","nasa-warp-mesh.js","anomaly.js","dyson-preview.js","cpu-quality.js","cpu-shadow.js","bridge-gate-canvas.js","cpu-renderer.js","photo-presets.js","photo-renderer.js","render-state.js","optical-projection.js","scene-picking.js","transfer-path.js","velocity-arrows.js","study-replay.js","annotations.js","render-worker.js"],"__modules[\"render-worker.js\"].installRenderWorker(globalThis);","globalThis.__EVENT_HORIZON_SURFACE_BLOB = async function loadSurfaceBlob(url, signal) {\n  for (let attempt = 0; attempt < 2; attempt++) {\n    const request = new AbortController();\n    const cancel = () => request.abort();\n    if (signal?.aborted) cancel();\n    signal?.addEventListener('abort', cancel, {once: true});\n    const timeout = setTimeout(cancel, 12000);\n    let permanentFailure = false;\n    try {\n      const response = await fetch(url, {signal: request.signal, cache: attempt ? 'reload' : 'force-cache'});\n      if (!response.ok) {\n        permanentFailure = response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429;\n        throw new Error('Surface image returned HTTP ' + response.status);\n      }\n      return await response.blob();\n    } catch (error) {\n      if (attempt || signal?.aborted || permanentFailure) throw error;\n    } finally {\n      clearTimeout(timeout);\n      signal?.removeEventListener('abort', cancel);\n    }\n  }\n};"));}};})();
 
 // Module: frame-presentation.js
 __modules["frame-presentation.js"]=__factories["frame-presentation.js"](__modules);
@@ -27757,9 +27564,6 @@ __modules["orbit-map.js"]=__factories["orbit-map.js"](__modules);
 
 // Module: viewport-ui.js
 __modules["viewport-ui.js"]=__factories["viewport-ui.js"](__modules);
-
-// Module: warp-math.js
-__modules["warp-math.js"]=__factories["warp-math.js"](__modules);
 
 // Module: app.js
 __modules["app.js"]=__factories["app.js"](__modules);

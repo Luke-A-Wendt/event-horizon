@@ -70,7 +70,6 @@ const stillCorona = `
 `;
 
 const planetMaterial = `
-vec3 planetFrame(vec3 direction,vec4 profile);
 
 float stillGiantFlow(vec3 n){
  // Latitude-dependent rotation shears a continuous spherical noise field.
@@ -122,19 +121,23 @@ export function enhanceWorlds(source,features={}){
  vec3 point=ro+rd*t;float loops=`);
  }
  source=source.replace('vec3 bodySurface(',starMaterial+'\nvec3 bodySurface(');
- source=source.replace('return stellarSpectrum(emission,grain,properties.x)',`if(uSpectrum==0)emission=stillPhotosphere(emission,n,clamp(dot(normal,-rd),0.,1.),properties.x,spots);
+ if(!source.includes('resolvedEmission=opticalPhotosphere('))source=source.replace('return stellarSpectrum(emission,grain,properties.x)',`if(uSpectrum==0)emission=stillPhotosphere(emission,n,clamp(dot(normal,-rd),0.,1.),properties.x,spots);
   return stellarSpectrum(emission,grain,properties.x)`);
  source=source.replace('return c*(.70+.30*sqrt(max(0.,dot(normal,-rd))))*(1.-.76*spot);',
   'return stillPhotosphere(c,n,clamp(dot(normal,-rd),0.,1.),properties.x,spot)*(1.-.76*spot);');
- // Measure one sensor pixel in body radii, including foreshortening. These
- // assignments run for both the analytic hit and the precision inspector.
- source=source.replaceAll(/else color=(planetShade\(localOrigin\+(?:localRay|localDirection)\*hit\.w,shape,normal,(worldRay|rd),[^;]+);/g,
-  (_,shade,ray)=>`else {
-   float angularStep=.83*max(1.,1.35*uResolution.y/uResolution.x)/max(1.,uResolution.y);
-   float rangeInRadii=length(uObserver-obj.xyz)/max(obj.w,1e-20);
-   stillBodyPixel=angularStep*rangeInRadii/max(.12,abs(dot(normal,${ray})));
-   color=${shade};
-  }`);
+ // The live, inspection and gate paths measure their own pixel in radii.
+ if(source.includes('float bodyPixelFootprint=')){
+  source=source.replace('float stillBodyPixel=0.004;', '#define stillBodyPixel bodyPixelFootprint');
+ }
+ source=source.replace('resolvedEmission=opticalPhotosphere(n,tint,properties.x,properties.y,mu);',`resolvedEmission=opticalPhotosphere(n,tint,properties.x,properties.y,mu);
+   if(abs(properties.x-3.)>.5&&abs(properties.x-6.)>.5){
+    float scale=abs(properties.x-7.)<.5||abs(properties.x-1.)<.5?48.:300.;
+    float resolved=stillResolved(scale);
+    if(resolved>.001){
+     float detail=stillGranules(n*scale+.45*vec3(noise(n*21.),noise(n*17.+3.),noise(n*19.+9.)));
+     resolvedEmission*=1.+.42*resolved*(detail-.45);
+    }
+   }`);
 
  if(source.includes('vec3 namedPlanetSurface(')){
   source=source.replace('vec3 namedPlanetSurface(',planetMaterial+'\nvec3 namedPlanetSurface(');

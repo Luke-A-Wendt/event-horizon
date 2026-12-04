@@ -15,6 +15,15 @@ export const DRIVABLE_HULLS=Object.freeze([
  {type:'enterprise',model:'janusPod',name:'NASA Janus'},
 ].map(h=>Object.freeze(h)));
 const helmTypes=new Set(DRIVABLE_HULLS.map(h=>h.type)),driveVariants=new Map(DRIVABLE_HULLS.filter(h=>h.model!==h.type).map(h=>[h.model,h.type]));
+// The long-haul Guild transport uses the same conventional helm as the shuttle.
+driveVariants.set('heighliner','shuttle');
+export const driveTypeForHull=model=>driveVariants.get(model)||model;
+export function vehicleHullProperties(model){
+ const type=driveTypeForHull(model);
+ if(type===model)return {type};
+ const name=DRIVABLE_HULLS.find(h=>h.model===model)?.name||'Guild Heighliner';
+ return {type,hullModel:model,name,...(model==='janusPod'?{podPropulsion:'impulse'}:{})};
+}
 export const isDriveCraft=object=>helmTypes.has(object?.type);
 export const acceptsHull=(type,model)=>driveVariants.has(model)&&driveVariants.get(model)===type;
 export function hullType(object){return acceptsHull(object?.type,object?.hullModel)?object.hullModel:object?.type;}

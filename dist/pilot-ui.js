@@ -1,4 +1,4 @@
-import {isJanusPod,JANUS_THRUST_MAX_G} from './objects.js';
+import {isDriveCraft,isJanusPod,JANUS_THRUST_MAX_G,REFERENCE_RG_METERS} from './objects.js';
 import {sceneCruiseWarp} from './config.js';
 import {installDockingPanel} from './docking-ui.js';
 import {observedBodyMeasurements} from './body-measurements.js';
@@ -44,7 +44,9 @@ export function enterpriseMotionReading(r,object,flight,orbitalSpeed){
  const owns=r.warpObjectId===object.id||(!r.warpObjectId&&object.warpEnabled===true);
  const powered=!!r.state?.warp&&owns,moving=flight?.id===object.id;
  const warp=powered?(moving?flight.warpFactor??0:r.state.warpFactor??0):0;
- const speed=moving?flight.speedMetersPerSecond:powered&&warp>0?speedForWarp(warp):object.waypointHoldId?0:orbitalSpeed;
+ const scriptedCoast=r.sceneId==='nearby-wormhole-loop'&&r.state.bridge&&object.id===r.bridgeObjectId&&!moving;
+ const coastSpeed=scriptedCoast&&r.state.bridgeTravel?r.bridgeTravelerPath().properSpeed*REFERENCE_RG_METERS:0;
+ const speed=moving?flight.speedMetersPerSecond:powered&&warp>0?speedForWarp(warp):scriptedCoast?coastSpeed:object.waypointHoldId?0:orbitalSpeed;
  return {speed:Math.abs(speed??0),warp,effectiveWarp:powered&&warp>0};
 }
 export function installPilotControls(api){
@@ -98,7 +100,10 @@ export function installPilotControls(api){
  const labelButton=document.getElementById('annotationShortcut');let travelScene=null,travelPreview=null,travelSelection=null,tripWarp=1,tripHeading=null,hintShown=false;
  const optionalHeading=value=>String(value).trim()===''||!Number.isFinite(Number(value))?null:Math.max(-180,Math.min(180,Number(value)));
  const navigation=id=>api.renderer()?.getNavigationState?.(id)||{mode:api.renderer()?.driveId===id?'manual':'auto'};
- const selectedCraft=()=>{const r=api.renderer();if(r?.sceneId==='shuttle-space'&&!r.selectedId&&!r.focusId)return null;if(r?.objects?.some(o=>o.id===r.focusId&&['astronaut','iss','habitat','classicEnterprise','heritageShuttle'].includes(o.type)))return null;if(r?.driveId&&r.focusId===r.driveId&&navigation(r.driveId).mode==='manual')return r.objects.find(o=>o.id===r.driveId);return [r?.focusId,r?.selectedId,r?.driveId].map(id=>r?.objects?.find(o=>o.id===id&&['enterprise','shuttle'].includes(o.type))).find(Boolean)||null;};
+ const selectedCraft=()=>{
+  const r=api.renderer(),id=r?.focusId||r?.selectedId;
+  return id?r.objects?.find(o=>o.id===id&&isDriveCraft(o)):null;
+ };
  const telemetry=document.createElement('section');telemetry.setAttribute('aria-label','Clocks');telemetry.id='pilotTelemetry';telemetry.className='pilot-telemetry';telemetry.hidden=true;
  telemetry.innerHTML='<div id="pilotSpeedRow"><span>Speed</span><output id="pilotSpeed" aria-label="Speed">0 m/s</output></div><div id="pilotTurnRow"><span>Angular velocity</span><output id="pilotK" aria-label="Angular velocity">0 rad/s</output></div><div id="pilotOnboardRow" hidden><span id="pilotProperLabel">Proper time</span><output id="pilotOnboard" aria-live="off" aria-label="Elapsed onboard time"><span id="clockCalendar" hidden></span><span id="clockFace">00:00:00.0</span></output></div><div id="pilotDilationRow" hidden><span id="pilotDilationLabel">Clock lag</span><output id="pilotDilation" aria-label="Time difference between distant and onboard clocks since creation">0 s</output></div><div id="pilotDilationRateRow" hidden><span>Clock loss rate</span><output id="pilotDilationRate" aria-label="Time lost per onboard second">0 s/s</output><small id="pilotGravityFactor" class="clock-factor" title="Gravity’s contribution to clock loss, in distant seconds gained per onboard second. In a rotating black-hole scene the local reference follows frame dragging."></small><small id="pilotMotionFactor" class="clock-factor" title="Motion’s contribution to clock loss per onboard second, from the subject’s speed relative to the local reference."></small></div>';
  const distancePanel=scene?.querySelector('.scene-bottom');
@@ -152,7 +157,7 @@ export function installPilotControls(api){
  stack.before(instrumentBody.querySelector('.docking-instruments'));
  const $=id=>mount.querySelector('#'+id)||telemetry.querySelector('#'+id)||travelCard.querySelector('#'+id)||tripGroup.querySelector('#'+id)||motion.querySelector('#'+id)||hint.querySelector('#'+id),keyboardHeld=new Set(),listeners=[];let currentId=null,disposed=false,lastInput='',lastType=null,holdTimer=null,holdButton=null;const thrustStepTimes=new Map();
  const listen=(node,event,fn,options)=>{node.addEventListener(event,fn,options);listeners.push(()=>node.removeEventListener(event,fn,options));};
- const blocked=()=>disposed||!currentId||!!api.renderer()?.getDockingState?.(currentId)||!!api.renderer()?.getJanusBridge?.(currentId)?.active||navigation(currentId).mode!=='manual'||!!api.renderer()?.getTravelState?.()?.active||!!api.renderer()?.autopilot?.enabled||document.hidden||!!api.state().paused||!!document.querySelector('dialog[open]');
+ const blocked=()=>disposed||!currentId||!!api.renderer()?.getDockingState?.(currentId)||!!api.renderer()?.getJanusBridge?.(currentId)?.active||navigation(currentId).mode!=='manual'||!!api.renderer()?.getTravelState?.()?.active||api.renderer()?.autopilot?.enabled&&api.renderer().autopilot.craftId===currentId||document.hidden||!!api.state().paused||!!document.querySelector('dialog[open]');
  const editable=target=>/^(INPUT|SELECT|TEXTAREA)$/.test(target?.tagName||'')||target?.isContentEditable||target?.closest?.('[contenteditable="true"]');
  const isShuttle=()=>{const f=api.renderer()?.getFlightState?.();return f?.type==='shuttle'||f?.flightMode==='impulse';};
  function send(force=false){
@@ -356,7 +361,7 @@ export function installPilotControls(api){
  }
 
  function update(){
-  const r=api.renderer(),flight=r?.getFlightState?.(),trip=r?.getTravelState?.(),auto=r?.autopilot,craft=selectedCraft(),nav=navigation(craft?.id),id=craft?.id||trip?.craftId||(r?.sceneId==='shuttle-space'?null:r?.driveId)||null;
+  const r=api.renderer(),flight=r?.getFlightState?.(),trip=r?.getTravelState?.(),auto=r?.autopilot,craft=selectedCraft(),nav=navigation(craft?.id),id=craft?.id||null;
   // The object inspector and helm can select a vehicle without moving the camera.
   // Only the camera's subject owns the readings; an unfocused orbit may still have a central body.
   const focusId=r?.focusId,focus=focusId?r?.objects?.find(o=>o.id===focusId):null;

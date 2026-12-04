@@ -156,8 +156,9 @@ export function janusExhaust(power,yaw){
  const {across:x,height:y,axial:a,inner}=JANUS_PORT;
  for(const sy of [-1,1])for(const s of [-1,1]){
   if(p>0)plume([s*x,sy*y,-a],[0,0,-1],inner,.07+.13*p,Math.sqrt(p));
-  if(Math.abs(yaw)>.01){
-   const sign=s*Math.sign(yaw);plume([sign*a,sy*y,s*x],[sign,0,0],inner,.105,Math.sqrt(Math.abs(yaw)));
+  if(Math.abs(yaw)>.000001){
+   // +Y torque is a +X reaction at the bow and a −X reaction aft.
+   const sign=-s*Math.sign(yaw);plume([sign*a,sy*y,s*x],[sign,0,0],inner,.105,Math.sqrt(Math.abs(yaw)));
   }
  }
  return {vertices:g.vertices,faces:g.faces};

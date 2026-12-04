@@ -1,5 +1,5 @@
 import {JANUS_GATE_PASS_SECONDS} from './janus-gate-lane.js';
-import {usesFixedJanusGate,fixedJanusStops,fixedJanusPose,fixedJanusPlan,fixedJanusSample} from './fixed-janus-gate.js';
+import {usesFixedJanusGate,fixedJanusStops,fixedJanusLane,fixedJanusPose,fixedJanusPlan,fixedJanusSample} from './fixed-janus-gate.js';
 import {warpStudyId} from './warp-studies.js';
 import {warpYawCommand} from './flight-dynamics.js';
 import {PROTECTED_CLOCK_RATE,tickAtClockRate} from './object-clocks.js';
@@ -36,7 +36,7 @@ function waypointPose(r,id,forward,heading){
 }
 function setBridgePose(r,craft,pose){r.lastGeometryTime=null;craft.drivePosition=mul(pose.position,1/REFERENCE_RG_METERS);craft.driveBasis=pose.basis.map(v=>[...v]);if(craft.flight){craft.flight.position=[...pose.position];craft.flight.basis=pose.basis.map(v=>[...v]);}}
 export function bridgeTravelTargets(r,options={}){
- if(!r.state.bridge||!travelCraft(r,options))return [];
+ if(!r.state.bridge||r.sceneId==='nearby-wormhole-loop'||!travelCraft(r,options))return [];
  const b=r.configCache.bridgeRadius,axis=r.configCache.primaryBasis[2],worlds=r.state.bridgeSurfaces,earth=r.state.bridgeWorlds==='earth-proxima';
  const paired=r.sceneId===PROXIMA_GATE_SCENE_ID,nearWorld=bridgeWorldLayout(false,r.sceneId),farWorld=bridgeWorldLayout(true,r.sceneId);
  const craft=travelCraft(r,options);
@@ -47,10 +47,11 @@ export function bridgeTravelTargets(r,options={}){
   });
  }
  const near=worlds?nearWorld.distance*b:bridgeIsotropicRadius(6*b,b),far=worlds?b/(4*farWorld.distance):bridgeIsotropicRadius(-6*b,b);
- const gate=(id,name,side)=>({id,name,type:'waypoint',side,position:mul(axis,b*.5),radius:0,waypoint:true});
- return [{id:'bridge-near-world',name:worlds?(earth||paired?'Earth':'Caladan'):r.sceneId==='bridge-nebulae'?'Fire waypoint':'Near-side space',type:worlds?'planet':'waypoint',side:'near',position:mul(axis,near),radius:worlds?nearWorld.radius*b:0,waypoint:!worlds},
+ const lane=usesFixedJanusGate(r,craft)?fixedJanusLane(r):1;
+ const gate=(id,name,side)=>({id,name,type:'waypoint',side,position:mul(axis,b*.5*lane),radius:0,waypoint:true});
+ return [{id:'bridge-near-world',name:worlds?(earth||paired?'Earth':'Caladan'):r.sceneId==='bridge-nebulae'?'Red nebula':'Near-side space',type:worlds?'planet':'waypoint',side:'near',position:mul(axis,near),radius:worlds?nearWorld.radius*b:0,waypoint:!worlds},
  ...(paired?[gate('bridge-earth-gate','Earth gate','near')]:[gate('bridge-throat','Wormhole throat','throat')]),
- {id:'bridge-far-world',name:worlds?(paired?'Proxima Centauri':earth?'Proxima Centauri b':'Arakas'):r.sceneId==='bridge-nebulae'?'Ice waypoint':'Far-side space',type:paired?'star':worlds?'planet':'waypoint',side:'far',position:mul(axis,far),radius:worlds?farWorld.radius*b/(4*farWorld.distance**2):0,waypoint:!worlds},
+ {id:'bridge-far-world',name:worlds?(paired?'Proxima Centauri':earth?'Proxima Centauri b':'Arakas'):r.sceneId==='bridge-nebulae'?'Blue nebula':'Far-side space',type:paired?'star':worlds?'planet':'waypoint',side:'far',position:mul(axis,far),radius:worlds?farWorld.radius*b/(4*farWorld.distance**2):0,waypoint:!worlds},
  ...(paired?[gate('bridge-proxima-gate','Proxima gate','far')]:[])].map(t=>({...t,label:t.name,virtual:true}));
 }
 export function bridgeParkingOrbit(r,id){
@@ -65,6 +66,9 @@ export function bridgeParkingOrbit(r,id){
 export function configureAutopilot(r,preset){
  r.autopilot=null;r.flightSequences={};r.bridgeParking={};
  const craft=r.objects.find(o=>['shuttle','enterprise'].includes(o.type));if(!craft)return null;
+ // The paired-mouth scene coasts directly along its closed radial geodesic.
+ // Its two mouths share one exterior, unlike the two-chart waypoint routes.
+ if(preset.id==='nearby-wormhole-loop'||r.state.bridge&&craft.hullModel==='heighliner')return null;
  if(r.state.bridge){
   r.state.bridgeTravel=false;r.state.warp=false;r.warpObjectId=null;craft.warpEnabled=false;
   if(usesFixedJanusGate(r,craft)){

@@ -103,7 +103,7 @@ function* gateSkyStages(ctx,layer,frame,w,h,settings){
    let shade=null,peer=false;
    const toward=-dot(origin,ray);
    if(distance<=limit||(toward>0&&length(origin.map((v,i)=>v+toward*ray[i]))<limit)){
-    const bent=gateRay(origin,ray,radius,view.axis);
+    const bent=gateRay(origin,ray,radius,view.axis,view.exitAxis);
     peer=bent.peer;
     // Leave the ordinary sky untouched wherever the mapped ray occupies
     // the same pixel. This also retains distant minor moons and stations.

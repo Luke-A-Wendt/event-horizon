@@ -190,6 +190,35 @@ export function integratePlanar(flight,dt,input={},options={}){
  return advanceWarpOptics(flight,dt);
 }
 
+// Two opposed pairs of Janus side ports form a pure yaw couple. Plan a
+// bounded spin-up, coast and counterburn from the current angular velocity.
+// The same impulses which turn the hull set the displayed nozzle duty.
+export const JANUS_YAW_ACCELERATION=.8; // rad/s² for a full couple
+function turnJanus(f,dt,input){
+ const a=JANUS_YAW_ACCELERATION,heading=f.headingAngle||0,initial=f.angularVelocity||0;
+ let target=f.headingTarget??heading;
+ if(input.curvature){target+=input.curvature*.60*dt;f.brakeTurn=false;}
+ const stoppingAngle=initial*Math.abs(initial)/(2*a);
+ const error=f.brakeTurn?stoppingAngle:Math.atan2(Math.sin(target-heading),Math.cos(target-heading));
+ // A new target can lie inside the stopping distance. The first burn then
+ // brakes through zero, taking the craft back toward the desired heading.
+ const direction=Math.sign(error-stoppingAngle)||Math.sign(initial)||1;
+ const start=direction*initial,distance=direction*error;
+ const peak=Math.min(.65,Math.sqrt(Math.max(0,a*distance+start*start/2)));
+ const spinTime=Math.max(0,(peak-start)/a),brakeTime=peak/a;
+ const coastTime=peak>0?Math.max(0,(distance-(2*peak*peak-start*start)/(2*a))/peak):0;
+ const spin=Math.min(dt,spinTime),coast=Math.min(dt-spin,coastTime);
+ const brake=Math.min(Math.max(0,dt-spin-coast),brakeTime);
+ const finished=dt>=spinTime+coastTime+brakeTime;
+ const angle=finished?error:direction*(spin*(start+.5*a*spin)+coast*peak+brake*(peak-.5*a*brake));
+ f.angularVelocity=finished?0:initial+direction*a*(spin-brake);
+ f.headingAngle=heading+angle;f.headingTarget=heading+error;
+ if(finished)f.brakeTurn=false;
+ const duty=(f.angularVelocity-initial)/(a*dt);
+ f.visualJet=Math.abs(duty)>1e-7?clamp(duty,-1,1):0;
+ return angle/dt;
+}
+
 // Inertial translation and body attitude are independent: turning rotates the
 // next proper thrust, not the existing velocity. Analytic rotating-thrust
 // integrals retain the low-speed trajectory. Their relativistic boost is
@@ -200,8 +229,8 @@ export function integrateShuttlePlanar(flight,dt,input={},options={}){
  if(input.curvature)flight.brakeTurn=false;
  if(flight.brakeSpeed){flight.thrust=Math.max(0,clamp(flight.thrust||0,0,options.maxThrustG??SHUTTLE_THRUST_MAX_G)-clamp(flight.brakeInitialSpeed||flight.thrust||.1,.1,options.maxThrustG??SHUTTLE_THRUST_MAX_G)*dt/1.2);if(flight.thrust===0)flight.brakeSpeed=false;}
  else flight.thrust=impulseThrustSetting(flight.thrust,options.maxThrustG);
- planarTurn(flight,dt,input,options.controlled===true);
- const [N,B,T]=orthonormalFrame(flight.basis),w=flight.angularVelocity,x=w*dt,x2=x*x;
+ const w=options.janus?turnJanus(flight,dt,input):planarTurn(flight,dt,input,options.controlled===true);
+ const [N,B,T]=orthonormalFrame(flight.basis),x=w*dt,x2=x*x;
  const velocity=finiteVelocity(flight,T),u0=properVelocity(velocity),acceleration=flight.thrust*FLIGHT_STANDARD_GRAVITY;
  const small=Math.abs(x)<1e-3,sinc=small?1-x2/6+x2*x2/120:Math.sin(x)/x,cosc=small?x*(.5-x2/24+x2*x2/720):2*Math.sin(x*.5)**2/x;
  const along=small?.5-x2/24+x2*x2/720:2*Math.sin(x*.5)**2/x2,side=small?x*(1/6-x2/120+x2*x2/5040):(x-Math.sin(x))/x2;

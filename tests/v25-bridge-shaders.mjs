@@ -37,9 +37,15 @@ function add(name,features,webgl2){
  const start=fragment.indexOf('vec3 bridgeTrace('),trace=fragment.slice(start,fragment.indexOf('return color+metricColor;',start));
  assert(trace.indexOf('transparentMask=0.0')<trace.indexOf('for('),`${name}: reset transparency once per ray, never each step`);
  assert.equal((trace.match(/transparentMask=0\.0/g)||[]).length,1);
- assert.match(trace,/body=objectHit\(p\*throat,previous\*throat,v,fraction,transparentMask\)/);
+ if(features.pairedMouths){
+  assert.match(trace,/body=objectHit\(to\*throat,from\*throat,unit\(to-from\),fraction,transparentMask\)/);
+  assert.match(trace,/p=partner\+\.50001\*reflect\(normal,axis\)/);
+  assert.match(trace,/transmission\*pairedStellarSky\(v\)/);
+ }else{
+  assert.match(trace,/body=objectHit\(p\*throat,previous\*throat,v,fraction,transparentMask\)/);
+  assert.match(trace,/body\.a<=0\.0\|\|planetFraction<fraction/);
+ }
  assert.match(trace,/color\+=transmission\*body\.rgb\*body\.a;transmission\*=1\.0-body\.a/);
- assert.match(trace,/body\.a<=0\.0\|\|planetFraction<fraction/);
  if(webgl2){vertex='#version 300 es\n'+vertex.replace('attribute','in');fragment='#version 300 es\n'+fragment.replace('precision highp float;','precision highp float;\nout vec4 outColor;').replaceAll('gl_FragColor','outColor');}
  const key=createHash('sha256').update(vertex).update(fragment).digest('hex');
  if(!unique.has(key))unique.set(key,{name,vertex,fragment});

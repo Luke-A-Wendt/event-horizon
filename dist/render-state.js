@@ -41,7 +41,14 @@ export function restoreRenderer(renderer,snapshot){
  if(newScene&&!Object.hasOwn(saved,'parkedCamera'))renderer.parkedCamera=null;
  if(!Object.hasOwn(saved,'objects')&&Array.isArray(saved.objectUpdates)){
   const byId=renderer.objectById||new Map(renderer.objects.map(o=>[o.id,o]));
-  for(const update of saved.objectUpdates){const object=byId.get(update.id);if(!object)continue;if(object.phase!==update.phase||object.epoch!==update.epoch)renderer.lastGeometryTime=NaN;for(const key of Object.keys(object))if(!Object.hasOwn(update,key))delete object[key];Object.assign(object,update);}
+  for(const update of saved.objectUpdates){
+   const object=byId.get(update.id);if(!object)continue;
+   // A stationary turn changes the hull and its camera while ephemeris time
+   // is held. Invalidate just the sampled frames, including the last pose.
+   const turning=saved.flightSequences?.[update.id]?.pointTurn||renderer.flightSequences?.[update.id]?.pointTurn;
+   if(turning||object.phase!==update.phase||object.epoch!==update.epoch)renderer.lastGeometryTime=NaN;
+   for(const key of Object.keys(object))if(!Object.hasOwn(update,key))delete object[key];Object.assign(object,update);
+  }
  }
  for(const field of FIELDS)if(Object.hasOwn(saved,field))renderer[field]=saved[field];
  if(saved.habitatTimes)for(const [id,time,playback,spindle] of saved.habitatTimes){

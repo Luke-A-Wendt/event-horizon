@@ -3,6 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {BlackHoleRenderer} from '../dist/renderer.js';
 import {createFragment,VERTEX} from '../dist/shaders.js';
+import {enhanceWorlds} from '../dist/still-worlds.js';
 import {fixture} from './render-fixture.mjs';
 
 // The dense solar scene is a useful compiler stress case: mapped planets,
@@ -24,6 +25,17 @@ for(let i=0;i<sources.length;i++){
  if(slots<12)assert(!source.includes('j<12')&&!source.includes('k<12'),'Compatibility limits bound every body loop');
  assert(source.includes('CraftSurface')&&source.includes('uPlanetAtlas'),'Reducing slots retains scene features');
 }
+// Shader source is generated separately for the live inspector, the weak
+// field, and picture capture. Each needs the same footprint for a rotating
+// body and must keep its own unresolved/detailed material.
+assert(sources[0].includes('bodyPixelFootprint=surfacePixelWidth(length((uObserver-obj.xyz)/obj.w-normal),dot(normal,rd))'));
+const curved=createFragment({stellar:true,bodyGravity:true});
+assert(curved.includes('bodyPixelFootprint=surfacePixelWidth(hit.w,dot(normal,worldRay))'));
+const photoFeatures={...features,photo:true};
+const still=enhanceWorlds(createFragment(photoFeatures),photoFeatures);
+assert(still.includes('#define stillBodyPixel bodyPixelFootprint')&&still.includes('resolvedEmission*=1.+.42*resolved'),'Still close-ups resolve extra small cells');
+assert(!sources[0].includes('stillGranules('),'The 27-neighbour still material stays outside live shaders');
+assert(!createFragment({isolatedBlackHole:true,emptyObjects:true}).includes('opticalPhotosphere('),'The opening black hole compiles without the stellar material');
 r.dispose();
 
 // Optional native compilation checks grammar/linkage on this host, not the

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BlackHoleRenderer} from '../dist/renderer.js';
 import {installPilotControls,formatFlightSpeed} from '../dist/pilot-ui.js';
+import {gateAnchorId} from '../dist/gate-transit.js';
 import {fixture} from './render-fixture.mjs';
 import {uiDomFixture} from './ui-dom-fixture.mjs';
 
@@ -18,7 +19,7 @@ try{
  for(const id of ['earth-andromeda-bridge','janus-solar-tour','earth-proxima-gates','bridge']){
   let now=1000;r.now=()=>now;r.loadScene(id);r.sceneLoad=null;r.lastTime=now;r.state.paused=false;
   const pod=r.objects.find(o=>o.hullModel==='janusPod');
-  let max=0,seenZero=false,seenIntermediate=false,farSpeeds=0;
+  let max=0,seenZero=false,seenIntermediate=false,orbitalFrames=0;
   for(let tick=0;tick<=270;tick++){
    if(tick){now+=100;r.advanceSimulation(now);}
    r.fillObjects();const clock=r.getObjectClock(pod.id);
@@ -28,7 +29,12 @@ try{
    if(!r.state.bridge){
     const frame=r.getFocusFrame(pod.id),distant=Math.hypot(...frame.velocity)*299792458/18;
     assert(Math.abs(clock.distantSpeedMetersPerSecond-distant)<.002,id+' orbital velocity must remain a distant-frame measurement');
-    if(distant>1000)farSpeeds++;
+    const route=r.janusRoutes[pod.id],station=r.frameById.get(gateAnchorId(route));
+    assert(station);
+    const gateVelocity=station.velocity.map(x=>x*299792458/18);
+    const expectedSpeed=Math.hypot(...gateVelocity.map((x,i)=>x+(route.localVelocity?.[i]||0)));
+    assert(Math.abs(clock.distantSpeedMetersPerSecond-expectedSpeed)<.002,id+' gate orbit plus local passage');
+    if(Math.hypot(...gateVelocity)>relative)orbitalFrames++;
    }
    if(!tick||tick%10===0||relative>15.749){
     ui.update();assert.equal(el('pilotLegSpeedLabel').textContent,'GATE-RELATIVE SPEED',id);
@@ -37,7 +43,7 @@ try{
    }
   }
   assert(seenZero&&seenIntermediate&&max>15.749,id+' must show rest, acceleration and smooth sub-16 m/s transit');
-  if(!r.state.bridge)assert(farSpeeds>200,id+' must keep tracking orbital motion while gate-relative speed stays low');
+  if(!r.state.bridge)assert.equal(orbitalFrames,271,id+' must retain the gate’s orbital motion throughout the passage');
  }
 }finally{ui.dispose();r.dispose();}
 console.log('PASS: all four gate cockpits display the gate-relative 0–15.75 m/s pass, with local orbital velocities retained in distant-frame telemetry.');

@@ -4,6 +4,7 @@ import {bridgeProperRadius} from '../dist/bridge-math.js';
 import {GATE_VERTICES} from '../dist/bridge-gate-layout.js';
 import {REFERENCE_RG_METERS} from '../dist/objects.js';
 import {fixture} from './render-fixture.mjs';
+import {holdGate} from '../dist/gate-transit.js';
 
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
 const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -118,3 +119,22 @@ for(const scene of ['bridge','earth-proxima-gates','earth-andromeda-bridge','jan
   console.log(scene+' passed two gate crossings, '+Math.max(...samples.map(s=>s.meters)).toFixed(2)+' m max range, '+peakSpeed.toFixed(2)+' m/s peak, '+(peakAcceleration/9.80665).toFixed(3)+'g peak.');
  }finally{r.dispose();}
 }
+
+for(const scene of ['janus-solar-tour','earth-andromeda-bridge']){
+ const r=new BlackHoleRenderer(fixture({width:390,height:780}).canvas,{autoStart:false,bindControls:false,deferProgram:true});
+ try{
+  r.loadScene(scene);r.sceneLoad=null;
+  const pod=r.objects.find(o=>o.hullModel==='janusPod'),route=r.janusRoutes[pod.id];
+  for(const [i,gate] of r.objects.filter(o=>o.type==='gate').entries()){
+   assert(holdGate(r,pod,gate,route,[0,0,i%2?84:-84]));
+   r.fillObjects();r.updateCameraFrame();
+   const host=r.frameById.get(gate.parentId),camera=r.cameraFrame;
+   const delta=sub(host.position,camera.observer),range=length(delta);
+   const angularRadius=Math.asin(host.radius/range),toward=unit(delta);
+   assert(angularRadius>.29&&angularRadius<.49,gate.name+' has a visible exterior orbital host');
+   assert(dot(toward,camera.forward)>.93,gate.name+' host stays in the default tracking view');
+   assert(r.renderObjects.some(o=>o.id===host.id),gate.name+' includes its host in the GPU selection');
+  }
+ }finally{r.dispose();}
+}
+console.log('PASS: every orbital gate on the Solar and Andromeda itineraries frames its parent at a large angular size.');

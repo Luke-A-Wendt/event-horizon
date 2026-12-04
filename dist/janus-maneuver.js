@@ -6,7 +6,7 @@ import {orthonormalFrame} from './flight-dynamics.js';
 import {blendAttitude,turnEase} from './flight-attitude.js';
 const RG=REFERENCE_RG_METERS,C=299792458,dtUnits=C/(18*RG);
 const xyz=a=>a.map(x=>x*RG);
-const get=(r,id)=>r.frameById?.get(id);
+const get=(r,id)=>r.frameById?.get(id)||r.getFocusFrame(id);
 const pos=f=>xyz(f.janusLocalPosition||f.position);
 const vel=f=>(f?.velocity||[0,0,0]).map(x=>x*C/18);
 const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
@@ -36,7 +36,7 @@ export function planJanusManeuver(r,pod,p,target,rad){
  return {start,initialVelocity:vel(a),basis:a.frame.map(v=>[...v]),radius:rad||0,oldRadius:same?pod.orbitMeters:0,seconds:8};
 }
 export function sampleJanusManeuver(r,pod,p){
- r.fillObjects();const m=p.localLeg,target=r.objectById.get(p.destinationId);if(!m||!target)return;
+ r.fillObjects();const m=p.localLeg,target=r.objectById.get(p.destinationId)||get(r,p.destinationId);if(!m||!target)return;
  const u=Math.min(1,p.elapsed/m.seconds),s=turnEase(u),ds=30*u*u*(1-u)*(1-u)/m.seconds;
  if(m.oldRadius>0){
   const dest=targetAt(r,pod,target,m.oldRadius+(m.radius-m.oldRadius)*s),center=pos(get(r,target.id)),radial=unit(dest.p.map((v,i)=>v-center[i]));

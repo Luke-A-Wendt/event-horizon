@@ -4,7 +4,7 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const world=(basis,v)=>basis[0].map((_,i)=>basis[0][i]*v[0]+basis[1][i]*v[1]+basis[2][i]*v[2]);
 export const TURN_SECONDS=3;
-export const turnDuration=radians=>Math.abs(radians)<1e-6?0:Math.max(2.4,TURN_SECONDS*Math.min(1,Math.abs(radians)/Math.PI));
+export const turnDuration=(radians,halfTurnSeconds=TURN_SECONDS)=>Math.abs(radians)<1e-6?0:Math.max(2.4,halfTurnSeconds*Math.min(1,Math.abs(radians)/Math.PI));
 export const turnEase=u=>{u=Math.min(1,Math.max(0,u));return u*u*u*(10+u*(-15+6*u));};
 // Return the unit quaternion rotating the reference triad to the goal,
 // expressed in reference coordinates. Largest-diagonal branch is stable at π.

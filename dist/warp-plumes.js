@@ -58,7 +58,7 @@ vec3 warpJetSegment(vec3 a,vec3 b,bool includeInspected){
 // Recessed nozzles share their centers with the hull's flush port disks.
 export const JANUS_JET_RAY=`
 vec3 janusJetRay(vec3 ro,vec3 rd,float maximum,vec2 cmd){
- if(maximum<=0.||uSpectrum==5||cmd.x+abs(cmd.y)<.001)return vec3(0);
+ if(maximum<=0.||uSpectrum==5||cmd.x+abs(cmd.y)<.000001)return vec3(0);
  float light=0.,p=clamp(cmd.x,0.,1.),yaw=clamp(cmd.y,-1.,1.);
  for(int i=0;i<4;i++){
   float side=mod(float(i),2.)<.5?-1.:1.,y=i<2?-${JANUS_PORT.height}:${JANUS_PORT.height};
@@ -66,8 +66,8 @@ vec3 janusJetRay(vec3 ro,vec3 rd,float maximum,vec2 cmd){
    vec3 port=vec3(side*${JANUS_PORT.across},y,-${JANUS_PORT.axial});
    light+=sqrt(p)*warpJetColumn(ro,rd,maximum,port-vec3(0,0,.027+.035*p),vec3(.013,.013,.045+.061*p))*9.0;
   }
-  if(abs(yaw)>.01){
-   float sg=side*sign(yaw);vec3 port=vec3(sg*${JANUS_PORT.axial},y,side*${JANUS_PORT.across});
+  if(abs(yaw)>.000001){
+   float sg=-side*sign(yaw);vec3 port=vec3(sg*${JANUS_PORT.axial},y,side*${JANUS_PORT.across});
    light+=sqrt(abs(yaw))*warpJetColumn(ro,rd,maximum,port+vec3(sg*.035,0,0),vec3(.055,.013,.013))*9.;
   }
  }

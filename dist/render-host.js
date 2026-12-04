@@ -42,11 +42,11 @@ function dynamicSnapshotIds(renderer){
  return renderer.objects.filter(o=>{
   const route=renderer.janusRoutes?.[o.id];
   return o.id===renderer.driveId||o.id===renderer.dockingMission?.craftId||o.driveReturn||
-   renderer.bridgeParking?.[o.id]||renderer.flightSequences?.[o.id]?.orbitWait||
+   renderer.bridgeParking?.[o.id]||renderer.flightSequences?.[o.id]?.orbitWait||renderer.flightSequences?.[o.id]?.pointTurn||
    (route&&(route.berth||route.auto||route.stage!=='orbit'));
  }).map(o=>o.id);
 }
-const hostFrameKey=renderer=>JSON.stringify([renderer.meridianIrisRevision,renderer.dockingMission?.phase,renderer.dockingMission?.elapsed,renderer.dockingMission?.stationId,renderer.controlRevision,renderer.geometryRevision,renderer.sceneRevision,renderer.sceneId,renderer.quality,renderer.state,renderer.camera,renderer.target,renderer.focusId,renderer.focusMode,renderer.selectedId,renderer.driveId,renderer.objects.find(o=>o.driveReturn)?.driveReturn.elapsed,renderer.state.viewMode==='free'?renderer.freePosition:null,renderer.freeTarget,renderer.freeBasis,renderer.time,renderer.gapOrbitTime,renderer.routeVisualTime,renderer.warpLocalGridPhase,Object.values(renderer.flightSequences||{}).filter(q=>q.active&&q.orbitWait).map(q=>[q.craftId,q.orbitWait.lastPhase]),renderer.objects.length]);
+const hostFrameKey=renderer=>JSON.stringify([renderer.meridianIrisRevision,renderer.dockingMission?.phase,renderer.dockingMission?.elapsed,renderer.dockingMission?.stationId,renderer.controlRevision,renderer.geometryRevision,renderer.sceneRevision,renderer.sceneId,renderer.quality,renderer.state,renderer.camera,renderer.target,renderer.focusId,renderer.focusMode,renderer.selectedId,renderer.driveId,renderer.objects.find(o=>o.driveReturn)?.driveReturn.elapsed,renderer.state.viewMode==='free'?renderer.freePosition:null,renderer.freeTarget,renderer.freeBasis,renderer.time,renderer.gapOrbitTime,renderer.routeVisualTime,renderer.warpLocalGridPhase,Object.values(renderer.flightSequences||{}).filter(q=>q.active&&(q.orbitWait||q.pointTurn)).map(q=>[q.craftId,q.orbitWait?.lastPhase,q.pointTurn?.elapsed]),renderer.objects.length]);
 const viewport=canvas=>{const r=canvas.getBoundingClientRect();return {width:Math.max(2,r.width),height:Math.max(2,r.height),dpr:Math.min(3,window.devicePixelRatio||1),cssWidth:window.innerWidth||r.width,cssHeight:window.innerHeight||r.height};};
 const workerAvailable=()=>typeof Worker==='function'&&typeof Blob==='function'&&typeof URL?.createObjectURL==='function';
 export function workerRenderingSupported(canvas){return workerAvailable()&&typeof canvas?.transferControlToOffscreen==='function';}
@@ -231,11 +231,12 @@ export class RenderHost extends BlackHoleRenderer {
  emitHostStats(force=false){if(this.preparedSceneLoad&&this.deferSceneStats)return;const now=this.now();if(!force&&now-this.lastStatsNotice<(this.cpu?250:200))return;this.lastStatsNotice=now;this.onStats(this.getState());}
  queueSnapshot(){
   if(!this.mailbox||this.hostDisposed||this.delegate||!this.workerReady||this.photoRunning||this.preparedSceneLoad)return;
-  if(!this.cpu&&!PLANET_TEXTURE_DATA.atlas&&this.shaderFeatures().planetary)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
+  const needsMaps=!this.cpu&&!this.workerAssetsSent&&this.needsMappedPlanets();
+  if(needsMaps&&!PLANET_TEXTURE_DATA.atlas)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
   // Do not repeatedly clone a scene while its worker is busy. The next ACK
   // takes a fresh snapshot, retaining only the latest user intent.
   if(this.mailbox.inflight){this.snapshotDirty=true;return;}this.snapshotDirty=false;
-  const assetsPending=!this.cpu&&!this.workerAssetsSent&&!!PLANET_TEXTURE_DATA.atlas&&this.shaderFeatures().planetary;
+  const assetsPending=needsMaps&&!!PLANET_TEXTURE_DATA.atlas;
   const stateKey=hostFrameKey(this);if(this.lastSnapshotKey===stateKey&&!this.resizeSnapshotPending&&!assetsPending)return;this.lastSnapshotKey=stateKey;this.resizeSnapshotPending=false;
   const signature=renderSignature(this);if(this.commandPlayer?.busy&&this.commandSignature!==signature)this.commandPlayer.cancelFrame();
   // Orbital time and camera changes do not mutate the catalog. Transfer its

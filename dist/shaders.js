@@ -22,6 +22,7 @@ import { TIDAL_STREAM_GLSL } from './tidal-stream.js';
 import { nebulaVolumeGLSL } from './nebula-volume-glsl.js';
 import { CLUSTER_GLSL } from './cluster-glsl.js';
 
+import { STELLAR_SURFACE_GLSL } from './stellar-surface.js';
 import { planetMaterialGLSL, planetAtmosphereGLSL } from './planet-glsl.js';
 import { METRIC_GLSL,OCT_DIRECTION_GLSL } from './metric-glsl.js';
 import { weakFieldMain,weakFieldHitGLSL,pruneUnreachableGLSL } from './weak-field-glsl.js';
@@ -64,7 +65,7 @@ const NO_GRID_GLSL = `
 vec4 coordinateGridSegment(vec3 start,vec3 end,float travelled,float pixelAngle){return vec4(0);}
 vec4 coordinateGridEscape(vec3 start,vec3 direction,float travelled,float pixelAngle){return vec4(0);}
 `;
-export function createFragment({isolatedBlackHole=false,clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
+export function createFragment({pairedMouths=false,isolatedBlackHole=false,clearGateSky=false,emptyObjects=false,gateObjects=false,fleetView=false,fleetWarpHull=0,horizonGrid=false,kardashev=0,cylinder=false,brain=false,swarm=false,toroid=false,bridgeHardware=false,pelagia=false,nebulaVolume=false,cluster=false,weakField=false,warpLocal=false,warpOnly=false,warpLocalOnlyCraft=false,anomaly=false,ultra=false,photo=false,photoSteps=3072,craft=false,craftMask=15,warp=false,grid=false,bridge=false,probe=false,stellar=false,rings=false,bodyGravity=false,planetary=false,attachments=false,dyson=false,diagnostics=false,derivatives=false,derivativeExtension=false,objectSlots=12}={}) {
  const slots=[2,4,6,8,12].includes(objectSlots)?objectSlots:12;
  // Stills keep their existing independent shader. In the live renderer,
  // isolatedBlackHole is valid only for an empty, single-hole chart.
@@ -84,6 +85,7 @@ export function createFragment({isolatedBlackHole=false,clearGateSky=false,empty
  // Explorer and Janus have their own nozzle models and command uniforms.
  const shuttleJets=craft&&!!(craftMask&(2|128));
  const lensedGrid=grid&&horizonGrid;
+ const resolvedStars=stellar||planetary&&(bridge||gateObjects);
  const specializeWarp=warp&&!photo,janus=craft&&!!(craftMask&256),warpJets=craft&&!!(craftMask&264);
  let source = `
 ${derivativeExtension?'#extension GL_OES_standard_derivatives : enable':''}
@@ -804,7 +806,13 @@ vec3 stellarObserved(vec3 color,float massSolar,float radius){
  float transfer=stellarTransfer(massSolar,radius);
  if(uSpectrum==0){float g=pow(transfer,.25);color*=mix(vec3(1.0,.20,.025),vec3(1),g);}
  return color*transfer;
+}${planetary||stellar||bodyGravity?`
+float bodyPixelFootprint=.012;
+float surfacePixelWidth(float rangeInRadii,float mu){
+ float pixelAngle=.83*max(1.,1.35*uResolution.y/uResolution.x)/max(1.,uResolution.y);
+ return pixelAngle*rangeInRadii/max(.12,abs(mu));
 }
+`:''}${resolvedStars?STELLAR_SURFACE_GLSL:''}
 vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 lightDirection){
  if(type>1.5&&type<2.5&&properties.z<0.0)return properties.x>8.5?vec3(.12,.18,.23):vec3(0);
  if(uSpectrum==5)return geometrySurface(normal,rd);
@@ -820,8 +828,19 @@ vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 l
    float lanes=1.-smoothstep(.015,.095,abs(broad-.48));
    vec3 c=mix(vec3(1.45,.255,.021),vec3(5.5,2.88,.77),hot);
    c+=vec3(1.6,.79,.25)*(lanes*.72+granules*.27);
-   float spot=smoothstep(.65,.81,fbm(n*6.4+vec3(4.9,-.6,1.9)))*properties.y;
+   float spot=smoothstep(.65,.81,fbm(n*6.4+vec3(4.9,-.6,1.9)))*properties.y;${stellar?`
+   if(bodyPixelFootprint<.045){
+    float mu=clamp(dot(normal,-rd),0.,1.);
+    vec3 resolved=opticalPhotosphere(n,vec3(1.54,.59,.18),0.,properties.y,mu);
+    return mix(resolved,c*(.70+.30*sqrt(mu))*(1.-.76*spot),smoothstep(.016,.045,bodyPixelFootprint));
+   }`:''}
    return c*(.70+.30*sqrt(max(0.,dot(normal,-rd))))*(1.-.76*spot);
+  }`:''}${resolvedStars?`
+  vec3 resolvedEmission=vec3(0);
+  if(uSpectrum==0&&bodyPixelFootprint<.13){
+   float mu=clamp(dot(normal,-rd),0.,1.);
+   resolvedEmission=opticalPhotosphere(n,tint,properties.x,properties.y,mu);
+   if(bodyPixelFootprint<=.045)return resolvedEmission;
   }`:''}
   bool tzo=properties.x>6.5&&properties.x<7.5;
   float spots=smoothstep(.64,.79,fbm(n*4.1+vec3(7.3,1.8,2.2)))*clamp(properties.y,0.0,1.0);
@@ -829,7 +848,7 @@ vec3 bodySurface(vec3 normal,vec3 rd,vec3 tint,float type,vec4 properties,vec3 l
   float cells=.6+.4*noise(n*(tzo?7.0:properties.x> .5&&properties.x<1.5?18.0:36.0));
   vec3 emission=tint*(1.8+1.1*grain+.35*cells)*(1.0-spots*.88);
   if(tzo){grain=fbm(n*3.8+vec3(0,uStellarTime*.006,0));emission=tint*(.95+1.25*grain+.45*cells)*(1.0-spots*.7)*(.52+.48*pow(max(dot(normal,-rd),0.0),.35));}
-  else if(properties.x>2.5)emission*=1.3;
+  else if(properties.x>2.5)emission*=1.3;${resolvedStars?'\n  if(uSpectrum==0&&bodyPixelFootprint<.13)return mix(resolvedEmission,emission*(1.-.18*spots),smoothstep(.045,.13,bodyPixelFootprint));':''}
   return stellarSpectrum(emission,grain,properties.x)*(1.0-.18*spots);
  }
  float detail=fbm(n*4.0),land=smoothstep(.49,.56,detail);
@@ -1118,7 +1137,7 @@ vec4 astronomicalInspector(vec3 worldRay,vec4 focus){
   }`:''}
   vec3 shape=max(uBodyShape[j].xyz,vec3(.01));vec4 hit=${pelagia?'profile.w>3.5?pelagiaHit(localOrigin,localRay,shape,uPelagia[j]):':''}planetShapeHit(localOrigin,localRay,shape,profile.w);
   float distance=hit.w*radius;if(!(hit.w>=0.0&&distance<nearest))continue;
-  vec3 normal=unit(planetWorld(hit.xyz,profile)),point=unit((localOrigin+localRay*hit.w)/shape),color=uColors[j].rgb;
+  vec3 normal=unit(planetWorld(hit.xyz,profile)),point=unit((localOrigin+localRay*hit.w)/shape),color=uColors[j].rgb;${stellar||planetary||bodyGravity?'\n  bodyPixelFootprint=surfacePixelWidth(hit.w,dot(normal,worldRay));':''}
   if(type>.5&&type<1.5){if(uSpectrum==5)color=uColors[j].rgb*(1.25+.25*dot(normal,uUp));else{color*=1.3+.6*noise(point*6.0);color=surfaceSpectrum(color,max(dot(normal,bodyLight(obj.xyz)),0.0),.35,.6);${probe?'color*=max(1.0,uLuminosities[j]);':''}}}
   ${pelagia?'else if(profile.w>3.5){vec3 n=unit(localOrigin+localRay*hit.w);color=uSpectrum==5?geometrySurface(normal,worldRay):pelagiaShade(n,uPelagia[j],normal,worldRay,bodyLight(obj.xyz))+metricSurfaceGrid(pelagiaCrust(n,uPelagia[j].z),normal,worldRay);}':''}else color=planetShade(localOrigin+localRay*hit.w,shape,normal,worldRay,color,type,uBodyParams[j],profile,bodyLight(obj.xyz));
   ${kardashev&2?'if(type<.5&&uSolarPorts[9].x>.5&&uSpectrum==0)color+=uColors[j].rgb*(.18+.18*max(0.,dot(normal,normalize(vec3(-.4,.7,.5)))));':''}
@@ -1290,7 +1309,7 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
     }
     vec3 miss=cross(world.xyz,outgoing);float impact=dot(miss,miss);
     if(world.w>.5&&dot(world.xyz,outgoing)>0.&&impact<1.){
-     vec3 normal=normalize(cross(miss,outgoing)-outgoing*sqrt(1.-impact));
+     vec3 normal=normalize(cross(miss,outgoing)-outgoing*sqrt(1.-impact));${stellar||planetary||bodyGravity?'\n     bodyPixelFootprint=surfacePixelWidth(length(world.xyz+normal),dot(normal,outgoing));':''}
      color=planetShade(planetFrame(normal,profile),vec3(1),normal,outgoing,tint,kind,props,profile,light);
     }else color=uSpectrum==5?vec3(0):sky(skyRay);
    }else continue;
@@ -1330,7 +1349,7 @@ vec4 objectHit(vec3 p,vec3 previous,vec3 tangent,out float fraction,inout float 
    vec3 localOrigin=planetFrame(origin,profile),localDirection=planetFrame(rd,profile);
    vec4 hit=${pelagia?'profile.w>3.5?pelagiaHit(localOrigin,localDirection,shape,uPelagia[j]):':''}planetShapeHit(localOrigin,localDirection,shape,profile.w);t=hit.w+advance;
    if(!(hit.w>=0.0&&t>=0.0&&t<=maximum))continue;
-   normal=unit(planetWorld(hit.xyz,profile));vec3 point=unit((localOrigin+localDirection*hit.w)/shape);
+   normal=unit(planetWorld(hit.xyz,profile));vec3 point=unit((localOrigin+localDirection*hit.w)/shape);${stellar||planetary||bodyGravity?'\n   bodyPixelFootprint=surfacePixelWidth(length((uObserver-obj.xyz)/obj.w-normal),dot(normal,rd));':''}
    if(type>.5&&type<1.5){if(uSpectrum==5)color=uColors[j].rgb*(1.25+.25*dot(normal,uUp));else{color*=1.3+.6*noise(normal*6.0);color=surfaceSpectrum(color,max(dot(normal,unit(uHoles[0].xyz-obj.xyz)),0.0),.35,.6);${probe?'color*=max(1.0,uLuminosities[j]);':''}}}
    ${pelagia?'else if(profile.w>3.5){vec3 n=unit(localOrigin+localDirection*hit.w);color=uSpectrum==5?geometrySurface(normal,rd):pelagiaShade(n,uPelagia[j],normal,rd,bodyLight(obj.xyz))+metricSurfaceGrid(pelagiaCrust(n,uPelagia[j].z),normal,rd);}':''}else color=planetShade(localOrigin+localDirection*hit.w,shape,normal,rd,color,type,uBodyParams[j],profile,bodyLight(obj.xyz));
    ${kardashev&2?'if(type<.5&&uSolarPorts[9].x>.5&&uSpectrum==0)color+=uColors[j].rgb*(.18+.18*max(0.,dot(normal,normalize(vec3(-.4,.7,.5)))));':''}
@@ -1481,7 +1500,7 @@ vec3 thrusterSegment(vec3 from,vec3 to){
 
 ${cluster?CLUSTER_GLSL:''}
 ${nebulaVolume?nebulaVolumeGLSL({warp,bodyGravity,attachments,cluster,photo}):''}
-${bridge?bridgeGLSL({planetary,hardware:bridgeHardware,grid,warpJets,ultra,photo,photoSteps:photoBudget,probe,attachments,bodyGravity,nebulaVolume}):''}
+${bridge?bridgeGLSL({pairedMouths,planetary,hardware:bridgeHardware,grid,warpJets,ultra,photo,photoSteps:photoBudget,probe,attachments,bodyGravity,nebulaVolume}):''}
 void main(){
  vec2 uv=(gl_FragCoord.xy-uRayViewport.xy+uPhotoOffset+uPhotoJitter-.5*uResolution)/uResolution.y;
  vec3 camera=uObserver,forward=unit(uForward),right=unit(uRight),up=unit(uUp);

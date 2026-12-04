@@ -19,6 +19,16 @@ const decoded=[];globalThis.createImageBitmap=async(_,options)=>{decoded.push(op
 const c=new PlanetTextureCache(f.gl);await c.ensure(1,{maxSize:512});assert.equal(c.focusSize,512);assert(decoded.every(w=>w<=512));
 await c.ensure(1,{maxSize:256});assert.equal(c.focusSize,512);assert.equal(decoded.length,2);
 await c.ensure(1,{maxSize:1024});assert.equal(c.focusSize,1024);c.dispose();
+// A low preview must not permanently cap the overview, and the GPU should
+// never allocate a fabricated 4K version of a 1K mission mosaic.
+const lowAtlas=new PlanetTextureCache(f.gl);
+await lowAtlas.ensure(0,{maxSize:256});assert.equal(lowAtlas.atlasSize,256);
+assert(!lowAtlas.ready(0,1024));
+await lowAtlas.ensure(0,{maxSize:1024});assert.equal(lowAtlas.atlasSize,1024);
+await lowAtlas.ensure(13,{maxSize:4096});assert.equal(lowAtlas.focusSize,1024);
+const uploads=decoded.length;
+await lowAtlas.ensure(13,{maxSize:4096});assert.equal(decoded.length,uploads);
+lowAtlas.dispose();
 // A deferred hosted data script can arrive after a paused scene has rendered.
 // Its arrival must bypass the unchanged-scene optimization, exactly once.
 const hf=fixture(),host=new BlackHoleRenderer(hf.canvas,{autoStart:false,bindControls:false}),sent=[];

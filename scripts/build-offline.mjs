@@ -28,7 +28,9 @@ function exportedNames(code) {
 async function visit(name) {
   if (modules.has(name)) return;
   if (!/^[a-z][a-z0-9-]*\.js$/.test(name)) throw new Error('Unsupported module path');
-  const code = await readFile(path.join(source, name), 'utf8');
+  const code = name === 'notebook-loader.js'
+    ? 'export function loadNotebook(){return globalThis.__EH_LOAD_MATH_EXPERIMENTS();}'
+    : await readFile(path.join(source, name), 'utf8');
   modules.set(name, code);
   emittedExports.set(name,new Set(exportedNames(code)));
   for (const [,bindings,dependency] of code.matchAll(imports)){
@@ -47,6 +49,15 @@ function factory(code, name) {
     .replace(exportLists, '').replace(/^export\s+(?=(?:const|let|function|class)\s)/gm, '');
   if (/^\s*(?:import|export)\s/m.test(body)) throw new Error(`Unsupported module syntax in ${name}`);
   return `function(__modules){\n${body}\nreturn {${names.join(',')}};\n}`;
+}
+
+// Trim prose in the hosted download while leaving the source and portable
+// edition intact. Skip modules that can contain multiline literals, block
+// comments or attribution notices. Keep line endings for ASI and stack traces.
+function hostedSource(code) {
+  if (code.includes('`') || code.includes('/*') || /\\[\r\n\u2028\u2029]/.test(code)) return code;
+  if (/^[ \t]*\/\/[^\n]*(?:copyright|licen[cs]e|SPDX|@preserve|sources?:|attribution|credits:)/im.test(code)) return code;
+  return code.replace(/^[ \t]*\/\/ [A-Z][^\r\n\u2028\u2029]*$/gm, '');
 }
 
 const emptyPlanets = 'export const PLANET_TEXTURE_DATA={atlas:"",maps:{},meta:{}};';
@@ -123,7 +134,7 @@ for (const [name,sourceCode] of [...modules, ...workers.map(w=>[w.entry,w.code])
   let code=sourceCode;
   if(name==='planet-texture-data.js') code=`export const PLANET_TEXTURE_DATA=${hostedDataExpression};`;
   if(name==='scene-thumbnails.js') code=code.replace(thumbnailTemplate,"(globalThis.__EVENT_HORIZON_ASSET_BASE||'')+'assets/'+__thumbnails[id]");
-  webJavascript+=`__factories[${JSON.stringify(name)}]=${factory(code,name)};\n`;
+  webJavascript+=`__factories[${JSON.stringify(name)}]=${factory(hostedSource(code),name)};\n`;
 }
 webJavascript+=`const __emptyPlanetFactory=${factory(emptyPlanets,'planet-texture-data.js')};\n`;
 webJavascript+=`

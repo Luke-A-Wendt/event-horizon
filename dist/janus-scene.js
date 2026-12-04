@@ -14,7 +14,7 @@ const worlds=[
  {key:'cinder',catalogId:'cinder',type:'moon',name:'Cinder',parentKey:'aster-vale',planetStyle:'rocky',surfaceId:24,surfaceTint:'#d49b61',color:'#cb986c',radiusMeters:1.93e6,massSolar:4.4e-8,orbitReferenceFrame:'ecliptic',orbitInclination:27,orbitMeters:asterRadius*5.7,phase:-.52,tidallyLocked:true,height:0,dataNote:'An invented amber moon outside Aster Vale’s rings.'}
 ];
 const gates=[orbitingGate(worlds.find(o=>o.key==='earth'),worlds),
- {...orbitingGate(worlds.find(o=>o.key==='aster-vale'),worlds),phase:1.2}];
+ orbitingGate(worlds.find(o=>o.key==='aster-vale'),worlds,1)];
 const objects=[...worlds,...gates,gateTender(gates[0])];
 export const JANUS_SCENE={
  id:'earth-andromeda-bridge',title:'Earth to Andromeda',heading:'Earth to Andromeda',subtitle:'Orbital gates across two galaxies',category:'Wormholes',className:'mini-bridge',

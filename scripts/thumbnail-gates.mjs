@@ -63,3 +63,16 @@ export function classicGateView(r){
  r.focusId=null;view.eyeOrigin=[0,0,0];view.eyeOffset=view.observer;view.inspectIndex=-1;view.hideIndex=-1;
  return view;
 }
+
+
+export function nearbyMouthsView(r){
+ // Look obliquely along the flight line so the two open mouths have
+ // separate silhouettes. The live scene opens in the ship camera.
+ const [x,y,z]=r.configCache.primaryBasis,b=r.configCache.bridgeRadius;
+ const observer=x.map((v,i)=>b*(3.6*v+.95*y[i]-4.2*z[i]));
+ const toMouths=z.map((v,i)=>2.7*b*v-observer[i]);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const forward=unit(toMouths),right=unit(cross(forward,y)),up=cross(right,forward);
+ r.focusId=null;
+ return {...r.cameraFrame,observer,forward,right,up,eyeOrigin:[0,0,0],eyeOffset:observer,inspectIndex:-1,hideIndex:-1};
+}

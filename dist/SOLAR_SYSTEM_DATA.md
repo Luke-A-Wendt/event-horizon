@@ -51,7 +51,7 @@ The catalog itself contains numerical records and references, not downloaded sha
 
 ## The Alpha Centauri family
 
-Planet dispositions were checked against the NASA Exoplanet Archive on **30 October 2026**. The Proxima scene contains confirmed **Proxima Centauri b** and **d**, and the visibly labeled **c candidate**. The Alpha Centauri scene also includes stars A and B, the **A b candidate**, and the distant Proxima subsystem. The refuted Alpha Centauri B b signal is excluded. Candidates are not presented as confirmed planets.
+Planet dispositions were checked against the NASA Exoplanet Archive on **3 December 2026**. The Proxima scene contains confirmed **Proxima Centauri b** and **d**, and the visibly labeled **c candidate**. The Alpha Centauri scene also includes stars A and B, the **A b candidate**, and the distant Proxima subsystem. The refuted Alpha Centauri B b signal is excluded. The Tour of Alpha Centauri visits the two confirmed planets and all three stars. Both candidates can be inspected in the Map.
 
 Proxima b and d use the 2025 NIRPS periods and radial-velocity minimum masses: 11.18465 days / 1.055 Earth masses and 5.12338 days / 0.260 Earth masses, respectively. Proxima c retains the 2020 candidate solution, approximately 1.48 AU and 1900 days. Exoplanet radii, surface geography, cloud bands, orbit inclinations, and starting phases are illustrative; their exact appearance is unknown. The Alpha Centauri A candidate uses one possible 1.9-AU orbit with an explicitly illustrative giant-planet mass and radius.
 

@@ -32,14 +32,22 @@ async function decode(uri,maxSize,signal){
 }
 export class PlanetTextureCache{
  constructor(gl){
-  this.gl=gl;this.atlas=null;this.focus=null;this.atlasReady=false;this.focusId=0;this.targetId=0;this.focusSize=0;this.pending=false;this.error=null;this.disposed=false;this.epoch=0;this.atlasPromise=null;this.focusPromise=null;
+  this.gl=gl;this.atlas=null;this.focus=null;this.atlasReady=false;this.focusId=0;this.targetId=0;this.focusSize=0;this.pending=false;this.error=null;this.disposed=false;this.epoch=0;this.atlasPromise=null;this.atlasSize=0;this.atlasTarget=0;this.focusPromise=null;
   this.maxTextureSize=Number(gl.getParameter(gl.MAX_TEXTURE_SIZE))||2048;
+  this.filter=gl.getExtension?.('EXT_texture_filter_anisotropic');
+  this.limbSamples=this.filter?Math.min(4,Number(gl.getParameter(this.filter.MAX_TEXTURE_MAX_ANISOTROPY_EXT))||1):1;
   this.atlasRequest=null;this.focusRequest=null;this.targetSize=0;this.arrival=null;
   this.unsupported=typeof createImageBitmap!=='function'&&typeof Image==='undefined';
   this.atlas=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.atlas);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([127,127,127]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  }
- ready(id=0,size=0){return this.unsupported||(this.atlasReady&&(!PLANET_TEXTURE_DATA.maps[id]||this.focusId===Number(id)&&this.focusSize>=size));}
- upload(image,old){
+ mapSize(id,size){return Math.min(size,this.maxTextureSize,PLANET_TEXTURE_DATA.meta[id]?.width||Infinity);}
+ ready(id=0,size=0){
+  if(this.unsupported)return true;
+  if(!this.atlasReady)return false;
+  if(!PLANET_TEXTURE_DATA.maps[id])return this.atlasSize>=Math.min(size,1024,this.maxTextureSize);
+  return this.focusId===Number(id)&&this.focusSize>=this.mapSize(id,size);
+ }
+ upload(image,old,globe=false){
   const g=this.gl,t=old||g.createTexture();
   try{
    g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
@@ -47,8 +55,12 @@ export class PlanetTextureCache{
    for(let i=0;i<4;i++){const error=g.getError?.();if(typeof error!=='number'||error===0)break;}
    g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,image);
    const error=g.getError?.();if(typeof error==='number'&&error!==0)throw new Error('The GPU could not upload an included planetary map (graphics error '+error+').');
-   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
    const power=n=>n>0&&(n&(n-1))===0,pot=power(image.width)&&power(image.height);
+   // Full-globe maps wrap at the longitude seam. Atlas cells and NPOT
+   // textures stay clamped, including on older WebGL 1 implementations.
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,globe&&pot?g.REPEAT:g.CLAMP_TO_EDGE);
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+   if(globe&&pot&&this.limbSamples>1)g.texParameterf(g.TEXTURE_2D,this.filter.TEXTURE_MAX_ANISOTROPY_EXT,this.limbSamples);
    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,pot?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);if(pot){g.generateMipmap(g.TEXTURE_2D);const mipError=g.getError?.();if(typeof mipError==='number'&&mipError!==0)g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);}
    return t;
   }catch(error){if(!old)g.deleteTexture(t);throw error;}finally{image.close?.();}
@@ -65,7 +77,7 @@ export class PlanetTextureCache{
   this.arrival=slot;
   slot.done=decode(PLANET_TEXTURE_DATA.maps[id],slot.size,slot.request.signal).then(bitmap=>{
    if(this.arrival!==slot||this.disposed){bitmap?.close?.();return;}
-   if(bitmap)slot.texture=this.upload(bitmap,null);
+   if(bitmap)slot.texture=this.upload(bitmap,null,true);
   }).catch(()=>{
    // Refinement is optional. Keep a failed attempt bounded until the route
    // changes; the normal focused request can still fetch on arrival.
@@ -86,7 +98,8 @@ export class PlanetTextureCache{
  ensure(id=0,options={}){
   if(!PLANET_TEXTURE_DATA.atlas)globalThis.__EVENT_HORIZON_LOAD_PLANETS?.();
   id=PLANET_TEXTURE_DATA.maps[id]?Number(id):0;if(this.disposed)return Promise.reject(new Error('Planet textures were disposed.'));if(this.unsupported||!PLANET_TEXTURE_DATA.atlas)return Promise.resolve();
-  const size=Math.min(options.maxSize||(options.high?4096:2048),this.maxTextureSize);
+  const budget=Math.min(options.maxSize||(options.high?4096:2048),this.maxTextureSize);
+  const size=this.mapSize(id,budget);
   if(this.ready(id,size)){
    // The observer may turn back to an already uploaded world while its
    // previous focus is waiting on a slow exit-map decode. Keep this world.
@@ -96,12 +109,19 @@ export class PlanetTextureCache{
    }
    return Promise.resolve();
   }
-  if(!this.atlasPromise){
+  // A preview can decode a small atlas. Refine it when the overview itself
+  // needs more detail. A ready atlas lets a focused map start immediately.
+  if(!this.atlasReady||!id)this.atlasTarget=Math.max(this.atlasTarget,Math.min(1024,budget));
+  if(!this.atlasPromise&&this.atlasSize<this.atlasTarget){
    this.atlasRequest=new AbortController();
-   this.atlasPromise=decode(PLANET_TEXTURE_DATA.atlas,Math.min(1024,size),this.atlasRequest.signal).then(bitmap=>{
-    if(this.disposed){bitmap?.close?.();return;}
-    if(bitmap){this.atlas=this.upload(bitmap,this.atlas);this.atlasReady=true;}
-   }).catch(error=>{this.atlasPromise=null;throw error;});
+   this.atlasPromise=(async()=>{
+    while(!this.disposed&&this.atlasSize<this.atlasTarget){
+     const width=this.atlasTarget;
+     const bitmap=await decode(PLANET_TEXTURE_DATA.atlas,width,this.atlasRequest.signal);
+     if(this.disposed||!bitmap){bitmap?.close?.();return;}
+     this.atlas=this.upload(bitmap,this.atlas);this.atlasReady=true;this.atlasSize=width;
+    }
+   })().finally(()=>{this.atlasPromise=null;});
   }
   // Frames can arrive much faster than an image. Share the in-flight decode
   // and fold quality upgrades into one request for the newest required size.
@@ -126,7 +146,7 @@ export class PlanetTextureCache{
     const bitmap=await decode(PLANET_TEXTURE_DATA.maps[id],targetSize,request.signal);
     if(this.disposed||epoch!==this.epoch){bitmap?.close?.();return;}
     if(!bitmap)return;
-    this.focus=this.upload(bitmap,this.focus);this.focusId=id;this.focusSize=targetSize;
+    this.focus=this.upload(bitmap,this.focus,true);this.focusId=id;this.focusSize=targetSize;
    }
   })().catch(error=>{if(epoch===this.epoch){this.error=error;throw error;}}).finally(()=>{
    if(epoch===this.epoch){this.pending=false;this.focusPromise=null;this.focusRequest=null;}

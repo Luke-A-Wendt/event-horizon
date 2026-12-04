@@ -1,6 +1,6 @@
 // Geographic source maps are included locally; unmapped geology is explicitly
 // illustrative. Fine procedural material detail never invents map landmarks.
-import {PLANET_ATMOSPHERES} from './planet-profiles.js';
+import {MAPPED_PLANET_IDS,PLANET_ATMOSPHERES} from './planet-profiles.js';
 
 // A finite column through a thin exponential atmosphere. This is evaluated
 // on the existing bent ray segments, already clipped by solid intersections;
@@ -102,22 +102,79 @@ export function planetMaterialGLSL({photo=false}={}){return `
 uniform sampler2D uPlanetAtlas,uPlanetFocus;
 uniform float uPlanetAtlasReady,uPlanetFocusId;
 float planetMapAvailable(float id){
- return (abs(id-1.0)<.1||abs(id-2.0)<.1||abs(id-3.0)<.1||abs(id-4.0)<.1||abs(id-10.0)<.1||abs(id-11.0)<.1||abs(id-12.0)<.1||abs(id-13.0)<.1||abs(id-14.0)<.1||abs(id-15.0)<.1||abs(id-17.0)<.1||abs(id-18.0)<.1||abs(id-21.0)<.1)?1.0:0.0;
+ return (${MAPPED_PLANET_IDS.map(id=>`abs(id-${id.toFixed(1)})<.1`).join('||')})?1.0:0.0;
 }
-vec3 mappedPlanet(vec3 n,float id){
+vec3 planetFrame(vec3 direction,vec4 profile);
+vec3 mappedPlanet(vec3 n,float id,vec3 ray){
  // In a right-handed Y-up frame, east increases toward -Z at +X.
  // The negative longitude sign preserves coastlines rather than mirroring them.
  vec2 uv=vec2(fract(.5-atan(n.z,n.x)/(2.0*PI)),.5-asin(clamp(n.y,-1.0,1.0))/PI);
+ #if __VERSION__ >= 300
+ // Use the tangent ellipse of a ray pixel. Longitude is periodic and its
+ // analytic derivative stays finite at the seam; hardware can average
+ // along the projected limb without blurring perpendicular to it.
+ float equator=max(.012,length(n.xz));
+ vec3 east=vec3(n.z,0.,-n.x)/equator;
+ if(dot(east,east)<.01)east=vec3(1,0,0);
+ vec3 south=normalize(cross(east,n)),major=ray-n*dot(n,ray);
+ major=dot(major,major)>1e-8?normalize(major):east;
+ vec3 minor=cross(n,major);
+ vec2 texelAngle=bodyPixelFootprint/vec2(2.*PI*equator,PI);
+ vec2 du=texelAngle*vec2(dot(major,east),dot(major,south));
+ vec2 dv=texelAngle*max(.12,abs(dot(n,ray)))*vec2(dot(minor,east),dot(minor,south));
+ if(abs(uPlanetFocusId-id)<.1)return textureGrad(uPlanetFocus,uv,du,dv).rgb;
+ #else
  if(abs(uPlanetFocusId-id)<.1)return planetTexture(uPlanetFocus,uv).rgb;
+ #endif
  // Each 256x128 cell has a two-pixel edge gutter, preserving bilinear seams.
  float cell=id-1.0;vec2 tile=vec2(mod(cell,4.0),floor(cell/4.0));
- return planetTexture(uPlanetAtlas,(tile+mix(vec2(2.5/256.0,2.5/128.0),vec2(253.5/256.0,125.5/128.0),uv))/vec2(4.0,8.0)).rgb;
+ vec2 inset=vec2(2.5/256.,2.5/128.),tiles=vec2(4.,8.);
+ #if __VERSION__ >= 300
+ vec2 margin=min(vec2(.22),inset+.5*(abs(du)+abs(dv)));
+ vec2 atlasUv=(tile+clamp(mix(inset,1.-inset,uv),margin,1.-margin))/tiles;
+ return textureGrad(uPlanetAtlas,atlasUv,clamp(du,-.18,.18)/tiles,clamp(dv,-.18,.18)/tiles).rgb;
+ #else
+ return planetTexture(uPlanetAtlas,(tile+mix(inset,1.-inset,uv))/tiles).rgb;
+ #endif
+}
+float planetResolved(float frequency){
+ return 1.0-smoothstep(.20,.82,bodyPixelFootprint*frequency);
 }
 float planetFine(vec3 n){
- float value=noise(n*64.0)*.6+noise(n*131.0)*.4;
- if(uDetail>1.5)value=value*.8+noise(n*267.0)*.2;
- ${photo?'value=value*.9+noise(n*541.0)*.1;':''}
+ float value=.5;
+ if(planetResolved(64.)>0.)value+=.51*(noise(n*64.)-.5)*planetResolved(64.);
+ if(planetResolved(131.)>0.)value+=.31*(noise(n*131.)-.5)*planetResolved(131.);
+ if(uDetail>1.5&&planetResolved(267.)>0.)value+=.18*(noise(n*267.)-.5)*planetResolved(267.);
+ ${photo?'if(planetResolved(541.)>0.)value+=.07*(noise(n*541.)-.5)*planetResolved(541.);':''}
  return value;
+}
+// Crater cross-sections are confined to their jittered 3-D cell. Two
+// independent scales expose interrupted rims and bowls at the terminator.
+float impactRelief(vec3 n,vec3 sun,float frequency,float seed){
+ float visible=planetResolved(frequency*2.7);if(visible<=0.)return 0.;
+ vec3 p=n*frequency+seed,cell=floor(p);
+ vec3 center=.5+.18*(vec3(hash3(cell),hash3(cell+7.),hash3(cell+23.))-.5);
+ vec3 offset=fract(p)-center;float radius=.12+.24*hash3(cell+11.);
+ float d=length(offset)/radius;
+ if(d>=1.12)return 0.;
+ float rim=1.-smoothstep(.0,.22,abs(d-.86));
+ float bowl=1.-smoothstep(.22,.83,d);
+ float slope=dot(offset-n*dot(n,offset),sun)/radius;
+ return visible*(.12*rim-.10*bowl+slope*(.15*rim-.35*bowl));
+}
+// Wind shears bands in longitude while spherical coordinates carry the
+// smaller cloud filaments continuously across seams and around vortices.
+float cloudFilaments(vec3 p,float latitude,float terrain){
+ float first=planetResolved(32.);if(first<=0.)return 0.;
+ float shear=.21*sin(latitude*12.+2.3*terrain)+.06*sin(latitude*26.);
+ p.xz=rot(shear)*p.xz;
+ float bank=noise(p*vec3(11.,32.,11.)+vec3(7.,2.,0.))-.5;
+ float strands=0.;
+ if(planetResolved(95.)>0.){
+  p.xz=rot(bank*.22)*p.xz;
+  strands=(noise(p*vec3(36.,95.,36.)+3.4*bank)-.5)*planetResolved(95.);
+ }
+ return first*bank+.66*strands;
 }
 float featureOval(vec3 n,float longitude,float latitude,vec2 spread){
  float lon=atan(n.z,n.x),lat=asin(clamp(n.y,-1.0,1.0));
@@ -159,7 +216,7 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
  vec3 base=vec3(.52,.49,.43)*(.65+.55*terrain);float atmosphere=0.0,ocean=0.0;
  bool mapped=uPlanetAtlasReady>.5&&planetMapAvailable(id)>.5;
  if(mapped){
-  vec3 map=mappedPlanet(n,id);
+  vec3 map=mappedPlanet(n,id,planetFrame(rd,profile));
   // Unobserved black areas in mission mosaics retain neutral illustrative
   // terrain instead of falsely presenting black holes in the surface.
   bool missingRegion=(id>9.5&&id<11.5)||(id>17.5&&id<18.5);
@@ -172,8 +229,13 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
    vec3 groundDay=pow(max(map,vec3(0)),vec3(.83))*(.93+.14*fine);
    base=mix(groundDay,oceanDay,ocean);atmosphere=1.0;
   }else if(id>2.5&&id<3.5){atmosphere=.14;}
+  else if(abs(id-2.)<.1||id>9.5){
+   // A small reflectance variation preserves the major mission features
+   // and avoids treating dark ice or basalt as a depression.
+   base*=.95+.12*fine;
+   if(id>9.5&&id<11.5)base*=vec3(1.015,.99,.975);
+  }
   else if(id>3.5&&id<4.5){atmosphere=.35;}
-  else if(id>9.5&&id<11.5){base=mix(base,base*vec3(1.06,.94,.85),.25);}
  }else if(id<1.5){
   // A lightweight blue-world fallback while the local geographic map loads.
   // Only the bundled map defines the actual continents.
@@ -186,31 +248,113 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
   float bands=.5+.5*sin(lat*33.0+flow*.35);
   if(id<4.5){
    base=mix(vec3(.44,.26,.14),vec3(.87,.78,.63),smoothstep(.1,.8,bands));
-   float red=featureOval(n,.45,-.38,vec2(.22,.10));base=mix(base,vec3(.63,.23,.10),red*.9);
+   float red=featureOval(n,.845,-.35,vec2(.213,.092));
+   base=mix(base,vec3(.62,.27,.14),smoothstep(.22,.70,red));
+   base+=vec3(.12,.09,.06)*(1.-smoothstep(.0,.13,abs(red-.30)));
   }else{
    // Saturn's haze softens its irregular latitude bands. Their unequal
    // widths and restrained contrast avoid a corrugated, carved appearance.
    float latitudeFlow=lat+noise(vec3(n.x*3.0,lat*10.0,n.z*3.0))*.012;
    float haze=.53+.105*sin(latitudeFlow*19.0+.7*sin(latitudeFlow*6.0))+.055*sin(latitudeFlow*43.0+1.6)+.025*sin(latitudeFlow*79.0+flow*.12);
-   base=mix(vec3(.63,.54,.39),vec3(.91,.82,.63),haze);
+   base=mix(vec3(.39,.32,.23),vec3(1.,.88,.65),haze);
+   base+=vec3(.050,.040,.021)*exp(-lat*lat/.051);
+   vec3 clouds=earthWeatherCurl(n,vec3(.743,.500,-.444),1.60,66.);
+   float threads=cloudFilaments(clouds,lat,terrain);
+   base*=1.+.29*threads;
+   base+=vec3(.033,.027,.020)*smoothstep(.18,.43,threads);
    // A six-sided jet centered at the north pole, around 78 degrees N.
    float theta=atan(n.z,n.x),sector=mod(theta+PI/6.0,PI/3.0)-PI/6.0;
    float hexRadius=.208/cos(sector),polarRadius=length(n.xz);
-   float polarMask=smoothstep(.92,.98,n.y),hexDistance=polarRadius-hexRadius;
-   float hexagon=exp(-pow(hexDistance/.019,2.0))*polarMask;
+   float polarMask=smoothstep(.92,.98,n.y),hexDistance=polarRadius-hexRadius+.005*threads;
+   float hexagon=exp(-hexDistance*hexDistance/.000361)*polarMask;
    float polarInterior=(1.0-smoothstep(-.014,.018,hexDistance))*polarMask;
-   base=mix(base,vec3(.47,.55,.48)*(.95+.1*terrain),polarInterior*.48);
-   base=mix(base,vec3(.31,.43,.41),hexagon*.38);
-   base=mix(base,vec3(.17,.25,.23),exp(-polarRadius*polarRadius/ .0015)*smoothstep(.95,.99,n.y));
+   vec3 polar=n;polar.xz=rot(2.1*exp(-29.*polarRadius*polarRadius))*polar.xz;
+   float polarWaves=cloudFilaments(polar,lat,terrain);
+   base=mix(base,vec3(.47,.52,.41)*(1.+.38*polarWaves),polarInterior*.83);
+   base=mix(base,vec3(.32,.39,.32)*(1.+.3*threads),hexagon*(.67+.16*threads));
+   float eye=exp(-polarRadius*polarRadius/.0008)*smoothstep(.95,.99,n.y);
+   base=mix(base,vec3(.12,.17,.15),eye);
+   base+=vec3(.10,.095,.062)*exp(-(polarRadius-.044)*(polarRadius-.044)/.000169)*polarMask;
   }atmosphere=.28;
  }else if(id>5.5&&id<6.5){
   float cloud=fbm(vec3(n.x*5.0,n.y*13.0,n.z*5.0)+vec3(sin(lon*4.0)*.3,0,0));
-  base=mix(vec3(.64,.52,.32),vec3(.96,.87,.67),.3+cloud*.65);atmosphere=.8;
+  float bow=abs(lat)-.72+.16*cos(lon+.7);
+  vec3 p=n;p.xz=rot(1.7*lat*lat)*p.xz;
+  float streak=cloudFilaments(p,lat,cloud);
+  base=mix(vec3(.74,.65,.47),vec3(1.,.946,.79),.62+.25*cloud+.13*streak);
+  base-=vec3(.051,.050,.039)*(1.-smoothstep(.0,.19,abs(bow+.19*(cloud-.5))));
+  atmosphere=.8;
  }else if(id>7.5&&id<9.5){
   float bands=.5+.5*sin(lat*37.0+noise(n*10.0)*.55);
   base=id<8.5?mix(vec3(.36,.66,.69),vec3(.61,.82,.82),bands*.25):mix(vec3(.13,.27,.56),vec3(.24,.47,.75),bands*.43);
-  if(id>8.5)base=mix(base,vec3(.055,.14,.32),featureOval(n,1.0,-.32,vec2(.21,.085))*.6);
+  float wind=cloudFilaments(n,lat,terrain);
+  if(id>8.5){
+   base=mix(vec3(.18,.40,.54),vec3(.41,.66,.79),.38+.19*bands+.16*wind);
+   float storm=featureOval(n,1.0,-.32,vec2(.21,.085));
+   float cirrus=featureOval(n,1.18,-.235,vec2(.34,.028))*smoothstep(-.16,.23,wind);
+   base=mix(base,vec3(.073,.20,.29),storm*.69);
+   base=mix(base,vec3(.82,.87,.86),cirrus*.49);
+  }else{
+   float cap=smoothstep(.65,.91,n.y)*(.73+.27*terrain);
+   base=mix(base,vec3(.72,.83,.80),cap*.59);
+   base*=1.+.095*wind;
+  }
   atmosphere=.4;
+ }else if(id>26.5&&id<30.5){
+  // Artist impressions on the unit sphere. Every field wraps continuously
+  // around the equator and poles, even in a tightly cropped surface view.
+  if(id<27.5){
+   float plate=fbm(n*2.65+vec3(2.7,-1.1,3.2));
+   float relief=.70*plate+.30*terrain;
+   float upland=smoothstep(.43,.57,relief);
+   vec3 plains=mix(vec3(.115,.116,.124),vec3(.285,.245,.232),terrain);
+   vec3 highlands=mix(vec3(.44,.25,.17),vec3(.83,.61,.40),smoothstep(.34,.72,relief));
+   float facet=noise(n*33.0+vec3(3.6*plate,1.7*terrain,0.0));
+   float ridge=1.0-smoothstep(.018,.17,abs(facet-.49));
+   base=mix(plains,highlands,upland)*(.81+.33*fine+.16*ridge*upland);
+   // Eroded chains gather along mineral province boundaries. A directional
+   // height difference lights their crests from the actual parent star.
+   float resolved=planetResolved(117.);
+   if(resolved>.0){
+    vec3 sun=planetFrame(lightDirection,profile),slope=sun-n*dot(n,sun);
+    vec3 strike=n*vec3(40.,57.,32.)+vec3(3.1*facet,7.6*terrain,4.8*plate);
+    float crest=1.-abs(2.*noise(strike)-1.);
+    float litCrest=1.-abs(2.*noise(strike+.24*slope)-1.);
+    float chains=smoothstep(.27,.66,relief)*(.42+.58*ridge);
+    base*=1.+resolved*chains*(1.55*(crest-litCrest)+.28*(fine-.5));
+    float paleRock=smoothstep(.66,.93,crest)*chains;
+    base=mix(base,vec3(.73,.57,.42),.32*resolved*paleRock);
+   }
+   base=mix(base,vec3(.78,.65,.51),smoothstep(.56,.70,terrain)*smoothstep(.50,.70,relief)*.61);
+   atmosphere=.22;
+  }else if(id<28.5){
+   float highland=smoothstep(.33,.62,.7*fbm(n*3.5)+.3*terrain);
+   float basin=featureOval(n,1.85,-.28,vec2(.39,.31));
+   float smaller=featureOval(n,-.72,.44,vec2(.23,.19));
+   float impact=max(basin,smaller);
+   float rimDistance=(impact-.40-.15*(terrain-.5))/.090;
+   float rim=exp(-rimDistance*rimDistance);
+   base=mix(vec3(.165,.161,.16),vec3(.60,.54,.46),highland);
+   base=mix(base,vec3(.20,.19,.195)*(.65+.7*terrain),smoothstep(.37,.70,impact)*.88);
+   vec3 sun=planetFrame(lightDirection,profile);
+   float relief=impactRelief(n,sun,12.,19.)+.78*impactRelief(n,sun,36.,5.);
+   base*=.78+.42*fine+relief;base+=vec3(.23,.22,.19)*rim*(.28+.72*terrain);
+  }else if(id<29.5){
+   float shelf=fbm(n*3.5+vec3(5,1,0)),fold=noise(n*13.0+vec3(2.4*terrain,shelf,0.0));
+   float fractures=1.0-smoothstep(.014,.090,abs(fold-.49));
+   base=mix(vec3(.26,.42,.49),vec3(.84,.90,.88),smoothstep(.32,.66,.60*shelf+.40*terrain));
+   base=mix(base,vec3(.21,.31,.37),fractures*(.26+.45*terrain)*planetResolved(49.));
+   base*=.88+.22*fine;
+  }else{
+   vec3 swirled=earthWeatherCurl(n,normalize(vec3(.47,-.28,.84)),2.8,31.0);
+   swirled=earthWeatherCurl(swirled,normalize(vec3(-.76,.32,-.56)),-2.15,48.0);
+   float deck=swirled.y+.021*(noise(n*12.0)-.5)+.043*sin(swirled.x*4.0+swirled.z*3.0);
+   float veils=noise(vec3(swirled.x*9.0,deck*75.0,swirled.z*9.0));
+   float band=.49+.24*sin(deck*24.0+1.4*sin(deck*7.0))+.18*(veils-.5)+.14*(terrain-.5);
+   base=mix(vec3(.31,.22,.18),vec3(.76,.57,.38),smoothstep(.21,.51,band));
+   base=mix(base,vec3(.93,.85,.68),smoothstep(.45,.77,band));
+   base*=.89+.20*fine+.20*cloudFilaments(swirled,lat,terrain);atmosphere=.36;
+  }
  }else if(abs(id-26.0)<.1){
   // Meridional shear and two localized rotating weather systems bend the
   // cloud deck. Longitude is wrapped to keep the anti-meridian seamless.
@@ -242,19 +386,62 @@ vec3 namedPlanetSurface(vec3 n,vec3 normal,vec3 rd,vec3 tint,vec4 properties,vec
   base*=.79+.34*fine+.13*(lee-.5);
   base=mix(base,vec3(.91,.69,.45),smoothstep(.55,.84,lee)*(.11+.19*basin));
  }else if(id>15.5&&id<16.5){
-  base=mix(vec3(.48,.30,.10),vec3(.83,.62,.29),.45+.35*fbm(n*6.0));atmosphere=.95;
+  float haze=terrain+.22*cloudFilaments(n,lat,terrain);
+  base=mix(vec3(.58,.37,.15),vec3(.88,.66,.32),.39+.28*haze+.08*n.y);atmosphere=.95;
  }else{
-  float crater=pow(max(0.0,1.0-abs(noise(n*23.0)-.48)*8.0),6.0);
-  base*=.85+.25*fine-crater*.18;
+  // Airless materials without a mapped surface: broad old basins carry
+  // a second generation of impact bowls. Pole and dateline stay seamless.
+  float seed=(id>=22.&&id<=24.)?properties.w*61.:id*.73;
+  vec3 localSun=planetFrame(lightDirection,profile);
+  float basins=.64*noise(n*4.+seed)+.36*noise(n.zxy*9.7+vec3(4.,9.,1.)+seed);
+  float impacts=impactRelief(n,localSun,7.5,seed)+impactRelief(n,localSun,24.,seed+8.1);
+  if(uDetail>1.5)impacts+=.75*impactRelief(n,localSun,61.,seed+19.);
+  base=mix(vec3(.33,.32,.30),vec3(.68,.65,.59),.54*basins+.46*terrain);
+  if(abs(id-7.)<.1){
+   float plains=smoothstep(.48,.72,basins);
+   base=mix(vec3(.39,.38,.37),vec3(.65,.63,.60),.53*plains+.47*terrain);
+   // In this illustrative Mercurian terrain, broken ejecta streaks fan
+   // away from a fresh impact rather than circling the body in UV space.
+   vec3 craterAxis=vec3(.431,.669,.605);
+   vec3 off=n-craterAxis*dot(craterAxis,n);
+   float r=length(off);
+   if(dot(n,craterAxis)>.70&&planetResolved(25.)>0.){
+    vec3 az=off/max(.005,r);
+    float rays=smoothstep(.48,.72,noise(az*9.+terrain))*planetResolved(35./max(.16,r));
+    base+=vec3(.15,.14,.12)*rays*exp(-4.3*r)*(.55+.45*fine);
+   }
+   impacts*=1.15-.44*plains;
+  }
   if(id>18.5&&id<19.5){base=vec3(.29,.29,.28)*(.7+.5*terrain);float bright=featureOval(n,4.2,.35,vec2(.015));base+=vec3(.6)*bright;}
   if(id>19.5&&id<20.5){base=vec3(.49,.45,.39)*(.65+.55*terrain);base*=1.0-.16*smoothstep(.6,.9,-n.y);}
-  if(id>22.5&&id<23.5){base=mix(vec3(.49,.59,.61),vec3(.86,.89,.85),terrain);float cracks=pow(1.0-abs(noise(n*17.0)-.5)*2.0,28.0);base*=1.0-cracks*.27;}
+  if(abs(id-23.)<.1){
+   base=mix(vec3(.51,.60,.62),vec3(.91,.93,.89),.56*basins+.44*terrain);
+   float seam=abs(noise(n*8.+seed+1.3*terrain)-.5);
+   base*=1.-.24*(1.-smoothstep(.007,.042,seam))*planetResolved(46.);
+  }
+  base*=1.+impacts+.16*(fine-.5);
+
+ }
+ if(abs(id-4.)<.1){
+  // The December 2000 Cassini mosaic places the oval at u≈.365,
+  // v≈.612. Its observed waves and cloud belts stay geographically fixed.
+  vec3 flow=earthWeatherCurl(n,vec3(.623,-.343,.703),2.15,69.);
+  float filaments=cloudFilaments(flow,lat,terrain);
+  base*=1.+filaments*(mapped?.14:.36);
+  if(mapped){
+   float luminance=dot(base,vec3(.299,.587,.114));
+   base=mix(vec3(luminance),base,1.14);
+  }
  }
  if(abs(id-1.0)<.1){
   vec2 weather=earthWeather(n);
   // The brightest cloud tops and thinner blue-gray cloud edges leave clear
   // surface windows in every hemisphere.
   vec3 cloud=mix(vec3(.49,.59,.68),vec3(1.06,1.085,1.12),smoothstep(.13,.91,weather.x)*.74+.26*weather.y);
+  // Within resolved banks, illuminate raised cumulus above the more
+  // translucent cloud margins. Coastlines stay in the underlying map.
+  float towers=(weather.y-.50)*planetResolved(85.);
+  cloud*=1.+.48*towers;
   base=mix(base*(1.0-.13*weather.x),cloud,weather.x);ocean*=1.0-weather.x;
  }
  // The maps define geography. Only subtle material grain is added below a

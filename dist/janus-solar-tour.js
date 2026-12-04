@@ -4,7 +4,7 @@ import {solarBodies} from './solar-catalog.js';
 // Keep each gate attached to its real host in the complete solar-system hierarchy.
 const natural=solarBodies().filter(o=>['star','planet','moon','planetoid','asteroid','ring'].includes(o.type));
 const worldIds=['earth','301','sun','mercury','venus','mars','1','jupiter','saturn','uranus','neptune','134340'];
-const gates=worldIds.map(id=>orbitingGate(natural.find(o=>o.catalogId===id||o.key===id),natural));
+const gates=worldIds.map((id,index)=>orbitingGate(natural.find(o=>o.catalogId===id||o.key===id),natural,index));
 const bodies=[...natural.map(o=>o.key==='earth'?{...o,phase:1.05}:o),...gates,gateTender(gates[0])];
 export const JANUS_SOLAR_TOUR={
  id:'janus-solar-tour',title:'Wormhole tour of the solar system',subtitle:'Twelve worlds linked by gates',category:'Wormholes',className:'mini-bridge',

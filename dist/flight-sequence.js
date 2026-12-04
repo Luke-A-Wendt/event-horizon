@@ -1,4 +1,5 @@
 import {sceneCruiseWarp} from './config.js';
+import {warpStudyId} from './warp-studies.js';
 import {edgeKerrMetric,kerrCircularState} from './kerr-transfer.js';
 import {warpForSpeed} from './flight-dynamics.js';
 import {resolveOrbitLaps,validExtraLaps} from './orbit-laps.js';
@@ -70,13 +71,13 @@ export function setFlightSequence(r,id,nodes,options={}){
  const craft=craftFor(r,id);if(!craft||!Array.isArray(nodes)||nodes.length>64)return false;
  const targets=new Map(r.getTravelTargets({craftId:craft.id}).map(o=>[o.id,o]));
  if(nodes.some(n=>!n||!targets.has(n.targetId)||n.kind!==undefined&&!['orbit','waypoint','dock'].includes(n.kind)||n.warpFactor!==undefined&&(!Number.isFinite(n.warpFactor)||n.warpFactor<0||n.warpFactor>=10)||n.heading!==undefined&&(!Number.isFinite(n.heading)||Math.abs(n.heading)>360)))return false;
- if(nodes.some(n=>{const berth=targets.get(n.targetId).dockable;return berth?(n.kind!==undefined&&n.kind!=='dock'||n.port!==undefined&&!['south','north'].includes(n.port)||['radiusMeters','extraLaps','transferProperSeconds','heading','warpFactor'].some(k=>n[k]!==undefined)):(n.kind==='dock'||n.port!==undefined);}))return {error:'Choose a Meridian station port for docking, or an orbit for a celestial body.'};
+ if(nodes.some(n=>{const berth=targets.get(n.targetId).dockable;return berth&&!(n.kind==='orbit'&&craft.placement==='orbit'&&craft.parentId===n.targetId)?(n.kind!==undefined&&n.kind!=='dock'||n.port!==undefined&&!['south','north'].includes(n.port)||['radiusMeters','extraLaps','transferProperSeconds','heading','warpFactor'].some(k=>n[k]!==undefined)):(n.kind==='dock'||n.port!==undefined);}))return {error:'Choose a Meridian station port for docking, or an orbit for a celestial body.'};
  if(nodes.some(n=>n.transferProperSeconds!==undefined&&(craft.type!=='enterprise'||!Number.isFinite(n.transferProperSeconds)||n.transferProperSeconds<=0)))return false;
  if(nodes.some(n=>n.extraLaps!==undefined&&(!validExtraLaps(n.extraLaps)||targets.get(n.targetId).waypoint)))return {error:'Full orbits must be a whole number from 0 to 99 on an orbital stop.'};
  const old=r.flightSequences?.[craft.id];
  r.fillHoles();r.fillObjects();
  const cruiseLimit=craft.type==='enterprise'?sceneCruiseWarp(r.sceneId):null;
- const normalized=nodes.map(n=>targets.get(n.targetId).dockable?{targetId:n.targetId,kind:'dock',port:n.port||'south'}:({targetId:n.targetId,kind:targets.get(n.targetId).waypoint?'waypoint':'orbit',...(n.extraLaps!==undefined?{extraLaps:n.extraLaps}:{}),...(n.defaultExtraLaps!==undefined?{defaultExtraLaps:n.defaultExtraLaps}:{}),...(!targets.get(n.targetId).waypoint?{radiusMeters:n.radiusMeters??stopRadius(r,craft,n.targetId,targets.get(n.targetId),options.legacyRadii)}:{}),...(cruiseLimit?{warpFactor:Math.min(cruiseLimit,Math.max(.1,n.warpFactor??cruiseLimit))}:n.warpFactor!==undefined?{warpFactor:n.warpFactor}:{}),...(!cruiseLimit&&n.transferProperSeconds!==undefined?{transferProperSeconds:n.transferProperSeconds}:{}),...(n.heading!==undefined?{heading:n.heading}:{})}));
+ const normalized=nodes.map(n=>targets.get(n.targetId).dockable&&n.kind!=='orbit'?{targetId:n.targetId,kind:'dock',port:n.port||'south'}:({targetId:n.targetId,kind:targets.get(n.targetId).waypoint?'waypoint':'orbit',...(n.extraLaps!==undefined?{extraLaps:n.extraLaps}:{}),...(n.defaultExtraLaps!==undefined?{defaultExtraLaps:n.defaultExtraLaps}:{}),...(!targets.get(n.targetId).waypoint?{radiusMeters:n.radiusMeters??stopRadius(r,craft,n.targetId,targets.get(n.targetId),options.legacyRadii)}:{}),...(cruiseLimit?{warpFactor:Math.min(cruiseLimit,Math.max(.1,n.warpFactor??cruiseLimit))}:n.warpFactor!==undefined?{warpFactor:n.warpFactor}:{}),...(!cruiseLimit&&n.transferProperSeconds!==undefined?{transferProperSeconds:n.transferProperSeconds}:{}),...(n.heading!==undefined?{heading:n.heading}:{})}));
  for(const [i,n] of normalized.entries())if(n.kind==='orbit'&&nodes[i].radiusMeters===undefined&&limitedCrew(craft.type)){
   const world=bridgeWorldLayout(n.targetId==='bridge-far-world',r.sceneId);
   const floor=r.state.bridge?oneGravityRadius(craft.type,world.massSolar)*world.radius*r.configCache.bridgeRadius*RG/world.radiusMeters:oneGravityRadius(craft.type,r.getFocusFrame(n.targetId)?.massSolar);
@@ -342,7 +343,9 @@ function beginPointTurn(r,q,craft,desired){
  const side=cross(up,start),sine=dot(desired,side),cosine=dot(desired,start);
  // At exact opposition either sign is valid; use one stable half-turn.
  const angle=Math.abs(sine)<1e-12&&cosine<0?Math.PI:Math.atan2(sine,cosine);
- const duration=turnDuration(attitudeAngle(from,to));if(duration===0)return false;
+ // These two demonstrations have stationary turnarounds at both ends.
+ const fiveSecondTurn=r.sceneId==='bridge-nebulae'||warpStudyId(r.sceneId)==='warp-excursion';
+ const duration=turnDuration(attitudeAngle(from,to),fiveSecondTurn?5:undefined);if(duration===0)return false;
  q.holding=false;q.pointTurn={up:[...up],start,side,angle,from:from.map(v=>[...v]),to,elapsed:0,wallSeconds:duration};
  q.waitSeconds=q.pointTurn.wallSeconds;return true;
 }

@@ -94,7 +94,7 @@ export function captureAnnotationFrame(renderer){
  const labelContext=annotationLabelContext(renderer);
  const fleet=renderer.sceneId==='shuttle-space'?new Set(renderer.objects.filter(isDriveCraft).map(o=>o.id)):null;
  const tourCraft=s.annotations&&s.destinationOnlyLabels?(renderer.transfer?.craftId||renderer.dockingMission?.craftId||Object.values(renderer.flightSequences||{}).find(q=>q.active)?.craftId||Object.values(renderer.janusRoutes||{}).find(q=>q.auto)?.craftId):null;
- const travelCraft=[renderer.selectedId,...(fleet?[]:[renderer.driveId]),renderer.focusId,tourCraft].map(id=>renderer.objects?.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type))).find(Boolean),autoCraft=travelCraft&&(renderer.getNavigationState?.(travelCraft.id)?.mode||'auto')==='auto',travelCraftId=autoCraft?travelCraft.id:null;
+ const travelCraft=[renderer.selectedId,...(fleet?[]:[renderer.driveId]),renderer.focusId,tourCraft].map(id=>renderer.objects?.find(o=>o.id===id&&['shuttle','enterprise'].includes(o.type))).find(Boolean),scriptedGuild=travelCraft?.hullModel==='heighliner'&&s.bridge&&s.bridgeTravel&&!renderer.flightSequences?.[travelCraft.id]?.nodes.length,autoCraft=travelCraft&&!scriptedGuild&&(renderer.getNavigationState?.(travelCraft.id)?.mode||'auto')==='auto',travelCraftId=autoCraft?travelCraft.id:null;
  const bridgePod=travelCraft?.hullModel==='janusPod'&&s.annotations?renderer.getJanusBridge?.(travelCraft.id):null;
  const queue=travelCraftId&&renderer.flightSequences?.[travelCraftId],trip=renderer.transfer;
  const craftTrip=trip?.active&&trip.craftId===travelCraftId?trip:null;
@@ -105,7 +105,7 @@ export function captureAnnotationFrame(renderer){
  const localGate=bridgePod&&(bridgePod.stage==='gateApproach'||bridgePod.stage==='gateAlign')?bridgePod.entryGateId:bridgePod?.stage==='gateDeparture'?bridgePod.exitGateId:null;
  const janusTarget=bridgePod?.active?(localGate||bridgePod.destinationId):bridgePod?.auto?(s.destinationOnlyLabels?bridgePod.currentId:bridgePod.destinationId):null;
  const destinationId=bridgePod?janusTarget:s.annotations&&travelCraftId?(nextGate||dockTarget||craftTrip?.targetId||queue?.orbitWait?.targetId||queue?.nodes?.[queue.index]?.targetId)||null:null;
- let virtual=s.annotations?(renderer.getNavigationWaypoints?.(travelCraft?.id)||[]):[];
+ let virtual=s.annotations&&!scriptedGuild?(renderer.getNavigationWaypoints?.(travelCraft?.id)||[]):[];
  if(s.annotations&&s.bridge&&s.bridgeSurfaces&&renderer.sceneId===PROXIMA_GATE_SCENE_ID)virtual=proximaRouteLabels(renderer,optics,virtual);
  const guildWorlds=s.annotations&&s.bridge&&s.bridgeSurfaces&&s.bridgeTravelerType==='heighliner'&&s.bridgeWorlds==='caladan'?guildWorldLabels(renderer,optics):[];
  virtual.push(...guildWorlds);

@@ -69,8 +69,8 @@ SCENE_PRESETS.push(KARDASHEV_EARTH_SCENE,JANUS_SCENE,JANUS_SOLAR_TOUR);
 SCENE_PRESETS.push({
  id:PROXIMA_GATE_SCENE_ID,title:'Earth to Proxima by gate',subtitle:'Two orbital gates, one round trip',category:'Wormholes',className:'mini-bridge',
  tags:['NASA Janus','Dodecahedral gates','Orbital stations'],
- description:'Janus waits beside a gate orbiting Earth opposite the Moon. A short pass through its frame takes the pod to its twin above Proxima Centauri.',
- explore:'Press Play to follow the pod through each gate, then watch it turn for the return. The Earth gate follows a circular orbit 384,400 km from Earth’s center. The other circles Proxima Centauri at 3.2 million km. Each view moves with one of the two fixed gate stations in this optical chart. The craft and hardware are enlarged for visibility. The passage uses the observatory’s fictional traversable wormhole.',
+ description:'Janus waits beside a gate in close Earth orbit. A short pass through its frame takes the pod to its twin above Proxima Centauri.',
+ explore:'Press Play to follow the pod through each gate, then watch it turn for the return. The gates orbit at three Earth radii and three Proxima radii, respectively. Janus approaches each gate with its host world behind the aperture. Each view moves with one of the two fixed gate stations in this optical chart. The craft and hardware are enlarged for visibility. The passage uses the observatory’s fictional traversable wormhole.',
  patch:{blackHole:false,bridge:true,bridgeSurfaces:true,bridgeWorlds:'earth-proxima-star',bridgeRadius:8,bridgeTravel:true,bridgeTravelerType:'enterprise',disk:false,secondaryDisk:false,nebula:false,bridgeOtherNebula:false,stars:true,grid:false,annotations:true},
  objects:[{type:'enterprise',key:'janus',hullModel:'janusPod',podPropulsion:'impulse',name:'NASA Janus',radius:12,phase:0,scale:1,height:0}],
  camera:{focusIndex:0,...BRIDGE_VEHICLE_CAMERA}
@@ -166,8 +166,8 @@ for(const scene of SCENE_PRESETS){
 export const SCENE_PROGRESSIONS = Object.freeze({
  'Black holes':['disk','nebula','prism-disc','rainbow-disc','polar','braided-jets','radio-observatory','gamma-engine','radiant-descent','horizon-watch','sagittarius-a','ton-618','binary','xray-binary','lens-alignment','horizon-hierarchy','disruption','planet','collapse-cycle','extreme-kerr','dust-cathedral'],
  'Warp drive':['warp-lab','enterprise-solar-tour','warp-orbit','warp-excursion','warp-cruise','gravity-anomaly','warp-proxima-direct','warp-sgra-direct','earth-vulcan'],
- 'Wormholes':['bridge','bridge-nebulae',PROXIMA_GATE_SCENE_ID,'earth-andromeda-bridge','janus-solar-tour','bridge-planets'],
- 'Solar systems':['solar-system-natural','thorne-zytkow','proxima-centauri','alpha-centauri'],
+ 'Wormholes':['bridge-planets','bridge','janus-solar-tour',PROXIMA_GATE_SCENE_ID,'earth-andromeda-bridge','nearby-wormhole-loop','bridge-nebulae'],
+ 'Solar systems':['solar-system-natural','alpha-centauri-tour','proxima-centauri','alpha-centauri','thorne-zytkow'],
  'Megastructures':['oneill-cylinder','ringworld','dyson-swarm','toroid-swarm','dyson-garden','matrioshka-brain','kardashev-1'],
  'Spacecraft':['empty-space','shuttle-space','iss-earth-orbit','earth-mars-station-ferry','shuttle-earth-moon-loop','shuttle-earth-mars-loop','shuttle-proxima-direct','shuttle-sgra-direct','nasa-shuttle','orbital-expedition','solar-system'],
  'Geometry':['geometry','white-hole','geometry-orbit','geometry-freefall','geometry-freefall-kerr','grid-kerr','grid-binary','merger','mixed-pair-geometry','mixed-merger','bridge-blackhole','bridge-whitehole']

@@ -2,14 +2,22 @@ import {gateAvailability,gatePair,findGatePair,isGateStage,gateStageSeconds,begi
 import {planJanusManeuver,sampleJanusManeuver} from './janus-maneuver.js';
 // The itinerary stores local orbital stops and links between external gates.
 // Each side of an intergalactic passage retains its own precision chart.
-import {REFERENCE_RG_METERS} from './objects.js';
+import {OBJECT_CLASS,REFERENCE_RG_METERS} from './objects.js';
 import {JANUS_GATE_RANGE} from './janus-gate-lane.js';
 import {janusLapSample,janusScheduledRate,advanceJanusChart,syncJanusLocal} from './janus-local.js';
 import {setJanusChart} from './janus-charts.js';
 const RG=REFERENCE_RG_METERS;
 const DWELL=7.5;
-const body=(r,id)=>r.objectById?.get(id)||r.objects.find(o=>o.id===id);
-const pad=o=>['planet','moon','star','planetoid','asteroid','waypoint','gate'].includes(o?.type);
+const virtualHosts=['primary','secondary','planet','tidalStar'];
+function body(r,id){
+ const object=r.objectById?.get(id)||r.objects.find(o=>o.id===id);
+ if(object||!virtualHosts.includes(id))return object;
+ const frame=r.getFocusFrame(id);
+ if(!frame)return null;
+ const type=frame.type==='hole'?(frame.whiteHole?'whitehole':'blackhole'):frame.type;
+ return {id,type,name:frame.name||frame.label||({planet:'Environment planet',tidalStar:'Disrupting star',primary:'Primary black hole',secondary:'Binary companion'})[id],massSolar:frame.massSolar,radiusMeters:(frame.physicalRadius||frame.radius)*RG};
+}
+const pad=o=>!!o&&(o.type==='waypoint'||o.type==='gate'||OBJECT_CLASS[o.type]>=2&&o.type!=='space');
 const canTarget=(r,id,craft)=>{const o=body(r,id);if(!pad(o))return false;for(let p=o;p;p=body(r,p.parentId))if(p.id===craft)return false;return true;};
 const desc=(r,id)=>body(r,id)?.name||'Local space';
 const nowBody=(r,o)=>o.placement==='orbit'&&(!o.flight||o.flight.orbitHold||r.driveId!==o.id)&&pad(body(r,o.parentId))?o.parentId:o.waypointHoldId||null;
@@ -38,7 +46,13 @@ function route(r,id,create=false){
 }
 export function ensureJanusParking(r,pod){
  if(pod?.hullModel!=='janusPod'||pod.placement!=='orbit'||!pad(body(r,pod.parentId)))return false;
- const p=route(r,pod.id,true);if(p?.stage==='orbit')return syncJanusLocal(r,pod,p);return false;
+ const p=route(r,pod.id,true);
+ if(p?.stage!=='orbit')return false;
+ const previous=p.locationId;
+ if(!p.stops.length||p.stops.length===1&&p.stops[0]===previous&&!p.gatePairs?.[0]){
+  p.locationId=pod.parentId;p.stops=[pod.parentId];p.laps=[1];p.radii=[pod.orbitMeters||pod.radius*r.massScale*RG];p.cursor=0;
+ }
+ return syncJanusLocal(r,pod,p);
 }
 export function parkJanusAtGate(r,pod,station,berth){
  const p=route(r,pod?.id,true);if(!p||station?.type!=='gate')return false;
@@ -61,7 +75,8 @@ export function setupJanusRoutes(r,preset){
 export function janusTargets(r,id){
  const old=r.janusTargetCache;
  if(old?.id===id&&old.objects===r.objects&&old.count===r.objects.length&&old.revision===r.geometryRevision)return old.items;
- const items=r.objects.filter(o=>canTarget(r,o.id,id)).map(o=>({id:o.id,name:o.name||o.type,label:o.name||o.type,type:o.type,gate:o.type==='gate',kind:pointStop(o)?'waypoint':'orbit',waypoint:pointStop(o)}));
+ const candidates=r.objects.concat(virtualHosts.map(key=>body(r,key)).filter(Boolean));
+ const items=candidates.filter(o=>canTarget(r,o.id,id)).map(o=>({id:o.id,name:o.name||o.type,label:o.name||o.type,type:o.type,gate:o.type==='gate',kind:pointStop(o)?'waypoint':'orbit',waypoint:pointStop(o)}));
  r.janusTargetCache={id,objects:r.objects,count:r.objects.length,revision:r.geometryRevision,items};return items;
 }
 export function isJanusAtBerth(p){
@@ -230,12 +245,12 @@ function finishLocalArrival(r,p){
  if(f){Object.assign(f,{mode:'impulse',warpSetting:0,thrust:0,orbitHold:!destPoint,brakeSpeed:false,brakeTurn:false,curvature:0,torsion:0,
   velocity:[0,0,0],speed:0,angularVelocity:0,visualJet:0,headingTarget:f.headingAngle||0,basis:attitude});delete f.impulseVelocity;delete f.coastDirection;pod.podPropulsion='impulse';}
  if(p.auto&&f){r.driveId=null;delete pod.flight;}
- p.lastChart=arrivalChart;p.addressLy=arrivalChart==='deep'?(r.frameById.get(dest?.id)?.janusAddressLy||p.targetAddressLy||p.addressLy)?.slice()||null:null;
+ p.lastChart=arrivalChart;p.addressLy=arrivalChart==='deep'?(r.getFocusFrame(dest?.id)?.janusAddressLy||p.targetAddressLy||p.addressLy)?.slice()||null:null;
  setJanusChart(r,dest?.id||arrivalChart);
  r.refreshConfiguration();r.fillObjects();const frame=r.frameById.get(pod.id);
  if(f&&r.driveId===pod.id){f.position=frame.position.map(v=>v*RG);pod.drivePosition=frame.position.slice();pod.driveBasis=attitude;
   if(destPoint)f.velocity=[0,0,0];
-  f.escapeAnchor=(dest&&!destPoint?r.frameById.get(dest.id).position:frame.position).map(v=>v*RG);
+  f.escapeAnchor=(dest&&!destPoint?r.getFocusFrame(dest.id).position:frame.position).map(v=>v*RG);
   f.escapeRadiusMeters=destPoint?Math.max(100,r.objectRadius(pod)*200*RG):pod.orbitMeters*8;
  }
  // Keep the user's view and boom distance. A free camera outside the

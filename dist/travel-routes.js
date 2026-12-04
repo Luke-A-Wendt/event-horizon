@@ -26,7 +26,7 @@ export function travelTargets(r,options={}){
  const craft=travelCraft(r,options);if(!craft||r.state.bridge)return [];
  const key=[craft.id,r.geometryRevision,r.objects.length].join(':');if(r.travelTargetCache?.key===key)return r.travelTargetCache.items;
  const nodes=r.getObjectTree(),byId=new Map(nodes.map(n=>[n.id,n])),objects=new Map(r.objects.map(o=>[o.id,o])),mass=id=>id==='primary'?r.state.mass*1e6:id==='secondary'?r.state.mass*1e6*r.state.binaryRatio:id==='planet'?r.state.planetMass*3e-6:id==='tidalStar'?1:r.objectMassSolar(objects.get(id)||{}),descendants=new Set([craft.id]),queue=[craft.id];while(queue.length){const node=byId.get(queue.pop());for(const id of node?.children||[]){descendants.add(id);queue.push(id);}}
- const candidates=nodes.filter(n=>n.type!=='habitat'&&n.id!=='space'&&!descendants.has(n.id)&&n.canAdd&&OBJECT_CLASS[n.type]>=OBJECT_CLASS[craft.type]&&mass(n.id)>0);
+ const candidates=nodes.filter(n=>(n.type!=='habitat'||n.id===craft.parentId&&hullType(craft)!=='shuttle')&&n.id!=='space'&&!descendants.has(n.id)&&n.canAdd&&OBJECT_CLASS[n.type]>=OBJECT_CLASS[craft.type]&&mass(n.id)>0);
  const items=candidates.filter(n=>OBJECT_CLASS[n.type]>OBJECT_CLASS[craft.type]||r.canParentObject(craft.type,n.id,craft.id).ok).map(n=>({id:n.id,name:n.label,label:n.label,type:n.type}));
  if(hullType(craft)==='shuttle')for(const n of nodes)if(n.type==='habitat'&&!descendants.has(n.id))items.push({id:n.id,name:n.label,label:n.label,type:n.type,dockable:true});
  for(const n of nodes)if(n.type==='waypoint')items.push({id:n.id,name:n.label,label:n.label,type:n.type,waypoint:true});

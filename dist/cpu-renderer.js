@@ -1,3 +1,4 @@
+import {NEARBY_MOUTH_SEPARATION} from './bridge-math.js';
 import {gateView} from './gate-optics.js';
 import {gateScreenBounds,gateSkyStages,paintGateThroat} from './gate-canvas-optics.js';
 import {rainbowDiscColor} from './disc-rainbow.js';
@@ -554,15 +555,15 @@ export class CpuRenderer extends BlackHoleRenderer {
    const basis=cpuBodyBasis(body,this.configCache.primaryBasis,this.time),view=this.cameraFrame;
    const light=this.planetSunDirection(body);
    yield* earthCanvasStages(ctx,{r,basis,view,light,time:this.time,coarse:r<64||this.cpuGeometry===0,color:(c,a=1)=>cpuColor(c,s.spectrum,'surface',a)});
-  }else if(id===26){
-   const stripes=['#323f61','#558c92','#90cbbb','#397d78','#729f98'];
+  }else if(id===26||id===30){
+   const stripes=id===30?['#776453','#bdaa91','#d3c4a5','#937255','#b79f7e']:['#323f61','#558c92','#90cbbb','#397d78','#729f98'];
    for(let j=0;j<14;j++){
     const y=(-.91+j*.138)*r,x=Math.sqrt(Math.max(0,r*r-y*y));
     ctx.strokeStyle=cpuColor(stripes[j%stripes.length],s.spectrum,'surface',.69);ctx.lineWidth=r*(.038+.025*(1+Math.sin(j*3.2)));
     ctx.beginPath();ctx.moveTo(-x,y);ctx.bezierCurveTo(-x*.35,y+r*.027,x*.35,y-r*.049,x,y);ctx.stroke();
    }
-   ellipse(.31,.24,.17,.071,'#9bad92',.86,-.11);ellipse(.31,.24,.107,.04,'#385962',.89,-.11);yield;
-  }else if(id===25){
+   ellipse(.31,.24,.17,.071,id===30?'#dbcba6':'#9bad92',.86,-.11);ellipse(.31,.24,.107,.04,id===30?'#997952':'#385962',.89,-.11);yield;
+  }else if(id===25||id===27){
    // A bounded set of body-fixed mineral provinces and smaller mesas. Project
    // the irregular outlines onto the disk so they foreshorten at the limb.
    const b=cpuBodyBasis(body,this.configCache.primaryBasis,this.time),view=this.cameraFrame;
@@ -572,7 +573,7 @@ export class CpuRenderer extends BlackHoleRenderer {
     const n=[cl*co,sl,cl*si],east=[-si,0,co],north=[-sl*co,cl,-sl*si];
     if(dot(world(n),view.forward)>-.16)continue;
     const dust=i%3!==0,w=dust?.30:.19,h=(.30+seeded(i+18)*.4)*w;
-    fill(dust?'#e3aa6c':'#843f2c',dust?.37:.45);
+    fill(id===27?(dust?'#bd8866':'#352f31'):(dust?'#e3aa6c':'#843f2c'),dust?.37:.45);
     ctx.beginPath();for(let k=0;k<16;k++){
      const a=k*TAU/16,edge=.87+.13*Math.sin(3*a+i)+.08*Math.sin(5*a-i);
      const p=world(unit(n.map((v,j)=>v+edge*(w*Math.cos(a)*east[j]+h*Math.sin(a)*north[j]))));
@@ -590,11 +591,12 @@ export class CpuRenderer extends BlackHoleRenderer {
    if(id===9)ellipse(-.3,-.25,.16,.065,'#1d417c',.8,-.15);
   }else if(id===10){ellipse(.12,.2,.3,.32,'#e1d7bc',.9,.4);ellipse(.35,.13,.25,.25,'#ece3cc',.9,-.5);ellipse(-.45,-.1,.26,.2,'#75513f',.6);}
   else if(id===12){for(let j=0;j<7;j++){const x=Math.sin(j*2.3)*.62,y=Math.cos(j*1.9)*.59;ellipse(x,y,.06,.04,j%2?'#683e2a':'#e6a84c',.9);} }
-  else if(id===13||id===17){ctx.strokeStyle=cpuColor(id===13?'#ad8e74':'#668e9f',s.spectrum,'surface',.55);ctx.lineWidth=Math.max(.5,r*.012);for(let j=0;j<6;j++){ctx.beginPath();const y=-.65+j*.24;ctx.moveTo(-r*.6,y*r);ctx.lineTo(-r*.14,(y+.13)*r);ctx.lineTo(r*.36,(y-.14)*r);ctx.lineTo(r*.6,y*r);ctx.stroke();}}
+  else if(id===13||id===17||id===29){ctx.strokeStyle=cpuColor(id===13?'#ad8e74':'#668e9f',s.spectrum,'surface',.55);ctx.lineWidth=Math.max(.5,r*.012);for(let j=0;j<6;j++){ctx.beginPath();const y=-.65+j*.24;ctx.moveTo(-r*.6,y*r);ctx.lineTo(-r*.14,(y+.13)*r);ctx.lineTo(r*.36,(y-.14)*r);ctx.lineTo(r*.6,y*r);ctx.stroke();}}
   else if(id===16||id===6){for(let j=0;j<6;j++)ellipse(Math.sin(j*1.7)*.4,-.6+j*.22,.4,.035,id===16?'#b88745':'#e6c893',.5,j*.11);}
   else {
    if(id===2){for(const[x,y,a,b]of [[-.35,-.15,.27,.24],[.1,-.42,.22,.15],[.39,-.13,.24,.18],[-.15,.34,.13,.17]])ellipse(x,y,a,b,'#5f656a',.65);yield;}
    if(id===21)ellipse(-.3,0,.48,.75,'#46362b',.8);
+   if(id===28){ellipse(.29,-.17,.27,.22,'#493f3c',.62);ellipse(-.42,.32,.15,.10,'#514743',.61);}
    const count=Math.min(this.cpuProfile.craters,Math.floor(r*.6));
    for(let j=0;j<count;j++){const a=seeded(j+340)*TAU,rho=Math.sqrt(seeded(j+781))*.78,size=.015+.045*seeded(j+989),x=Math.cos(a)*rho,y=Math.sin(a)*rho;ellipse(x,y,size,size*.85,'#555253',.35);ctx.strokeStyle=cpuColor('#c7c3b7',s.spectrum,'surface',.4);ctx.lineWidth=Math.max(.5,r*.006);ctx.beginPath();ctx.ellipse(x*r,y*r,size*r,size*r*.85,0,0,TAU);ctx.stroke();if(j%8===7)yield;}
   }
@@ -635,6 +637,26 @@ export class CpuRenderer extends BlackHoleRenderer {
    flush(width);yield;
   }
   ctx.restore();
+ }
+ nearbyMouthLayers(){
+  const frame=this.cameraFrame,b=this.configCache.bridgeRadius,axis=this.configCache.primaryBasis[2],layers=[];
+  for(const k of [0,NEARBY_MOUTH_SEPARATION]){
+   const center=scale(axis,k*b),rel=center.map((v,i)=>v-frame.observer[i]),range=Math.hypot(...rel);
+   const bounds=gateScreenBounds(rel,8*b,frame,this.canvas.width,this.canvas.height);
+   if(!bounds)continue;
+   if(this.state.spectrum==='geometry'){
+    this.geometryOutline(center,.5*b,'#a8dcf8');continue;
+   }
+   // The Canvas ray lookup accepts proper radial distance. Orient its
+   // local polar chart toward the camera, then reflect transmitted rays
+   // about the common mouth axis to place them on the same sky.
+   const radial=range?scale(rel,-1/range):axis;
+   const origin=scale(radial,Math.max(0,range-.25*b*b/Math.max(range,b*.5)));
+   const lens={origin,radius:b,bounds,view:{axis:radial,exitAxis:axis,skyRotation:0,exitSky:0},transmitted:[]};
+   const depth=Math.max(0,dot(rel,frame.forward));
+   layers.push({type:'gate-sky',lens,gateDepth:depth+b},{type:'gate-throat',lens,gateDepth:depth});
+  }
+  return layers;
  }
  networkGateLayers(body){
   const f=this.cameraFrame,w=this.canvas.width,h=this.canvas.height,rel=cameraRelative(body.position,f),z=dot(rel,f.forward);
@@ -761,10 +783,35 @@ export class CpuRenderer extends BlackHoleRenderer {
    ctx.fillRect(-r*.5,-r*.08,r,r*.16);ctx.fillRect(-r*.08,-r*.37,r*.16,r*.74);ctx.fillStyle=cpuColor('#a89250',s.spectrum);for(const x of [-.78,.48])for(const y of [-.65,.08])ctx.fillRect(r*x,r*y,r*.3,r*.55);
   }else if(type==='astronaut'){
    ctx.beginPath();ctx.arc(0,-r*.46,r*.22,0,TAU);ctx.fill();ctx.fillRect(-r*.22,-r*.2,r*.44,r*.55);ctx.fillRect(-r*.18,r*.3,r*.13,r*.48);ctx.fillRect(r*.05,r*.3,r*.13,r*.48);ctx.fillRect(-r*.42,-r*.14,r*.22,r*.17);ctx.fillRect(r*.2,-r*.14,r*.22,r*.17);ctx.fillStyle=cpuColor('#dbad46',s.spectrum);ctx.beginPath();ctx.ellipse(0,-r*.46,r*.17,r*.12,0,0,TAU);ctx.fill();
+  }else if(type==='star'&&r>=12&&s.spectrum==='visible'){
+   const disc=ctx.createRadialGradient(0,0,0,0,0,r);disc.addColorStop(0,c);
+   for(const [stop,mu] of [[.67,.74],[.91,.41],[1,0]])disc.addColorStop(stop,cpuColor(stellarTint,s.spectrum,starKind,1,1,starFade*(.44+.56*mu)));
+   ctx.fillStyle=disc;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();
+   ctx.save();ctx.clip();
+   // A bounded projected spot/plume field for the low-cost canvas renderer.
+   const giant=['redgiant','tzo'].includes(body.starStyle),compact=['neutron','whitedwarf'].includes(body.starStyle);
+   const count=compact?2:giant?30:74,phase=this.time*.07*(body.bodyParams?.[3]??body.rotation??1);
+   const f=this.cameraFrame;
+   for(let i=0;i<count;i++){
+    const z=compact?(i?-.66:.66):2*(i+.20+.6*seeded(i+67))/count-1,ring=Math.sqrt(1-z*z);
+    const angle=phase+(compact?i*Math.PI:i*2.4+seeded(i+72));
+    const n=[ring*Math.cos(angle),z,ring*Math.sin(angle)],mu=-dot(n,f.forward);
+    if(mu<=.04)continue;
+    const x=dot(n,f.right)*r,y=-dot(n,f.up)*r,spot=!giant&&!compact&&seeded(i+90)<(body.spots??.25)*.35;
+    const width=r*(compact?.25:giant?.22+.14*seeded(i):spot?.057:.048);
+    if(width<1)continue;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y,x));ctx.scale(Math.max(.12,mu),1);
+    const glow=ctx.createRadialGradient(0,0,0,0,0,width);
+    const alpha=compact?.35:spot?.76:giant?.26:.13;
+    const shade=spot?'39,16,9':!compact&&seeded(i+23)<.42?'87,43,20':'255,241,214';
+    glow.addColorStop(0,'rgba('+shade+','+alpha+')');glow.addColorStop(.55,'rgba('+shade+','+(spot?.68:.41)*alpha+')');glow.addColorStop(1,'rgba('+shade+',0)');
+    ctx.fillStyle=glow;ctx.fillRect(-width,-width,2*width,2*width);ctx.restore();
+   }
+   ctx.restore();
   }else{const g=ctx.createRadialGradient(-r*.3,-r*.3,0,0,0,r);g.addColorStop(0,c);g.addColorStop(1,type==='star'?cpuColor(body.starStyle==='tzo'?'#763719':'#a74413',s.spectrum,starKind,1,1,starFade):cpuColor('#020710',s.spectrum));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();}
   if(type==='star'&&(body.corona??.35)>0){
    const strength=body.corona??.35,halo=ctx.createRadialGradient(0,0,r,0,0,r*2.2);halo.addColorStop(0,cpuColor(stellarTint,s.spectrum,body.starStyle==='tzo'?'tzo-wind':'hot',Math.min(.8,strength*.35),1,starFade));halo.addColorStop(1,'transparent');ctx.fillStyle=halo;ctx.fillRect(-r*2.2,-r*2.2,r*4.4,r*4.4);
-   ctx.fillStyle=cpuColor('#402315',s.spectrum,starKind,Math.min(.8,body.spots??.35),1,starFade);for(let n=0;n<8;n++){const a=seeded(n+39)*TAU+this.time*.07*(this.sceneId==='thorne-zytkow'?(body.bodyParams?.[3]||0):(body.rotation??1)),rho=r*Math.sqrt(seeded(n+98))*.82;ctx.beginPath();ctx.ellipse(Math.cos(a)*rho,Math.sin(a)*rho,r*(.035+.04*seeded(n+7)),r*.035,0,0,TAU);ctx.fill();}
+   ctx.fillStyle=cpuColor('#402315',s.spectrum,starKind,Math.min(.8,body.spots??.35),1,starFade);if(s.spectrum!=='visible'||r<12)for(let n=0;n<8;n++){const a=seeded(n+39)*TAU+this.time*.07*(this.sceneId==='thorne-zytkow'?(body.bodyParams?.[3]||0):(body.rotation??1)),rho=r*Math.sqrt(seeded(n+98))*.82;ctx.beginPath();ctx.ellipse(Math.cos(a)*rho,Math.sin(a)*rho,r*(.035+.04*seeded(n+7)),r*.035,0,0,TAU);ctx.fill();}
   }
   if(['planet','moon','planetoid','asteroid'].includes(type)&&!body.surfaceId&&body.planetStyle==='gas'){
    ctx.strokeStyle=cpuColor(body.color||s.planetColor,s.spectrum,'surface',.28);ctx.lineWidth=Math.max(.5,r*.06);
@@ -1029,7 +1076,8 @@ else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
   const bridgeStage=this.state.bridge&&this.getBridgeStage();
   const gate=bridgeStage?.hardware?gateCanvasLayers(this.cameraFrame,this.configCache.bridgeRadius,this.configCache.primaryBasis,bridgeStage,this.canvas.width,this.canvas.height,this.cpuGeometry,
    (hex,lit,light)=>geometry?(lit?'#92d9f5':'#477a97'):cpuColor(hex,this.state.spectrum,lit?'source':'surface',1,1,light)):null;
-  if(!gate)this.bridge();this.bridgeBubble();yield;
+  const nearby=this.state.bridge&&this.sceneId==='nearby-wormhole-loop';
+  if(!gate&&!nearby)this.bridge();this.bridgeBubble();yield;
   const display=this.displayState(),sceneBodies=this.isDriveOpenSpace()?this.objectFrames.filter(b=>b.id===this.driveId):this.hasWaypoints?this.objectFrames.filter(b=>b.type!=='waypoint'):[...this.objectFrames];
   // Geometry masks are painted in depth order with bodies, preserving the
   // schematic foreground/behind relationship for black and white boundaries.
@@ -1058,6 +1106,7 @@ else if(s.warp&&body.id===this.warpObjectId&&s.warpField){
   const layers=[...bodies.flatMap(body=>body.type==='gate'?this.networkGateLayers(body):body.catalogId===K2_GRID?solarNetworkLayers(body,this.cameraFrame.observer):body.catalogId==='earth-elevator-network'?earthNetworkLayers(body,this.cameraFrame.observer):body.catalogId===TOROID_ID?toroidLayers(body,this.cameraFrame.observer,this.canvas.height):body.catalogId==='dyson-collectors'?swarmLayers(body,this.cameraFrame.observer):body.catalogId==='swarm-aster'?[]:brainTier(body.catalogId)?brainLayers(body,this.cameraFrame.observer):[body]),...this.nebulaClouds()];
   // Keep primary horizons/discs in the same depth ordering as nearby clouds.
   if(display.blackHole&&!geometry)for(let k=0;k<(this.state.binary&&this.holeData[7]>0?2:1);k++)layers.push({type:'hole',holeIndex:k,position:Array.from(this.holeData.slice(k*4,k*4+3))});
+  if(nearby)layers.push(...this.nearbyMouthLayers());
   if(gate)layers.push(...gate.layers,{type:'gate-aperture',gateDepth:gate.portalDepth});
   const depth=body=>body.gateDepth??dot(cameraRelative(body.position,this.cameraFrame),this.cameraFrame.forward);
   layers.sort((a,b)=>depth(b)-depth(a));

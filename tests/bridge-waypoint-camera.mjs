@@ -28,7 +28,7 @@ for(const scene of ['bridge','bridge-nebulae'])for(const adjusted of [false,true
   let view=hullView(r,ship());const eye=unit(view[0]);
   if(!adjusted){
    if(scene==='bridge')assert(eye[2]<-.96&&eye[1]>.18&&Math.abs(eye[0])<.001,'slightly elevated stern view clears the ignition point');
-   else assert(Math.abs(eye[0])>.9999,'broadside');
+   else assert(eye[2]<-.93&&eye[1]>.19&&eye[0]>.1,'three-quarter stern view of approaching open mouth');
   }else{assert(Math.abs(eye[1])>.1,'orbit input changed the view');assert(Math.abs(dot(eye,view[1]))<.999,'look input changed the aim');}
   const base=r.configCache.primaryBasis[2],b=r.configCache.bridgeRadius,gate=base.map(x=>x*b*.5);
   let lastNose=[...ship().frame[2]],lastRadius=norm(ship().position),crossings=0,paused=false,passSamples=[0,0];
@@ -72,4 +72,4 @@ for(const scene of ['bridge','bridge-nebulae'])for(const adjusted of [false,true
   if(!adjusted&&scene==='bridge')assert(passSamples.every(n=>n>40),'both approach directions covered');
  }finally{r.dispose();}
 }
-console.log('PASS: side/rear views, unobstructed elevated rear approaches, ship-relative orbit/look/zoom, smooth reversals, pause, and both crossing directions.');
+console.log('PASS: three-quarter/rear views, unobstructed elevated rear approaches, ship-relative orbit/look/zoom, smooth reversals, pause, and both crossing directions.');

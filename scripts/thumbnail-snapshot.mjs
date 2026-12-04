@@ -1,7 +1,7 @@
 // Offline only: records one real live High frame for shared scene thumbnails.
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {orbitalGateCard,fixedGateCard,classicGateView} from './thumbnail-gates.mjs';
+import {orbitalGateCard,fixedGateCard,classicGateView,nearbyMouthsView} from './thumbnail-gates.mjs';
 import {advanceToDestination,arrivalView} from './thumbnail-arrival.mjs';
 import {advanceToWarpShot,warpShotView,reachProximaSunset,proximaSunsetView} from './thumbnail-interstellar.mjs';
 import {advanceToNeptuneCapture,ferryThumbnailView} from './thumbnail-docking.mjs';
@@ -14,7 +14,7 @@ import {SCENE_PRESETS} from '../dist/config.js';
 import {PLANET_TEXTURE_DATA} from '../dist/planet-texture-data.js';
 const out=process.argv[2];if(!out)throw Error('Usage: node scripts/thumbnail-snapshot.mjs /absolute/output-directory [scene] [command|latched (ferry) or hub (station)]');
 await mkdir(out,{recursive:true});
-const dependencies=['config','janus-solar-tour','janus-gate-stations','janus-gate-lane','fixed-janus-gate','gate-transit','gate-optics','gate-ray','janus-local','janus-scene','janus-charts','janus-maneuver','janus-exchange','janus-pod-glsl','janus-hull','janus-mesh','janus-aperture','janus-aperture-glsl','scene-catalog','warp-studies','solar-catalog','objects','renderer','disc-rainbow','shaders','bridge-glsl','proxima-gate-layout','paired-gate-flight','bridge-gate-glsl','bridge-gate-layout','craft-glsl','meridian-glsl','meridian-port','meridian-rcs','docking-flight','station-docking','contact-playback','flight-attitude','flight-sequence','travel-routes','travel-math','weak-field-glsl','meridian-radiation','heritage-shuttle-glsl','habitat-glsl','legacy-enterprise-glsl','habitat-spin','dyson-glsl','garden-waters','kardashev-earth','kardashev-solar','matrioshka','oneill-cylinder','oneill-cylinder-glsl','dyson','dyson-swarm','toroid-swarm','shkadov','grid-glsl','geometry-tracer','geometry-rain','annotations','velocity-arrows','planet-glsl','warp-glsl','warp-grid-profile','warp-plumes','warp-thrusters','flight-dynamics','stellar-physics','pelagia-tide','pelagia-glsl','pelagia-geography','tidal-shape','planet-texture-data'];
+const dependencies=['config','janus-solar-tour','janus-gate-stations','janus-gate-lane','fixed-janus-gate','gate-transit','gate-optics','gate-ray','janus-local','janus-scene','janus-charts','janus-maneuver','janus-exchange','janus-pod-glsl','janus-hull','janus-mesh','janus-aperture','janus-aperture-glsl','scene-catalog','warp-studies','solar-catalog','objects','renderer','disc-rainbow','shaders','bridge-glsl','bridge-math','proxima-gate-layout','paired-gate-flight','bridge-gate-glsl','bridge-gate-layout','craft-glsl','meridian-glsl','meridian-port','meridian-rcs','docking-flight','station-docking','contact-playback','flight-attitude','flight-sequence','travel-routes','travel-math','weak-field-glsl','meridian-radiation','heritage-shuttle-glsl','habitat-glsl','legacy-enterprise-glsl','habitat-spin','dyson-glsl','garden-waters','kardashev-earth','kardashev-solar','matrioshka','oneill-cylinder','oneill-cylinder-glsl','dyson','dyson-swarm','toroid-swarm','shkadov','grid-glsl','geometry-tracer','geometry-rain','annotations','velocity-arrows','planet-glsl','warp-glsl','warp-grid-profile','warp-plumes','warp-thrusters','flight-dynamics','stellar-physics','stellar-surface','pelagia-tide','pelagia-glsl','pelagia-geography','tidal-shape','planet-texture-data'];
 const hash=createHash('sha256');for(const name of dependencies)hash.update(await readFile(new URL('../dist/'+name+'.js',import.meta.url)));const sourceHash=hash.digest('hex');
 await writeFile(out+'/textures.json',JSON.stringify(PLANET_TEXTURE_DATA));
 const textureHash=createHash('sha256').update(JSON.stringify(PLANET_TEXTURE_DATA)).digest('hex');
@@ -35,6 +35,8 @@ for(const scene of SCENE_PRESETS.filter(s=>!process.argv[3]||s.id===process.argv
   orbitalGateCard(r,true);
  }else if(scene.id==='earth-proxima-gates'&&process.argv[4]!=='earth'){
   fixedGateCard(r,process.argv[4]||'gate');
+ }else if(scene.id==='alpha-centauri-tour'){
+  arrival=r.getFocusFrame().parentId;
  }else if(scene.id==='warp-proxima-direct'){
   arrival=reachProximaSunset(r);
  }else if(['earth-vulcan','warp-sgra-direct'].includes(scene.id)){
@@ -129,19 +131,19 @@ for(const scene of SCENE_PRESETS.filter(s=>!process.argv[3]||s.id===process.argv
   fixedGateCard(r,'gate');
  }else if(scene.id==='bridge-nebulae'){
   // Photograph the outbound crossing, with the live hull, heading and sky
-  // on the throat (isotropic radius b/2). Loading the scene still starts at Fire.
+  // on the throat (isotropic radius b/2) against the red and blue skies.
   r.sceneLoad=null;r.state.paused=false;r.advanceChartStages(.001);
   const trip=r.transfer;
-  if(!trip?.crossing)throw Error('Fire and Ice thumbnail requires an outbound bridge crossing.');
+  if(!trip?.crossing)throw Error('Nebula bridge thumbnail requires an outbound bridge crossing.');
   r.advanceTravel(trip.wallSeconds*.5-trip.elapsed);
   const ship=r.objects.find(o=>o.id===trip.craftId),throat=r.configCache.bridgeRadius*.5;
   if(!ship?.drivePosition||!(Math.abs(Math.hypot(...ship.drivePosition)/throat-1)<1e-6))
-   throw Error('Fire and Ice thumbnail must show the traveler at the throat.');
-  // An elevated quarter view separates the saucer and both nacelles.
+   throw Error('Nebula bridge thumbnail must show the traveler at the throat.');
+  // An elevated quarter view separates the hull and the warp rings.
   r.target.yaw=-1.17;r.target.pitch=.28;r.target.focusDistance=2.65;
  }
  r.setQuality('high');r.resize();r.camera={...r.target};r.fillHoles();r.fillObjects();r.updateMeridianIrises();r.updateCameraFrame();
- r.requestProgram();const view=scene.id==='bridge'?classicGateView(r):scene.id==='warp-proxima-direct'?proximaSunsetView(r,arrival):arrival?arrivalView(r,arrival):['earth-vulcan','warp-sgra-direct'].includes(scene.id)?warpShotView(r,scene.id==='warp-sgra-direct'):scene.id==='earth-mars-station-ferry'?ferryThumbnailView(r,process.argv[4]):r.cameraFrame;
+ r.requestProgram();const view=scene.id==='nearby-wormhole-loop'?nearbyMouthsView(r):scene.id==='bridge'?classicGateView(r):scene.id==='warp-proxima-direct'?proximaSunsetView(r,arrival):arrival?arrivalView(r,arrival):['earth-vulcan','warp-sgra-direct'].includes(scene.id)?warpShotView(r,scene.id==='warp-sgra-direct'):scene.id==='earth-mars-station-ferry'?ferryThumbnailView(r,process.argv[4]):r.cameraFrame;
  if(scene.id==='radiant-descent'&&process.argv[4]===undefined){
   if(view.hideIndex<0)throw Error('Blue Fire thumbnail must be inside the helmet');
   const norm=v=>v.map(x=>x/Math.hypot(...v)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];

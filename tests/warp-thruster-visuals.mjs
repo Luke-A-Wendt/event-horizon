@@ -6,8 +6,9 @@ import {inflateSync} from 'node:zlib';
 import {spawnSync} from 'node:child_process';
 import {createFragment} from '../dist/shaders.js';
 import {createCraftGLSL} from '../dist/craft-glsl.js';
-import {WARP_JET_GLSL,WARP_MAIN_PORTS,WARP_STERN_PORT} from '../dist/warp-plumes.js';
+import {JANUS_JET_RAY,WARP_JET_GLSL,WARP_MAIN_PORTS,WARP_STERN_PORT} from '../dist/warp-plumes.js';
 import {warpExhaustMesh,warpShipMesh} from '../dist/nasa-warp-mesh.js';
+import {JANUS_PORT} from '../dist/janus-hull.js';
 const max=(pts,i)=>Math.max(...pts.map(p=>p[i])),min=(pts,i)=>Math.min(...pts.map(p=>p[i]));
 assert.equal(warpExhaustMesh(0,0).vertices.length,0);
 const low=warpExhaustMesh(1,0),left=warpExhaustMesh(0,1),right=warpExhaustMesh(0,-1),both=warpExhaustMesh(1,-.8);
@@ -43,10 +44,17 @@ const cases=[
  ['metal rim matches exhaust position','abs(craftHit(vec3(-.50,.009,-.641),vec3(1,0,0),2.,6.,0.,0.).t-.326)<.0005'],
  ['no emissive paint when gas off','hullClip(vec3(.7,0,-.641),vec3(-1,0,0),vec2(0))==0.'],
 ];
+for(const yaw of [-1,1])for(const end of [-1,1])for(const side of [-1,1]){
+ const x=side*(JANUS_PORT.axial+.035),z=end*JANUS_PORT.across;
+ const on=Math.sign(-side*end)===yaw;
+ cases.push(['Janus yaw '+yaw+' at outlet '+[side,end],
+  `length(janusJetRay(vec3(${x},0.,${z}),vec3(0,1,0),1.,vec2(0,${yaw.toFixed(1)})))${on?'>.10':'<.00001'}`]);
+}
 const shader=`precision highp float;const float PI=3.14159265359;const int uSpectrum=0;uniform float uDetail,uCraftFocusType;
 vec3 unit(vec3 n){return n/max(length(n),1e-20);}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 ${WARP_JET_GLSL.split('vec3 warpJetSegment(')[0]}
+${JANUS_JET_RAY}
 ${createCraftGLSL({mask:8})}
 float lum(vec3 p,vec3 n,float m,vec2 f){return length(warpJetRay(p,n,m,f));}
 float hullClip(vec3 p,vec3 n,vec2 f){CraftSurface s=craftHit(p,n,2.,6.,0.,0.);return lum(p,n,s.t,f);}

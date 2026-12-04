@@ -1,4 +1,4 @@
-import { observedGuide, renderHypotheses } from './math-partitions.js';
+import {loadNotebook} from './notebook-loader.js';
 import { studyHome, hypotheticalChapters } from './math-curriculum.js';
 import {warpStudyId} from './warp-studies.js';
 import {brainTier,brainTemperature,brainStructureNote} from './matrioshka.js';
@@ -19,9 +19,6 @@ import { installSceneFiles } from './scene-file-ui.js';
 import { createRenderHost } from './render-host.js';
 import { snapshotRenderer, restoreRenderer } from './render-state.js';
 import { installViewportUI, gridDisplayPatch } from './viewport-ui.js';
-import { renderMathGuide, renderWormholeGuide } from './math.js';
-import { renderRelativityGuide } from './relativity-math.js';
-import { renderWarpGuide } from './warp-math.js';
 import { DEFAULTS, SCENE_PRESETS, sceneCruiseWarp, makePreset, horizonRg, iscoRg, REFERENCE_MASS } from './config.js';
 import { hullType, OBJECT_TYPES } from './objects.js';
 import {isPlanetarySurface} from './object-taxonomy.js';
@@ -90,7 +87,7 @@ $('componentControls').innerHTML=[
  panel('planet','Planet','An editable orbiting world','●',range('planetMass','Mass',.1,318,.1,' M⊕',1)+range('planetRadius','Radius',.3,8,.1,' R⊕',1)+range('planetDistance','Orbital distance',8,60,.5,' r_g',1)+color('planetColor','Surface color')+'<div class="property-grid"><div><span>MEAN DENSITY</span><strong id="planetDensity">—</strong></div><div><span>SURFACE GRAVITY</span><strong id="planetGravity">—</strong></div></div><p class="control-note">The radius sets its actual dimensions. Mass and radius set these physical diagnostics; its gravity is negligible beside a million-solar-mass hole.</p>'),
  panel('tidalStar','Disrupting star','A star feeding the darkness','☀',range('starRadius','Stellar size',.25,3,.05,'×',2)+range('starDistance','Encounter radius',7,25,.5,' r_g',1)+range('disruptionStrength','Disruption strength',.1,2,.05,'×',2)+color('starColor','Star & debris color')+'<p class="control-note">A star at its physical reference size, with a repeating prescribed tidal stream. The strength slider changes how rapidly it unravels.</p>'),
  panel('binary','Second black hole','A coupled orbital system',icon('blackhole'),toggle('secondaryWhiteHole','White-hole companion · reverse flow')+select('binaryMotion','MOTION',[['orbit','Orbit'],['merger','Illustrative merger']])+range('mergerDuration','Merger duration',10,120,1,' s',0)+range('binaryRatio','Secondary / primary mass',.1,2,.05,'',2)+range('binarySeparation','Separation',12,60,.5,' r_g',1)+range('secondarySpin','Secondary spin a*',0,.998,.001,'',3)+'<span class="sub-label">SECONDARY SPIN ORIENTATION</span>'+range('secondaryTilt','Tilt from orbital axis',0,180,1,'°',0)+range('secondaryAzimuth','Axis direction',0,360,1,'°',0)+'<p class="control-note">Circular barycentric orbits use the mass ratio and separation. Each disc and jet follows its own spin axis. Close discs are tidally limited; this is an approximate binary spacetime.</p>'),
- panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="janusPod">NASA Janus</option><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
+ panel('bridge','Einstein–Rosen bridge','Ellis comparison model',icon('warp'),'<label class="field-label" for="bridgeTravelerType">TRAVELER</label><select id="bridgeTravelerType"><option value="janusPod">NASA Janus</option><option value="enterprise">NASA Warp Explorer</option><option value="classicEnterprise">USS Enterprise</option><option value="shuttle">NASA Meridian</option><option value="heritageShuttle">NASA Shuttle</option><option value="heighliner">Guild Heighliner</option><option value="astronaut">Astronaut</option><option value="blackhole">Black hole · speculative</option><option value="whitehole">White hole · speculative</option></select>'+select('bridgeMode','BRIDGE GEOMETRY',[['single','Single throat'],['crossed','Two crossed charts · illustrative']])+select('bridgeGridOrientation','GRID PLANE',[['perpendicular','Perpendicular to flight'],['parallel','Along the flight plane']])+select('bridgeLifecycle','PORTAL SEQUENCE',[['steady','Always open'],['open-transit-close','Open · cross · close · return']])+range('bridgeRadius','Throat radius',.61,30,.01,' traveler radii',2)+toggle('bridgeTravel','Animate traversal')+toggle('warpField','Warp envelope · comparison').replace('id="warpField"','id="bridgeWarpEnvelope"')+'<p class="control-note" id="bridgePhaseNote"></p>'+'<span class="sub-label">OTHER SIDE OF THE BRIDGE</span>'+toggle('bridgeSurfaces','Planetary endpoints')+select('bridgeWorlds','ENDPOINT WORLDS',[['caladan','Caladan & Arakas'],['earth-proxima','Earth & Proxima Centauri b'],['earth-proxima-star','Earth & Proxima Centauri (star)']])+toggle('bridgeOtherStars','Far-side stars')+range('bridgeOtherStarDensity','Star density',0,2,.05,'×',2)+range('bridgeOtherStarBrightness','Star brightness',.1,3,.05,'×',2)+range('bridgeOtherStarVariety','Color & size variety',0,2,.05,'×',2)+toggle('bridgeOtherNebula','Far-side nebula')+color('bridgeOtherColor','Far-side nebula color')+select('bridgeOtherShape','FAR-SIDE STRUCTURE',[['cloud','Turbulent cloud'],['shell','Expanding shell'],['filaments','Woven filaments'],['spiral','Spiral cloud']])+range('bridgeOtherScale','Structure scale',.2,4,.1,'×',1)+range('bridgeOtherIntensity','Brightness',0,4,.1,'×',1)+range('bridgeOtherRotation','Sky rotation',-360,360,1,'°',0)+'<p class="control-note">Near side: use Starfield and Nebula properties. Far side: toggle and shape its nebula here. The default starts in plain stars and arrives among purple clouds.</p>'+'<p class="control-note">Traversal uses an Ellis wormhole model. A classical Einstein–Rosen bridge is not traversable.</p>'),
  panel('jets','Polar jets','Outflows along each spin axis','↟',select('jetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('jetColor','Jet color')+range('jetSpread','Opening spread',.25,3,.05,'×',2)+range('jetLength','Length',.3,3,.1,'×',1)+range('jetIntensity','Brightness',.1,3,.1,'×',1)+'<p class="control-note">The two outflows follow the local spin axis. Jets are an illustrative plasma model, not matter escaping the horizon.</p>'),
  panel('secondaryDisk','Companion accretion disc','Material around the second black hole',icon('blackhole'),select('secondaryDiskStyle','APPEARANCE',[['aurora','Auroral curtains'],['thermal','Thermal plasma'],['hydrogen','Hydrogen-rich glow'],['helium','Helium-rich glow'],['dust','Cool dust'],['nebula','Nebulous gas'],['radiant','Radiant plasma'],['ribbons','Flowing ribbons']])+select('secondaryDiskPalette','COLOR MODEL',[['physical','Physical emission palette'],['artistic','Artistic · use chosen color'],['rainbow','Rainbow · artistic']])+color('secondaryDiskColor','Disc color')+range('secondaryDiskOuter','Outer radius',7,40,.5,' r_g',1)+range('secondaryDiskThickness','Thickness',.2,4,.1,'×',1)+range('secondaryDiskDensity','Optical density',.1,2,.05,'×',2)),
  panel('secondaryJets','Companion polar jets','Aligned with the companion spin',icon('arrow'),select('secondaryJetStructure','PLASMA STRUCTURE',[['steady','Continuous outflow'],['knots','Bright knots'],['helix','Helical filaments']])+color('secondaryJetColor','Jet color')+range('secondaryJetSpread','Opening spread',.25,3,.05,'×',2)+range('secondaryJetLength','Length',.3,3,.1,'×',1)+range('secondaryJetIntensity','Brightness',.1,3,.1,'×',1))
@@ -593,7 +590,7 @@ $('editBodyColor').addEventListener('change',()=>{const item=selectedObject();if
 $('editNestedPhase').addEventListener('input',()=>{const item=selectedObject();if(!item)return;renderer.updateObject(item.id,{phase:Number($('editNestedPhase').value)*Math.PI/180});$('editNestedPhaseValue').textContent=$('editNestedPhase').value+'°';rangeFill($('editNestedPhase'));markCustom();});
 $('editBodyStyle').addEventListener('change',()=>{const item=selectedObject(),value=$('editBodyStyle').value;if(!item)return;return stageMutation('Updating appearance…',()=>{renderer.updateObject(item.id,{[item.type==='star'?'starStyle':'planetStyle']:value});markCustom();renderObjectManager();});});
 $('editParent').addEventListener('change',()=>{const item=selectedObject(),parentId=$('editParent').value;if(!item)return;return stageMutation('Moving object…',()=>{if(!renderer.reparentObject?.(item.id,parentId))toast(renderer.lastTreeError||'This parent is not permitted.');syncRendererState();markCustom();renderObjectManager();});});
-$('freeDriveObject').addEventListener('click',()=>{const item=selectedObject();if(!item)return;if(renderer?.sceneId==='shuttle-space'){takeLineupHelm(item.id);return;}selectObject(item.id);pilotUI?.update();viewportUI?.close();$('pilotModeAuto')?.focus?.({preventScroll:true});});
+$('freeDriveObject').addEventListener('click',()=>{const item=selectedObject();if(!item)return;if(renderer?.sceneId==='shuttle-space'){takeLineupHelm(item.id);return;}if(renderer.focusId!==item.id){renderer.focusObject(item.id,'track');syncViewMode('orbit');}selectObject(item.id);pilotUI?.update();viewportUI?.close();$('pilotModeAuto')?.focus?.({preventScroll:true});});
 $('exactMass').addEventListener('change',()=>updateParameter('mass',Math.max(1,Math.min(1e11,Number($('exactMass').value)||1))/1e6));
 $('maxMass').addEventListener('change',()=>{$('maxMass').value=Math.max(2,Math.min(1e11,Number($('maxMass').value)||1e11));if(state.mass*1e6>Number($('maxMass').value))updateParameter('mass',Number($('maxMass').value)/1e6);updateMetrics();});
 $('annotationShortcut').addEventListener('click',()=>{updateParameter('annotations',!state.annotations);$('annotationShortcut').setAttribute('aria-pressed',String(!!state.annotations));});
@@ -616,11 +613,11 @@ function setupDialog(id,closeId){$(closeId).addEventListener('click',()=>$(id).c
 setupDialog('travelIntroDialog','closeTravelIntro');$('travelIntroDone').addEventListener('click',()=>$('travelIntroDialog').close());$('travelIntroMap').addEventListener('click',()=>{$('travelIntroDialog').close();const sun=renderer?.objects?.find(o=>o.type==='star'&&o.parentId==='space');viewportUI?.openMap(sun?.id);});
 document.querySelectorAll('[data-open-atlas]').forEach(button=>button.addEventListener('click',()=>openDialog('atlasDialog',button)));setupDialog('atlasDialog','closeAtlas');
 const mathBooks={
- hypotheses:{dialog:'hypothesesDialog',content:'hypothesesContent',close:'closeHypotheses',nav:'hypotheses',render:renderHypotheses},
- relativity:{dialog:'relativityDialog',content:'relativityContent',close:'closeRelativity',nav:'relativity',render:renderRelativityGuide},
- blackholes:{dialog:'mathDialog',content:'mathContent',close:'closeMath',nav:'math',render:renderMathGuide},
- bridge:{dialog:'bridgeDialog',content:'bridgeMathContent',close:'closeBridge',nav:'bridge',render:renderWormholeGuide},
- warp:{dialog:'warpDialog',content:'warpMathContent',close:'closeWarp',nav:'warp',render:renderWarpGuide}
+ hypotheses:{dialog:'hypothesesDialog',content:'hypothesesContent',close:'closeHypotheses',nav:'hypotheses'},
+ relativity:{dialog:'relativityDialog',content:'relativityContent',close:'closeRelativity',nav:'relativity'},
+ blackholes:{dialog:'mathDialog',content:'mathContent',close:'closeMath',nav:'math'},
+ bridge:{dialog:'bridgeDialog',content:'bridgeMathContent',close:'closeBridge',nav:'bridge'},
+ warp:{dialog:'warpDialog',content:'warpMathContent',close:'closeWarp',nav:'warp'}
 };
 let mathVisit=0;
 function setMathAddress(id){
@@ -642,20 +639,25 @@ function openMathBook(subject,button,section,id){
  const previous=document.querySelector('dialog[open]');
  if(previous&&previous!==dialog)previous.close();
  openDialog(guide.dialog,button);
- if(!guide.rendered){if(subject==='relativity'||subject==='blackholes')observedGuide(container,guide.render);else guide.render(container);guide.rendered=true;}
- if(section)readChapter(section);
  setMathAddress(id||section||subject);
- if(guide.suite){guide.suite.attach(container,subject,id,true);return;}
+ function show(suite){
+  if(!guide.suite)suite.renderGuide(container,subject);
+  suite.attach(container,subject,id,true);
+  guide.suite=suite;
+  if(section)readChapter(section);
+ }
+ if(guide.suite){show(guide.suite);return;}
  let status=container.querySelector('.math-load-status');
  if(!status){status=document.createElement('div');status.className='math-load-status';status.setAttribute('role','status');container.prepend(status);}
  function attach(){
-  status.textContent='Loading figures…';
-  Promise.resolve().then(()=>globalThis.__EH_LOAD_MATH_EXPERIMENTS()).then(suite=>{
+  status.textContent='Opening notebook…';
+  Promise.resolve().then(()=>loadNotebook()).then(suite=>{
    if(ticket!==mathVisit||!dialog.open)return;
-   suite.attach(container,subject,id,true);guide.suite=suite;status.remove();
+   show(suite);status.remove();
   }).catch(()=>{
    if(ticket!==mathVisit||!dialog.open)return;
-   status.textContent='Figures could not load. ';
+   if(!container.contains(status))container.prepend(status);
+   status.textContent='The notebook could not load. ';
    const retry=document.createElement('button');retry.textContent='Retry';retry.addEventListener('click',attach);status.append(retry);
   });
  }

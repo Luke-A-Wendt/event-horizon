@@ -64,5 +64,28 @@ try{
   }
   assert(opened&&crossed&&cleared,id+' must present the opening, crossing and closing.');
  }
+ // Exercise the same built controller and worker as the gallery. A crossing
+ // changes the view through the mouth without changing the loading signature.
+ for(const id of ['nearby-wormhole-loop','bridge-nebulae']){
+  r.loadScene(id);present(id+' distant approach');
+  const programs=gpu.hardware.programs.length;
+  let now=1000,crossings=0,previous=r.getBridgeStage();
+  r.now=()=>now;r.lastTime=now;r.sceneLoad=null;r.update({paused:false});
+  for(let tick=0;tick<1400&&crossings<2;tick++){
+   const signature=renderSignature(r);
+   now+=100;r.advanceSimulation(now);r.fillObjects();
+   const stage=r.getBridgeStage();
+   assert.equal(stage.open,1,id+' remains open throughout the journey');
+   assert(!stage.hardware);
+   const crossed=id==='nearby-wormhole-loop'?stage.l<previous.l:stage.far!==previous.far;
+   if(crossed){
+    assert.equal(renderSignature(r),signature);
+    present(id+' crossing '+(++crossings));
+    assert.equal(gpu.hardware.programs.length,programs,id+' crossing reused its GPU program');
+   }
+   previous=stage;
+  }
+  assert.equal(crossings,2,id+' repeated its passage');
+ }
 }finally{gpu.dispose();cpu.dispose();r.dispose();}
-console.log('PASS: all four packaged gate flights open, traverse and close on desktop GPU and mobile CPU renderers.');
+console.log('PASS: packaged gates open and close, and both permanent bridges repeat on desktop GPU and mobile CPU renderers.');

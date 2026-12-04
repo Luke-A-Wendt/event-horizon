@@ -1,3 +1,4 @@
+import {NEARBY_MOUTH_SEPARATION} from './bridge-math.js';
 import {BRIDGE_GATE_GLSL} from './bridge-gate-glsl.js';
 import {warpGridSurface} from './warp-glsl.js';
 // An Ellis wormhole optical chart, compiled only for the bridge experiment.
@@ -18,7 +19,86 @@ export function bridgeFlatWorldSphere(observer,throat=1,axis=[0,0,1],layout=BRID
  const farObserver=observer.map(x=>x*scale),delta=axis.map((x,i)=>x*layout.distance*throat-farObserver[i]),along=delta.reduce((sum,x,i)=>sum+x*n[i],0);
  return {center:observer.map((x,i)=>x+(delta[i]-2*n[i]*along)/scale),radius:layout.radius*throat/scale,other:true};
 }
-export function bridgeGLSL({planetary=false,hardware=false,grid=true,warpJets=false,ultra=false,photo=false,photoSteps=3072,probe=false,attachments=false,bodyGravity=false,nebulaVolume=false}={}) {
+// One exterior contains both mouths. In throat-radius units the minimal
+// isotropic sphere is r=1/2. Use the nearest Ellis exterior on each side of
+// the bisector, then identify the two boundaries with an axial reflection.
+function nearbyBridgeTrace({grid,ultra,photo,photoSteps}){
+ return `
+// Unresolved starlight in a distant stellar disk provides a continuous
+// landmark across the lens. Every ray samples this same fixed celestial sky.
+vec3 pairedStellarSky(vec3 direction){
+ if(uSpectrum==5)return vec3(0);
+ vec3 base=sky(direction);
+ if(uFlags2.x<.5||uStars<=0.0)return base;
+ vec3 normal=unit(vec3(.18,.97,.14)),x=unit(cross(normal,vec3(1,0,0))),y=cross(normal,x);
+ vec3 d=vec3(dot(direction,x),dot(direction,y),dot(direction,normal));
+ float latitude=d.z,band=exp(-latitude*latitude*165.0);
+ float core=exp(-latitude*latitude*35.0)*pow(max(0.0,d.x),8.0);
+ float grain=.55+.45*noise(direction*160.0);
+ vec3 tint=uSpectrum==0?vec3(.74,.81,1.0):uSpectrum==1?vec3(1.0,.60,.31):vec3(.37,.44,.59);
+ return base+tint*((.050*band+.030*core)*grain*uStars*uSkyParams.x);
+}
+vec3 pairedCenter(vec3 p,vec3 axis,vec3 end){return dot(p,axis)>${(NEARBY_MOUTH_SEPARATION/2).toFixed(1)}?end:vec3(0);}
+vec3 pairedForce(vec3 p,vec3 v){
+ float rr=max(dot(p,p),.20);
+ vec3 gradient=-2.0*p/(rr*(4.0*rr+1.0));
+ return uFlags.z>.5?gradient-v*dot(v,gradient):vec3(0);
+}
+vec3 pairedImagePoint(vec3 local,vec3 partner,vec3 axis){
+ return partner+reflect(local,axis)*(.25/max(dot(local,local),1e-8));
+}
+vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
+ float throat=max(uBridge.y,1e-20);
+ vec3 axis=bridgeMouthAxis(),end=axis*${NEARBY_MOUTH_SEPARATION.toFixed(1)},midpoint=.5*end;
+ vec3 p=camera/throat,v=original,color=vec3(0),metricColor=vec3(0);
+ float transmission=1.0,travelled=0.0,transparentMask=0.0;
+ // Ray directions in both mouths sample the same world-space star atlas.
+ // Start a distant camera at the edge of the finite ray-march volume.
+ float bound=length(midpoint)+18.0;
+ vec3 offset=p-midpoint;
+ if(length(offset)>bound){
+  float along=dot(offset,v),discriminant=bound*bound-dot(cross(offset,v),cross(offset,v));
+  if(along>=0.0||discriminant<0.0)return pairedStellarSky(v);
+  travelled=max(0.0,-along-sqrt(discriminant));p+=travelled*v;
+ }
+ for(int i=0;i<${photo?photoSteps:ultra?768:288};i++){
+  if(i>=uSteps||transmission<.01)break;
+  vec3 center=pairedCenter(p,axis,end),partner=end-center,nearP=p-center;
+  float radius=length(nearP);
+  if(length(p-midpoint)>bound+.01&&dot(p-midpoint,v)>0.0)break;
+  float ds=min(.34*radius,(.038+.14*abs(radius-.5))*288.0/float(uSteps));
+  vec3 halfV=unit(v+pairedForce(nearP,v)*(.5*ds)),halfP=nearP+.5*ds*v;
+  vec3 nextV=unit(v+pairedForce(halfP,halfV)*ds),next=p+ds*halfV;
+  float along=dot(nearP,halfV),det=.25-dot(cross(nearP,halfV),cross(nearP,halfV));
+  float hit=-along-sqrt(max(0.0,det));
+  bool crossed=along<0.0&&det>=0.0&&hit<=ds&&hit>=-.00005;
+  if(crossed){float t=clamp(hit/ds,0.0,1.0);next=p+ds*t*halfV;nextV=unit(mix(v,nextV,t));}
+  vec3 from=p,to=next;
+  // A hull straddling a mouth has a visible portion in each exterior.
+  if(uObjectCount>0 && radius<1.5 && length(uObjects[0].xyz/throat-partner)<.5+2.0*uObjects[0].w/throat){
+   from=pairedImagePoint(p-center,partner,axis);to=pairedImagePoint(next-center,partner,axis);
+  }
+  float fraction=1.0;
+  vec4 body=vec4(0);
+  if(uObjectCount>0 && distance(from,to)>.0000001)body=objectHit(to*throat,from*throat,unit(to-from),fraction,transparentMask);
+  vec3 stop=mix(p,next,fraction);
+  metricColor=max(metricColor,transmission*diagnosticSegment(p*throat,stop*throat,travelled*throat,pixelAngle));
+  ${grid?`vec4 guide=bridgeGridSegmentAxis(p-center,stop-center,travelled,pixelAngle,uBridgeGridAxis,center);
+  color+=transmission*guide.rgb;transmission*=1.0-guide.a;`:''}
+  color+=transmission*body.rgb*body.a;transmission*=1.0-body.a;
+  travelled+=distance(p,stop);
+  if(body.a>.999)break;
+  if(crossed){
+   vec3 normal=unit(next-center);
+   p=partner+.50001*reflect(normal,axis);
+   v=unit(reflect(reflect(nextV,normal),axis));
+  }else{p=next;v=nextV;}
+ }
+ color+=transmission*pairedStellarSky(v);
+ return color+metricColor;
+}`;
+}
+export function bridgeGLSL({pairedMouths=false,planetary=false,hardware=false,grid=true,warpJets=false,ultra=false,photo=false,photoSteps=3072,probe=false,attachments=false,bodyGravity=false,nebulaVolume=false}={}) {
  return `
 float bridgeMetricScale(){float radius=max(uBridgeStage.x,.0001);return uBridgeStage.y>.5?1.0/radius:radius;}
 float bridgeConformalAt(vec3 p){float throat=bridgeMetricScale();return 1.0+.25*throat*throat/max(dot(p,p),1e-12);}
@@ -124,7 +204,7 @@ vec3 bridgeWorldMaterial(vec3 normal,vec3 ray,bool other,bool moon){
   if(other)return bodySurface(normal,ray,vec3(1.0,.47,.32),2.0,vec4(2,.73,0,.023),illumination);
   vec3 localNormal=localPoint(normal,uPrimaryAxis);
   float profile=moon?2.0:1.0;
-  return namedPlanetSurface(localNormal,normal,ray,moon?vec3(.55):vec3(.07,.26,.48),vec4(0),vec4(profile,0,0,0),illumination);
+  return namedPlanetSurface(localNormal,normal,ray,vec3(1),vec4(0),vec4(profile,0,0,0),illumination);
  }`:''}
  // Reuse the same rocky material and tint as the Proxima b catalog scene.
  // Its geography is unknown; it must not inherit Arakas's dune texture.
@@ -162,7 +242,7 @@ vec4 bridgeDepartureHit(vec3 a,vec3 b,out float fraction){
  fraction=1.0;if(uBridge.z<.5)return vec4(0);
  vec3 delta=b-a;float span=length(delta);if(span<1e-12)return vec4(0);
  vec3 ray=delta/span;
- vec3 bestNormal=vec3(0),bestRay=ray;int best=-1;
+ vec3 bestNormal=vec3(0),bestRay=ray;int best=-1;${planetary?'float bestRange=0.;':''}
  for(int end=0;end<3;end++){
   if(end==2&&uBridge.w<1.5)break;
   vec2 size=bridgeBodySize(end);vec3 worldCenter=bridgeMouthAxis()*size.x;
@@ -176,10 +256,10 @@ vec4 bridgeDepartureHit(vec3 a,vec3 b,out float fraction){
   if(distance<0.0||distance>span||distance/span>=fraction)continue;
   fraction=distance/span;vec3 hit=a+ray*distance,point=other?hit*farScale/(4.0*dot(hit,hit)):hit/nearScale;
   vec3 radial=unit(hit),tangent=other?unit(ray-2.0*radial*dot(radial,ray)):ray;
-  best=end;bestNormal=unit(point-worldCenter);bestRay=tangent;
+  best=end;bestNormal=unit(point-worldCenter);bestRay=tangent;${planetary?'\n  bestRange=length(hit-uObserver/max(1e-20,uBridge.y))/max(1e-20,radius);':''}
  }
  if(best<0)return vec4(0);
- if(uSpectrum==5)return vec4(vec3(.20+.55*max(0.0,dot(bestNormal,-bestRay))),1);
+ if(uSpectrum==5)return vec4(vec3(.20+.55*max(0.0,dot(bestNormal,-bestRay))),1);${planetary?'\n bodyPixelFootprint=surfacePixelWidth(bestRange,dot(bestNormal,bestRay));':''}
  return vec4(bridgeWorldMaterial(bestNormal,bestRay,best==1,best==2),1);
 }
 vec3 bridgeRegionSky(vec3 direction,bool other){
@@ -237,7 +317,8 @@ vec4 bridgeBubbleGrid(vec3 start,vec3 end,float travelled,float pixelAngle);
 vec3 bridgeFlatTrace(vec3 camera,vec3 original,float pixelAngle){
  float throat=max(uBridge.y,1e-20);vec3 p=camera/throat,v=original;
  bool far=uBridgeStage.y>.5;vec3 skyDirection=far?unit(v-2.0*unit(p)*dot(unit(p),v)):v;
- float span=far?max(length(p)*3.0,.1):50.0,fraction=1.0,mask=0.0,planetFraction=1.0;
+ float span=far?max(length(p)*3.0,.1):50.0,fraction=1.0,mask=0.0,planetFraction=1.0;${planetary?`
+ if(!far&&uBridge.w>1.5)span=max(span,uBridgeMoon.x+uBridgeMoon.y+length(p));`:''}
  ${nebulaVolume?'float flatCloudDistance=1e30;':''}
  vec4 body=objectHit((p+v*span)*throat,p*throat,v,fraction,mask),planet=vec4(0);
  if(far&&uBridge.z>.5){
@@ -246,7 +327,7 @@ vec3 bridgeFlatTrace(vec3 camera,vec3 original,float pixelAngle){
   // nearby destination incorrectly as the route gets shorter.
   vec2 arrivalWorld=bridgeBodySize(1);vec3 arrival=p/(4.0*max(dot(p,p),1e-12)),offset=arrival-bridgeMouthAxis()*arrivalWorld.x;
   float along=dot(offset,skyDirection),radius=arrivalWorld.y,discriminant=radius*radius-dot(cross(offset,skyDirection),cross(offset,skyDirection));
-  if(discriminant>=0.0){float distance=-along-sqrt(discriminant);if(distance>0.0){vec3 normal=unit(offset+skyDirection*distance);planet=vec4(uSpectrum==5?vec3(.20+.55*max(0.0,dot(normal,-skyDirection))):bridgeWorldMaterial(normal,skyDirection,true,false),1);}}
+  if(discriminant>=0.0){float distance=-along-sqrt(discriminant);if(distance>0.0){vec3 normal=unit(offset+skyDirection*distance);${planetary?'bodyPixelFootprint=surfacePixelWidth(distance/radius,dot(normal,skyDirection));':''}planet=vec4(uSpectrum==5?vec3(.20+.55*max(0.0,dot(normal,-skyDirection))):bridgeWorldMaterial(normal,skyDirection,true,false),1);}}
   if(body.a<=0.0){body=planet;${nebulaVolume?'if(planet.a>.5)flatCloudDistance=max(0.0,-along-sqrt(max(0.0,discriminant)))*throat;':''}}
  }else{planet=bridgeDepartureHit(p,p+v*span,planetFraction);if(planet.a>.5&&(body.a<=0.0||planetFraction<fraction))body=planet;}
  ${hardware?`{
@@ -301,7 +382,7 @@ vec4 bridgeBubbleGrid(vec3 start,vec3 end,float travelled,float pixelAngle){
  float blend=warpPatchWeight(length(hit.xz));if(blend<=0.0)return vec4(0);warpPatchCoverage=max(warpPatchCoverage,blend);
  return blend*bridgeWarpGridAt(hit,a,unit(delta),travelled*scale+skipped+length(delta)*t);
 }`:`vec4 bridgeBubbleGrid(vec3 a,vec3 b,float d,float p){return vec4(0);}`}
-vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
+${pairedMouths?nearbyBridgeTrace({grid,ultra,photo,photoSteps}):`vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
  if(uBridgeStage.x<.001)return bridgeFlatTrace(camera,original,pixelAngle);
  float throat=max(uBridge.y,1e-20),gate=bridgeMetricScale();
  vec3 p=camera/throat,v=original,color=vec3(0),metricColor=vec3(0);float transmission=1.0,travelled=0.0,transparentMask=0.0;
@@ -327,7 +408,13 @@ vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
   float radius=max(length(p),1e-7);
   if(uSceneOptions.y>.5)radius=min(radius,max(length(p-bridgeSecondCenter()),1e-7));
   if(radius<(uBridge.z>.5?.008:.018)*min(gate,1.0)){otherSide=true;break;}
-  if(radius>traceBound+.05&&dot(p,v)>0.0)break;
+  if(radius>traceBound+.05&&dot(p,v)>0.0)break;${planetary?`
+  // Beyond both local worlds, only the distant Moon can still intercept
+  // an escaping ray. Extend its integration only within the lunar cone.
+  if(uBridge.w>1.5&&radius>50.0&&dot(p,v)>0.0){
+   vec3 lunarOffset=bridgeMouthAxis()*uBridgeMoon.x-p;
+   if(dot(lunarOffset,v)<=0.0||length(cross(lunarOffset,v))>uBridgeMoon.y+.002*uBridgeMoon.x)break;
+  }`:''}
   // Scale steps in the isotropic chart: this remains smooth at r=b/2,
   // the nonsingular throat, and resolves the increasingly compressed end.
   float step=min(.13*radius,.035*gate+.10*abs(radius-.5*gate))*288.0/float(uSteps);
@@ -388,6 +475,6 @@ vec3 bridgeTrace(vec3 camera,vec3 original,float pixelAngle){
   }
  }
  return color+metricColor;
-}
+}`}
 `;
 }

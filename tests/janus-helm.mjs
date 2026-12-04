@@ -5,7 +5,8 @@ import {CpuRenderer} from '../dist/cpu-renderer.js';
 import {objectRadiusMeters,JANUS_THRUST_MAX_G,OBJECT_DIMENSIONS} from '../dist/objects.js';
 import {snapshotRenderer,restoreRenderer} from '../dist/render-state.js';
 import {serializeScene,parseScene} from '../dist/scene-file.js';
-import {speedForWarp,FLIGHT_STANDARD_GRAVITY as G} from '../dist/flight-dynamics.js';
+import {speedForWarp,JANUS_YAW_ACCELERATION,FLIGHT_STANDARD_GRAVITY as G} from '../dist/flight-dynamics.js';
+import {janusExhaust} from '../dist/janus-mesh.js';
 
 const r=new BlackHoleRenderer(fixture().canvas,{autoStart:false,bindControls:false});
 const mirror=new BlackHoleRenderer(fixture().canvas,{autoStart:false,bindControls:false});
@@ -53,3 +54,44 @@ try{
 const cpu=new CpuRenderer(fixture().canvas,{autoStart:false,bindControls:false});
 try{cpu.loadScene('shuttle-space');const pod=cpu.objects.find(o=>o.hullModel==='janusPod');assert(cpu.setNavigationMode(pod.id,'manual'));assert(cpu.setFlightPower(2));assert.equal(cpu.getFlightState().thrustSettingG,.3);assert(!cpu.setPodPropulsion(pod.id,'warp'));assert.equal(cpu.getFlightState().warpFactor,0);}finally{cpu.dispose();}
 console.log('PASS: true-size addable Janus, steerable 0.3g impulse, thruster-only flight, legacy warp velocity migration, save/resume, CPU and worker pose snapshots.');
+
+// Measure angular impulse from the actual held-orbit and free-flight helm.
+// Uniform rotation and straight-line coasting require no firing.
+for(const Renderer of [BlackHoleRenderer,CpuRenderer]){
+ const sim=new Renderer(fixture().canvas,{autoStart:false,bindControls:false,deferProgram:true});
+ try{
+  sim.loadScene('earth-andromeda-bridge');sim.sceneLoad=null;
+  const pod=sim.objects.find(o=>o.hullModel==='janusPod');
+  sim.setNavigationMode(pod.id,'manual');sim.state.paused=false;
+  let now=1000;sim.now=()=>now;sim.lastTime=now;
+  pod.flight.orbitHold=true;sim.setFlightHeading(-125);
+  const tick=()=>{
+   const previous=pod.flight.angularVelocity;now+=50;sim.advanceSimulation(now);sim.fillObjects();
+   const frame=sim.frameById.get(pod.id),yaw=(pod.flight.angularVelocity-previous)/(.05*JANUS_YAW_ACCELERATION);
+   assert(Math.abs(yaw)<=1+1e-8);assert(Math.abs(frame.warpYawJet-yaw)<1e-7);
+   return frame;
+  };
+  let spin=false,coast=false,brake=false;
+  for(let i=0;i<130;i++){
+   const frame=tick(),jet=frame.warpYawJet;
+   assert.equal(frame.warpImpulse,0);spin||=jet>.99;coast||=jet===0&&pod.flight.angularVelocity>.5;brake||=jet<-.99;
+  }
+  assert(spin&&coast&&brake);assert(Math.abs(sim.getFlightState().headingDegrees+125)<1e-8);
+  sim.setFlightPower(.15);assert.equal(tick().warpImpulse,.5);sim.setFlightHeading(50);
+  assert(tick().warpYawJet<0);sim.brakeFlight('speed');
+  for(let i=0;i<25;i++)tick();
+  assert.equal(tick().warpImpulse,0);const velocity=pod.flight.velocity.slice();
+  for(let i=0;i<100;i++)tick();
+  assert.deepEqual(pod.flight.velocity,velocity);
+ }finally{sim.dispose();}
+}
+// Sample the outer tips of the four Canvas jets. The reaction is opposite
+// the exhaust. Their lateral impulses cancel, and their yaw torques add.
+for(const command of [-1,1]){
+ const mesh=janusExhaust(0,command),tips=mesh.vertices.filter(p=>Math.abs(p[0])>.67);
+ assert(tips.length>0);assert(tips.some(p=>p[2]>0)&&tips.some(p=>p[2]<0));
+ assert(tips.some(p=>p[1]>0)&&tips.some(p=>p[1]<0));
+ for(const [x,,z] of tips)assert.equal(Math.sign(-x*z),command);
+}
+assert.equal(janusExhaust(0,0).faces.length,0);
+console.log('PASS: Janus spin-up, free yaw, counterthrust, throttle rundown and unpowered coast match both renderers.');

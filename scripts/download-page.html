@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Download Event Horizon Observatory</title>
+  <style>
+    :root{color-scheme:dark;font:1rem/1.55 system-ui,sans-serif;background:#080f17;color:#e6eff8}
+    *{box-sizing:border-box}main{width:min(36rem,100%);margin:10vh auto;padding:1.5rem}
+    h1{font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 1rem}
+    a{color:#b5ddf9}button,.save{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:.45rem;padding:.7rem 1rem;background:#b4dffa;color:#09202f;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.7;cursor:progress}progress{display:block;width:100%;max-width:24rem;margin-top:1rem;accent-color:#abd7f4}
+    [hidden]{display:none!important}#status{margin:.7rem 0;color:#c1d4df;min-height:1.5em}details{margin-top:1.7rem;border-top:1px solid #34424e;padding-top:.9rem}summary{cursor:pointer}
+    @media(max-width:480px){main{margin-top:5vh}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Event Horizon Observatory</h1>
+  <p>The full project includes the editable source, web app, tests, and offline edition. Extract the ZIP into your Git folder with <code>index.html</code> at the root.</p>
+  <button id="download" type="button">Download full project ZIP · @@SIZE@@ MiB</button>
+  <a id="save" class="save" hidden>Save full project ZIP</a>
+  <progress id="progress" max="1" value="0" hidden aria-label="Download progress"></progress>
+  <p id="status" role="status"></p>
+  <details>
+    <summary>Direct downloads</summary>
+    <p>For the same project in two standard ZIPs, extract both into the same folder.</p>
+    <ul>
+      <li><a href="@@PROJECT_URL@@" download>Source, web app, and tests</a></li>
+      <li><a href="@@OFFLINE_URL@@" download>Offline edition</a></li>
+    </ul>
+    <p><a href="Observatory-GPU-Full.zip?v=@@RELEASE@@" download>Compact full archive</a> · Extract its ZIP and then its enclosed TAR.XZ.</p>
+  </details>
+</main>
+<script id="archive-details" type="application/json">@@ARCHIVE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

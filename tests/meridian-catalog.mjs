@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {OBJECT_TYPES,OBJECT_DIMENSIONS} from '../dist/objects.js';
+import {OBJECT_TYPES,OBJECT_DIMENSIONS,hullType} from '../dist/objects.js';
 import {SCENE_PRESETS} from '../dist/config.js';
 import {parseScene,serializeScene} from '../dist/scene-file.js';
 import {BlackHoleRenderer} from '../dist/renderer.js';
@@ -54,6 +54,7 @@ try{
  }
  assert(r.getObjectContext().allowedTypes.includes('heritageShuttle'));
  const placed=r.addChildObject('space','heritageShuttle');assert.equal(r.getObjects().find(o=>o.id===placed.id).label,'NASA Shuttle');
- const heritage=parseScene(serializeScene(r)).objects.find(o=>o.id===placed.id);assert.equal(heritage.type,'heritageShuttle');
+ const heritage=parseScene(serializeScene(r)).objects.find(o=>o.id===placed.id);
+ assert.equal(heritage.type,'shuttle');assert.equal(hullType(heritage),'heritageShuttle');
 } finally {r.dispose();}
 console.log('PASS: both transfer routes fly the heritage shuttle; other shuttle presets, historic saves, editable routes and independent model placement are preserved.');

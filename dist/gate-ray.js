@@ -25,7 +25,7 @@ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const norm=v=>Math.hypot(...v);
 const unit=v=>{const r=norm(v);return v.map(x=>x/r);};
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-export function gateRay(origin,direction,throatRadius,axis){
+export function gateRay(origin,direction,throatRadius,axis,exitAxis=axis){
  const straight={direction,peer:false};
  if(!(throatRadius>0))return straight;
  const radius=norm(origin)/throatRadius,radial=radius>0?unit(origin):axis;
@@ -43,7 +43,7 @@ export function gateRay(origin,direction,throatRadius,axis){
  const F=u*rf(Math.max(0,1-u*u),Math.max(1e-7,1-m*u*u));
  const angle=(k<1?k:1)*(mu<0?2*completeK(m)-F:F);
  let v=n.map((x,i)=>x*Math.cos(angle)+t[i]*Math.sin(angle));
- if(peer){const along=2*dot(v,axis);v=v.map((x,i)=>x-axis[i]*along);}
+ if(peer){const along=2*dot(v,exitAxis);v=v.map((x,i)=>x-exitAxis[i]*along);}
  else{const far=smooth(12,18,reach);v=v.map((x,i)=>x+(direction[i]-x)*far);}
  return {direction:unit(v),peer};
 }

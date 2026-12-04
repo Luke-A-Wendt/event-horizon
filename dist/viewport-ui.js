@@ -246,7 +246,8 @@ export function installViewportUI(api){
  const isEnterprise=id=>api.objects().some(o=>o.id===id&&o.type==='enterprise');
  const isPilotable=id=>isShuttle(id)||isEnterprise(id);
  function setDriveAvailability(button,id,base=true){button.disabled=!base||!isPilotable(id);const fleet=renderer()?.sceneId==='shuttle-space';button.textContent=fleet?'Take the helm':'Flight controls';button.title=fleet?'Drive this vehicle':'Show the vehicle’s Auto and Drive controls';}
- function drive(id){if(!isPilotable(id))return;if(renderer()?.sceneId==='shuttle-space'&&api.takeLineupHelm?.(id))return;api.selectObject(id);setPanel(null);api.refresh();$('pilotModeAuto')?.focus?.({preventScroll:true});}
+ function focusHelm(id){if(renderer()?.focusId!==id)focus(id,'track');api.selectObject(id);}
+ function drive(id){if(!isPilotable(id))return;if(renderer()?.sceneId==='shuttle-space'&&api.takeLineupHelm?.(id))return;focusHelm(id);setPanel(null);api.refresh();$('pilotModeAuto')?.focus?.({preventScroll:true});}
 
  const selectedTarget=()=>{const id=selection==='space'?null:selection==='binary'?'secondary':selection==='warp'?renderer()?.getState().warpObjectId:selection==='bridge'?(renderer()?.getState().bridgeObjectId||'bridge'):selection;return targets().find(t=>t.id===id);};
  function setPanel(next,focus=false){

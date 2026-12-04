@@ -56,6 +56,65 @@ export function bridgePath(time, throatRadius, travel=true) {
  return {l,r:bridgeIsotropicRadius(l,throatRadius),inward:Math.sin(phase)>=0,properSpeed:travel?-6*throatRadius*.12*Math.sin(phase):0,properAcceleration:travel?-(.12**2)*l:0};
 }
 
+// A single exterior with two excised isotropic spheres. Reflect across the
+// common axial plane when identifying their surfaces, so a radial traveler
+// emerging from one is already pointed toward the other. Each local exterior
+// uses the Ellis scale of the nearer mouth. This is an illustrative gluing.
+export const NEARBY_MOUTH_SEPARATION=18;
+const nearbyMidpoint=NEARBY_MOUTH_SEPARATION/2;
+const nearbyHalfLength=bridgeProperRadius(nearbyMidpoint,1);
+const nearbyLap=2*nearbyHalfLength,nearbyStart=nearbyLap*.30;
+export function nearbyBridgeJourney(time,b){
+ // Coordinates run from b/2 at the exit to (separation-1/2)b at the entry.
+ // Invert proper distance analytically. One proper throat radius per second
+ // gives the same measured speed and heading on every lap, even at the seam.
+ const along=((Math.max(0,time)+nearbyStart)%nearbyLap);
+ const afterExit=along<nearbyHalfLength;
+ const r=bridgeIsotropicRadius(afterExit?along:nearbyLap-along,1);
+ return {r:b*(afterExit?r:NEARBY_MOUTH_SEPARATION-r),l:b*along,
+  properSpeed:b,properAcceleration:0,inward:false,open:1,far:false,phase:'Coasting between mouths'};
+}
+export function nearbyBridgeTime(axialPosition,b){
+ const x=Math.max(.5,Math.min(NEARBY_MOUTH_SEPARATION-.5,axialPosition/b));
+ const s=x<=nearbyMidpoint?bridgeProperRadius(x,1):nearbyLap-bridgeProperRadius(NEARBY_MOUTH_SEPARATION-x,1);
+ return (s-nearbyStart+nearbyLap)%nearbyLap;
+}
+export function nearbyBridgeScale(position,axis,b){
+ return bridgeConformal(Math.min(Math.hypot(...position),Math.hypot(...position.map((p,i)=>p-NEARBY_MOUTH_SEPARATION*b*axis[i]))),b);
+}
+export function nearbyBridgeOffset(start,offset,axis,b,basis){
+ let position=start,remaining=Math.hypot(...offset),frame=basis;
+ if(!remaining||!(b>0))return {position,basis:frame};
+ let direction=offset.map(x=>x/remaining);
+ const dot=(a,c)=>a.reduce((v,x,i)=>v+x*c[i],0);
+ const reflect=(v,n)=>{const twice=2*dot(v,n);return v.map((x,i)=>x-twice*n[i]);};
+ const radius=b/2,separation=b*NEARBY_MOUTH_SEPARATION;
+ // A normal camera arm or a pilot time step intersects at most one surface.
+ // Allow long inspection offsets to pass through repeated images as well.
+ for(let crossings=0;crossings<16&&remaining>0;crossings++){
+  let hit=null,distance=remaining;
+  for(const center of [0,separation]){
+   const q=position.map((p,i)=>p-center*axis[i]),h=dot(q,direction);
+   if(h>=0)continue;
+   const c=dot(q,q)-radius*radius,disc=h*h-c;
+   if(disc<=0)continue;
+   const t=Math.max(0,c/(-h+Math.sqrt(disc)));
+   if(t>distance)continue;
+   distance=t;
+   hit={center,normal:q.map((v,i)=>(v+t*direction[i])/radius)};
+  }
+  if(!hit)break;
+  const n=hit.normal,len=Math.hypot(...n),normal=n.map(x=>x/len);
+  const mapped=reflect(normal,axis);
+  position=axis.map((a,i)=>a*(separation-hit.center)+mapped[i]*radius);
+  const transport=v=>reflect(reflect(v,normal),axis);
+  direction=transport(direction);
+  if(frame)frame=frame.map(transport);
+  remaining-=distance;
+ }
+ return {position:position.map((x,i)=>x+remaining*direction[i]),basis:frame};
+}
+
 // Cinematic gate construction, not a time-dependent Einstein-equation solution.
 // The throat is fully open throughout the crossing, and closes only after the
 // traveler has crossed to the other mouth. The closing gate restores a flat
@@ -88,7 +147,8 @@ export const BRIDGE_VEHICLE_CAMERA=Object.freeze({mode:'track',lookYaw:0,lookPit
 export const BRIDGE_HULL_CAMERAS=Object.freeze({
  'bridge':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
  'earth-proxima-gates':Object.freeze({...BRIDGE_VEHICLE_CAMERA,pitch:.20,focusDistance:5.4}),
- 'bridge-nebulae':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:-Math.PI/2,pitch:0,focusDistance:5})
+ 'bridge-nebulae':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:Math.PI-.18,pitch:.22,focusDistance:5}),
+ 'nearby-wormhole-loop':Object.freeze({...BRIDGE_VEHICLE_CAMERA,yaw:Math.PI-.48,pitch:.27,lookYaw:-.22,lookPitch:.115,focusDistance:6.3})
 });
 
 // Geometric throat radius during gate construction. On the departure chart

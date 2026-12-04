@@ -243,7 +243,7 @@ async function renderPicture(renderer,{presetId='high',onProgress=()=>{},signal,
  const resources={program:null,shaders:[],buffer:null,texture:null,framebuffer:null,pbo:null,sync:null,pendingGpuWork:false};
  try{
   report('Preparing GPU renderer',true);checkBudget(deadline);
-  if(snapshot.features.planetary){
+  if(snapshot.features.planetary&&renderer.needsMappedPlanets?.()!==false){
    try{await waitForTextures(renderer.planetTextures,snapshot.focusSurfaceId||0,renderer,signal,true,deadline);}
    catch(error){
     usable(renderer,signal);checkBudget(deadline);
